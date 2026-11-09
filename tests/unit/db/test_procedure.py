@@ -156,3 +156,61 @@ def test_build_procedure_plan_is_idempotent(session, md_dir):
     apply_procedure_plan(session, second)
     session.commit()
     assert session.query(Procedure).count() == len(EXPECTED)
+
+
+def test_parse_procedure_header_reads_qthc_code_from_appendix():
+    """QTHC chỉ ghi mã trong biên bản ở phụ lục: số mang tiền tố riêng, tiêu đề lấy
+    từ các dòng đầu tài liệu chứ không phải nội dung biểu mẫu sau dòng mã."""
+    md = (
+        "Thiết bị chuyển đổi nhiệt độ\n\nQuy trình hiệu chuẩn\n\n"
+        "## 1 Phạm vi áp dụng\n\nNội dung.\n\n"
+        "Phương pháp thực hiện: QTHC 1.021:2020\n\nĐiều kiện môi trường:\n"
+    )
+    header = parse_procedure_header(md)
+    assert header is not None
+    assert header.number == "QTHC 1.021"
+    assert header.year == 2020
+    assert header.title == "Thiết bị chuyển đổi nhiệt độ"
+
+
+def test_parse_procedure_header_qthc_title_stops_at_table_of_contents():
+    md = "Mục lục\n\n1 Phạm vi áp dụng 5\n\n# 1 Phạm vi áp dụng\n\nPhương pháp: QTHC 1.024 : 2021\n"
+    header = parse_procedure_header(md)
+    assert header is not None
+    assert (header.number, header.year, header.title) == ("QTHC 1.024", 2021, "")
+
+
+def test_qthc_and_qtkd_with_same_number_keep_separate_procedures(session):
+    """QTHC 1.061 không phải phiên bản của QTKĐ 1.061: hai dòng procedure riêng."""
+    from knowledge.procedure import ensure_procedure
+
+    session.add(
+        Document(
+            id="QTHC_1.061_2030",
+            file_stem="QTHC_1.061_2030",
+            display_name="QTHC_1.061_2030.docx",
+            ext="DOCX",
+            doc_type=DocumentType.QTKD,
+            sha256="f" * 64,
+            size_bytes=1,
+        )
+    )
+    session.commit()
+    qtkd = session.get(Document, "QTKD_1.061_2021_ND_V2")
+    qthc = session.get(Document, "QTHC_1.061_2030")
+    ensure_procedure(session, qtkd, "QTKĐ 1.061 : 2021\nVAN AN TOÀN\n")
+    ensure_procedure(session, qthc, "Tủ đo\n\n# 1 Phạm vi\n\nQTHC 1.061 : 2030\n")
+    session.commit()
+
+    rows = {row.number: row.document_id for row in session.query(Procedure).all()}
+    assert rows["1.061"] == "QTKD_1.061_2021_ND_V2"
+    assert rows["QTHC 1.061"] == "QTHC_1.061_2030"
+
+
+def test_procedure_label_and_bare_number():
+    from knowledge.procedure import bare_number, procedure_label
+
+    assert procedure_label("1.061") == "QTKĐ 1.061"
+    assert procedure_label("QTHC 1.024") == "QTHC 1.024"
+    assert bare_number("QTHC 1.024") == "1.024"
+    assert bare_number("1.061") == "1.061"

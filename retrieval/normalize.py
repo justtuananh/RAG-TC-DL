@@ -12,4 +12,4 @@ def semantic_query(text: str) -> str:
     """Remove only explicitly labelled document codes, retaining data/conditions."""
     import re
 
-    return re.sub(r'QTK[DĐ]\s*\d\.\d{3}(?!\d)', '', text, flags=re.IGNORECASE).strip()
+    return re.sub(r'(QTK[DĐ]|QTHC)\s*\d\.\d{3}(?!\d)', '', text, flags=re.IGNORECASE).strip()

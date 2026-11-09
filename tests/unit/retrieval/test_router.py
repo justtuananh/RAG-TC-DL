@@ -198,3 +198,34 @@ def test_number_map_reads_procedure_table(procedure_db, monkeypatch):
         "1.088": "Quy_trinh_ap_ke_lo_xo",
         "1.061": "QTKD_1.061_2026_ND",
     }
+
+
+def test_qthc_number_routes_to_its_own_file(monkeypatch):
+    """QTHC dùng khóa "QTHC x.xxx": câu ghi QTHC ghim file QTHC, câu ghi số trần ưu tiên
+    QTKĐ cùng số, chỉ rơi về QTHC khi không có QTKĐ đó."""
+    m = {
+        "1.061": "QTKD_1.061_2021_ND_V2",
+        "QTHC 1.061": "QTHC_1.061_2030",
+        "QTHC 1.024": "QTHC_1.024_2021",
+    }
+    monkeypatch.setattr(router_mod, "_number_to_stem", m)
+    monkeypatch.setattr(router_mod, "_device_aliases", {})
+
+    assert route("Theo QTHC 1.024:2021, độ ổn định nhiệt độ?") == "QTHC_1.024_2021"
+    assert route("quy trình 1.024 quy định gì") == "QTHC_1.024_2021"
+    assert route("QTHC 1.061 quy định gì") == "QTHC_1.061_2030"
+    assert route("QTKĐ 1.061 quy định gì") == "QTKD_1.061_2021_ND_V2"
+    assert route("1.061 quy định gì") == "QTKD_1.061_2021_ND_V2"
+
+
+def test_number_map_fallback_keys_qthc_stems_separately(monkeypatch):
+    stems = ["QTKD_1.061_2021_ND_V2", "QTHC_1.024_2021", "QTHC_1.061_2030"]
+    monkeypatch.setattr(router_mod, "_load_db_number_map", lambda: None)
+    monkeypatch.setattr(router_mod.qdrant, "get_client", lambda: _FakeClient(stems))
+    monkeypatch.setattr(router_mod.qdrant, "collection_name", lambda: "c")
+
+    assert router_mod._build_number_to_stem() == {
+        "1.061": "QTKD_1.061_2021_ND_V2",
+        "QTHC 1.024": "QTHC_1.024_2021",
+        "QTHC 1.061": "QTHC_1.061_2030",
+    }

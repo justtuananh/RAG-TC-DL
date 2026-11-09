@@ -44,8 +44,11 @@ _FALLBACK_DEVICE_ALIASES: dict[str, str] = {
 
 _number_to_stem: dict[str, str] | None = None
 _device_aliases: dict[str, tuple[str, ...]] | None = None
-# Tệp tải lên có thể giữ chữ "Đ" trong tên (stem "QTKĐ_9.001_...").
-_STEM_NUMBER_RE = re.compile(r'QTK[DĐ]_(\d+\.\d+)')
+# Tệp tải lên có thể giữ chữ "Đ" trong tên (stem "QTKĐ_9.001_..."); "QTHC_1.024_..."
+# là quy trình hiệu chuẩn, khóa riêng "QTHC 1.024" (xem knowledge.procedure).
+_STEM_NUMBER_RE = re.compile(r'(QTK[DĐ]|QTHC)_(\d+\.\d+)')
+# Câu hỏi ghi rõ "QTHC" ngay trước số (sau fold: chữ thường, không dấu).
+_QTHC_BEFORE_RE = re.compile(r'qthc\s*$')
 
 
 def _load_db_device_aliases() -> dict[str, tuple[str, ...]] | None:
@@ -131,8 +134,18 @@ def _scan_qdrant_number_map() -> dict[str, str]:
     for stem in sorted(stems):
         m = _STEM_NUMBER_RE.search(stem)
         if m:
-            mapping[m.group(1)] = stem
+            key = f"QTHC {m.group(2)}" if m.group(1) == "QTHC" else m.group(2)
+            mapping[key] = stem
     return mapping
+
+
+def _number_keys(q: str, match: re.Match) -> tuple[str, ...]:
+    """Khóa tra map cho một số trong câu: "QTHC 1.024" khi câu ghi QTHC, nếu không thì
+    số QTKĐ trước, số QTHC chỉ khi không có QTKĐ cùng số."""
+    number = match.group(1)
+    if _QTHC_BEFORE_RE.search(q[: match.start()]):
+        return (f"QTHC {number}",)
+    return (number, f"QTHC {number}")
 
 
 def _build_number_to_stem() -> dict[str, str]:
@@ -173,8 +186,8 @@ def route_files(query: str) -> frozenset[str]:
     q = fold(query)
 
     stems: set[str] = set()
-    for num in _NUMBER_RE.findall(q):
-        stem = mapping.get(num)
+    for match in _NUMBER_RE.finditer(q):
+        stem = next((mapping[key] for key in _number_keys(q, match) if key in mapping), None)
         if stem:
             stems.add(stem)
     for alias, numbers in _ensure_device_aliases().items():

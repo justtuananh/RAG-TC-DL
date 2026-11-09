@@ -30,10 +30,15 @@ _QTKD_TITLES: dict[str, str] = {
 
 
 _QTKD_NUMBER_RE = re.compile(r'QTKD_(\d+\.\d+)')
+_QTHC_NUMBER_RE = re.compile(r'QTHC_(\d+\.\d+)')
 
 
 def _qtkd_prefix(file_stem: str) -> str:
-    """Return 'QTKĐ X.XXX TênThiếtBị: ' from any file_stem containing QTKD_X.XXX."""
+    """Return 'QTKĐ X.XXX TênThiếtBị: ' from any file_stem containing QTKD_X.XXX
+    ('QTHC X.XXX: ' for a QTHC_X.XXX calibration procedure)."""
+    qthc = _QTHC_NUMBER_RE.search(file_stem)
+    if qthc:
+        return f"QTHC {qthc.group(1)}: "
     m = _QTKD_NUMBER_RE.search(file_stem)
     if m:
         number = m.group(1)

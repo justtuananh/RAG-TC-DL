@@ -246,7 +246,8 @@ def _quotes(
         supported += 1
         title = doc_titles.title_for(group.stem)
         number = re.search(r'\d+\.\d+', group.stem)
-        label = f"QTKĐ {number.group()} ({title})" if number else title or group.stem
+        series = 'QTHC' if re.match(r'QTHC_', group.stem) else 'QTKĐ'
+        label = f"{series} {number.group()} ({title})" if number else title or group.stem
         quotes = '\n\n'.join(f'{text} [{pos + 1}]' for pos, text in chosen)
         entries.append(f'- **{label}**:\n\n{quotes}')
     return '\n\n'.join(entries) if supported else None

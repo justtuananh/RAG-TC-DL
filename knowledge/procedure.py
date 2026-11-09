@@ -14,13 +14,34 @@ from dataclasses import dataclass
 from knowledge.reference import device_type_aliases, normalize_alias
 from knowledge.seed_data import KNOWN_PROCEDURE_DEVICE_TYPES
 
-# Dòng mã QTKĐ: "QTKĐ 1.061 : 2021" / "QTKD 1.062 :2021" (K11: nhận cả không dấu Đ).
+# Dòng mã QTKĐ: "QTKĐ 1.061 : 2021" / "QTKD 1.062 :2021" (K11: nhận cả không dấu Đ),
+# hoặc mã quy trình hiệu chuẩn "QTHC 1.024 : 2021".
 _HEADER_RE = re.compile(
-    r"QTK[ĐD]\s*([0-9]+(?:\.[0-9]+)?)\s*[:\-]?\s*(\d{4})",
+    r"(QTK[ĐD]|QTHC)\s*([0-9]+(?:\.[0-9]+)?)\s*[:\-]?\s*(\d{4})",
     re.IGNORECASE,
 )
 _STOP_RE = re.compile(r"^(QUY TRÌNH KIỂM ĐỊNH|HÀ NỘI|HỒ CHÍ MINH)\b", re.IGNORECASE)
 _STEM_RE = re.compile(r"QTKD[_\s]*([0-9.]+)[_\s]+(\d{4})[_\s]+(.+)$", re.IGNORECASE)
+
+# QTHC và QTKĐ là hai dãy số riêng: QTHC 1.024 không phải phiên bản của QTKĐ 1.024.
+# Số QTHC lưu kèm tiền tố ("QTHC 1.024") để cột ``procedure.number`` (unique) và
+# luật "mỗi số một phiên bản" không trộn hai dãy; số QTKĐ giữ nguyên dạng "1.061".
+QTHC_PREFIX = "QTHC "
+_QTHC_SKIP_RE = re.compile(r"^QUY TRÌNH HIỆU CHUẨN\b", re.IGNORECASE)
+
+
+def is_qthc_number(number: str) -> bool:
+    return (number or "").startswith(QTHC_PREFIX)
+
+
+def bare_number(number: str) -> str:
+    """Phần số "1.024" của một số procedure (bỏ tiền tố QTHC nếu có)."""
+    return number[len(QTHC_PREFIX) :] if is_qthc_number(number) else number
+
+
+def procedure_label(number: str) -> str:
+    """Nhãn hiển thị: "QTHC 1.024" hoặc "QTKĐ 1.061"."""
+    return number if is_qthc_number(number) else f"QTKĐ {number}"
 
 
 @dataclass(frozen=True)
@@ -34,7 +55,7 @@ class ProcedureHeader:
 
 
 def parse_procedure_header(text: str) -> ProcedureHeader | None:
-    """Rút số, năm và tiêu đề QTKĐ từ Markdown; ``None`` nếu không thấy mã."""
+    """Rút số, năm và tiêu đề QTKĐ/QTHC từ Markdown; ``None`` nếu không thấy mã."""
     lines = [line.strip() for line in (text or "").splitlines()]
     number: str | None = None
     year: int | None = None
@@ -42,11 +63,17 @@ def parse_procedure_header(text: str) -> ProcedureHeader | None:
     for i, line in enumerate(lines):
         match = _HEADER_RE.search(line)
         if match:
-            number, year = match.group(1), int(match.group(2))
+            number, year = match.group(2), int(match.group(3))
+            if match.group(1).upper() == "QTHC":
+                number = QTHC_PREFIX + number
             index = i
             break
     if number is None:
         return None
+    if is_qthc_number(number):
+        # Mã QTHC chỉ có trong biên bản/giấy chứng nhận ở phụ lục; các dòng sau nó
+        # là nội dung biểu mẫu. Tiêu đề là các dòng đầu tài liệu, trước mục đầu tiên.
+        return ProcedureHeader(number=number, year=year, title=_leading_title(lines))
 
     title_lines: list[str] = []
     for line in lines[index + 1 :]:
@@ -57,6 +84,18 @@ def parse_procedure_header(text: str) -> ProcedureHeader | None:
         title_lines.append(line)
     title = " ".join(title_lines).strip()
     return ProcedureHeader(number=number, year=year, title=title)
+
+
+def _leading_title(lines: list[str]) -> str:
+    """Các dòng đầu tài liệu trước mục đầu tiên hoặc "Mục lục" (bỏ "Quy trình hiệu chuẩn")."""
+    title_lines: list[str] = []
+    for line in lines:
+        if not line or _QTHC_SKIP_RE.match(line):
+            continue
+        if line.startswith("#") or line.casefold().startswith("mục lục"):
+            break
+        title_lines.append(line)
+    return " ".join(title_lines).strip()
 
 
 def parse_edition(stem: str) -> str | None:

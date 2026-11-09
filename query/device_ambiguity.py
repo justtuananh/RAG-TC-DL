@@ -18,6 +18,8 @@ import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from knowledge.procedure import bare_number, procedure_label
+
 # Các biến thể viết "píttông" gộp về một token (giữ lại từ tầng tra cứu biên bản
 # đã gỡ; nhánh văn bản vẫn cần để nhận diện tên loại thiết bị).
 _PISTON_FORMS = frozenset({"píttông", "pittông", "pitông", "pittong", "píttong", "piston"})
@@ -120,7 +122,7 @@ def _display_head(name: str, size: int) -> str:
 
 
 def _names_specific(question: Sequence[str], raw_question: str, item: DeviceProcedure) -> bool:
-    if item.number in _NUMBER_RE.findall(raw_question):
+    if bare_number(item.number) in _NUMBER_RE.findall(raw_question):
         return True
     return any(_contains(question, tokens(phrase)) for phrase in (item.device_type, *item.aliases))
 
@@ -152,7 +154,7 @@ def find_device_ambiguity(
 
 
 def _option_label(option: DeviceProcedure) -> str:
-    return f"{option.device_type} (QTKĐ {option.number})"
+    return f"{option.device_type} ({procedure_label(option.number)})"
 
 
 def _join_vi(items: Sequence[str]) -> str:
@@ -208,5 +210,5 @@ def scoped_retrieval_query(question: str, ambiguity: DeviceAmbiguity) -> str:
     """
     if len(ambiguity.options) > MAX_SCOPED_OPTIONS:
         return question
-    numbers = ", ".join(f"QTKĐ {option.number}" for option in ambiguity.options)
+    numbers = ", ".join(procedure_label(option.number) for option in ambiguity.options)
     return f"{question} ({numbers})"
