@@ -4,9 +4,17 @@ _heading_level chỉ tin style heading rõ ràng (KHÓA bug QTKD_1.071: bullet/l
 từng bị nhận nhầm là heading). _table_md dựng Markdown + escape '|'.
 """
 
+import pytest
 from lxml import etree
 
-from ingestion.extract_docx import _heading_level, _load_styles, _local, _q, _table_md
+from ingestion.extract_docx import (
+    _fix_degree_text,
+    _heading_level,
+    _load_styles,
+    _local,
+    _q,
+    _table_md,
+)
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
@@ -204,6 +212,24 @@ def test_doluong_font_glyph_becomes_less_or_equal():
     assert _inline(p, {}, [], [], counter=[0]) == "Độ ẩm tương đối: ≤ 80 % Û"
 
 
+def test_superscript_o_before_c_becomes_degree_sign():
+    """Ký hiệu độ trong QTKĐ 1.017 là chữ "o" chỉ số trên + "C" (vertAlign=superscript); đọc chữ thô
+    ra "oC" thay vì "°C". Chữ "o" thường và "o" chỉ số trên không đứng trước C/F giữ nguyên."""
+    from ingestion.extract_docx import _inline
+
+    p = etree.fromstring(
+        f'<w:p xmlns:w="{W}"><w:r><w:t xml:space="preserve">Đến 2 000 </w:t></w:r>'
+        '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>o</w:t></w:r>'
+        "<w:r><w:t>C</w:t></w:r>"
+        '<w:r><w:t xml:space="preserve"> và </w:t></w:r>'
+        '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>o</w:t></w:r>'
+        "<w:r><w:t>F</w:t></w:r>"
+        '<w:r><w:t xml:space="preserve"> ; o</w:t></w:r>'
+        '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>2</w:t></w:r></w:p>'
+    )
+    assert _inline(p, {}, [], [], counter=[0]) == "Đến 2 000 °C và °F ; o2"
+
+
 def _p_outline(level: int, text: str, style: str = "ColorfulList-Accent11"):
     return etree.fromstring(
         f'<w:p xmlns:w="{W}"><w:pPr><w:pStyle w:val="{style}"/><w:outlineLvl w:val="{level}"/>'
@@ -241,3 +267,17 @@ def test_omml_braces_are_valid_latex_delimiters():
         f'<m:oMath xmlns:m="{M}"><m:d><m:dPr><m:begChr m:val="{{"/><m:endChr m:val="}}"/></m:dPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:d></m:oMath>'
     )
     assert omml_to_latex(node) == r'\left\{ x \right\}'
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Phạm vi đo từ 35 oC đến 42 oC.", "Phạm vi đo từ 35 °C đến 42 °C."),
+        ("| Loại | (20300) oC .(10-6C-1) |", "| Loại | (20300) °C .(10-6C-1) |"),
+        ("Đo 2 oFx không đổi", "Đo 2 oFx không đổi"),
+        ("Đơn vị tính: oC | L | oC", "Đơn vị tính: °C | L | °C"),
+        ("Mục ngoC không đổi", "Mục ngoC không đổi"),
+    ],
+)
+def test_plain_o_after_number_before_c_or_f_becomes_degree_sign(text, expected):
+    assert _fix_degree_text(text) == expected
