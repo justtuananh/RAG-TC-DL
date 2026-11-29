@@ -162,7 +162,7 @@ doc_profile:                              # "QTKĐ này để làm gì / nói v�
   exclude_pattern: '\b(?:chu ky|sai so|cong thuc|dieu kien|phuong tien kiem dinh|chuan bi|trinh tu|cac buoc|cach tinh|cach kiem|cach xac dinh|tinh toan|yeu cau|gioi han|bao lau|so sanh|khac nhau|khac gi|giong|ai|co quan|bien soan|ban hanh|thoi han|diem kiem tra|phep kiem dinh|liet ke|bang \d)\b'
 
 faq:                                      # bộ câu hỏi - đáp án nạp sẵn: câu hỏi khớp một câu trong bộ thì trả đúng đáp án đó, trước mọi nhánh khác
-  enabled: true                           # false = tắt hẳn, không trả lời theo bộ nào nữa
+  enabled: false                          # false = tắt hẳn, không trả lời theo bộ nào nữa
   # Bộ có sẵn trong mã nguồn (không upload: không hiện ở tab Tài liệu, không bị RAG truy xuất).
   # Markdown trích từ .docx cùng tên bằng `python -m ingestion.spike_a`; bỏ một dòng = không dùng bộ đó.
   files:
@@ -322,10 +322,10 @@ registry:
     exists: '\b(?:co|duoc) (?:kiem dinh|hieu chuan|nang luc|lam)\b.*\bkhong\b|\bco nang luc\b|\bco (?:the )?(?:kiem dinh|hieu chuan) .*\bduoc khong\b'
     count: '\b(?:bao nhieu|may (?:loai|chuan|quy trinh|phuong tien|thiet bi))\b'
     list: '\b(?:liet ke|danh sach|gom (?:nhung|cac)|(?:nhung|cac) (?:\w+ ){0,8}nao|(?:chuan|phuong tien|thiet bi) (?:mau )?nao)\b'
-    procedure: '\b(?:(?:quy trinh|qtkd|qthc|van ban) (?:nao|gi)|theo (?:quy trinh|qtkd|qthc) nao|ap dung (?:quy trinh|qtkd|qthc) nao)\b'
+    procedure: '\b(?:(?:quy trinh|qtkd|qthc|van ban)(?: (?:kiem dinh|hieu chuan))? (?:nao|gi)|theo (?:quy trinh|qtkd|qthc) nao|ap dung (?:quy trinh|qtkd|qthc) nao)\b'
     range: '\b(?:dai do|dai tao|pham vi do|pham vi lam viec|cap chinh xac|ccx|do chinh xac|tham so do luong|dac tinh do luong)\b'
     interval: '\bchu ky\b'
-  deep_pattern: '\b(?:cach|the nao|ra sao|nhu nao|dieu kien|cac buoc|trinh tu|cong thuc|sai so cho phep|xu ly ket qua|danh gia|yeu cau ky thuat|phuong tien kiem dinh|can (?:nhung )?(?:chuan|thiet bi|phuong tien) gi|dung (?:nhung )?(?:chuan|thiet bi) gi|su dung|thao tac|do kin|do tut ap|bien ban|de lam gi|noi ve gi|tom tat)\b'
+  deep_pattern: '\b(?:cach|the nao|ra sao|nhu nao|dieu kien|cac buoc|trinh tu|cong thuc|sai so cho phep|xu ly ket qua|danh gia|yeu cau ky thuat|phuong tien kiem dinh|can (?:nhung )?(?:chuan|thiet bi|phuong tien) gi|dung (?:nhung )?(?:chuan|thiet bi) gi|thao tac|do kin|do tut ap|bien ban|de lam gi|noi ve gi|tom tat)\b'
   standard_pattern: '(?<!tieu )(?<!hieu )\bchuan(?: mau)?\b(?! (?:bi|muc|hoa|xac))'   # không bắt "tiêu chuẩn", "hiệu chuẩn"
   procedure_pattern: '\b(?:quy trinh|qtkd|qthc|dlvn|van ban)\b'
   followup_pattern: '\b(?:đó|này|kia|trên|nó|ấy)\b|\b(?:thứ|mục|cái)\s+(?:\d+|nhất|hai|ba|tư|bốn|năm|sáu|bảy|tám|chín|mười)\b|^\s*(?:còn|thế còn|vậy còn)\b'

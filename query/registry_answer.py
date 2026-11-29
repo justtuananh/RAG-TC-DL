@@ -394,14 +394,10 @@ def _deep_note(links: Sequence[DocLink], missing: Sequence[str]) -> str:
 
 
 def _no_document_answer(entries: Sequence[Entry], missing: Sequence[str]) -> RegistryPlan:
-    cite = _Citations()
-    blocks = "\n".join(_entry_block(e, {"procedure"}, cite) for e in entries)
+    """Câu hỏi cụ thể mà kho chưa có văn bản cho đối tượng đó: nói rõ kho chưa có, không liệt kê lại danh mục."""
     subjects = ", ".join(missing or [_entry_name(e) for e in entries])
-    text = (
-        f"Theo danh mục 877:\n\n{blocks}\n\n"
-        f"Kho tài liệu chưa có văn bản của {subjects} nên chưa tra sâu được nội dung câu hỏi."
-    )
-    return RegistryPlan(mode="answer", text=text, hits=cite.hits, no_document=True)
+    text = f"Kho dữ liệu chưa có văn bản của {subjects} nên chưa trả lời được câu hỏi này."
+    return RegistryPlan(mode="answer", text=text, no_document=True)
 
 
 def _deep_plan(resolved: _Resolved, text: str = "", hits: list[dict] | None = None) -> RegistryPlan:

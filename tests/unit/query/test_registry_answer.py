@@ -77,3 +77,34 @@ def test_number_is_matched_as_whole_token(match_by_name):
         registry_answer._names_procedure_number("QTKĐ 1.159 yêu cầu gì", [_procedure("1.159")])
         is True
     )
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Để kiểm định áp kế pít tông cần dùng quy trình kiểm định nào?",
+        "Để kiểm định áp kế pít tông cần dùng quy trình nào?",
+        "Để kiểm định áp kế pít tông cần dùng quy trình hiệu chuẩn nào?",
+        "Để kiểm định áp kế pít tông cần sử dụng quy trình nào?",
+    ],
+)
+def test_asking_which_procedure_is_a_listing_with_or_without_kind_word(match_by_name, question):
+    # Hỏi "quy trình nào" (có hay không có "kiểm định") là hỏi quy trình: trả lời bằng danh mục, không tra sâu
+    plan = registry_answer.plan(question)
+
+    assert plan is not None
+    assert plan.mode == "answer"
+    assert not plan.no_document
+    assert "Theo danh mục 877" in plan.text
+
+
+def test_specific_question_without_document_says_kho_chua_co(match_by_name, monkeypatch):
+    # Hỏi cụ thể nội dung quy trình mà kho chưa có văn bản: nói rõ kho chưa có, không liệt kê lại danh mục
+    monkeypatch.setattr(registry_answer, "_links", lambda entries: ([], ["QTKĐ 1.159:2021"]))
+
+    plan = registry_answer.plan("Áp kế pít tông 1.159 cần phương tiện gì để kiểm định?")
+
+    assert plan is not None
+    assert plan.mode == "answer"
+    assert plan.no_document
+    assert plan.text == "Kho dữ liệu chưa có văn bản của QTKĐ 1.159:2021 nên chưa trả lời được câu hỏi này."
