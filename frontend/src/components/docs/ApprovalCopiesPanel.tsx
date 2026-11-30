@@ -16,7 +16,7 @@ import { IcEye, IcFile, IcInfo, IcTrash, IcUpload } from "../common/icons";
 const UPLOADERS: (UserRole | null)[] = [null, "technician", "approver", "admin"];
 const DESK_BG = COLOR.surfaceMuted;
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 min-h-9 border rounded-lg px-3 py-2 font-sans text-[12.5px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-40 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 min-h-9 border rounded-lg px-3 py-2 font-sans text-[14.5px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-40 disabled:cursor-not-allowed";
 const primaryButton = `${buttonBase} border-brand bg-brand text-on-primary hover:bg-brand-dark hover:border-brand-dark`;
 
 function formatSize(bytes: number): string {
@@ -60,7 +60,7 @@ function CopyViewer({ documentId, copy }: { documentId: string; copy: ApprovalCo
 
   if (!blobUrl) {
     return (
-      <div className="flex-1 flex items-center justify-center p-6 text-center text-[13px]" style={{ color: COLOR.textMuted }}>
+      <div className="flex-1 flex items-center justify-center p-6 text-center text-[15px]" style={{ color: COLOR.textMuted }}>
         {failed ? "Không hiển thị được tệp. Vui lòng thử lại." : "Đang tải tệp…"}
       </div>
     );
@@ -97,20 +97,20 @@ function CopyRow({ copy, isActive, canDelete, isBusy, onSelect, onDelete }: Copy
       >
         <span
           aria-hidden
-          className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-[9.5px] font-bold"
+          className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-bold"
           style={{ background: COLOR.accentSoft, color: COLOR.accent }}
         >
           {kindLabel(copy)}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[12.5px] font-semibold truncate" style={{ color: COLOR.textPrimary }} title={copy.name}>
+          <span className="block text-[14.5px] font-semibold truncate" style={{ color: COLOR.textPrimary }} title={copy.name}>
             {copy.name}
           </span>
-          <span className="block text-[11px] mt-0.5" style={{ color: COLOR.textMuted }}>
+          <span className="block text-[12.5px] mt-0.5" style={{ color: COLOR.textMuted }}>
             {formatSize(copy.size)} · {formatWhen(copy.uploaded_at)}
           </span>
           {copy.uploaded_by && (
-            <span className="block text-[11px]" style={{ color: COLOR.textMuted }}>
+            <span className="block text-[12.5px]" style={{ color: COLOR.textMuted }}>
               Tải lên bởi {copy.uploaded_by}
             </span>
           )}
@@ -225,10 +225,10 @@ export default function ApprovalCopiesPanel({ documentId, role }: ApprovalCopies
         onDrop={handleDrop}
       >
         <div className="flex-shrink-0 p-4 border-b border-line">
-          <div className="flex items-center gap-1.5 text-[12px] font-bold" style={{ color: COLOR.textPrimary }}>
+          <div className="flex items-center gap-1.5 text-[14px] font-bold" style={{ color: COLOR.textPrimary }}>
             <IcFile size={13} style={{ color: COLOR.accent }} /> Bản cứng đã phê duyệt
           </div>
-          <p className="flex items-start gap-1.5 mt-1.5 mb-0 text-[11.5px] leading-relaxed" style={{ color: COLOR.textMuted }}>
+          <p className="flex items-start gap-1.5 mt-1.5 mb-0 text-[13px] leading-relaxed" style={{ color: COLOR.textMuted }}>
             <IcInfo size={12} style={{ flexShrink: 0, marginTop: 3 }} />
             Chỉ để xem đối chiếu. Chatbot không đọc các tệp này.
           </p>
@@ -250,7 +250,7 @@ export default function ApprovalCopiesPanel({ documentId, role }: ApprovalCopies
                   void upload(files);
                 }}
               />
-              <p className="mt-2 mb-0 text-[11px] text-center" style={{ color: COLOR.textMuted }}>
+              <p className="mt-2 mb-0 text-[12.5px] text-center" style={{ color: COLOR.textMuted }}>
                 hoặc kéo thả tệp vào đây · PDF, PNG, JPG, WEBP
               </p>
             </>
@@ -259,7 +259,7 @@ export default function ApprovalCopiesPanel({ documentId, role }: ApprovalCopies
         {error && (
           <div
             role="alert"
-            className="flex-shrink-0 mx-3 mt-3 border rounded-[10px] px-3 py-2 text-[12px] leading-relaxed whitespace-pre-line"
+            className="flex-shrink-0 mx-3 mt-3 border rounded-[10px] px-3 py-2 text-[14px] leading-relaxed whitespace-pre-line"
             style={{ color: COLOR.danger, background: COLOR.dangerBg, borderColor: COLOR.dangerBorder }}
           >
             {error}
@@ -267,7 +267,7 @@ export default function ApprovalCopiesPanel({ documentId, role }: ApprovalCopies
         )}
         <div className={`flex-1 min-h-0 overflow-y-auto p-3 transition-colors ${dragging ? "bg-primary-container" : ""}`}>
           {copies.length === 0 ? (
-            <p className="m-0 p-2 text-[12.5px] leading-relaxed" style={{ color: COLOR.textMuted }}>
+            <p className="m-0 p-2 text-[14.5px] leading-relaxed" style={{ color: COLOR.textMuted }}>
               {loading ? "Đang tải…" : "Chưa có bản phê duyệt nào cho tài liệu này."}
             </p>
           ) : (
@@ -293,7 +293,7 @@ export default function ApprovalCopiesPanel({ documentId, role }: ApprovalCopies
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center gap-2 p-6 text-center" style={{ color: COLOR.textMuted }}>
             <IcEye size={22} />
-            <span className="text-[13px]">{emptyText}</span>
+            <span className="text-[15px]">{emptyText}</span>
           </div>
         )}
       </section>

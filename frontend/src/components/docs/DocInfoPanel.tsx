@@ -6,8 +6,8 @@ import { IcCheck, IcClock, IcFile } from "../common/icons";
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "8px 0", borderBottom: `1px solid ${COLOR.border}` }}>
-      <span style={{ fontSize: "12px", color: COLOR.textMuted }}>{label}</span>
-      <span style={{ fontSize: "12.5px", fontWeight: 600, color: COLOR.textPrimary, textAlign: "right" }}>{value}</span>
+      <span style={{ fontSize: "14px", color: COLOR.textMuted }}>{label}</span>
+      <span style={{ fontSize: "14.5px", fontWeight: 600, color: COLOR.textPrimary, textAlign: "right" }}>{value}</span>
     </div>
   );
 }
@@ -20,7 +20,7 @@ export default function DocInfoPanel({ viewingDoc }: { viewingDoc: ViewingDoc })
 
   return (
     <aside style={{ flexShrink: 0, width: 250, overflowY: "auto", background: COLOR.surface, padding: 18 }}>
-      <div style={{ fontSize: "12px", fontWeight: 700, color: COLOR.textPrimary, marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
+      <div style={{ fontSize: "14px", fontWeight: 700, color: COLOR.textPrimary, marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
         <IcFile size={13} style={{ color: COLOR.accent }} /> Thông tin tệp
       </div>
       {viewingDoc.ext && <InfoRow label="Loại" value={viewingDoc.ext} />}
@@ -28,7 +28,7 @@ export default function DocInfoPanel({ viewingDoc }: { viewingDoc: ViewingDoc })
       {viewingDoc.date && <InfoRow label="Ngày cập nhật" value={viewingDoc.date} />}
       {viewingDoc.status && (
         <div style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "8px 0" }}>
-          <span style={{ fontSize: "12px", color: COLOR.textMuted }}>Trạng thái</span>
+          <span style={{ fontSize: "14px", color: COLOR.textMuted }}>Trạng thái</span>
           <span
             style={{
               display: "inline-flex",
@@ -36,7 +36,7 @@ export default function DocInfoPanel({ viewingDoc }: { viewingDoc: ViewingDoc })
               gap: 5,
               padding: "3px 9px",
               borderRadius: 9999,
-              fontSize: "11px",
+              fontSize: "12.5px",
               fontWeight: 600,
               background: st?.bg,
               color: st?.color,

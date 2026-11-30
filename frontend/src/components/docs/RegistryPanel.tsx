@@ -31,7 +31,7 @@ const LEVEL_COLOR: Record<string, string> = { error: "#B42318", warning: "#9A670
 const ERROR_COLOR = "#B42318";
 
 const button =
-  "inline-flex items-center h-8 px-3 rounded-lg border font-sans text-[12.5px] font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "inline-flex items-center h-8 px-3 rounded-lg border font-sans text-[14.5px] font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 const neutral = `${button} border-line bg-white text-secondary hover:border-brand hover:text-brand`;
 const primary = `${button} border-brand bg-brand text-white hover:opacity-90`;
 const danger = `${button} border-line bg-white text-[#B42318] hover:border-[#B42318]`;
@@ -56,12 +56,12 @@ function IssueList({ title, issues }: { title: string; issues: RegistryIssue[] }
   if (issues.length === 0) return null;
   return (
     <section className="mt-4">
-      <h4 className="font-sans text-[12.5px] font-bold text-secondary mb-2">
+      <h4 className="font-sans text-[14.5px] font-bold text-secondary mb-2">
         {title} ({issues.length})
       </h4>
       <ul className="flex flex-col gap-1">
         {issues.map((issue, index) => (
-          <li key={index} className="text-[13px] leading-snug" style={{ color: COLOR.textPrimary }}>
+          <li key={index} className="text-[15px] leading-snug" style={{ color: COLOR.textPrimary }}>
             <span className="font-semibold" style={{ color: LEVEL_COLOR[issue.level] ?? COLOR.textSecondary }}>
               {LEVEL_LABEL[issue.level] ?? issue.level}
             </span>
@@ -90,14 +90,14 @@ function ChangeList({ source }: { source: RegistrySource }) {
   const nonEmpty = groups.filter(([, items]) => items.length > 0);
   return (
     <section className="mt-4">
-      <h4 className="font-sans text-[12.5px] font-bold text-secondary mb-2">So với bản đang dùng</h4>
+      <h4 className="font-sans text-[14.5px] font-bold text-secondary mb-2">So với bản đang dùng</h4>
       {nonEmpty.length === 0 ? (
-        <p className="text-[13px]" style={{ color: COLOR.textMuted }}>
+        <p className="text-[15px]" style={{ color: COLOR.textMuted }}>
           Không có dòng nào khác.
         </p>
       ) : (
         nonEmpty.map(([label, items]) => (
-          <p key={label} className="text-[13px] leading-snug mb-1" style={{ color: COLOR.textPrimary }}>
+          <p key={label} className="text-[15px] leading-snug mb-1" style={{ color: COLOR.textPrimary }}>
             <span className="font-semibold">
               {label} ({items.length}):
             </span>{" "}
@@ -132,26 +132,26 @@ function SourceDetail({ source, role, onChanged }: { source: RegistrySource; rol
   return (
     <div className="px-4 pb-4 pt-1 border-t border-line" style={{ background: COLOR.bg }}>
       {source.title && (
-        <p className="mt-3 text-[13px] font-semibold" style={{ color: COLOR.textPrimary }}>
+        <p className="mt-3 text-[15px] font-semibold" style={{ color: COLOR.textPrimary }}>
           {source.title}
         </p>
       )}
       <IssueList title="Báo cáo khi nạp file" issues={source.issues} />
       <IssueList title="Đối chiếu với danh mục quy trình" issues={crossIssues} />
       {source.issues.length === 0 && crossIssues.length === 0 && (
-        <p className="mt-3 text-[13px]" style={{ color: COLOR.textMuted }}>
+        <p className="mt-3 text-[15px]" style={{ color: COLOR.textMuted }}>
           Không phát hiện lỗi dữ liệu.
         </p>
       )}
       <ChangeList source={source} />
       {source.review_note && (
-        <p className="mt-3 text-[13px]" style={{ color: COLOR.textSecondary }}>
+        <p className="mt-3 text-[15px]" style={{ color: COLOR.textSecondary }}>
           Ghi chú duyệt: {source.review_note}
         </p>
       )}
       {source.status === "draft" && canApprove(role) && (
         <div className="mt-4 flex flex-col gap-2">
-          <label className="text-[12.5px] font-semibold text-secondary" htmlFor={`registry-note-${source.id}`}>
+          <label className="text-[14.5px] font-semibold text-secondary" htmlFor={`registry-note-${source.id}`}>
             Ghi chú khi duyệt
           </label>
           <textarea
@@ -160,7 +160,7 @@ function SourceDetail({ source, role, onChanged }: { source: RegistrySource; rol
             onChange={(e) => setNote(e.target.value)}
             maxLength={4000}
             rows={2}
-            className="w-full rounded-lg border border-line bg-white p-2 font-sans text-[13px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+            className="w-full rounded-lg border border-line bg-white p-2 font-sans text-[15px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
           />
           <div className="flex gap-2 flex-wrap">
             <button
@@ -185,7 +185,7 @@ function SourceDetail({ source, role, onChanged }: { source: RegistrySource; rol
         </div>
       )}
       {error && (
-        <p role="alert" className="mt-3 text-[13px] font-semibold" style={{ color: ERROR_COLOR }}>
+        <p role="alert" className="mt-3 text-[15px] font-semibold" style={{ color: ERROR_COLOR }}>
           {error}
         </p>
       )}
@@ -197,12 +197,12 @@ function GapList({ gaps }: { gaps: Gaps | null }) {
   if (!gaps || gaps.total === 0) return null;
   return (
     <details className="mt-4 rounded-xl border border-line bg-white px-4 py-3">
-      <summary className="cursor-pointer font-sans text-[13px] font-semibold" style={{ color: COLOR.textPrimary }}>
+      <summary className="cursor-pointer font-sans text-[15px] font-semibold" style={{ color: COLOR.textPrimary }}>
         Quy trình có trong danh mục nhưng kho chưa có văn bản: {gaps.missing.length}/{gaps.total}
       </summary>
       <ul className="mt-2 flex flex-col gap-1">
         {gaps.missing.map((gap) => (
-          <li key={gap.code} className="text-[13px]" style={{ color: COLOR.textPrimary }}>
+          <li key={gap.code} className="text-[15px]" style={{ color: COLOR.textPrimary }}>
             <span className="font-semibold">{gap.code}</span> - {gap.title}
             <span style={{ color: COLOR.textMuted }}> (dòng {gap.row})</span>
           </li>
@@ -274,10 +274,10 @@ export default function RegistryPanel({ role, onClose }: RegistryPanelProps) {
     <section aria-label="Danh mục 877" className="rounded-[14px] border border-line bg-white overflow-hidden">
       <header className="flex items-center gap-3 flex-wrap px-4 py-3 border-b border-line">
         <div className="flex-1 min-w-0">
-          <h3 className="font-sans text-[14.5px] font-bold" style={{ color: COLOR.textPrimary }}>
+          <h3 className="font-sans text-[16.5px] font-bold" style={{ color: COLOR.textPrimary }}>
             Danh mục 877 (sổ đăng ký)
           </h3>
-          <p className="text-[12px]" style={{ color: COLOR.textMuted }}>
+          <p className="text-[14px]" style={{ color: COLOR.textMuted }}>
             Danh mục quy trình, năng lực kiểm định, năng lực hiệu chuẩn, chuẩn mẫu. Chatbot chỉ dùng bản đã duyệt.
           </p>
         </div>
@@ -304,16 +304,16 @@ export default function RegistryPanel({ role, onClose }: RegistryPanelProps) {
       </header>
 
       {error && (
-        <p role="alert" className="px-4 pt-3 text-[13px] font-semibold" style={{ color: ERROR_COLOR }}>
+        <p role="alert" className="px-4 pt-3 text-[15px] font-semibold" style={{ color: ERROR_COLOR }}>
           {error}
         </p>
       )}
       {loading ? (
-        <p className="px-4 py-6 text-[13px]" style={{ color: COLOR.textMuted }}>
+        <p className="px-4 py-6 text-[15px]" style={{ color: COLOR.textMuted }}>
           Đang tải…
         </p>
       ) : sources.length === 0 ? (
-        <p className="px-4 py-6 text-[13px]" style={{ color: COLOR.textMuted }}>
+        <p className="px-4 py-6 text-[15px]" style={{ color: COLOR.textMuted }}>
           Chưa nạp file danh mục nào.
         </p>
       ) : (
@@ -329,16 +329,16 @@ export default function RegistryPanel({ role, onClose }: RegistryPanelProps) {
                   aria-expanded={open}
                   onClick={() => setOpenId(open ? null : source.id)}
                 >
-                  <span className="rounded-md px-2 py-[2px] text-[11.5px] font-bold" style={{ background: tone.bg, color: tone.fg }}>
+                  <span className="rounded-md px-2 py-[2px] text-[13px] font-bold" style={{ background: tone.bg, color: tone.fg }}>
                     {STATUS_LABEL[source.status] ?? source.status}
                   </span>
-                  <span className="font-sans text-[13px] font-semibold" style={{ color: COLOR.textPrimary }}>
+                  <span className="font-sans text-[15px] font-semibold" style={{ color: COLOR.textPrimary }}>
                     {source.kind_label}
                   </span>
-                  <span className="flex-1 min-w-0 truncate text-[12.5px]" style={{ color: COLOR.textSecondary }}>
+                  <span className="flex-1 min-w-0 truncate text-[14.5px]" style={{ color: COLOR.textSecondary }}>
                     {source.file_name}
                   </span>
-                  <span className="tabular-nums text-[12px]" style={{ color: COLOR.textMuted }}>
+                  <span className="tabular-nums text-[14px]" style={{ color: COLOR.textMuted }}>
                     {source.row_count} dòng · {attention} cần xem · {formatDate(source.uploaded_at)}
                   </span>
                 </button>

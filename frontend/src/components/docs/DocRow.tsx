@@ -30,7 +30,7 @@ export default function DocRow({ doc, renaming, actions }: { doc: DocItem; renam
     flexShrink: 0,
     padding: "5px 11px",
     borderRadius: 9999,
-    fontSize: "12px",
+    fontSize: "14px",
     fontWeight: 600,
     background: st.bg,
     color: st.color,
@@ -69,7 +69,7 @@ export default function DocRow({ doc, renaming, actions }: { doc: DocItem; renam
           boxShadow: `0 2px 5px -1px ${COLOR.shadowStrong}`,
         }}
       >
-        <span style={{ fontFamily: "Arial,sans-serif", fontSize: "10.5px", fontWeight: 700, color: COLOR.textOnDark }}>{doc.ext}</span>
+        <span style={{ fontFamily: "Arial,sans-serif", fontSize: "12px", fontWeight: 700, color: COLOR.textOnDark }}>{doc.ext}</span>
       </div>
 
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -85,10 +85,10 @@ export default function DocRow({ doc, renaming, actions }: { doc: DocItem; renam
               }
             }}
             onBlur={actions.commitRenameDoc}
-            className="w-full border border-brand outline-none rounded-[7px] px-2 py-[5px] font-sans text-[14px] font-semibold text-on-surface shadow-focus"
+            className="w-full border border-brand outline-none rounded-[7px] px-2 py-[5px] font-sans text-[16px] font-semibold text-on-surface shadow-focus"
           />
         ) : (
-          <div style={{ fontWeight: 600, fontSize: "14px", color: COLOR.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          <div style={{ fontWeight: 600, fontSize: "16px", color: COLOR.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {doc.name}
           </div>
         )}
@@ -96,7 +96,7 @@ export default function DocRow({ doc, renaming, actions }: { doc: DocItem; renam
           <div
             title={supersededNote}
             style={{
-              fontSize: "12px",
+              fontSize: "14px",
               color: COLOR.textSecondary,
               marginTop: 2,
               whiteSpace: "nowrap",
@@ -107,7 +107,7 @@ export default function DocRow({ doc, renaming, actions }: { doc: DocItem; renam
             {supersededNote}
           </div>
         )}
-        <div className="tabular-nums" style={{ fontSize: "11.5px", color: COLOR.textSecondary, marginTop: 3 }}>
+        <div className="tabular-nums" style={{ fontSize: "13px", color: COLOR.textSecondary, marginTop: 3 }}>
           {meta}
         </div>
         {isProcessing && (
@@ -134,7 +134,7 @@ export default function DocRow({ doc, renaming, actions }: { doc: DocItem; renam
         <button
           onClick={() => actions.processDoc(doc.id)}
           title="Bắt đầu xử lý tài liệu"
-          className="inline-flex items-center gap-[6px] h-8 px-[13px] border-none rounded-lg bg-brand text-white font-sans text-[12.5px] font-semibold cursor-pointer flex-shrink-0 shadow-brand-sm transition-transform hover:bg-brand-dark active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+          className="inline-flex items-center gap-[6px] h-8 px-[13px] border-none rounded-lg bg-brand text-white font-sans text-[14.5px] font-semibold cursor-pointer flex-shrink-0 shadow-brand-sm transition-transform hover:bg-brand-dark active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
         >
           <IcPlay size={13} /> Xử lý
         </button>

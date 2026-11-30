@@ -72,7 +72,7 @@ export default function FormulaView({
       {mode !== "edit" && (
         <>
           {proposal.variables.length > 0 ? (
-            <table className="w-full text-[12.5px]">
+            <table className="w-full text-[14.5px]">
               <thead className="text-left text-secondary">
                 <tr>
                   <th className="font-normal pr-3 w-28">Ký hiệu</th>

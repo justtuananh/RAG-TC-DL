@@ -14,8 +14,8 @@ interface Props {
 }
 
 const inputCls =
-  "h-10 border border-line-strong rounded-[9px] px-3 font-sans text-[13.5px] text-on-surface outline-none w-full focus:border-brand focus:shadow-focus";
-const labelStyle = { fontSize: "12.5px", fontWeight: 600, color: COLOR.textSecondary } as const;
+  "h-10 border border-line-strong rounded-[9px] px-3 font-sans text-[15.5px] text-on-surface outline-none w-full focus:border-brand focus:shadow-focus";
+const labelStyle = { fontSize: "14.5px", fontWeight: 600, color: COLOR.textSecondary } as const;
 
 export default function LlmConfigModal({ open, llm, testing, result, onClose, onChange, onTest, onSave }: Props) {
   if (!open) return null;
@@ -67,8 +67,8 @@ export default function LlmConfigModal({ open, llm, testing, result, onClose, on
             <IcCpu size={18} style={{ color: COLOR.textOnDark }} />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 700, fontSize: "15px", color: COLOR.textPrimary }}>Cấu hình mô hình ngôn ngữ</div>
-            <div style={{ fontSize: "11.5px", color: COLOR.textMuted }}>Tương thích OpenAI API</div>
+            <div style={{ fontWeight: 700, fontSize: "17px", color: COLOR.textPrimary }}>Cấu hình mô hình ngôn ngữ</div>
+            <div style={{ fontSize: "13px", color: COLOR.textMuted }}>Tương thích OpenAI API</div>
           </div>
           <button
             onClick={onClose}
@@ -109,7 +109,7 @@ export default function LlmConfigModal({ open, llm, testing, result, onClose, on
           <div style={{ borderTop: `1px solid ${COLOR.border}`, paddingTop: 14, display: "flex", flexDirection: "column", gap: 10 }}>
             <button
               onClick={onTest}
-              className="inline-flex items-center justify-center gap-2 h-[42px] border border-brand bg-primary-container rounded-[10px] font-sans text-[14px] font-semibold text-brand-dark cursor-pointer hover:bg-brand hover:text-white"
+              className="inline-flex items-center justify-center gap-2 h-[42px] border border-brand bg-primary-container rounded-[10px] font-sans text-[16px] font-semibold text-brand-dark cursor-pointer hover:bg-brand hover:text-white"
             >
               {testing ? (
                 <>
@@ -132,7 +132,7 @@ export default function LlmConfigModal({ open, llm, testing, result, onClose, on
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
-                  fontSize: "12.5px",
+                  fontSize: "14.5px",
                   color: COLOR.textSecondary,
                   background: COLOR.surfaceAlt,
                   border: `1px solid ${COLOR.border}`,
@@ -150,14 +150,14 @@ export default function LlmConfigModal({ open, llm, testing, result, onClose, on
 
             {testOk && (
               <div style={{ background: COLOR.successBg, border: `1px solid ${COLOR.successBorder}`, borderRadius: 10, padding: 12 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 7, color: COLOR.success, fontWeight: 700, fontSize: "13px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 7, color: COLOR.success, fontWeight: 700, fontSize: "15px" }}>
                   <IcCheck size={15} strokeWidth={2.5} style={{ flexShrink: 0 }} /> {result?.msg}
                 </div>
                 {result?.sample && (
                   <div
                     style={{
                       marginTop: 8,
-                      fontSize: "12.5px",
+                      fontSize: "14.5px",
                       color: COLOR.textSecondary,
                       background: COLOR.surface,
                       border: `1px solid ${COLOR.successBorder}`,
@@ -166,7 +166,7 @@ export default function LlmConfigModal({ open, llm, testing, result, onClose, on
                       lineHeight: 1.5,
                     }}
                   >
-                    <span style={{ color: COLOR.textMuted, fontSize: "11px", display: "block", marginBottom: 3 }}>Mô hình trả lời:</span>“{result.sample}”
+                    <span style={{ color: COLOR.textMuted, fontSize: "12.5px", display: "block", marginBottom: 3 }}>Mô hình trả lời:</span>“{result.sample}”
                   </div>
                 )}
               </div>
@@ -183,7 +183,7 @@ export default function LlmConfigModal({ open, llm, testing, result, onClose, on
                   alignItems: "flex-start",
                   gap: 7,
                   color: COLOR.danger,
-                  fontSize: "13px",
+                  fontSize: "15px",
                   fontWeight: 600,
                   lineHeight: 1.5,
                 }}
@@ -198,13 +198,13 @@ export default function LlmConfigModal({ open, llm, testing, result, onClose, on
         <div style={{ flexShrink: 0, padding: "14px 18px", borderTop: `1px solid ${COLOR.border}`, display: "flex", gap: 10, justifyContent: "flex-end" }}>
           <button
             onClick={onClose}
-            className="h-10 px-4 border border-line bg-white rounded-[10px] font-sans text-[14px] font-semibold text-on-surface-variant cursor-pointer hover:bg-surface-container-low"
+            className="h-10 px-4 border border-line bg-white rounded-[10px] font-sans text-[16px] font-semibold text-on-surface-variant cursor-pointer hover:bg-surface-container-low"
           >
             Đóng
           </button>
           <button
             onClick={onSave}
-            className="h-10 px-[18px] border-none bg-brand rounded-[10px] font-sans text-[14px] font-semibold text-white cursor-pointer shadow-brand hover:bg-brand-dark"
+            className="h-10 px-[18px] border-none bg-brand rounded-[10px] font-sans text-[16px] font-semibold text-white cursor-pointer shadow-brand hover:bg-brand-dark"
           >
             Lưu cấu hình
           </button>

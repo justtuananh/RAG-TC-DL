@@ -11,8 +11,8 @@ interface Props {
 }
 
 const inputCls =
-  "h-11 border border-line-strong rounded-[10px] px-3 font-sans text-[14px] text-on-surface outline-none w-full bg-white focus:border-brand focus:shadow-focus";
-const labelStyle = { fontSize: "12.5px", fontWeight: 600, color: COLOR.textSecondary } as const;
+  "h-11 border border-line-strong rounded-[10px] px-3 font-sans text-[16px] text-on-surface outline-none w-full bg-white focus:border-brand focus:shadow-focus";
+const labelStyle = { fontSize: "14.5px", fontWeight: 600, color: COLOR.textSecondary } as const;
 
 const FEATURES = [
   "Tra cứu nguyên văn quy trình kiểm định (QTKĐ)",
@@ -66,20 +66,20 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
             <IcBrand size={21} style={{ color: COLOR.star }} />
           </span>
           <div style={{ lineHeight: 1.25 }}>
-            <div style={{ fontSize: "16px", fontWeight: 700 }}>Trợ lý Kiểm định</div>
-            <div style={{ fontSize: "12px", color: COLOR.sidebarTextMuted }}>Tra cứu quy trình kiểm định</div>
+            <div style={{ fontSize: "18.5px", fontWeight: 700 }}>Trợ lý Kiểm định</div>
+            <div style={{ fontSize: "14px", color: COLOR.sidebarTextMuted }}>Tra cứu quy trình kiểm định</div>
           </div>
         </div>
 
         <div>
-          <h1 style={{ fontSize: "30px", lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.01em", margin: "0 0 18px" }}>
+          <h1 style={{ fontSize: "34.5px", lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.01em", margin: "0 0 18px" }}>
             Tra cứu chính xác,
             <br />
             <span style={{ color: COLOR.accentOnDark }}>trích dẫn đúng nguồn.</span>
           </h1>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 11 }}>
             {FEATURES.map((f) => (
-              <li key={f} style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: "13.5px", lineHeight: 1.5, color: COLOR.sidebarText }}>
+              <li key={f} style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: "15.5px", lineHeight: 1.5, color: COLOR.sidebarText }}>
                 <span aria-hidden style={{ width: 6, height: 6, borderRadius: 9999, background: COLOR.accentOnDark, marginTop: 8, flexShrink: 0 }} />
                 {f}
               </li>
@@ -87,7 +87,7 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
           </ul>
         </div>
 
-        <div style={{ fontSize: "11.5px", color: COLOR.sidebarTextMuted }}>Chạy hoàn toàn nội bộ - dữ liệu không rời khỏi máy chủ.</div>
+        <div style={{ fontSize: "13px", color: COLOR.sidebarTextMuted }}>Chạy hoàn toàn nội bộ - dữ liệu không rời khỏi máy chủ.</div>
       </aside>
 
       {/* biểu mẫu */}
@@ -109,7 +109,7 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
             >
               <IcBrand size={17} style={{ color: COLOR.star }} />
             </span>
-            <span style={{ fontSize: "14.5px", fontWeight: 700, color: COLOR.textPrimary }}>Trợ lý Kiểm định</span>
+            <span style={{ fontSize: "16.5px", fontWeight: 700, color: COLOR.textPrimary }}>Trợ lý Kiểm định</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 6 }}>
             <span
@@ -128,10 +128,10 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
             >
               <IcLock size={19} style={{ color: COLOR.accentDark }} />
             </span>
-            <h2 id="login-title" style={{ margin: 0, fontSize: "22px", fontWeight: 700, color: COLOR.textPrimary }}>
+            <h2 id="login-title" style={{ margin: 0, fontSize: "25.5px", fontWeight: 700, color: COLOR.textPrimary }}>
               Đăng nhập
             </h2>
-            <p style={{ margin: 0, fontSize: "13px", color: COLOR.textMuted, lineHeight: 1.5 }}>Dùng tài khoản do quản trị viên cấp để tiếp tục.</p>
+            <p style={{ margin: 0, fontSize: "15px", color: COLOR.textMuted, lineHeight: 1.5 }}>Dùng tài khoản do quản trị viên cấp để tiếp tục.</p>
           </div>
 
           {notice && !error && (
@@ -142,7 +142,7 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
                 border: `1px solid ${COLOR.warningBorder}`,
                 borderRadius: 10,
                 padding: "10px 12px",
-                fontSize: "12.5px",
+                fontSize: "14.5px",
                 lineHeight: 1.5,
                 color: COLOR.warning,
                 fontWeight: 600,
@@ -164,7 +164,7 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
                 alignItems: "flex-start",
                 gap: 7,
                 color: COLOR.danger,
-                fontSize: "13px",
+                fontSize: "15px",
                 fontWeight: 600,
                 lineHeight: 1.5,
               }}
@@ -206,7 +206,7 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
           <button
             type="submit"
             disabled={busy}
-            className="mt-1 inline-flex items-center justify-center gap-2 h-11 px-[18px] border-none bg-brand rounded-[10px] font-sans text-[14px] font-semibold text-white cursor-pointer shadow-brand transition-colors hover:bg-brand-dark active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="mt-1 inline-flex items-center justify-center gap-2 h-11 px-[18px] border-none bg-brand rounded-[10px] font-sans text-[16px] font-semibold text-white cursor-pointer shadow-brand transition-colors hover:bg-brand-dark active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {busy && (
               <span
@@ -217,7 +217,7 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
             {busy ? "Đang đăng nhập…" : "Đăng nhập"}
           </button>
 
-          <p style={{ margin: 0, fontSize: "11.5px", color: COLOR.textMuted, lineHeight: 1.55 }}>
+          <p style={{ margin: 0, fontSize: "13px", color: COLOR.textMuted, lineHeight: 1.55 }}>
             Mọi tài khoản đều tra cứu và trò chuyện được. Chỉ <b>Kỹ thuật viên</b> và <b>Quản trị viên</b> mới tải lên, xử lý, đổi tên hoặc xoá tài liệu.
           </p>
         </form>

@@ -35,8 +35,8 @@ export default function ConfirmDialog({ conv, onYes, onNo }: Props) {
             <IcTrash size={22} style={{ color: COLOR.danger }} />
           </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: "16px", color: COLOR.textPrimary, marginBottom: 5 }}>Xoá hội thoại này?</div>
-            <div style={{ fontSize: "13.5px", color: COLOR.textSecondary, lineHeight: 1.55 }}>
+            <div style={{ fontWeight: 700, fontSize: "18.5px", color: COLOR.textPrimary, marginBottom: 5 }}>Xoá hội thoại này?</div>
+            <div style={{ fontSize: "15.5px", color: COLOR.textSecondary, lineHeight: 1.55 }}>
               “{conv.title}” sẽ bị xoá vĩnh viễn. Hành động này không thể hoàn tác.
             </div>
           </div>
@@ -44,14 +44,14 @@ export default function ConfirmDialog({ conv, onYes, onNo }: Props) {
         <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
           <button
             onClick={onNo}
-            className="flex-1 h-[42px] border border-line bg-white rounded-[10px] font-sans text-[14px] font-semibold text-on-surface-variant cursor-pointer hover:bg-surface-container-low"
+            className="flex-1 h-[42px] border border-line bg-white rounded-[10px] font-sans text-[16px] font-semibold text-on-surface-variant cursor-pointer hover:bg-surface-container-low"
           >
             Huỷ
           </button>
           <button
             onClick={onYes}
             style={{ background: COLOR.danger }}
-            className="flex-1 h-[42px] border-none rounded-[10px] font-sans text-[14px] font-semibold text-white cursor-pointer hover:brightness-90"
+            className="flex-1 h-[42px] border-none rounded-[10px] font-sans text-[16px] font-semibold text-white cursor-pointer hover:brightness-90"
           >
             Xoá
           </button>

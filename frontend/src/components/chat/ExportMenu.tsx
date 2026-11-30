@@ -40,7 +40,7 @@ export default function ExportMenu({ onExport }: Props) {
         aria-haspopup="menu"
         aria-expanded={open}
         title="Xuất hội thoại ra file"
-        className="inline-flex items-center gap-[6px] h-[30px] px-[10px] rounded-lg border border-line bg-transparent font-sans text-[12.5px] font-semibold text-secondary cursor-pointer hover:border-brand hover:text-brand-dark"
+        className="inline-flex items-center gap-[6px] h-[30px] px-[10px] rounded-lg border border-line bg-transparent font-sans text-[14.5px] font-semibold text-secondary cursor-pointer hover:border-brand hover:text-brand-dark"
       >
         <IcDownload size={14} /> Xuất
         <IcChevronDown size={12} style={{ opacity: 0.7 }} />
@@ -71,8 +71,8 @@ export default function ExportMenu({ onExport }: Props) {
               }}
               className="w-full flex flex-col items-start gap-[2px] px-3 py-2 border-none bg-transparent rounded-lg font-sans text-left cursor-pointer hover:bg-row-hover"
             >
-              <span style={{ fontSize: "13px", fontWeight: 600, color: COLOR.textPrimary }}>{o.label}</span>
-              <span style={{ fontSize: "11.5px", color: COLOR.textMuted }}>{o.hint}</span>
+              <span style={{ fontSize: "15px", fontWeight: 600, color: COLOR.textPrimary }}>{o.label}</span>
+              <span style={{ fontSize: "13px", color: COLOR.textMuted }}>{o.hint}</span>
             </button>
           ))}
         </div>

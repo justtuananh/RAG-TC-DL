@@ -9,7 +9,7 @@ interface Props {
   onLogout: () => void;
 }
 
-const pill = "inline-flex items-center gap-[7px] h-[34px] px-3 rounded-full border font-sans text-[12.5px] font-semibold cursor-pointer transition-colors";
+const pill = "inline-flex items-center gap-[7px] h-[34px] px-3 rounded-full border font-sans text-[14.5px] font-semibold cursor-pointer transition-colors";
 
 /** Nút tài khoản trên thanh trên cùng: tên người dùng + menu vai trò/đăng xuất. */
 export default function AccountMenu({ user, onLogout }: Props) {
@@ -65,10 +65,10 @@ export default function AccountMenu({ user, onLogout }: Props) {
           }}
         >
           <div style={{ padding: "8px 10px 9px", borderBottom: `1px solid ${COLOR.border}`, marginBottom: 4 }}>
-            <div style={{ fontSize: "13px", fontWeight: 700, color: COLOR.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <div style={{ fontSize: "15px", fontWeight: 700, color: COLOR.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               {displayName}
             </div>
-            <div style={{ fontSize: "11.5px", color: COLOR.textMuted, marginTop: 2 }}>
+            <div style={{ fontSize: "13px", color: COLOR.textMuted, marginTop: 2 }}>
               {user.username} · {ROLE_LABEL[user.role]}
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function AccountMenu({ user, onLogout }: Props) {
               setOpen(false);
               onLogout();
             }}
-            className="w-full flex items-center gap-2 px-3 h-9 border-none bg-transparent rounded-lg font-sans text-[13px] text-left text-error cursor-pointer hover:bg-error-container"
+            className="w-full flex items-center gap-2 px-3 h-9 border-none bg-transparent rounded-lg font-sans text-[15px] text-left text-error cursor-pointer hover:bg-error-container"
           >
             <IcLogOut size={14} /> Đăng xuất
           </button>

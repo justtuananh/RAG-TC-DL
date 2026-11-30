@@ -6,14 +6,14 @@ import { decideSummary, editSummary, generateSummary, getSummary, type DocSummar
 
 const POLL_MS = 4000;
 const field =
-  "block min-w-0 w-full mt-1 border border-line rounded-lg px-3 py-2 text-[13px] font-sans font-normal text-on-surface bg-surface outline-none transition-colors placeholder:text-icon-muted focus:border-brand focus:ring-2 focus:ring-primary-container disabled:bg-surface-container-low disabled:text-icon-muted";
+  "block min-w-0 w-full mt-1 border border-line rounded-lg px-3 py-2 text-[15px] font-sans font-normal text-on-surface bg-surface outline-none transition-colors placeholder:text-icon-muted focus:border-brand focus:ring-2 focus:ring-primary-container disabled:bg-surface-container-low disabled:text-icon-muted";
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 min-h-9 border rounded-lg px-3 py-2 font-sans text-[12.5px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-40 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 min-h-9 border rounded-lg px-3 py-2 font-sans text-[14.5px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-40 disabled:cursor-not-allowed";
 const button = `${buttonBase} border-line text-secondary bg-surface hover:border-brand hover:text-brand hover:bg-primary-container`;
 const primaryButton = `${buttonBase} border-brand bg-brand text-on-primary hover:bg-brand-dark hover:border-brand-dark`;
 const dangerButton = `${buttonBase} bg-surface hover:opacity-80`;
 const card = "min-w-0 border border-line bg-surface rounded-[14px] p-4 sm:p-5";
-const notice = "border rounded-[10px] px-3 py-2.5 text-[12.5px] leading-relaxed";
+const notice = "border rounded-[10px] px-3 py-2.5 text-[14.5px] leading-relaxed";
 
 const tone = {
   warning: { color: COLOR.warning, background: COLOR.warningBg, borderColor: COLOR.warningBorder },
@@ -42,7 +42,7 @@ function when(iso: string | null): string {
 function StatusBadge({ status }: { status: SummaryStatus }) {
   return (
     <span
-      className="inline-flex items-center border px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap"
+      className="inline-flex items-center border px-2 py-0.5 text-[12.5px] font-semibold whitespace-nowrap"
       style={{ ...tone[STATUS[status].tone], borderRadius: RADIUS.pill }}
     >
       {STATUS[status].label}
@@ -161,10 +161,10 @@ export default function SummaryReviewPanel({ documentId, role, onDirtyChange }: 
   const edited = summary !== null && summary.generated_text !== "" && summary.text !== summary.generated_text;
 
   return (
-    <section aria-label="Tóm tắt tài liệu" className="p-4 sm:p-5 font-sans text-[13px] leading-relaxed text-on-surface bg-background [overflow-wrap:anywhere]">
+    <section aria-label="Tóm tắt tài liệu" className="p-4 sm:p-5 font-sans text-[15px] leading-relaxed text-on-surface bg-background [overflow-wrap:anywhere]">
       <div className={`${card} mb-4`} style={{ boxShadow: SHADOW.sm }}>
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-[15px] font-bold">Tóm tắt tài liệu</h2>
+          <h2 className="text-[17px] font-bold">Tóm tắt tài liệu</h2>
           {status && <StatusBadge status={generating ? "generating" : status} />}
           <span className="flex-1" />
           {canEdit && (
@@ -197,7 +197,7 @@ export default function SummaryReviewPanel({ documentId, role, onDirtyChange }: 
       {summary && (
         <div className="grid gap-4 xl:grid-cols-2 items-start">
           <div className={card} style={{ boxShadow: SHADOW.sm }}>
-            <h3 className="text-[13.5px] font-bold mb-2">Nội dung</h3>
+            <h3 className="text-[15.5px] font-bold mb-2">Nội dung</h3>
             {summary.stale && (
               <p className={`${notice} mb-3`} style={tone.warning} role="status">
                 Tài liệu đã được xử lý lại sau khi sinh bản tóm tắt này. Nên sinh lại để khớp nội dung mới.
@@ -224,10 +224,10 @@ export default function SummaryReviewPanel({ documentId, role, onDirtyChange }: 
               </div>
             )}
             {canEdit && settled ? (
-              <label className="block font-semibold text-secondary text-[12px]">
+              <label className="block font-semibold text-secondary text-[14px]">
                 Nội dung tóm tắt (Markdown)
                 <textarea
-                  className={`${field} min-h-[240px] font-mono text-[12.5px] leading-relaxed`}
+                  className={`${field} min-h-[240px] font-mono text-[14.5px] leading-relaxed`}
                   value={draft}
                   disabled={busy}
                   onChange={(e) => setDraft(e.target.value)}
@@ -250,7 +250,7 @@ export default function SummaryReviewPanel({ documentId, role, onDirtyChange }: 
                 </button>
               </div>
             )}
-            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 mt-4 mb-0 text-[12px] text-secondary">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 mt-4 mb-0 text-[14px] text-secondary">
               {summary.generated_at && (
                 <>
                   <dt>Sinh lúc</dt>
@@ -283,15 +283,15 @@ export default function SummaryReviewPanel({ documentId, role, onDirtyChange }: 
           <div className="grid gap-4">
             {canEdit && settled && draft.trim() && (
               <div className={card} style={{ boxShadow: SHADOW.sm }}>
-                <h3 className="text-[13.5px] font-bold mb-2">Xem trước</h3>
+                <h3 className="text-[15.5px] font-bold mb-2">Xem trước</h3>
                 <Markdown className="md-doc">{draft}</Markdown>
               </div>
             )}
             {canApprove && settled && status !== "rejected" && (
               <div className={card} style={{ boxShadow: SHADOW.sm }}>
-                <h3 className="text-[13.5px] font-bold mb-2">Phê duyệt</h3>
+                <h3 className="text-[15.5px] font-bold mb-2">Phê duyệt</h3>
                 {dirty && <p className="text-secondary mt-0">Lưu chỉnh sửa trước khi phê duyệt.</p>}
-                <label className="block font-semibold text-secondary text-[12px]">
+                <label className="block font-semibold text-secondary text-[14px]">
                   Ghi chú {status === "approved" ? "(bắt buộc khi thu hồi)" : "(bắt buộc khi từ chối)"}
                   <textarea className={`${field} min-h-[72px]`} value={note} disabled={busy} onChange={(e) => setNote(e.target.value)} />
                 </label>

@@ -32,7 +32,7 @@ const emptyBoxStyle = {
   padding: "40px 20px",
 };
 
-const th = "text-left px-4 py-[10px] text-[11px] font-bold uppercase tracking-wide text-secondary border-b border-line";
+const th = "text-left px-4 py-[10px] text-[12.5px] font-bold uppercase tracking-wide text-secondary border-b border-line";
 
 /** Danh sách số trang rút gọn kiểu "1 2 … 11" khi có nhiều trang. */
 function pageNumbers(page: number, pageCount: number): (number | "…")[] {
@@ -139,7 +139,7 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 7,
-                  fontSize: "11.5px",
+                  fontSize: "13px",
                   fontWeight: 700,
                   color: COLOR.textSecondary,
                   letterSpacing: ".04em",
@@ -154,7 +154,7 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
                     <button
                       key={t.key}
                       onClick={() => actions.setDocStatusFilter(t.key)}
-                      className="h-8 px-[13px] border-none rounded-[9px] font-sans text-[12.5px] font-semibold cursor-pointer transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                      className="h-8 px-[13px] border-none rounded-[9px] font-sans text-[14.5px] font-semibold cursor-pointer transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
                       style={{ background: active ? COLOR.accent : "transparent", color: active ? COLOR.textOnDark : COLOR.textSecondary }}
                     >
                       {t.label}
@@ -170,7 +170,7 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
               <button
                 onClick={() => setRegistryOpen(true)}
                 title="Sổ đăng ký danh mục 877: nạp và duyệt danh mục quy trình, năng lực, chuẩn mẫu"
-                className="ml-auto h-8 px-[13px] border border-line rounded-[9px] bg-white font-sans text-[12.5px] font-semibold text-secondary cursor-pointer transition-colors hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                className="ml-auto h-8 px-[13px] border border-line rounded-[9px] bg-white font-sans text-[14.5px] font-semibold text-secondary cursor-pointer transition-colors hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
               >
                 Danh mục 877
               </button>
@@ -196,18 +196,18 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
                   }}
                 >
                   <IcUpload size={26} style={{ color: COLOR.accent }} />
-                  <div style={{ fontWeight: 700, fontSize: "14.5px", color: COLOR.accent }}>Thả tệp vào đây để tải lên</div>
+                  <div style={{ fontWeight: 700, fontSize: "16.5px", color: COLOR.accent }}>Thả tệp vào đây để tải lên</div>
                 </div>
               )}
 
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "15px 16px" }}>
-                <span style={{ fontWeight: 700, fontSize: "14.5px", color: COLOR.textPrimary }}>
+                <span style={{ fontWeight: 700, fontSize: "16.5px", color: COLOR.textPrimary }}>
                   {state.docStatusFilter === "all" ? "Tất cả tài liệu" : activeTabLabel}
                 </span>
                 <span
                   className="tabular-nums"
                   style={{
-                    fontSize: "11.5px",
+                    fontSize: "13px",
                     fontWeight: 700,
                     background: COLOR.accentSoft,
                     color: COLOR.accentDark,
@@ -226,7 +226,7 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
                     onChange={(e) => actions.setDocSearch(e.target.value)}
                     aria-label="Tìm tệp theo tên"
                     placeholder="Tìm kiếm…"
-                    className="flex-1 min-w-0 border-none outline-none font-sans text-[13px] text-on-surface bg-transparent"
+                    className="flex-1 min-w-0 border-none outline-none font-sans text-[15px] text-on-surface bg-transparent"
                   />
                   {state.docSearch && (
                     <button
@@ -263,7 +263,7 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
 
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-[7px] h-9 px-[14px] border-none rounded-[10px] bg-brand text-white font-sans text-[13px] font-semibold cursor-pointer shadow-brand-sm transition-transform hover:bg-brand-dark active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                  className="inline-flex items-center gap-[7px] h-9 px-[14px] border-none rounded-[10px] bg-brand text-white font-sans text-[15px] font-semibold cursor-pointer shadow-brand-sm transition-transform hover:bg-brand-dark active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
                   title="Chọn tệp Word (.docx/.doc) hoặc PDF (.pdf) để tải lên, hoặc kéo thả vào bất kỳ đâu trong khung này"
                 >
                   <IcUpload size={15} /> Tải lên
@@ -273,16 +273,16 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
               {hasNoDocsAtAll ? (
                 <div style={emptyBoxStyle}>
                   <IcFolder size={26} style={{ color: COLOR.borderStrong, marginBottom: 8 }} />
-                  <div style={{ fontWeight: 600, fontSize: "14px", color: COLOR.textPrimary, marginBottom: 4 }}>Chưa có tài liệu nào</div>
-                  <div style={{ fontSize: "13px", color: COLOR.textSecondary, maxWidth: 320 }}>
+                  <div style={{ fontWeight: 600, fontSize: "16px", color: COLOR.textPrimary, marginBottom: 4 }}>Chưa có tài liệu nào</div>
+                  <div style={{ fontSize: "15px", color: COLOR.textSecondary, maxWidth: 320 }}>
                     Kéo thả tệp vào đây hoặc bấm "Tải lên" để tải tài liệu đầu tiên.
                   </div>
                 </div>
               ) : total === 0 ? (
                 <div style={emptyBoxStyle}>
                   <IcSearch size={26} style={{ color: COLOR.borderStrong, marginBottom: 8 }} />
-                  <div style={{ fontWeight: 600, fontSize: "14px", color: COLOR.textPrimary, marginBottom: 4 }}>Không tìm thấy tệp phù hợp</div>
-                  <div style={{ fontSize: "13px", color: COLOR.textSecondary, marginBottom: 12, maxWidth: 320 }}>
+                  <div style={{ fontWeight: 600, fontSize: "16px", color: COLOR.textPrimary, marginBottom: 4 }}>Không tìm thấy tệp phù hợp</div>
+                  <div style={{ fontSize: "15px", color: COLOR.textSecondary, marginBottom: 12, maxWidth: 320 }}>
                     {state.docSearch ? `Không có tệp nào khớp với "${state.docSearch}".` : "Không có tệp nào ở trạng thái này."}
                   </div>
                   {(state.docSearch || state.docStatusFilter !== "all") && (
@@ -291,7 +291,7 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
                         actions.setDocSearch("");
                         actions.setDocStatusFilter("all");
                       }}
-                      className="h-8 px-4 border border-line rounded-lg bg-white font-sans text-[12.5px] font-semibold text-secondary cursor-pointer transition-colors hover:border-brand hover:text-brand active:scale-95"
+                      className="h-8 px-4 border border-line rounded-lg bg-white font-sans text-[14.5px] font-semibold text-secondary cursor-pointer transition-colors hover:border-brand hover:text-brand active:scale-95"
                     >
                       Xóa bộ lọc
                     </button>
@@ -338,7 +338,7 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
                     borderTop: `1px solid ${COLOR.border}`,
                   }}
                 >
-                  <span className="tabular-nums" style={{ fontSize: "12.5px", color: COLOR.textSecondary }}>
+                  <span className="tabular-nums" style={{ fontSize: "14.5px", color: COLOR.textSecondary }}>
                     Hiển thị {start + 1}–{Math.min(start + size, total)} trong số {total} tài liệu
                   </span>
                   <div style={{ flex: 1 }} />
@@ -355,14 +355,14 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
                       </button>
                       {pageNumbers(page, pageCount).map((n, i) =>
                         n === "…" ? (
-                          <span key={`e${i}`} style={{ padding: "0 4px", fontSize: "12.5px", color: COLOR.textMuted }}>
+                          <span key={`e${i}`} style={{ padding: "0 4px", fontSize: "14.5px", color: COLOR.textMuted }}>
                             …
                           </span>
                         ) : (
                           <button
                             key={n}
                             onClick={() => actions.setDocPage(n)}
-                            className="min-w-[30px] h-[30px] px-2 rounded-[7px] font-sans text-[12.5px] font-semibold cursor-pointer tabular-nums transition-all active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                            className="min-w-[30px] h-[30px] px-2 rounded-[7px] font-sans text-[14.5px] font-semibold cursor-pointer tabular-nums transition-all active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
                             style={{
                               border: `1px solid ${n === page ? COLOR.accent : COLOR.border}`,
                               background: n === page ? COLOR.accent : COLOR.surface,
@@ -382,7 +382,7 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
                       >
                         <IcChevronRight size={15} />
                       </button>
-                      <span className="tabular-nums" style={{ fontSize: "12.5px", color: COLOR.textSecondary, marginLeft: 4, whiteSpace: "nowrap" }}>
+                      <span className="tabular-nums" style={{ fontSize: "14.5px", color: COLOR.textSecondary, marginLeft: 4, whiteSpace: "nowrap" }}>
                         Trang {page}/{pageCount}
                       </span>
                     </>

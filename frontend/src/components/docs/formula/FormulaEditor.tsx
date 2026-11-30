@@ -127,7 +127,7 @@ export default function FormulaEditor({
       </div>
 
       <div>
-        <div className="grid grid-cols-[7rem_minmax(0,1fr)_8rem_auto] gap-2 text-[12px] text-secondary">
+        <div className="grid grid-cols-[7rem_minmax(0,1fr)_8rem_auto] gap-2 text-[14px] text-secondary">
           <span>Ký hiệu</span>
           <span>Ý nghĩa</span>
           <span>Đơn vị</span>

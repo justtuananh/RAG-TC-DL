@@ -133,9 +133,9 @@ export default function FormulaReviewPanel({
   );
 
   return (
-    <section aria-label="Công thức" className="p-4 sm:p-5 font-sans text-[13px] leading-relaxed text-on-surface bg-background [overflow-wrap:anywhere]">
+    <section aria-label="Công thức" className="p-4 sm:p-5 font-sans text-[15px] leading-relaxed text-on-surface bg-background [overflow-wrap:anywhere]">
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <h2 className="text-[15px] font-bold mr-auto">Công thức ({count(reviewing ? "all" : "approved")})</h2>
+        <h2 className="text-[17px] font-bold mr-auto">Công thức ({count(reviewing ? "all" : "approved")})</h2>
         <input
           aria-label="Tìm công thức"
           type="search"

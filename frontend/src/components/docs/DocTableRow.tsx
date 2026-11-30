@@ -38,7 +38,7 @@ export default function DocTableRow({ doc, renaming, actions }: { doc: DocItem; 
               boxShadow: `0 2px 5px -1px ${COLOR.shadowStrong}`,
             }}
           >
-            <span style={{ fontFamily: "Arial,sans-serif", fontSize: "9px", fontWeight: 700, color: COLOR.textOnDark }}>{doc.ext}</span>
+            <span style={{ fontFamily: "Arial,sans-serif", fontSize: "10.5px", fontWeight: 700, color: COLOR.textOnDark }}>{doc.ext}</span>
           </span>
           <div style={{ minWidth: 0 }}>
             {renaming ? (
@@ -53,7 +53,7 @@ export default function DocTableRow({ doc, renaming, actions }: { doc: DocItem; 
                   }
                 }}
                 onBlur={actions.commitRenameDoc}
-                className="w-full border border-brand outline-none rounded-[7px] px-2 py-[4px] font-sans text-[13.5px] font-semibold text-on-surface shadow-focus"
+                className="w-full border border-brand outline-none rounded-[7px] px-2 py-[4px] font-sans text-[15.5px] font-semibold text-on-surface shadow-focus"
               />
             ) : (
               <button
@@ -62,7 +62,7 @@ export default function DocTableRow({ doc, renaming, actions }: { doc: DocItem; 
                 className="block text-left border-none bg-transparent p-0 font-sans cursor-pointer hover:text-brand hover:underline"
                 style={{
                   fontWeight: 600,
-                  fontSize: "13.5px",
+                  fontSize: "15.5px",
                   color: COLOR.textPrimary,
                   whiteSpace: "nowrap",
                   overflow: "hidden",
@@ -77,7 +77,7 @@ export default function DocTableRow({ doc, renaming, actions }: { doc: DocItem; 
               <div
                 title={supersededNote}
                 style={{
-                  fontSize: "12px",
+                  fontSize: "14px",
                   color: COLOR.textSecondary,
                   marginTop: 2,
                   maxWidth: 560,
@@ -107,7 +107,7 @@ export default function DocTableRow({ doc, renaming, actions }: { doc: DocItem; 
             gap: 5,
             padding: "4px 10px",
             borderRadius: 9999,
-            fontSize: "11.5px",
+            fontSize: "13px",
             fontWeight: 600,
             whiteSpace: "nowrap",
             background: st.bg,
@@ -128,11 +128,11 @@ export default function DocTableRow({ doc, renaming, actions }: { doc: DocItem; 
         </span>
       </td>
 
-      <td className={td} style={{ color: COLOR.textSecondary, fontSize: "12.5px" }}>
+      <td className={td} style={{ color: COLOR.textSecondary, fontSize: "14.5px" }}>
         <span className="tabular-nums">{doc.date}</span>
       </td>
 
-      <td className={td} style={{ color: COLOR.textSecondary, fontSize: "12.5px" }}>
+      <td className={td} style={{ color: COLOR.textSecondary, fontSize: "14.5px" }}>
         <span className="tabular-nums">{doc.size}</span>
       </td>
 
@@ -142,7 +142,7 @@ export default function DocTableRow({ doc, renaming, actions }: { doc: DocItem; 
             <button
               onClick={() => actions.processDoc(doc.id)}
               title="Bắt đầu xử lý tài liệu"
-              className="inline-flex items-center gap-[5px] h-7 px-[10px] border-none rounded-md bg-brand text-white font-sans text-[11.5px] font-semibold cursor-pointer flex-shrink-0 transition-transform hover:bg-brand-dark active:scale-95"
+              className="inline-flex items-center gap-[5px] h-7 px-[10px] border-none rounded-md bg-brand text-white font-sans text-[13px] font-semibold cursor-pointer flex-shrink-0 transition-transform hover:bg-brand-dark active:scale-95"
             >
               <IcPlay size={11} /> Xử lý
             </button>

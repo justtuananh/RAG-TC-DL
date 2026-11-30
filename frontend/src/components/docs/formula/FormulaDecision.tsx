@@ -44,7 +44,7 @@ export default function FormulaDecision({ draft, reviewer, onDecided }: { draft:
         <textarea
           aria-label="Nhận xét và căn cứ"
           rows={2}
-          className="block w-full mt-1 border border-line rounded-lg px-3 py-2 text-[13px] bg-surface outline-none focus:border-brand"
+          className="block w-full mt-1 border border-line rounded-lg px-3 py-2 text-[15px] bg-surface outline-none focus:border-brand"
           value={note}
           onChange={(e) => setNote(e.target.value)}
         />

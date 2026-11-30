@@ -69,7 +69,7 @@ function PdfFilePreview({ fileUrl, name, onDownload }: { fileUrl: string; name: 
       {blobUrl ? (
         <iframe src={blobUrl} title={name} style={{ flex: 1, border: "none" }} />
       ) : (
-        <div style={{ flex: 1, padding: 24, textAlign: "center", color: COLOR.textMuted, fontSize: 13 }}>
+        <div style={{ flex: 1, padding: 24, textAlign: "center", color: COLOR.textMuted, fontSize: 15 }}>
           {failed ? (
             <>
               Không hiển thị được tệp gốc.
@@ -122,9 +122,9 @@ function DocxFilePreview({ previewUrl, onDownload }: { previewUrl: string; onDow
 
   return (
     <div ref={scrollerRef} style={{ flex: 1, minWidth: 0, minHeight: 0, overflow: "auto", background: DESK_BG }}>
-      {status === "loading" && <div style={{ padding: 24, textAlign: "center", color: COLOR.textMuted, fontSize: 13 }}>Đang tải tệp gốc…</div>}
+      {status === "loading" && <div style={{ padding: 24, textAlign: "center", color: COLOR.textMuted, fontSize: 15 }}>Đang tải tệp gốc…</div>}
       {status === "error" && (
-        <div style={{ padding: 24, textAlign: "center", color: COLOR.textMuted, fontSize: 13 }}>
+        <div style={{ padding: 24, textAlign: "center", color: COLOR.textMuted, fontSize: 15 }}>
           Không hiển thị được tệp gốc.
           <DownloadFallback onDownload={onDownload} />
         </div>
@@ -178,7 +178,7 @@ export default function DocContentPane({ viewingDoc, onDownload }: { viewingDoc:
               marginBottom: 5,
               borderBottom: `1px dashed ${COLOR.border}`,
               fontFamily: "Arial,sans-serif",
-              fontSize: "10.5px",
+              fontSize: "12px",
               letterSpacing: ".08em",
               color: COLOR.textMuted,
               textTransform: "uppercase",

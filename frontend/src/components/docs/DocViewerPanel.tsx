@@ -12,7 +12,7 @@ import { IcArrowRight, IcFile, IcFolder } from "../common/icons";
 type ViewerTab = "document" | "summary" | "formulas" | "approvals";
 
 const tabClass = (active: boolean) =>
-  `px-3 py-2 rounded-lg border font-sans text-[12.5px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${active ? "border-primary-container bg-primary-container text-brand" : "border-line text-secondary hover:border-brand hover:text-brand"}`;
+  `px-3 py-2 rounded-lg border font-sans text-[14.5px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${active ? "border-primary-container bg-primary-container text-brand" : "border-line text-secondary hover:border-brand hover:text-brand"}`;
 
 /** Trang xem tài liệu - hiển thị NGAY TRONG khung Tài liệu (không phải hộp thoại nổi), cao đúng khung nhìn. */
 export default function DocViewerPanel({
@@ -57,7 +57,7 @@ export default function DocViewerPanel({
         <button
           onClick={onBack}
           title="Quay lại danh sách tài liệu"
-          className="flex-shrink-0 inline-flex items-center gap-[6px] h-8 px-[11px] border border-line rounded-[9px] bg-white font-sans text-[12.5px] font-semibold text-secondary cursor-pointer transition-colors hover:border-brand hover:text-brand"
+          className="flex-shrink-0 inline-flex items-center gap-[6px] h-8 px-[11px] border border-line rounded-[9px] bg-white font-sans text-[14.5px] font-semibold text-secondary cursor-pointer transition-colors hover:border-brand hover:text-brand"
         >
           <IcArrowRight size={13} style={{ transform: "rotate(180deg)" }} /> Tài liệu
         </button>
@@ -77,10 +77,10 @@ export default function DocViewerPanel({
           <IcFile size={16} style={{ color: COLOR.accent }} />
         </span>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontWeight: 700, fontSize: "15px", color: COLOR.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          <div style={{ fontWeight: 700, fontSize: "17px", color: COLOR.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {viewingDoc.name}
           </div>
-          <div style={{ fontSize: "11.5px", color: COLOR.textMuted, display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
+          <div style={{ fontSize: "13px", color: COLOR.textMuted, display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
             <span style={{ flexShrink: 0 }}>Bản xem tài liệu</span>
             {viewingDoc.sectionPath && (
               <>

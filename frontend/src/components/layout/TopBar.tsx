@@ -38,7 +38,7 @@ export default function TopBar({ tab, llmStatus, onGo, onOpenLlm, auth, onLogout
     background: m.bg,
     border: `1px solid ${m.bd}`,
     borderRadius: 9999,
-    fontSize: "12.5px",
+    fontSize: "14.5px",
     fontWeight: 600,
     color: m.color,
     cursor: "pointer",
@@ -60,7 +60,7 @@ export default function TopBar({ tab, llmStatus, onGo, onOpenLlm, auth, onLogout
       }}
     >
       {/* breadcrumb */}
-      <nav aria-label="Breadcrumb" style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "13px", minWidth: 0 }}>
+      <nav aria-label="Breadcrumb" style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "15px", minWidth: 0 }}>
         <button
           onClick={() => onGo("chat")}
           className="border-none bg-transparent font-sans cursor-pointer p-0"
