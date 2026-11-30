@@ -250,7 +250,7 @@ export default function FormulaReviewPanel({
                   <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: tone[d.status].color }} />
                   <span className="sr-only">{dismissed(d) ? "Đã bỏ qua" : labels[d.status]}</span>
                   <strong className="w-12 shrink-0 text-brand">{d.source.fid}</strong>
-                  <span className="formula-row min-w-0 max-w-[45%] shrink-0 overflow-hidden whitespace-nowrap text-[18px]">
+                  <span className="formula-row min-w-0 max-w-[45%] shrink-0 overflow-hidden whitespace-nowrap py-1 text-[22px]">
                     {d.proposal.latex || d.source.latex ? (
                       <FormulaMath latex={d.proposal.latex ?? d.source.latex} />
                     ) : (
