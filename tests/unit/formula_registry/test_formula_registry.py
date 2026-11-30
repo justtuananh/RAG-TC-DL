@@ -337,6 +337,23 @@ def test_missing_equation_extraction_still_creates_incomplete_draft(env):
     assert not draft['proposal']['expression'] and draft['validation_errors']
 
 
+def test_expression_without_equals_gets_a_non_computable_draft(env):
+    """"x ± U", "t ≈ ..." vẫn có bản nháp (ND-08) nhưng không có biểu thức tính nên không duyệt được."""
+    source, registry, _ = env
+    count = register_extraction(
+        source,
+        'no-equation',
+        hashlib.sha256(source.read_bytes()).hexdigest(),
+        {'formula_detail': [{'fid': 'F001', 'kind': 'omml', 'latex': 'x_{tb} ± U', 'section': '1. Công thức'}]},
+        '',
+        registry,
+    )
+    assert count['created'] == 1
+    draft = registry.list('no-equation')[0]
+    assert draft['proposal']['expression'] == '' and draft['validation_errors']
+    assert any('không tính được' in w for w in draft['warnings'])
+
+
 def test_source_paths_survive_repository_relocation(env, tmp_path, monkeypatch):
     import formula_registry.store as store
 

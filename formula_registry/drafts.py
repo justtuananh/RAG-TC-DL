@@ -218,14 +218,16 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
             )
     for formula in formulas:
         latex = formula.get('latex') or ''
-        # Standalone symbols are not calculators; failed extraction still gets an incomplete draft.
-        if latex and '=' not in latex:
-            continue
+        # Biểu thức không có "=" (x ± U, t ≈ ...) vẫn có bản nháp để người rà soát thấy đủ công thức của tài liệu,
+        # nhưng không gợi ý biểu thức tính: không tính được nên không duyệt được, chỉ từ chối hoặc để tra cứu.
+        no_equation = bool(latex) and '=' not in latex
         fid = formula['fid']
         template = known.get((source_hash, fid))
         warnings = [
             'Bản nháp chưa được người dùng phê duyệt. Cần đối chiếu nguồn và bổ sung ca tính đối chứng.'
         ]
+        if no_equation:
+            template = None
         if template:
             card, spec, labels = template
             proposal = {
@@ -242,6 +244,18 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
                 warnings.append(
                     'Quy tắc định lượng từ lời văn; Pxxx là mã lab, không phải số phương trình in trong nguồn.'
                 )
+        elif no_equation:
+            proposal = dict(
+                title=f'{fid} — {formula.get("section") or Path(source_path).stem}',
+                expression='',
+                unit='',
+                variables=[],
+                conditions=[dict(key='applicability', label='')],
+            )
+            warnings.append(
+                'Biểu thức không có dấu "=" (dạng ± hoặc ≈): không tính được. '
+                'Giữ để đối chiếu với tài liệu; nếu không cần tính thì từ chối.'
+            )
         else:
             expression, variables = simple_expression(latex)
             proposal = dict(
