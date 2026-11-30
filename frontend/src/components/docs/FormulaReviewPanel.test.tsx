@@ -223,12 +223,14 @@ describe("Formula review workflow", () => {
     expect(proposal.test_cases[0].inputs).toEqual({ length: { value: "2", unit: "m" } });
   });
 
-  it("opens the advanced section when test cases are missing", async () => {
+  it("shows the missing test case as step 5 of the checklist, outside the advanced section", async () => {
     const draft = sample();
     draft.proposal.test_cases = [];
     await mount([draft]);
     await click(button("Chỉnh sửa"));
-    expect(host.querySelector("details[open]")?.textContent).toContain("Chưa có ca đối chứng");
+    expect(host.textContent).toContain("○ Bước 5. Một ca kiểm tra");
+    expect(button("+ Nhập ca kiểm tra")).toBeTruthy();
+    expect(host.querySelector("details[open]")).toBeNull();
   });
 
   it("disables stale definitions and reports loading failures", async () => {

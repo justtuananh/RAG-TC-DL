@@ -8,7 +8,8 @@ import UnitField from "./UnitField";
 import FormulaMath from "./FormulaMath";
 import { exprToLatex, leftSide } from "./expr";
 import Markdown from "../../common/Markdown";
-import { applySuggestion, keyToLatex, missingFields } from "./suggest";
+import { applySuggestion, keyToLatex, readySteps } from "./suggest";
+import type { ReadyStep } from "./suggest";
 import { button, clone, field, notice, primaryButton, tone } from "./shared";
 
 const caseValue = (c: FormulaCase, key: string) => {
@@ -41,7 +42,7 @@ export default function FormulaEditor({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // Thiếu ca đối chứng là lý do hay gặp nhất khiến không duyệt được: mở sẵn để người sửa thấy ngay.
-  const [advanced, setAdvanced] = useState(() => draft.proposal.test_cases.length === 0);
+  const [advanced, setAdvanced] = useState(false);
   const sourceLatex = draft.source.latex;
   const latex = proposal.latex ?? sourceLatex;
   const fid = draft.source.fid;
@@ -90,7 +91,8 @@ export default function FormulaEditor({
       return value === sourceLatex ? rest : { ...rest, latex: value };
     });
   }
-  const missing = missingFields(proposal);
+  const steps = readySteps(proposal, latex);
+  const stepId = (id: string) => `buoc-${id}-${draft.id}`;
   const readable = exprToLatex(proposal.expression);
   // Vế trái của công thức (t̄_k) là kết quả; không có "=" thì ghi "Kết quả".
   const resultSymbol = leftSide(latex) || "\\text{Kết quả}";
@@ -165,9 +167,10 @@ export default function FormulaEditor({
   return (
     <fieldset disabled={busy || locked} className="space-y-3 border-t border-line pt-3">
       <legend className="sr-only">Chỉnh sửa công thức</legend>
-      <section className="space-y-2">
+      <Checklist steps={steps} onGo={(id) => document.getElementById(stepId(id))?.scrollIntoView({ behavior: "smooth", block: "start" })} />
+      <section id={stepId("cong-thuc")} className="space-y-2">
         <div className="flex flex-wrap items-baseline gap-2">
-          <h4 className="font-semibold">Công thức</h4>
+          <StepTitle n={1} title="Công thức" done={steps[0].done} />
           {proposal.latex !== undefined ? (
             <span className="text-[14px]" style={{ color: COLOR.warning }}>
               Đã sửa so với tài liệu ·{" "}
@@ -194,66 +197,60 @@ export default function FormulaEditor({
             ↻ Nhận diện lại
           </button>
         </div>
-        {missing.length > 0 ? (
-          <p className={notice} style={tone.pending_review}>
-            Cần nhập: {missing.join(", ")}.
-          </p>
-        ) : (
-          <p className={notice} style={tone.approved}>
-            Đã đủ biểu thức, biến, ý nghĩa và đơn vị. Kiểm tra lại rồi thêm ca đối chứng trong "Nâng cao".
-          </p>
-        )}
       </section>
-      <label className="block">
-        Tên công thức
-        <input aria-label="Tên công thức" className={field} value={proposal.title} onChange={(e) => change("title", e.target.value)} />
-      </label>
-      <div className="grid sm:grid-cols-[minmax(0,1fr)_12rem] gap-3 items-start">
-        <div>
-          <span>Cách tính</span>
-          <div
-            className="mt-1 flex min-h-[2.9rem] items-center overflow-x-auto rounded-lg border border-line bg-surface px-3 py-2"
-            style={need(!proposal.expression.trim())}
-            aria-label="Cách tính dễ đọc"
-          >
-            {readable ? (
-              <span className="text-[20px]">
-                <FormulaMath latex={`${resultSymbol} = ${readable}`} />
-              </span>
-            ) : proposal.expression.trim() ? (
-              <code className="font-mono">{proposal.expression}</code>
-            ) : (
-              <span className="text-secondary">Chưa có cách tính: nhập ở "Sửa cách tính" bên dưới.</span>
-            )}
-          </div>
-          <details open={expressionOpen} onToggle={(e) => setExpressionOpen(e.currentTarget.open)} className="mt-1">
-            <summary className="cursor-pointer text-[14px] text-secondary">Sửa cách tính (dạng cho bộ tính)</summary>
-            <div className="pt-1">
-              <input
-                aria-label="Biểu thức tính"
-                className={`${field} font-mono`}
-                value={proposal.expression}
-                style={need(!proposal.expression.trim())}
-                onChange={(e) => {
-                  expressionTouched.current = true;
-                  change("expression", e.target.value);
-                }}
-                placeholder="Ví dụ: rho*g*h hoặc abs(p-pc)"
-                title="Phép tính + - * / **; hàm sqrt, abs, mean, rss, slope, max; số thập phân dùng dấu chấm."
-              />
-              <p className="mt-1 text-[13px] text-secondary">
-                Phép tính + - * / ** (luỹ thừa); hàm mean (trung bình), sqrt (căn), abs (trị tuyệt đối), rss, slope, max. Số thập phân dùng dấu chấm. Tên biến
-                là cột "Ký hiệu" bên dưới.
-              </p>
+      <section id={stepId("cach-tinh")} className="space-y-3">
+        <StepTitle n={2} title="Cách tính và đơn vị kết quả" done={steps[1].done} />
+        <label className="block">
+          Tên công thức
+          <input aria-label="Tên công thức" className={field} value={proposal.title} onChange={(e) => change("title", e.target.value)} />
+        </label>
+        <div className="grid sm:grid-cols-[minmax(0,1fr)_12rem] gap-3 items-start">
+          <div>
+            <span>Cách tính</span>
+            <div
+              className="mt-1 flex min-h-[2.9rem] items-center overflow-x-auto rounded-lg border border-line bg-surface px-3 py-2"
+              style={need(!proposal.expression.trim())}
+              aria-label="Cách tính dễ đọc"
+            >
+              {readable ? (
+                <span className="text-[20px]">
+                  <FormulaMath latex={`${resultSymbol} = ${readable}`} />
+                </span>
+              ) : proposal.expression.trim() ? (
+                <code className="font-mono">{proposal.expression}</code>
+              ) : (
+                <span className="text-secondary">Chưa có cách tính: nhập ở "Sửa cách tính" bên dưới.</span>
+              )}
             </div>
-          </details>
+            <details open={expressionOpen} onToggle={(e) => setExpressionOpen(e.currentTarget.open)} className="mt-1">
+              <summary className="cursor-pointer text-[14px] text-secondary">Sửa cách tính (dạng cho bộ tính)</summary>
+              <div className="pt-1">
+                <input
+                  aria-label="Biểu thức tính"
+                  className={`${field} font-mono`}
+                  value={proposal.expression}
+                  style={need(!proposal.expression.trim())}
+                  onChange={(e) => {
+                    expressionTouched.current = true;
+                    change("expression", e.target.value);
+                  }}
+                  placeholder="Ví dụ: rho*g*h hoặc abs(p-pc)"
+                  title="Phép tính + - * / **; hàm sqrt, abs, mean, rss, slope, max; số thập phân dùng dấu chấm."
+                />
+                <p className="mt-1 text-[13px] text-secondary">
+                  Phép tính + - * / ** (luỹ thừa); hàm mean (trung bình), sqrt (căn), abs (trị tuyệt đối), rss, slope, max. Số thập phân dùng dấu chấm. Tên biến
+                  là cột "Ký hiệu" bên dưới.
+                </p>
+              </div>
+            </details>
+          </div>
+          <label className="block">Đơn vị kết quả{unitSelect(proposal.unit, (u) => change("unit", u), "Đơn vị kết quả", !proposal.unit)}</label>
         </div>
-        <label className="block">Đơn vị kết quả{unitSelect(proposal.unit, (u) => change("unit", u), "Đơn vị kết quả", !proposal.unit)}</label>
-      </div>
+      </section>
 
-      <div>
-        <h4 className="font-semibold">Đại lượng cần nhập khi tính</h4>
-        <p className="mb-1 text-[13px] text-secondary">Khi tính, người dùng thấy "Ý nghĩa" để biết cần nhập số gì, theo đơn vị bên phải.</p>
+      <section id={stepId("dai-luong")}>
+        <StepTitle n={3} title="Đại lượng cần nhập khi tính" done={steps[2].done} />
+        <p className="mb-1 text-[14px] text-secondary">Người tính sẽ thấy "Ý nghĩa" để biết cần nhập số gì, theo đơn vị bên phải.</p>
         <div className="grid grid-cols-[11rem_minmax(0,1fr)_8rem_auto] gap-2 text-[14px] text-secondary">
           <span>Ký hiệu</span>
           <span>Ý nghĩa</span>
@@ -301,14 +298,133 @@ export default function FormulaEditor({
         >
           + Thêm biến
         </button>
-      </div>
+      </section>
+
+      <section id={stepId("dieu-kien")} className="space-y-2">
+        <StepTitle n={4} title="Điều kiện áp dụng" done={steps[3].done} />
+        <p className="text-[14px] text-secondary">Ghi ngắn gọn khi nào được dùng công thức. Người tính phải tick xác nhận từng điều kiện trước khi tính.</p>
+        {proposal.conditions.map((c, index) => (
+          <div key={index} className="flex gap-2">
+            <input
+              aria-label={`Điều kiện ${index + 1}`}
+              className={field}
+              style={need(!c.label.trim())}
+              placeholder="Ví dụ: Đọc đủ 5 lần tại mỗi điểm kiểm tra, sau khi thiết bị đã ổn định"
+              value={c.label}
+              onChange={(e) =>
+                change(
+                  "conditions",
+                  proposal.conditions.map((item, i) => (i === index ? { ...item, label: e.target.value } : item)),
+                )
+              }
+            />
+            <button
+              aria-label={`Xóa điều kiện ${index + 1}`}
+              className={`${button} mt-1 w-8 px-0`}
+              onClick={() =>
+                change(
+                  "conditions",
+                  proposal.conditions.filter((_, i) => i !== index),
+                )
+              }
+            >
+              ×
+            </button>
+          </div>
+        ))}
+        <button
+          className={button}
+          disabled={proposal.conditions.length >= 20}
+          onClick={() => change("conditions", [...proposal.conditions, { key: `condition_${Date.now()}`, label: "" }])}
+        >
+          + Thêm điều kiện
+        </button>
+      </section>
+
+      <section id={stepId("ca-kiem-tra")} className="space-y-2">
+        <StepTitle n={5} title="Ca kiểm tra (đối chứng)" done={steps[4].done} />
+        <p className="text-[14px] text-secondary">
+          Nhập một bộ số liệu và kết quả bạn <strong>tự tính tay</strong> (hoặc lấy ví dụ có sẵn trong tài liệu). Khi duyệt, hệ thống tính lại bằng cách tính ở
+          bước 2; khác kết quả thì không cho duyệt, để tránh duyệt nhầm cách tính sai.
+        </p>
+        {proposal.test_cases.length === 0 && (
+          <button className={primaryButton} disabled={!proposal.variables.length} onClick={addCase}>
+            + Nhập ca kiểm tra
+          </button>
+        )}
+        {proposal.test_cases.map((c, index) => (
+          <div key={index} className="rounded-[10px] bg-surface-container-low p-3 space-y-2">
+            <div className="flex items-center justify-between">
+              <strong>Ca {index + 1}</strong>
+              <button
+                className={button}
+                onClick={() =>
+                  change(
+                    "test_cases",
+                    proposal.test_cases.filter((_, i) => i !== index),
+                  )
+                }
+              >
+                Xóa ca
+              </button>
+            </div>
+            {proposal.variables.map((v) => (
+              <div key={v.key} className="grid grid-cols-[minmax(0,1fr)_8rem] gap-2">
+                <label>
+                  {v.label || v.key}
+                  <input
+                    aria-label={`Ca ${index + 1} ${v.key}`}
+                    className={field}
+                    placeholder={v.kind === "series" ? "Mỗi số ngăn bằng dấu ;" : "Dấu chấm thập phân"}
+                    value={caseValue(c, v.key)}
+                    onChange={(e) =>
+                      editCase(index, {
+                        ...c,
+                        inputs: {
+                          ...c.inputs,
+                          [v.key]: {
+                            value: v.kind === "series" ? e.target.value.split(";").map((x) => x.trim()) : e.target.value,
+                            unit: c.inputs[v.key]?.unit || v.unit,
+                          },
+                        },
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Đơn vị
+                  {unitSelect(
+                    c.inputs[v.key]?.unit || v.unit,
+                    (u) => editCase(index, { ...c, inputs: { ...c.inputs, [v.key]: { value: c.inputs[v.key]?.value ?? "", unit: u } } }),
+                    `Đơn vị ca ${index + 1} ${v.key}`,
+                  )}
+                </label>
+              </div>
+            ))}
+            <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-2">
+              <label>
+                Kết quả tự tính
+                <input
+                  aria-label={`Đáp án ca ${index + 1}`}
+                  className={field}
+                  value={c.expected}
+                  onChange={(e) => editCase(index, { ...c, expected: e.target.value })}
+                />
+              </label>
+              <label>Đơn vị{unitSelect(c.unit, (u) => editCase(index, { ...c, unit: u }), `Đơn vị đáp án ${index + 1}`)}</label>
+            </div>
+          </div>
+        ))}
+        {proposal.test_cases.length > 0 && (
+          <button className={button} disabled={proposal.test_cases.length >= 10} onClick={addCase}>
+            + Thêm ca kiểm tra
+          </button>
+        )}
+      </section>
 
       <details open={advanced} onToggle={(e) => setAdvanced(e.currentTarget.open)} className="rounded-[10px] border border-line px-3 py-2">
         <summary className="cursor-pointer font-semibold">
-          Nâng cao{" "}
-          <span className="font-normal text-secondary">
-            · giới hạn giá trị, điều kiện áp dụng ({proposal.conditions.length}), ca đối chứng ({proposal.test_cases.length})
-          </span>
+          Nâng cao (không bắt buộc) <span className="font-normal text-secondary">· kiểu đại lượng, số lượng giá trị, giới hạn tối thiểu/tối đa</span>
         </summary>
         <div className="space-y-4 pt-3">
           <section className="space-y-2">
@@ -368,123 +484,6 @@ export default function FormulaEditor({
               </div>
             ))}
           </section>
-
-          <section className="space-y-2">
-            <h4 className="font-semibold">Điều kiện áp dụng</h4>
-            <p className="text-xs text-secondary">Người dùng phải tick xác nhận từng điều kiện trước khi tính.</p>
-            {proposal.conditions.map((c, index) => (
-              <div key={index} className="flex gap-2">
-                <input
-                  aria-label={`Điều kiện ${index + 1}`}
-                  className={field}
-                  value={c.label}
-                  onChange={(e) =>
-                    change(
-                      "conditions",
-                      proposal.conditions.map((item, i) => (i === index ? { ...item, label: e.target.value } : item)),
-                    )
-                  }
-                />
-                <button
-                  aria-label={`Xóa điều kiện ${index + 1}`}
-                  className={`${button} mt-1 w-8 px-0`}
-                  onClick={() =>
-                    change(
-                      "conditions",
-                      proposal.conditions.filter((_, i) => i !== index),
-                    )
-                  }
-                >
-                  ×
-                </button>
-              </div>
-            ))}
-            <button
-              className={button}
-              disabled={proposal.conditions.length >= 20}
-              onClick={() => change("conditions", [...proposal.conditions, { key: `condition_${Date.now()}`, label: "" }])}
-            >
-              + Thêm điều kiện
-            </button>
-          </section>
-
-          <section className="space-y-2">
-            <h4 className="font-semibold">Ca đối chứng</h4>
-            <p className="text-xs text-secondary">
-              Cần ít nhất một ca để duyệt. Nhập số liệu và đáp án tính độc lập, không lấy kết quả của bộ tính làm đáp án.
-            </p>
-            {proposal.test_cases.length === 0 && (
-              <p className={notice} style={tone.pending_review}>
-                Chưa có ca đối chứng.
-              </p>
-            )}
-            {proposal.test_cases.map((c, index) => (
-              <div key={index} className="rounded-[10px] bg-surface-container-low p-3 space-y-2">
-                <div className="flex items-center justify-between">
-                  <strong>Ca {index + 1}</strong>
-                  <button
-                    className={button}
-                    onClick={() =>
-                      change(
-                        "test_cases",
-                        proposal.test_cases.filter((_, i) => i !== index),
-                      )
-                    }
-                  >
-                    Xóa ca
-                  </button>
-                </div>
-                {proposal.variables.map((v) => (
-                  <div key={v.key} className="grid grid-cols-[minmax(0,1fr)_8rem] gap-2">
-                    <label>
-                      {v.label || v.key}
-                      <input
-                        aria-label={`Ca ${index + 1} ${v.key}`}
-                        className={field}
-                        placeholder={v.kind === "series" ? "Mỗi số ngăn bằng dấu ;" : "Dấu chấm thập phân"}
-                        value={caseValue(c, v.key)}
-                        onChange={(e) =>
-                          editCase(index, {
-                            ...c,
-                            inputs: {
-                              ...c.inputs,
-                              [v.key]: {
-                                value: v.kind === "series" ? e.target.value.split(";").map((x) => x.trim()) : e.target.value,
-                                unit: c.inputs[v.key]?.unit || v.unit,
-                              },
-                            },
-                          })
-                        }
-                      />
-                    </label>
-                    <label>
-                      Đơn vị
-                      {unitSelect(
-                        c.inputs[v.key]?.unit || v.unit,
-                        (u) => editCase(index, { ...c, inputs: { ...c.inputs, [v.key]: { value: c.inputs[v.key]?.value ?? "", unit: u } } }),
-                        `Đơn vị ca ${index + 1} ${v.key}`,
-                      )}
-                    </label>
-                  </div>
-                ))}
-                <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-2">
-                  <label>
-                    Đáp án độc lập
-                    <input
-                      aria-label={`Đáp án ca ${index + 1}`}
-                      className={field}
-                      value={c.expected}
-                      onChange={(e) => editCase(index, { ...c, expected: e.target.value })}
-                    />
-                  </label>
-                  <label>Đơn vị{unitSelect(c.unit, (u) => editCase(index, { ...c, unit: u }), `Đơn vị đáp án ${index + 1}`)}</label>
-                </div>
-              </div>
-            ))}
-            <button className={button} disabled={proposal.test_cases.length >= 10} onClick={addCase}>
-              + Thêm ca đối chứng
-            </button>
-          </section>
         </div>
       </details>
 
@@ -493,6 +492,11 @@ export default function FormulaEditor({
         <button className={primaryButton} disabled={!dirty} onClick={save}>
           Lưu thay đổi
         </button>
+        <span className="text-[14px] text-secondary">
+          {steps.every((s) => s.done)
+            ? "Đủ 5 bước: lưu lại, rồi người duyệt kiểm tra và bấm Duyệt."
+            : "Lưu được cả khi chưa đủ bước; công thức chỉ duyệt được khi đủ 5 bước."}
+        </span>
         <button className={button} onClick={onCancel}>
           Hủy
         </button>
@@ -503,5 +507,44 @@ export default function FormulaEditor({
         )}
       </div>
     </fieldset>
+  );
+}
+
+function StepTitle({ n, title, done }: { n: number; title: string; done: boolean }) {
+  return (
+    <h4 className="flex items-center gap-2 font-semibold">
+      <span
+        aria-hidden
+        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] text-white"
+        style={{ background: done ? COLOR.success : COLOR.warning }}
+      >
+        {done ? "✓" : n}
+      </span>
+      Bước {n}. {title}
+      <span className="sr-only">{done ? "(đã xong)" : "(chưa xong)"}</span>
+    </h4>
+  );
+}
+
+/** Danh sách kiểm tra ở đầu form: cán bộ kỹ thuật thấy ngay còn thiếu bước nào để công thức dùng được. */
+function Checklist({ steps, onGo }: { steps: ReadyStep[]; onGo: (id: string) => void }) {
+  const done = steps.filter((s) => s.done).length;
+  const all = done === steps.length;
+  return (
+    <div className={notice} style={all ? tone.approved : tone.pending_review} role="status">
+      <strong>
+        {all ? "Đã đủ 5 bước: công thức sẵn sàng để duyệt." : `Để công thức dùng được để tính, cần xong 5 bước (đã xong ${done}/${steps.length}):`}
+      </strong>
+      <ol className="mt-1 grid gap-0.5">
+        {steps.map((s, i) => (
+          <li key={s.id}>
+            <button type="button" className="text-left hover:underline" onClick={() => onGo(s.id)}>
+              {s.done ? "✓" : "○"} Bước {i + 1}. {s.title}
+              {!s.done && <span className="text-secondary"> · {s.hint}</span>}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

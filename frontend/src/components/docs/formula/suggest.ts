@@ -25,6 +25,46 @@ export function applySuggestion(
   return next;
 }
 
+export interface ReadyStep {
+  id: string;
+  title: string;
+  done: boolean;
+  hint: string;
+}
+
+/** 5 bước để công thức dùng được để tính (đúng các điều kiện máy chủ kiểm khi duyệt). */
+export function readySteps(p: FormulaProposal, latex: string): ReadyStep[] {
+  const filled = (s: string | string[] | undefined) => (Array.isArray(s) ? s.length > 0 && s.every((x) => x.trim()) : !!s?.trim());
+  const caseDone = p.test_cases.some((c) => filled(c.expected) && p.variables.length > 0 && p.variables.every((v) => filled(c.inputs[v.key]?.value)));
+  return [
+    { id: "cong-thuc", title: "Công thức đúng như tài liệu", done: !!latex.trim(), hint: "Đối chiếu với tài liệu gốc; đọc sai thì sửa trực tiếp." },
+    {
+      id: "cach-tinh",
+      title: "Cách tính và đơn vị kết quả",
+      done: !!p.expression.trim() && !!p.unit,
+      hint: "Thường hệ thống tự điền; chỉ cần kiểm tra lại.",
+    },
+    {
+      id: "dai-luong",
+      title: "Ý nghĩa và đơn vị của từng đại lượng",
+      done: p.variables.length > 0 && p.variables.every((v) => v.label.trim() && v.unit),
+      hint: "Ghi để người tính biết phải nhập số gì.",
+    },
+    {
+      id: "dieu-kien",
+      title: "Điều kiện áp dụng",
+      done: p.conditions.length > 0 && p.conditions.every((c) => c.label.trim()),
+      hint: "Một câu ngắn: khi nào được dùng công thức này.",
+    },
+    {
+      id: "ca-kiem-tra",
+      title: "Một ca kiểm tra",
+      done: caseDone,
+      hint: "Một bộ số liệu và kết quả tự tính tay (hoặc ví dụ trong tài liệu).",
+    },
+  ];
+}
+
 /** Những gì còn thiếu để duyệt được (tính ở trình duyệt theo bản nháp đang sửa). */
 export function missingFields(p: FormulaProposal): string[] {
   const out: string[] = [];

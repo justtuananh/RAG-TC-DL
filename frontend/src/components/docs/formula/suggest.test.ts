@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FormulaProposal } from "../../../services/formulaApi";
-import { applySuggestion, keyToLatex, missingFields } from "./suggest";
+import { applySuggestion, keyToLatex, missingFields, readySteps } from "./suggest";
 
 const base: FormulaProposal = { title: "F001 — 5.3", expression: "", unit: "", variables: [], conditions: [], test_cases: [] };
 const s = {
@@ -42,5 +42,20 @@ describe("keyToLatex", () => {
     expect(keyToLatex("rho")).toBe("\\rho");
     expect(keyToLatex("h_ref")).toBe("h_{ref}");
     expect(keyToLatex("Sai")).toBe("");
+  });
+});
+
+describe("readySteps", () => {
+  it("đánh dấu đủ 5 bước khi có cách tính, đại lượng, điều kiện và một ca kiểm tra", () => {
+    const p = applySuggestion(base, s, { keepExpression: false, autoTitle: true, fid: "F001" });
+    expect(readySteps(p, "x=1").map((x) => x.done)).toEqual([true, true, true, false, false]);
+    const full = {
+      ...p,
+      conditions: [{ key: "applicability", label: "Đọc đủ 5 lần" }],
+      test_cases: [{ inputs: { t: { value: ["1", "2", "3", "4", "5"], unit: "°C" } }, expected: "3", unit: "°C" }],
+    };
+    expect(readySteps(full, "x=1").every((x) => x.done)).toBe(true);
+    const blank = { ...full, test_cases: [{ inputs: { t: { value: [""], unit: "°C" } }, expected: "3", unit: "°C" }] };
+    expect(readySteps(blank, "x=1")[4].done).toBe(false);
   });
 });
