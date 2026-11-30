@@ -197,6 +197,8 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
                 continue
             unit = _norm_unit(e.get("unit")) or (v["unit"] if v["unit"] == "1" else None)
             raw = e.get("value")
+            if v.get("kind") != "series" and isinstance(raw, list) and len(raw) == 1:
+                raw = raw[0]  # model đôi khi bọc một số trong mảng: "h": {"value": [0.5]}
             if v.get("kind") == "series":
                 items = raw if isinstance(raw, list) else re.split(r"[;\s]+", str(raw or "").strip())
                 values = [_verbatim(x, msg_numbers) for x in items if str(x).strip()]

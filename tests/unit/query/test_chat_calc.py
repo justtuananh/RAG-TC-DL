@@ -222,3 +222,9 @@ def test_correction_chain_reaches_back_over_earlier_corrections():
     turns = [(Q, "200000 Pa"), ("Nhầm, áp suất mở van 44 bar, tính lại", "400000 Pa")]
     chain = chat_calc._recheck_chain("Sửa lại áp suất chỉnh đặt 41 bar", turns, cfg)
     assert chain == [Q, turns[1][0], "Sửa lại áp suất chỉnh đặt 41 bar"]
+
+
+def test_single_value_wrapped_in_a_list_is_unwrapped(monkeypatch):
+    _llm(monkeypatch, {"F1": {"pm": {"value": [42], "unit": "bar"}, "pcd": {"value": ["-40"], "unit": "bar"}}})
+    out = chat_calc.try_calc(Q, registry=FakeRegistry([_formula()]))
+    assert out.kind == "answer" and "200000 Pa" in out.block
