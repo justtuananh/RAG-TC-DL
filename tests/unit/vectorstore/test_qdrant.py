@@ -48,4 +48,5 @@ def test_client_authenticates_with_configured_secret(monkeypatch, settings_overr
     qdrant.get_client()
     assert created[0]["api_key"] == "test-only-key"
     from core.settings_loader import get_settings
+
     assert "test-only-key" not in repr(get_settings().services)

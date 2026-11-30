@@ -93,11 +93,18 @@ def ssh_tunnel(target: str, pass_file: str, remote_port: int):
         env = {**os.environ, "SSH_ASKPASS": str(askpass), "SSH_ASKPASS_REQUIRE": "force"}
         proc = subprocess.Popen(
             [
-                "ssh", "-N", "-L", f"{local_port}:127.0.0.1:{remote_port}",
-                "-o", "ExitOnForwardFailure=yes",
-                "-o", "StrictHostKeyChecking=accept-new",
-                "-o", "PreferredAuthentications=password,keyboard-interactive",
-                "-o", "NumberOfPasswordPrompts=1",
+                "ssh",
+                "-N",
+                "-L",
+                f"{local_port}:127.0.0.1:{remote_port}",
+                "-o",
+                "ExitOnForwardFailure=yes",
+                "-o",
+                "StrictHostKeyChecking=accept-new",
+                "-o",
+                "PreferredAuthentications=password,keyboard-interactive",
+                "-o",
+                "NumberOfPasswordPrompts=1",
                 target,
             ],
             env=env,
@@ -147,9 +154,13 @@ class Api:
         head = (
             f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; "
             f"filename=\"{path.name}\"\r\nContent-Type: application/octet-stream\r\n\r\n"
-        ).encode("utf-8", "surrogateescape")  # locale ASCII: tên tệp mang byte UTF-8 gốc, gửi nguyên byte
+        ).encode(
+            "utf-8", "surrogateescape"
+        )  # locale ASCII: tên tệp mang byte UTF-8 gốc, gửi nguyên byte
         body = head + path.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
-        return self._call("POST", "/api/documents/upload", body, f"multipart/form-data; boundary={boundary}")
+        return self._call(
+            "POST", "/api/documents/upload", body, f"multipart/form-data; boundary={boundary}"
+        )
 
     def process(self, doc_id: str) -> None:
         self._call("POST", f"/api/documents/{quote(doc_id)}/process", b"", "application/json")
@@ -225,14 +236,17 @@ def main() -> int:
         stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="Nạp tài liệu QTKĐ qua terminal")
     parser.add_argument("paths", nargs="*", help="Tệp hoặc thư mục (.docx/.doc/.pdf).")
-    parser.add_argument("--api", default="http://localhost:8080", help="URL API khi không dùng --ssh.")
+    parser.add_argument(
+        "--api", default="http://localhost:8080", help="URL API khi không dùng --ssh."
+    )
     parser.add_argument("--ssh", metavar="USER@HOST", help="Mở tunnel SSH tới API trên host.")
     parser.add_argument("--ssh-pass-file", help="Tệp chứa mật khẩu SSH (bắt buộc với --ssh).")
     parser.add_argument("--remote-port", type=int, default=8080, help="Cổng API trên host.")
     parser.add_argument("--user", default=os.environ.get("QTKD_USER"), help="Tài khoản ứng dụng.")
     parser.add_argument("--password-file", help="Tệp mật khẩu tài khoản ứng dụng.")
     parser.add_argument(
-        "--process-pending", action="store_true",
+        "--process-pending",
+        action="store_true",
         help="Xử lý luôn các tài liệu đã upload nhưng đang chờ (pending) trong kho.",
     )
     args = parser.parse_args()
@@ -242,7 +256,9 @@ def main() -> int:
         if not password and args.user and sys.stdin.isatty():
             password = getpass.getpass(f"Mật khẩu của {args.user}: ")
         if not args.user or not password:
-            raise CliError("Thiếu tài khoản: dùng --user (mật khẩu sẽ được hỏi, hoặc --password-file / QTKD_PASSWORD).")
+            raise CliError(
+                "Thiếu tài khoản: dùng --user (mật khẩu sẽ được hỏi, hoặc --password-file / QTKD_PASSWORD)."
+            )
         files = collect_files(args.paths)
         if not files and not args.process_pending:
             raise CliError("Không có tệp .docx/.doc/.pdf nào (hoặc dùng --process-pending).")

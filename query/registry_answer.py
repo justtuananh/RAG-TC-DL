@@ -26,8 +26,22 @@ from retrieval.normalize import fold
 from retrieval.registry_match import DocLink, Entry
 
 _KIND_LABEL = {"kiem_dinh": "kiểm định", "hieu_chuan": "hiệu chuẩn"}
-_ORDINALS = {"nhat": 1, "hai": 2, "ba": 3, "tu": 4, "bon": 4, "nam": 5, "sau": 6, "bay": 7, "tam": 8, "chin": 9, "muoi": 10}
-_ORDINAL_RE = re.compile(r"\b(?:thứ|mục|cái)\s+(\d+|nhất|hai|ba|tư|bốn|năm|sáu|bảy|tám|chín|mười)\b", re.IGNORECASE)
+_ORDINALS = {
+    "nhat": 1,
+    "hai": 2,
+    "ba": 3,
+    "tu": 4,
+    "bon": 4,
+    "nam": 5,
+    "sau": 6,
+    "bay": 7,
+    "tam": 8,
+    "chin": 9,
+    "muoi": 10,
+}
+_ORDINAL_RE = re.compile(
+    r"\b(?:thứ|mục|cái)\s+(\d+|nhất|hai|ba|tư|bốn|năm|sáu|bảy|tám|chín|mười)\b", re.IGNORECASE
+)
 # Loại câu chung đi cùng câu sâu vẫn được trả lời trước ("dùng quy trình nào và kiểm tra độ kín ra sao").
 _GENERAL_WITH_DEEP = {"procedure", "range", "count", "list"}
 # Loại câu chung chỉ có nghĩa khi duyệt danh mục, không phải khi hỏi nội dung một văn bản đã nêu mã.
@@ -64,7 +78,9 @@ class _Resolved:
     confident: bool
     excluded: tuple[Entry, ...] = ()
     quantity_text: str = ""
-    kind_mismatch: str = ""  # hỏi "hiệu chuẩn" mà danh mục chỉ có năng lực kiểm định (hoặc ngược lại)
+    kind_mismatch: str = (
+        ""  # hỏi "hiệu chuẩn" mà danh mục chỉ có năng lực kiểm định (hoặc ngược lại)
+    )
 
 
 # ── Phân loại và chọn dòng danh mục ──────────────────────────────────────────
@@ -80,9 +96,11 @@ def _is_deep(q: str) -> bool:
 
 
 def _kind_filter(q: str, entries: Sequence[Entry]) -> tuple[list[Entry], str]:
-    """"kiểm định" / "hiệu chuẩn" trong câu hỏi chọn đúng loại năng lực và quy trình.
+    """ "kiểm định" / "hiệu chuẩn" trong câu hỏi chọn đúng loại năng lực và quy trình.
     Không còn dòng nào đúng loại thì giữ nguyên các dòng và báo loại bị thiếu."""
-    wanted = {k for k, label in (("kiem_dinh", "kiem dinh"), ("hieu_chuan", "hieu chuan")) if label in q}
+    wanted = {
+        k for k, label in (("kiem_dinh", "kiem dinh"), ("hieu_chuan", "hieu chuan")) if label in q
+    }
     if len(wanted) != 1:
         return list(entries), ""
     kept = [e for e in entries if isinstance(e, StandardEntry) or e.kind in wanted]
@@ -119,13 +137,18 @@ def _without_listed_procedures(entries: Sequence[Entry]) -> list[Entry]:
     """Năng lực đã nêu quy trình của nó thì không liệt kê lại dòng quy trình trùng số như một mục riêng
     ("van an toàn" khớp cả năng lực lẫn QTKĐ 1.023:2021)."""
     bases = {code.base for e in entries if isinstance(e, CapabilityEntry) for code in e.codes}
-    return [e for e in entries if not (isinstance(e, ProcedureEntry) and e.code and e.code.base in bases)]
+    return [
+        e
+        for e in entries
+        if not (isinstance(e, ProcedureEntry) and e.code and e.code.base in bases)
+    ]
 
 
 def _names_procedure_number(question: str, procedures: Sequence[ProcedureEntry]) -> bool:
     """Câu có số hiệu của một quy trình khớp ("áp kế pít tông 1.159 ...") dù không viết tiền tố QTKĐ."""
     return any(
-        p.code and re.search(rf"(?<![\d.]){re.escape(p.code.number)}(?![\d.])", question) for p in procedures
+        p.code and re.search(rf"(?<![\d.]){re.escape(p.code.number)}(?![\d.])", question)
+        for p in procedures
     )
 
 
@@ -174,7 +197,9 @@ def _resolve(question: str) -> _Resolved | None:
         # Câu nêu mã văn bản và hỏi nội dung văn bản: "những phương tiện kiểm định nào" là tên mục của văn bản,
         # không phải câu liệt kê / đếm dòng danh mục.
         general = tuple(name for name in general if name not in _LISTING_TYPES)
-    return _Resolved(tuple(entries), general, deep, confident, tuple(excluded), quantity_text, mismatch)
+    return _Resolved(
+        tuple(entries), general, deep, confident, tuple(excluded), quantity_text, mismatch
+    )
 
 
 # ── Tiêu điểm hội thoại ──────────────────────────────────────────────────────
@@ -230,7 +255,13 @@ def _row_text(entry: Entry) -> str:
         kind = f"Quy trình {_KIND_LABEL.get(entry.kind, '')}"
         parts = [entry.code_raw, entry.title, entry.issuer, entry.field, kind]
     else:
-        parts = [entry.name, entry.model, entry.serial, entry.characteristics_raw, entry.interval_raw]
+        parts = [
+            entry.name,
+            entry.model,
+            entry.serial,
+            entry.characteristics_raw,
+            entry.interval_raw,
+        ]
     return " | ".join(" ".join(p.split()) for p in parts if p)
 
 
@@ -257,7 +288,11 @@ class _Citations:
 
 
 def _same_number(code: CatalogCode) -> list[ProcedureEntry]:
-    return [e for e in registry_match.data().procedures if e.code is not None and e.code.base == code.base]
+    return [
+        e
+        for e in registry_match.data().procedures
+        if e.code is not None and e.code.base == code.base
+    ]
 
 
 def _code_line(code: CatalogCode) -> str:
@@ -278,7 +313,9 @@ def _entry_name(entry: Entry) -> str:
     if isinstance(entry, ProcedureEntry):
         return f"{entry.code.key if entry.code else entry.code_raw} - {entry.title}"
     if isinstance(entry, StandardEntry):
-        ident = " ".join(p for p in (entry.model, f"số {entry.serial}" if entry.serial else "") if p)
+        ident = " ".join(
+            p for p in (entry.model, f"số {entry.serial}" if entry.serial else "") if p
+        )
         return f"{entry.name} {ident}".strip()
     return entry.name
 
@@ -303,8 +340,12 @@ def _entry_block(entry: Entry, general: set[str], cite: _Citations) -> str:
         if entry.interval_raw:
             lines.append(f"  - Chu kỳ kiểm định, hiệu chuẩn: {entry.interval_raw}")
     else:
-        lines.append(f"  - {entry.issuer}; {entry.field}; quy trình {_KIND_LABEL.get(entry.kind, '')}")
-        lines.append("  - Kho có văn bản." if registry_match.docs_for(entry) else "  - Kho chưa có văn bản.")
+        lines.append(
+            f"  - {entry.issuer}; {entry.field}; quy trình {_KIND_LABEL.get(entry.kind, '')}"
+        )
+        lines.append(
+            "  - Kho có văn bản." if registry_match.docs_for(entry) else "  - Kho chưa có văn bản."
+        )
     return "\n".join(lines)
 
 
@@ -389,7 +430,11 @@ def _deep_note(links: Sequence[DocLink], missing: Sequence[str]) -> str:
         lines.append(f"_Phạm vi tìm theo danh mục 877: {labels}._")
     lines.extend(f"_Lưu ý: {link.note}._" for link in links if link.note)
     if missing:
-        lines.append("_" + ", ".join(missing) + " có trong danh mục 877 nhưng kho chưa có văn bản để tra sâu._")
+        lines.append(
+            "_"
+            + ", ".join(missing)
+            + " có trong danh mục 877 nhưng kho chưa có văn bản để tra sâu._"
+        )
     return "\n".join(lines)
 
 

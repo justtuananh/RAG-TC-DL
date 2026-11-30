@@ -135,7 +135,9 @@ def run_batch(questions: list[str], args: argparse.Namespace) -> list[Run]:
     runs: list[Run] = []
     for question in questions:
         for i in range(args.repeat):
-            print(f"\n>>> {question}" + (f"  (lần {i + 1}/{args.repeat})" if args.repeat > 1 else ""))
+            print(
+                f"\n>>> {question}" + (f"  (lần {i + 1}/{args.repeat})" if args.repeat > 1 else "")
+            )
             run = ask(question, [], stream_to=None if args.no_answer else sys.stdout)
             if not args.no_answer and not run.deltas:
                 print(run.answer)  # trả lời cố định (tính toán / không tìm thấy), không stream

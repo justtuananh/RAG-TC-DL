@@ -307,7 +307,8 @@ def test_formula_section_from_numbered_paragraphs_without_heading_styles(tmp_pat
     from ingestion.extract_docx import extract_docx
 
     path = _docx_with_paragraphs(
-        tmp_path, ["TIÊU ĐỀ", "$a=b$", "1. Khái niệm", "Nội dung", "2. Công thức", "$y=a+b$", "3. Tham số"]
+        tmp_path,
+        ["TIÊU ĐỀ", "$a=b$", "1. Khái niệm", "Nội dung", "2. Công thức", "$y=a+b$", "3. Tham số"],
     )
     sections = [f.section for f in extract_docx(path).formulas]
     assert sections == ["(root)", "2. Công thức"]

@@ -39,9 +39,18 @@ def _patterns() -> list[re.Pattern]:
     verbs = get_settings().calc.convert_verbs
     pre = r"(?:hãy\s+|vui lòng\s+|giúp\s+|cho\s+(?:tôi|mình)\s+)*"
     return [
-        re.compile(rf"^\W*{pre}(?:{verbs})\s+{_NUM}\s*({_UNIT}){_END}\s+(?:sang|ra|thành|về|qua)\s+({_UNIT}){_END}\W*$", re.I),
-        re.compile(rf"^\W*{pre}{_NUM}\s*({_UNIT}){_END}\s+(?:bằng|=|là|tương đương)\s+bao nhiêu\s+({_UNIT}){_END}\W*$", re.I),
-        re.compile(rf"^\W*{pre}(?:{verbs})\s+{_NUM}\s*({_UNIT}){_END}\s+(?:sang|ra|thành|về|qua)\s+đơn vị\s+({_UNIT}){_END}\W*$", re.I),
+        re.compile(
+            rf"^\W*{pre}(?:{verbs})\s+{_NUM}\s*({_UNIT}){_END}\s+(?:sang|ra|thành|về|qua)\s+({_UNIT}){_END}\W*$",
+            re.I,
+        ),
+        re.compile(
+            rf"^\W*{pre}{_NUM}\s*({_UNIT}){_END}\s+(?:bằng|=|là|tương đương)\s+bao nhiêu\s+({_UNIT}){_END}\W*$",
+            re.I,
+        ),
+        re.compile(
+            rf"^\W*{pre}(?:{verbs})\s+{_NUM}\s*({_UNIT}){_END}\s+(?:sang|ra|thành|về|qua)\s+đơn vị\s+({_UNIT}){_END}\W*$",
+            re.I,
+        ),
     ]
 
 

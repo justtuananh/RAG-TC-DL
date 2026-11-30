@@ -117,5 +117,7 @@ def chat_once(
     }
     if json_mode:
         body["format"] = "json"
-    resp = _open_chat_stream(native_chat_url(settings.llm_url("chat")), body, timeout_s, stream=False)
+    resp = _open_chat_stream(
+        native_chat_url(settings.llm_url("chat")), body, timeout_s, stream=False
+    )
     return ((resp.json().get("message") or {}).get("content") or "").strip()

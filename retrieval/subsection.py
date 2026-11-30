@@ -22,7 +22,9 @@ def section_number(section_path: str) -> str | None:
     return m.group(1) if m else None
 
 
-def subsection_headings(parent_text: str, base_number: str, max_title_chars: int) -> list[tuple[int, str]]:
+def subsection_headings(
+    parent_text: str, base_number: str, max_title_chars: int
+) -> list[tuple[int, str]]:
     """Các dòng tiêu đề mục con ``<base>.<n>...`` trong thân section: [(vị trí ký tự, "số tiêu_đề")]."""
     out: list[tuple[int, str]] = []
     pos = 0

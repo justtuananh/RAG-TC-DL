@@ -27,14 +27,26 @@ def test_parse_toc_keeps_sections_and_appendix():
 
 def test_exact_page(monkeypatch):
     _use(monkeypatch)
-    assert doc_pages.page_for("S", "5 Điều kiện và chuẩn bị kiểm định > 5.1 Điều kiện kiểm định") == (6, True)
-    assert doc_pages.label("S", "5 Điều kiện và chuẩn bị kiểm định > 5.1 Điều kiện kiểm định") == "tr. 6"
+    assert doc_pages.page_for(
+        "S", "5 Điều kiện và chuẩn bị kiểm định > 5.1 Điều kiện kiểm định"
+    ) == (6, True)
+    assert (
+        doc_pages.label("S", "5 Điều kiện và chuẩn bị kiểm định > 5.1 Điều kiện kiểm định")
+        == "tr. 6"
+    )
 
 
 def test_deeper_section_uses_parent_and_is_marked(monkeypatch):
     _use(monkeypatch)
-    assert doc_pages.page_for("S", "6 Tiến hành kiểm định > 6.3 Kiểm tra đo lường > 6.3.2 Xác định độ chênh áp") == (12, False)
-    assert doc_pages.label("S", "6 Tiến hành kiểm định > 6.3 Kiểm tra đo lường > 6.3.2 Xác định độ chênh áp") == "từ tr. 12"
+    assert doc_pages.page_for(
+        "S", "6 Tiến hành kiểm định > 6.3 Kiểm tra đo lường > 6.3.2 Xác định độ chênh áp"
+    ) == (12, False)
+    assert (
+        doc_pages.label(
+            "S", "6 Tiến hành kiểm định > 6.3 Kiểm tra đo lường > 6.3.2 Xác định độ chênh áp"
+        )
+        == "từ tr. 12"
+    )
 
 
 def test_title_mismatch_gives_no_page(monkeypatch):

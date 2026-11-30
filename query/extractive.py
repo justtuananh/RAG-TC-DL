@@ -254,7 +254,9 @@ def answer(
         question,
         quoted,
         corpus,
-        min_coverage=cfg.grounding_min_coverage_refusal if replaces_refusal else cfg.grounding_min_coverage,
+        min_coverage=cfg.grounding_min_coverage_refusal
+        if replaces_refusal
+        else cfg.grounding_min_coverage,
         absent_coverage=cfg.grounding_absent_term_coverage,
         stop_words=cfg.grounding_stop_words,
     )

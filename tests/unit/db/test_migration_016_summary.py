@@ -32,7 +32,15 @@ def test_document_summary_table_up_and_down(monkeypatch, tmp_path):
     settings_loader.reset_settings()
 
     _run(url, command.upgrade, "head")
-    assert {"document_id", "status", "text", "generated_text", "warnings", "source_sha256", "revision"} <= _columns(url)
+    assert {
+        "document_id",
+        "status",
+        "text",
+        "generated_text",
+        "warnings",
+        "source_sha256",
+        "revision",
+    } <= _columns(url)
 
     _run(url, command.downgrade, "015_document_superseded")
     assert _columns(url) is None

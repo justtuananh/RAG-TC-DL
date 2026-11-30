@@ -66,7 +66,9 @@ def test_merge_identical_builds_neutral_line_with_refs_after_value():
 
 
 def test_merge_identical_keeps_range_between_numbers():
-    merged = md.merge_identical([("A", "Phạm vi đo từ 0 đến 100 °C [1]"), ("B", "0 đến 100 °C [2]")])
+    merged = md.merge_identical(
+        [("A", "Phạm vi đo từ 0 đến 100 °C [1]"), ("B", "0 đến 100 °C [2]")]
+    )
 
     assert merged == [("A, B", "0 đến 100 °C [1][2]")]
 
@@ -114,7 +116,9 @@ def _events(lines):
 
 
 def _patch(monkeypatch, named, answers):
-    monkeypatch.setattr("retrieval.retriever.retrieve", lambda *a, **k: [_hit("A", "a 5 bar"), _hit("B", "b 7 bar")])
+    monkeypatch.setattr(
+        "retrieval.retriever.retrieve", lambda *a, **k: [_hit("A", "a 5 bar"), _hit("B", "b 7 bar")]
+    )
     monkeypatch.setattr("retrieval.router.route_files", lambda q: frozenset(named))
     monkeypatch.setattr("retrieval.doc_titles.title_for", lambda s: "")
     seen = []
@@ -139,7 +143,9 @@ def test_general_answer_first_then_only_uncovered_document_asked(monkeypatch):
 
     assert len(seen) == 1
     assert "[2] Nguồn: B" in seen[0][0]["content"] and "[1] Nguồn: A" not in seen[0][0]["content"]
-    assert "A là 5 bar [1]." in events[-1]["answer"] and "- **B**: 7 bar [2]" in events[-1]["answer"]
+    assert (
+        "A là 5 bar [1]." in events[-1]["answer"] and "- **B**: 7 bar [2]" in events[-1]["answer"]
+    )
 
 
 def test_no_followup_when_general_answer_cites_every_document(monkeypatch):
@@ -180,7 +186,9 @@ def test_unknown_document_code_uses_one_pass(monkeypatch):
     seen = _patch(monkeypatch, set(), [])
     _general(monkeypatch, "Tài liệu không nêu QCVN 01:2008.")
 
-    events = _events(chat_stream.chat_stream_events(ChatRequest(message="Chu kỳ theo QCVN 01:2008?"), None))
+    events = _events(
+        chat_stream.chat_stream_events(ChatRequest(message="Chu kỳ theo QCVN 01:2008?"), None)
+    )
 
     assert seen == []
     assert "QCVN 01:2008" in events[-1]["answer"]
@@ -232,7 +240,10 @@ def test_followup_groups_filters_by_score_and_limit():
     groups = md.group_by_document(["A", "B", "C", "A"])
     scores = [0.9, 0.2, 0.5, 0.1]
 
-    assert [g.stem for g in md.followup_groups(groups, scores, limit=5, min_score=0.3)] == ["A", "C"]
+    assert [g.stem for g in md.followup_groups(groups, scores, limit=5, min_score=0.3)] == [
+        "A",
+        "C",
+    ]
     assert [g.stem for g in md.followup_groups(groups, scores, limit=1, min_score=0.0)] == ["A"]
     assert md.followup_groups(groups, scores, limit=0) == []
 

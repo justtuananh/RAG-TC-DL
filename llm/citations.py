@@ -60,7 +60,11 @@ def inline_source_refs(body: str, sources: list[dict]) -> str:
         if inner:
             return " " + "".join(f"[{n}]" for n in inner)
         rest = _fold(_CITE.sub("", m.group("rest")))
-        hit = [s for s in same if (sec := _fold((s.get("section_path") or "").split(">")[-1].strip())) and sec in rest]
+        hit = [
+            s
+            for s in same
+            if (sec := _fold((s.get("section_path") or "").split(">")[-1].strip())) and sec in rest
+        ]
         best = (hit or sorted(same, key=lambda s: s.get("rerank_score", 0.0), reverse=True))[0]
         return f" [{best['index']}]"
 
@@ -95,7 +99,9 @@ def _source_text(src: dict) -> str:
     return " ".join(str(src.get(k) or "") for k in ("child_text", "parent_text", "snippet"))
 
 
-def pick_source(body: str, sources: list[dict], *, min_len: int, min_hits: int, limit: int = 1) -> list[int]:
+def pick_source(
+    body: str, sources: list[dict], *, min_len: int, min_hits: int, limit: int = 1
+) -> list[int]:
     """Nguồn điểm rerank cao nhất mà đoạn trích chứa số/từ khóa của câu trả lời."""
     numbers = {n for n in _NUMBER.findall(body) if len(n.replace(".", "").replace(",", "")) >= 2}
     words = {_fold(w) for w in _WORD.findall(body) if len(w) >= min_len}
@@ -116,7 +122,7 @@ def pick_source(body: str, sources: list[dict], *, min_len: int, min_hits: int, 
 
 
 def source_line(src: dict, title: str = "") -> str:
-    """"[n] <file_stem> (<tên văn bản>) — <mục sâu nhất>, tr. <trang>"."""
+    """ "[n] <file_stem> (<tên văn bản>) — <mục sâu nhất>, tr. <trang>"."""
     stem = src["file_stem"]
     label = f"{stem} ({title})" if title else stem
     section = (src.get("section_path") or "").split(">")[-1].strip()
@@ -131,7 +137,12 @@ def source_line(src: dict, title: str = "") -> str:
 def add_citations(body: str, sources: list[dict], title_for=None) -> str:
     """Hậu xử lý trích dẫn (xem docstring module). ``title_for(file_stem) -> str`` tra tên văn bản."""
     cfg = get_settings().llm.citation
-    if not cfg.enabled or not body.strip() or REFUSAL_SENTENCE in body or body.strip() == LANGUAGE_FALLBACK:
+    if (
+        not cfg.enabled
+        or not body.strip()
+        or REFUSAL_SENTENCE in body
+        or body.strip() == LANGUAGE_FALLBACK
+    ):
         return body
     text = inline_source_refs(strip_own_block(body), sources)
     by_idx = {s["index"]: s for s in sources}
@@ -140,7 +151,11 @@ def add_citations(body: str, sources: list[dict], title_for=None) -> str:
     unknown = False
     if not used and by_idx:
         used = pick_source(
-            text, sources, min_len=cfg.min_keyword_len, min_hits=cfg.min_keyword_hits, limit=cfg.max_auto_sources
+            text,
+            sources,
+            min_len=cfg.min_keyword_len,
+            min_hits=cfg.min_keyword_hits,
+            limit=cfg.max_auto_sources,
         )
         if used:
             text = text.rstrip() + " " + "".join(f"[{n}]" for n in used)

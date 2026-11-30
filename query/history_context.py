@@ -51,7 +51,9 @@ def standalone_query(message: str, prior: list[list[str]]) -> str:
     rewritten = re.sub(r"^(câu hỏi (viết lại|độc lập)\s*:\s*)", "", rewritten, flags=re.IGNORECASE)
     if not rewritten or len(rewritten) > cfg.max_query_chars:
         return message
-    allowed = {n.replace(",", ".") for n in _NUMBER.findall(message + " " + " ".join(u for u, _ in turns))}
+    allowed = {
+        n.replace(",", ".") for n in _NUMBER.findall(message + " " + " ".join(u for u, _ in turns))
+    }
     if any(n.replace(",", ".") not in allowed for n in _NUMBER.findall(rewritten)):
         return message
     return rewritten

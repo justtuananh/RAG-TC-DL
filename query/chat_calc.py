@@ -30,7 +30,9 @@ from llm import generator
 logger = logging.getLogger(__name__)
 
 _UNIT_ALIASES = {"phút": "min", "giây": "s", "giờ": "h"}
-_UNITS_BY_LOWER = {k.lower(): k for k in UNITS} | {k: v for k, v in _UNIT_ALIASES.items() if v in UNITS}
+_UNITS_BY_LOWER = {k.lower(): k for k in UNITS} | {
+    k: v for k, v in _UNIT_ALIASES.items() if v in UNITS
+}
 _UNIT_ALT = "|".join(re.escape(u) for u in sorted(_UNITS_BY_LOWER, key=len, reverse=True))
 _QTY = re.compile(rf"(?<![\w.,])(-?\d+(?:[.,]\d+)?)\s*({_UNIT_ALT})(?![A-Za-zÀ-ỹ/])", re.IGNORECASE)
 _NUMBER = re.compile(r"(?<![\w.,])-?\d+(?:[.,]\d+)?")
@@ -48,9 +50,13 @@ class CalcOutcome:
     kind: str  # "answer" | "ask" | "invalid"
     text: str = ""  # trả lời tất định cho ask / invalid
     block: str = ""  # khối KẾT QUẢ TÍNH cho ngữ cảnh LLM (answer)
-    summary: str = ""  # cùng nội dung không kèm dòng hướng dẫn: câu trả lời tất định khi model diễn đạt sai số
+    summary: str = (
+        ""  # cùng nội dung không kèm dòng hướng dẫn: câu trả lời tất định khi model diễn đạt sai số
+    )
     results: list[dict] = field(default_factory=list)
-    question: str = ""  # câu hỏi đã ghép với lượt hỏi lại số liệu: dùng để tìm nguồn và hỏi LLM (answer)
+    question: str = (
+        ""  # câu hỏi đã ghép với lượt hỏi lại số liệu: dùng để tìm nguồn và hỏi LLM (answer)
+    )
     recheck: bool = False  # lượt "tính sai / tính lại": trả lời tất định, không qua LLM
 
 
@@ -60,7 +66,9 @@ def _fold(text: str) -> str:
 
 
 def _tokens(text: str, min_len: int = 2) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9]+", _fold(text)) if len(t) >= min_len and t not in _STOP}
+    return {
+        t for t in re.findall(r"[a-z0-9]+", _fold(text)) if len(t) >= min_len and t not in _STOP
+    }
 
 
 def _decimal(raw: object) -> Decimal | None:
@@ -88,7 +96,9 @@ def _same_quantity(value: Decimal, unit: str, message: str) -> tuple[str, str] |
         d = _decimal(raw)
         if u is None or d is None or UNITS[u][0] != target[0]:
             continue
-        if abs(d * Decimal(UNITS[u][1]) - value * Decimal(target[1])) <= abs(value * Decimal(target[1])) * Decimal("1e-9"):
+        if abs(d * Decimal(UNITS[u][1]) - value * Decimal(target[1])) <= abs(
+            value * Decimal(target[1])
+        ) * Decimal("1e-9"):
             found.append((format(d, "f"), u))
     return found[0] if len(set(found)) == 1 else None
 
@@ -170,7 +180,10 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
     )
     raw = generator.chat_once(
         [
-            {"role": "system", "content": "Bạn chỉ trích số liệu có sẵn trong câu hỏi và trả về JSON hợp lệ."},
+            {
+                "role": "system",
+                "content": "Bạn chỉ trích số liệu có sẵn trong câu hỏi và trả về JSON hợp lệ.",
+            },
             {"role": "user", "content": prompt},
         ],
         num_predict=cfg.num_predict,
@@ -188,7 +201,9 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
         if not isinstance(got, dict):
             continue
         variables = f["proposal"]["variables"]
-        if len(variables) == 1 and "value" in got:  # model bỏ tầng tên biến khi công thức chỉ có một biến
+        if (
+            len(variables) == 1 and "value" in got
+        ):  # model bỏ tầng tên biến khi công thức chỉ có một biến
             got = {variables[0]["key"]: got}
         keep: dict[str, tuple[str, str]] = {}
         for v in f["proposal"]["variables"]:
@@ -200,7 +215,9 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
             if v.get("kind") != "series" and isinstance(raw, list) and len(raw) == 1:
                 raw = raw[0]  # model đôi khi bọc một số trong mảng: "h": {"value": [0.5]}
             if v.get("kind") == "series":
-                items = raw if isinstance(raw, list) else re.split(r"[;\s]+", str(raw or "").strip())
+                items = (
+                    raw if isinstance(raw, list) else re.split(r"[;\s]+", str(raw or "").strip())
+                )
                 values = [_verbatim(x, msg_numbers) for x in items if str(x).strip()]
                 value = values if values and None not in values else None
             else:
@@ -249,7 +266,8 @@ def _alt_units(value: Decimal, unit: str) -> str:
 
 def _ask(f: dict, missing: list[dict]) -> CalcOutcome:
     items = "\n".join(
-        f"- {v.get('label', v['key'])} ({v['key']})" + ("" if v["unit"] in ("1", "") else f", đơn vị {v['unit']}")
+        f"- {v.get('label', v['key'])} ({v['key']})"
+        + ("" if v["unit"] in ("1", "") else f", đơn vị {v['unit']}")
         for v in missing
     )
     return CalcOutcome(
@@ -290,7 +308,9 @@ def _same_kind(unit: str, var_unit: str) -> bool:
     return UNITS.get(unit, ("?",))[0] == UNITS.get(var_unit, ("!",))[0]
 
 
-def _extract_lines(lines: list[str], cands: list[dict], cfg) -> dict[str, dict[str, tuple[str, str]]]:
+def _extract_lines(
+    lines: list[str], cands: list[dict], cfg
+) -> dict[str, dict[str, tuple[str, str]]]:
     """Trích từng dòng theo thứ tự; dòng sau ghi đè đại lượng dòng trước (câu sửa số liệu). Giá trị ở dòng
     sửa mà khác loại đơn vị với biến ("phải là 4903325 Pa" cho biến chiều cao) bị bỏ: đó là kết quả người dùng
     tự nêu, không phải số liệu đầu vào."""
@@ -320,11 +340,17 @@ def try_calc(
     cfg = get_settings().calc
     if not cfg.enabled:
         return None
-    turns = [tuple(t) for t in history] if history is not None else ([tuple(prior)] if prior else [])
+    turns = (
+        [tuple(t) for t in history] if history is not None else ([tuple(prior)] if prior else [])
+    )
     chain = _recheck_chain(message, turns, cfg)
     if chain:
         message = "\n".join(chain)
-    elif turns and turns[-1][1].startswith(ASK_PREFIX) and not re.search(cfg.intent_pattern, message, re.IGNORECASE):
+    elif (
+        turns
+        and turns[-1][1].startswith(ASK_PREFIX)
+        and not re.search(cfg.intent_pattern, message, re.IGNORECASE)
+    ):
         message = f"{turns[-1][0]}\n{message}"
     if not re.search(cfg.intent_pattern, message, re.IGNORECASE):
         return None
@@ -360,7 +386,9 @@ def try_calc(
             continue
         inputs = {k: {"value": val, "unit": unit} for k, (val, unit) in got.items()}
         try:
-            res = reg.compute(f["id"], f["revision"], inputs, {c["key"]: True for c in p["conditions"]})
+            res = reg.compute(
+                f["id"], f["revision"], inputs, {c["key"]: True for c in p["conditions"]}
+            )
         except Invalid as exc:
             errors.append(f"«{p['title']}»: {_explain(exc, f, inputs)}")
             continue
@@ -377,7 +405,13 @@ def try_calc(
             f, res = d["formula"], d["result"]
             val = Decimal(res["value"])
             ins = "; ".join(
-                f"{k} = " + _with_unit("; ".join(_fmt(Decimal(x)) for x in v) if isinstance(v, list) else _fmt(Decimal(v)), u)
+                f"{k} = "
+                + _with_unit(
+                    "; ".join(_fmt(Decimal(x)) for x in v)
+                    if isinstance(v, list)
+                    else _fmt(Decimal(v)),
+                    u,
+                )
                 for k, (v, u) in d["inputs"].items()
             )
             conds = "; ".join(c["label"] for c in f["proposal"]["conditions"] if c.get("label"))
@@ -398,7 +432,12 @@ def try_calc(
             recheck=bool(chain),
         )
     if errors:
-        return CalcOutcome("invalid", text="Không tính được vì số liệu không hợp lệ: " + " | ".join(errors) + ". Vui lòng kiểm tra lại số liệu.")
+        return CalcOutcome(
+            "invalid",
+            text="Không tính được vì số liệu không hợp lệ: "
+            + " | ".join(errors)
+            + ". Vui lòng kiểm tra lại số liệu.",
+        )
     if partial is not None:
         _, f, missing = partial
         return _ask(f, missing)

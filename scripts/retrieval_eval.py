@@ -150,8 +150,12 @@ def main() -> None:
         return f"{n}/{len(sel)}={n / max(len(sel), 1):.3f}"
 
     print(
-        "TOTAL  topn:", rate(rows, "hit_topn"), " shown:", rate(rows, "hit_shown"),
-        " loose:", rate(rows, "hit_loose"),
+        "TOTAL  topn:",
+        rate(rows, "hit_topn"),
+        " shown:",
+        rate(rows, "hit_shown"),
+        " loose:",
+        rate(rows, "hit_loose"),
     )
     for field in ("type", "group"):
         groups = defaultdict(list)
@@ -162,9 +166,13 @@ def main() -> None:
                 f"  {field}={k:14s} topn {rate(groups[k], 'hit_topn')}  "
                 f"shown {rate(groups[k], 'hit_shown')}  loose {rate(groups[k], 'hit_loose')}"
             )
-    print(f"RERANK fallbacks seen: {_Count.n} (last: {_Count.last!r}); questions still on fallback: "
-          f"{sum(r['rerank_retries'] >= 3 for r in rows)}")
-    print(f"RERANK HTTP calls: {calls['n']} ({calls['pairs']} pairs, {calls['fail']} failed->split)")
+    print(
+        f"RERANK fallbacks seen: {_Count.n} (last: {_Count.last!r}); questions still on fallback: "
+        f"{sum(r['rerank_retries'] >= 3 for r in rows)}"
+    )
+    print(
+        f"RERANK HTTP calls: {calls['n']} ({calls['pairs']} pairs, {calls['fail']} failed->split)"
+    )
     ts = sorted(r["seconds"] for r in rows)
     p95 = ts[min(len(ts) - 1, int(0.95 * len(ts)))]
     print(

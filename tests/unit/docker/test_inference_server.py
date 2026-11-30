@@ -138,8 +138,8 @@ def test_embedding_vram_cap_keeps_safety_margin(server_mod):
 
 class _FakeResponse:
     def __init__(self, models):
-        import json
         import io
+        import json
 
         self._buf = io.BytesIO(json.dumps({"models": models}).encode())
 

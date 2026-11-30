@@ -15,7 +15,9 @@ from db import get_db
 from db.models import AppUser, UserRole
 from knowledge import doc_summary
 
-router = APIRouter(prefix="/api/documents", tags=["doc-summary"], dependencies=[Depends(get_current_user)])
+router = APIRouter(
+    prefix="/api/documents", tags=["doc-summary"], dependencies=[Depends(get_current_user)]
+)
 
 _editor = require_role(UserRole.TECHNICIAN, UserRole.ADMIN)
 _approver = require_role(UserRole.APPROVER, UserRole.ADMIN)
@@ -53,11 +55,16 @@ def _audit(db: Session, user: AppUser, action: str, file_stem: str, result: dict
 @router.get("/{file_stem}/summary")
 def read_summary(file_stem: str):
     # ``queued``: đang chờ/đang sinh trên luồng nền; dòng "generating" mà không queued là lần sinh bị gián đoạn.
-    return {"summary": _call(doc_summary.get, file_stem), "queued": doc_summary.is_queued(file_stem)}
+    return {
+        "summary": _call(doc_summary.get, file_stem),
+        "queued": doc_summary.is_queued(file_stem),
+    }
 
 
 @router.post("/{file_stem}/summary/generate", status_code=202)
-def generate_summary(file_stem: str, user: AppUser = Depends(_editor), db: Session = Depends(get_db)):
+def generate_summary(
+    file_stem: str, user: AppUser = Depends(_editor), db: Session = Depends(get_db)
+):
     _call(doc_summary.check_can_generate, file_stem)
     doc_summary.queue(file_stem, force=True)  # đang sinh thì chạy lại ngay sau lần hiện tại
     record_audit(db, user, "generate", "document_summary", file_stem, after={"status": "queued"})
@@ -65,21 +72,36 @@ def generate_summary(file_stem: str, user: AppUser = Depends(_editor), db: Sessi
 
 
 @router.put("/{file_stem}/summary")
-def edit_summary(file_stem: str, req: EditRequest, user: AppUser = Depends(_editor), db: Session = Depends(get_db)):
+def edit_summary(
+    file_stem: str,
+    req: EditRequest,
+    user: AppUser = Depends(_editor),
+    db: Session = Depends(get_db),
+):
     result = _call(doc_summary.edit, file_stem, req.revision, req.text, _account(user))
     _audit(db, user, "edit", file_stem, result)
     return {"summary": result}
 
 
 @router.post("/{file_stem}/summary/approve")
-def approve_summary(file_stem: str, req: DecisionRequest, user: AppUser = Depends(_approver), db: Session = Depends(get_db)):
+def approve_summary(
+    file_stem: str,
+    req: DecisionRequest,
+    user: AppUser = Depends(_approver),
+    db: Session = Depends(get_db),
+):
     result = _call(doc_summary.decide, file_stem, req.revision, True, req.note, _account(user))
     _audit(db, user, "approve", file_stem, result)
     return {"summary": result}
 
 
 @router.post("/{file_stem}/summary/reject")
-def reject_summary(file_stem: str, req: DecisionRequest, user: AppUser = Depends(_approver), db: Session = Depends(get_db)):
+def reject_summary(
+    file_stem: str,
+    req: DecisionRequest,
+    user: AppUser = Depends(_approver),
+    db: Session = Depends(get_db),
+):
     result = _call(doc_summary.decide, file_stem, req.revision, False, req.note, _account(user))
     _audit(db, user, "reject", file_stem, result)
     return {"summary": result}

@@ -40,7 +40,9 @@ _SCOPE_RE = re.compile(
     r"^#*\s*(\d{1,2})\.?\s+(Phạm vi (?:áp dụng|sử dụng))\s*:?\s*(.*)$", re.IGNORECASE
 )
 _SECTION_BOUNDARY_RE = re.compile(r"^(?:#|\s*\d{1,2}(?:\.\d+)*\.?\s+[A-ZĐÀ-ỸÂÊÔƠƯĂ])")
-_SCOPE_SKIP_RE = re.compile(r"^Số hiệu\b", re.IGNORECASE)  # đề cương: dòng mã đăng ký nằm ngay dưới phạm vi
+_SCOPE_SKIP_RE = re.compile(
+    r"^Số hiệu\b", re.IGNORECASE
+)  # đề cương: dòng mã đăng ký nằm ngay dưới phạm vi
 _PAGE_SUFFIX_RE = re.compile(r"[\s.…]*\d*\s*$")
 _HEADING_RE = re.compile(r"^(#+)\s*(.+?)\s*$")
 _NUMBERED_RE = re.compile(r"^(\d{1,2}(?:\.\d+)*)\.?\s+(.+)$")
@@ -52,12 +54,16 @@ _EQUIPMENT_TITLE_RE = re.compile(r"^THIẾT BỊ\s*:\s*(.+)$", re.IGNORECASE)
 _MODEL_ROW_RE = re.compile(r"^\|\s*Ký hiệu\s*/\s*Model\s*:?\s*\|\s*([^|]+?)\s*\|", re.IGNORECASE)
 _MODEL_PART_SPLIT_RE = re.compile(r"[()/&]")
 _ASCII_MODEL_RE = re.compile(r"[a-z0-9]*(?:[a-z][0-9]|[0-9][a-z])[a-z0-9]*")
-_MIN_MODEL_ROW_KEYWORD = 3  # "MP-6" → "mp6"; router chỉ khớp tới ranh giới số nên không trùng "mp600"
+_MIN_MODEL_ROW_KEYWORD = (
+    3  # "MP-6" → "mp6"; router chỉ khớp tới ranh giới số nên không trùng "mp600"
+)
 _SKIPPED_HEADINGS = {"lời nói đầu", "mục lục", "lời giới thiệu"}
 # Cắt trên chữ CÒN DẤU: bỏ dấu thì "dùng"/"dung tích", "có"/"động cơ" trùng nhau.
 _SUBJECT_CUT_RE = re.compile(r"\s+(?:có|kiểu|dùng|loại|cấp|từ)\s+|,|\s+[-–]\s+|\(|:")
 _SUBJECT_MIN_WORDS = 2
-_SUBJECT_MAX_WORDS = 10  # tên tiêu chuẩn dài ("yêu cầu chung về năng lực ...") không phải tên thiết bị
+_SUBJECT_MAX_WORDS = (
+    10  # tên tiêu chuẩn dài ("yêu cầu chung về năng lực ...") không phải tên thiết bị
+)
 _APPENDIX_LOOKAHEAD = 8
 
 # Chữ Kirin trông như chữ Latinh trong tên kiểu (ТН-12, ИO-30): người dùng gõ bằng chữ Latinh.
@@ -95,7 +101,9 @@ class DocProfile:
     scope_text: str
     sections: tuple[Section, ...]
     keywords: tuple[str, ...]
-    subject: str = ""  # tên đối tượng đã bỏ dấu ("luu luong ke chat long"), router dùng để ghim tài liệu
+    subject: str = (
+        ""  # tên đối tượng đã bỏ dấu ("luu luong ke chat long"), router dùng để ghim tài liệu
+    )
 
     @property
     def label(self) -> str:
@@ -217,7 +225,9 @@ def _heading_sections(lines: list[str]) -> list[Section]:
             number = appendix.group(1)
             if any(s.number.lower() == number.lower() for s in sections):
                 continue  # "Phụ lục C (kết thúc)": phần tiếp của phụ lục đã có
-            title = appendix.group(2).strip() or _appendix_title(lines[i + 1 : i + 1 + _APPENDIX_LOOKAHEAD])
+            title = appendix.group(2).strip() or _appendix_title(
+                lines[i + 1 : i + 1 + _APPENDIX_LOOKAHEAD]
+            )
             sections.append(Section(number, title, 1))
             continue
         numbered = _NUMBERED_RE.match(text)
@@ -295,7 +305,9 @@ def parse_subject(title: str) -> str:
     "VAN AN TOÀN CÓ PHẠM VI LÀM VIỆC ĐẾN 1 400 bar" → "van an toan"; "LƯU LƯỢNG KẾ CHẤT LỎNG" →
     "luu luong ke chat long". Rỗng khi quá ngắn để ghim tài liệu an toàn (< 2 từ).
     """
-    head = fold(_SUBJECT_CUT_RE.split(unicodedata.normalize("NFC", title.lower()), maxsplit=1)[0]).strip(" .-")
+    head = fold(
+        _SUBJECT_CUT_RE.split(unicodedata.normalize("NFC", title.lower()), maxsplit=1)[0]
+    ).strip(" .-")
     words = head.split()
     if len(words) < _SUBJECT_MIN_WORDS or len(words) > _SUBJECT_MAX_WORDS:
         return ""

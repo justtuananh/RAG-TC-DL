@@ -44,7 +44,9 @@ def _pending_rows(ws, question_col: int, answer_col: int, redo: bool) -> list[in
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Chạy câu hỏi trong Excel qua chatbot QTKĐ")
-    parser.add_argument("xlsx", type=Path, help="File Excel; câu trả lời được ghi vào chính file này.")
+    parser.add_argument(
+        "xlsx", type=Path, help="File Excel; câu trả lời được ghi vào chính file này."
+    )
     parser.add_argument("--sheet", help="Tên sheet (mặc định: sheet đầu tiên).")
     parser.add_argument("--column", default="A", help="Cột chứa câu hỏi (mặc định A).")
     parser.add_argument("--answer-column", default="B", help="Cột ghi câu trả lời (mặc định B).")
@@ -75,7 +77,9 @@ def main() -> int:
         run = ask(question, [])
         if run.error or not run.answer.strip():
             failed += 1
-            print(f"[{i}/{len(rows)}] dòng {row} LỖI: {run.error or 'trả lời rỗng'}", file=sys.stderr)
+            print(
+                f"[{i}/{len(rows)}] dòng {row} LỖI: {run.error or 'trả lời rỗng'}", file=sys.stderr
+            )
             continue
         cell = ws.cell(row, answer_col, run.answer)
         cell.alignment = Alignment(wrap_text=True, vertical="top")

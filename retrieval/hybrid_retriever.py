@@ -45,7 +45,8 @@ def filter_noise(hits: list[dict]) -> list[dict]:
     return [
         h
         for h in hits
-        if not is_noise_path(h["payload"].get("section_path", "")) or _is_content_appendix(h["payload"])
+        if not is_noise_path(h["payload"].get("section_path", ""))
+        or _is_content_appendix(h["payload"])
     ]
 
 

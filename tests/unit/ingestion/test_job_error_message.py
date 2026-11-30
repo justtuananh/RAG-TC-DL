@@ -11,7 +11,9 @@ def test_broken_docx_is_explained_in_vietnamese():
 
 
 def test_fake_pdf_does_not_leak_server_path():
-    msg = user_error_message(RuntimeError("Failed to open file '/app/TC_DL/DOI_DUOI.pdf' as type pdf."))
+    msg = user_error_message(
+        RuntimeError("Failed to open file '/app/TC_DL/DOI_DUOI.pdf' as type pdf.")
+    )
     assert "PDF" in msg and "/app" not in msg
 
 

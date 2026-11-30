@@ -107,7 +107,9 @@ def _value_table(lines: list[str]) -> list[str] | None:
         current = top[j] or current
         labels.append(f"{_short(current)} {sub[j]}")
     legend = [
-        f'(Nhãn "{_short(top[j])}" = "{top[j]}")' for j in range(1, n) if top[j] and _short(top[j]) != top[j]
+        f'(Nhãn "{_short(top[j])}" = "{top[j]}")'
+        for j in range(1, n)
+        if top[j] and _short(top[j]) != top[j]
     ]
     out = list(legend)
     for r in body:

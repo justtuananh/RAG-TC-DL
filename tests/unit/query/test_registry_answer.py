@@ -107,4 +107,7 @@ def test_specific_question_without_document_says_kho_chua_co(match_by_name, monk
     assert plan is not None
     assert plan.mode == "answer"
     assert plan.no_document
-    assert plan.text == "Kho dữ liệu chưa có văn bản của QTKĐ 1.159:2021 nên chưa trả lời được câu hỏi này."
+    assert (
+        plan.text
+        == "Kho dữ liệu chưa có văn bản của QTKĐ 1.159:2021 nên chưa trả lời được câu hỏi này."
+    )

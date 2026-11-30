@@ -81,12 +81,18 @@ def retrieve_pinned(
     ranking_query = expanded if fold(topic) == topic.lower() else topic
     vec = embedder.embed_query(expanded)
     if len(pinned) == 1:
-        hits = _retrieve_single(ranking_query, vec, expanded, next(iter(pinned)), top_k=top_k, top_n=top_n)
+        hits = _retrieve_single(
+            ranking_query, vec, expanded, next(iter(pinned)), top_k=top_k, top_n=top_n
+        )
     else:
         hits = _retrieve_per_file(ranking_query, vec, expanded, pinned, top_k=top_k, top_n=top_n)
     best = max((hit.get("rerank_score", 0.0) for hit in hits), default=0.0)
     if best < get_settings().registry.fallback_min_score:
-        logger.info("Tài liệu theo danh mục %s không có nguồn đủ tin cậy (%.3f): tìm toàn kho", sorted(pinned), best)
+        logger.info(
+            "Tài liệu theo danh mục %s không có nguồn đủ tin cậy (%.3f): tìm toàn kho",
+            sorted(pinned),
+            best,
+        )
         return retrieve(query, top_k, top_n)
     logger.info("Tìm sâu theo danh mục trong %d tài liệu", len(pinned))
     return annotate_subsections(hits)

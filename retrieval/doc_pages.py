@@ -15,7 +15,9 @@ from pathlib import Path
 from core.settings_loader import get_settings
 
 _TOC_HEAD = re.compile(r"^\s*mục\s+lục\s*$", re.IGNORECASE)
-_TOC_LINE = re.compile(r"^(?P<num>\d+(?:\.\d+)*|Phụ lục [A-Z])\s+(?P<title>.+?)\s+(?P<page>\d{1,3})\s*$")
+_TOC_LINE = re.compile(
+    r"^(?P<num>\d+(?:\.\d+)*|Phụ lục [A-Z])\s+(?P<title>.+?)\s+(?P<page>\d{1,3})\s*$"
+)
 _SECTION_KEY = re.compile(r"^(\d+(?:\.\d+)*|Phụ lục [A-Z])\b")
 _MAX_SCAN = 120
 _MAX_ORPHANS = 2
@@ -75,7 +77,12 @@ def page_for(file_stem: str, section_path: str) -> tuple[int | None, bool]:
         if cand in toc:
             page, toc_title = toc[cand]
             exact = len(parts) == len(key.split(".")) if key[0].isdigit() else True
-            if exact and title and toc_title and not (toc_title[:12] in title or title[:12] in toc_title):
+            if (
+                exact
+                and title
+                and toc_title
+                and not (toc_title[:12] in title or title[:12] in toc_title)
+            ):
                 return None, False
             return page, exact
         parts = parts[:-1] if key[0].isdigit() else []
@@ -83,7 +90,7 @@ def page_for(file_stem: str, section_path: str) -> tuple[int | None, bool]:
 
 
 def label(file_stem: str, section_path: str) -> str:
-    """"tr. 7" (chính xác) / "từ tr. 7" (theo mục cha) / "" (không rõ)."""
+    """ "tr. 7" (chính xác) / "từ tr. 7" (theo mục cha) / "" (không rõ)."""
     page, exact = page_for(file_stem, section_path)
     if page is None:
         return ""
