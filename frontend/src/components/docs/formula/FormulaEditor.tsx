@@ -492,14 +492,14 @@ export default function FormulaEditor({
         <button className={primaryButton} disabled={!dirty} onClick={save}>
           Lưu thay đổi
         </button>
+        <button className={button} onClick={onCancel}>
+          Hủy
+        </button>
         <span className="text-[14px] text-secondary">
           {steps.every((s) => s.done)
             ? "Đủ 5 bước: lưu lại, rồi người duyệt kiểm tra và bấm Duyệt."
             : "Lưu được cả khi chưa đủ bước; công thức chỉ duyệt được khi đủ 5 bước."}
         </span>
-        <button className={button} onClick={onCancel}>
-          Hủy
-        </button>
         {draft.status === "approved" && dirty && (
           <span className="text-xs" style={{ color: COLOR.warning }}>
             Lưu sẽ thu hồi duyệt, công thức cần được duyệt lại.
