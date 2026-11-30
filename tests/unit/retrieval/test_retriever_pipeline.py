@@ -97,6 +97,8 @@ def test_routing_fallback_when_too_few_hits(monkeypatch):
     monkeypatch.setattr(
         "retrieval.router.route_files", lambda q: frozenset({"QTKD_1.061_2021_ND_V2"})
     )
+    # Câu hỏi nêu số 1.061: không vào nhánh "ghim theo tên thiết bị" (nhánh đó nạp map số từ DB/Qdrant).
+    monkeypatch.setattr("retrieval.router.names_number", lambda q: True)
     monkeypatch.setattr(
         "vectorstore.qdrant.fetch_parent",
         lambda pid: {"text": "p", "section_path": "s", "file_stem": "f"},
@@ -290,7 +292,7 @@ def test_coverage_pool_counts_sections_and_keeps_late_anchors(monkeypatch, setti
         return []
 
     monkeypatch.setattr(R.reranker, 'rerank_hits', rerank)
-    R._retrieve_coverage('query', [], 'query', top_k=50)
+    R._retrieve_coverage('query', [], 'query', top_k=50, files={'A', 'B'})
     assert any(h['payload']['parent_id'] == 'target' for h in captured)
     assert any(h['payload']['chunk_id'] == 'last' for h in captured)
     assert not any(h['payload']['parent_id'] == 'third' for h in captured)

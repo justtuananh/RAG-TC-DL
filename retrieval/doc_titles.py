@@ -36,8 +36,36 @@ def parse_title(head_lines: list[str]) -> str:
 def title_for(file_stem: str) -> str:
     path = Path(get_settings().paths.markdown_dir) / f"{file_stem}.md"
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        with path.open(encoding="utf-8") as f:
+            lines = [next(f, "").rstrip("\n") for _ in range(400)]
     except OSError:
         return ""
-    # Không có trang bìa (mã QTKĐ chỉ nằm trong biểu mẫu phụ lục): lấy đối tượng từ câu phạm vi.
-    return parse_title(lines[:40]) or scope_title(lines[:400]).upper()
+    title = parse_title(lines[:40])
+    if title:
+        return title
+    # Không có trang bìa (mã QTKĐ/QTHC chỉ nằm trong biểu mẫu phụ lục): lấy đối tượng từ câu phạm vi.
+    title = scope_title(lines).upper()
+    if title:
+        return title[:_MAX]
+    # Dạng khác QTKĐ mới (tài liệu thiết bị chuẩn mẫu "THIẾT BỊ: ...", QTKĐ cũ, TCVN): tên trong hồ sơ.
+    from retrieval import doc_profile
+
+    profile = doc_profile.profile_for(file_stem)
+    return profile.title[:_MAX] if profile is not None else ""
+
+
+def code_for(file_stem: str) -> str:
+    """Mã tài liệu ("QTKĐ 1.071:2022", "TCVN 6165:1996") để LLM gọi đúng tên thay cho tên tệp; rỗng nếu không rõ."""
+    from retrieval import doc_profile
+
+    profile = doc_profile.profile_for(file_stem)
+    return profile.code.label if profile is not None and profile.code is not None else ""
+
+
+def display_label(file_stem: str) -> str:
+    """"QTKĐ 1.071:2022 - ÁP KẾ ..." khi biết mã; nếu không "<file_stem> (<tên>)" hoặc chỉ file_stem."""
+    code = code_for(file_stem)
+    title = title_for(file_stem)
+    if code:
+        return f"{code} - {title}" if title else code
+    return f"{file_stem} ({title})" if title else file_stem

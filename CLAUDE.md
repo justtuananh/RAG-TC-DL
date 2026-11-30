@@ -93,6 +93,14 @@ A lower layer never imports a higher one;
   After the first build, ingestion updates BM25 per file (`hybrid_index.refresh_files`) instead of re-scrolling the whole collection.
 - `retrieval/router.py` - pins a query to a file by QTKĐ number or device alias.
   The number → file map comes from the `procedure` table (the number is read from the document header, not the file name), with a deterministic Qdrant file-name scan only when Postgres is unreachable.
+- `retrieval/doc_scope.py` - question categories → document groups (`doc_scopes:` in settings): a question that names no document is searched only in the group of its category (thiết bị chuẩn mẫu → `A_*`, áp suất, nhiệt độ, dung tích, lưu lượng, tốc độ vòng quay, pH, ISO/IEC 17025, thuật ngữ).
+  Groups are selected by file name, document title or section title from the profile, so new documents join their group automatically.
+  A `priority` category ("thiết bị chuẩn mẫu") also overrides device names the router matched outside its group; an explicit QTKĐ number or TCVN code always wins.
+  The group is a preference: when its best rerank score is below `doc_scopes.fallback_min_score` the retriever searches the whole corpus.
+  A listing question for a whole group ("những thiết bị chuẩn mẫu nào có trong kho") is answered from the profiles by `query/doc_catalog.try_scope_listing`, not by the LLM.
+- `core/outline.py` - Markdown without `#` headings but with numbered sections (A_* equipment guides, TCVN ISO/IEC 17025, TCVN 6165) gets its numbered lines promoted to headings.
+  The chunker uses it (real sections with numbers for citations, oversized sections split into "(phần i)" on line boundaries) and so does `retrieval/doc_sections.py`.
+  Definition questions ("X là gì / được định nghĩa thế nào / Theo TCVN 6165, X ...") are answered verbatim from term sections and from the TCVN 6165 term table rows.
 - `ingestion/jobs.py` - upload accepts only `.docx`/`.doc`/`.pdf` (QTKĐ); older `.xlsx`/`.xls` already in the store stay viewable.
   A document whose Markdown header carries a QTKĐ code is treated as `qtkd` even when its file name does not say so.
   Each QTKĐ number keeps exactly one version in the index: the newer issue year wins (same year: the one processed later), the older one becomes `superseded` (removed from Qdrant, source file + Markdown kept), and deleting the current version re-indexes the newest superseded one.
@@ -118,6 +126,8 @@ A lower layer never imports a higher one;
   `POST /api/chat/stream` (SSE). Reuses the SAME pipeline as `ui/gradio_app.py`
   (`retrieval.retriever` + `llm/`: `guards.is_calculation_request` → `retrieve` →
   `prompt.build_messages` → `generator.stream_ollama`).
+  `api/spa.py` serves the built React app from `paths.frontend_dist` (`frontend/dist`) with SPA
+  fallback, so a native install needs one port and no nginx; Docker still serves it via nginx.
   Login is mandatory (`auth.enabled`, default true): every route except `/api/health` and `/api/auth/login` needs a bearer token, and the React app shows only a full-page login screen until signed in.
   Create the first account with `python scripts/create_admin.py`.
   `GET /api/documents/{id}/download` returns the original upload (same format) as an attachment named after the display name.
@@ -169,9 +179,35 @@ A lower layer never imports a higher one;
   The SQLite store is `paths.formula_registry_db` (`FORMULA_REGISTRY_DB`); back it up together with `TC_DL/`.
   Chat first attempts supported generic arithmetic in `query/basic_calc.py`, then approved registry formulas in `query/chat_calc.py`; unsupported calculations receive `llm.guards.CALCULATION_GUIDE`. Generic arithmetic never approves or executes registry drafts.
   `formula_lab/` holds the experiments and benchmarks that chose this approach (`TC_DL/TIEN_DO_NGHIEN_CUU_CONG_THUC.md`); only `engine.py` and `data/` are runtime code.
+- `retrieval/doc_profile.py` + `query/doc_overview.py` - document profile built from the Markdown: code (QTKĐ/TCVN), title, verbatim "Phạm vi áp dụng", section list and device-model keywords.
+  The router pins a question to a document by TCVN/ISO code or model keyword through it.
+  Questions "để làm gì / nói về gì / gồm những mục nào" that name a document are answered from the profile without the LLM (patterns in `doc_profile:` of settings).
+  The profile also yields the device name from the title (`subject`, "lưu lượng kế chất lỏng"), so the router pins documents by name without a device-alias row; a name that only confirms an explicit QTKĐ number adds no other document.
+- `retrieval/doc_sections.py` + `query/doc_sections.py` - questions about a structural section of a named document (phương tiện kiểm định, điều kiện và chuẩn bị, chu kỳ, cơ quan biên soạn, thuật ngữ "X là gì") are answered with that section verbatim, without the LLM (`doc_sections:` in settings).
+  Comparison questions over named documents get a verbatim "thông tin chính" block (scope, conditions, cycle) prepended to the LLM context.
+  `query/doc_catalog.py` answers "những QTKĐ nào liên quan đến X" from every profile; `query/synonyms.py` adds the document's own term to the question ("độ kín" → "độ tụt áp", `query_synonyms:`).
+  Chat tries catalog → sections → overview before retrieval; each returns `None` to fall back to RAG.
+- `retrieval/doc_tables.py` + `query/limit_clarify.py` - "... có đạt không?" whose limit is looked up in a captioned table ("Bảng C.1: Sai số cho phép ...") asks back for the parameters the question leaves out (other columns, "(Theo ... và ...)" in the limit header, the differing part of the table names) instead of letting the LLM pick a cell.
+  Once the parameters narrow it to exactly one row of one simple table, it decides deterministically; a follow-up that only supplies the parameters is joined to the previous question (`limit_clarify:` in settings).
+- `retrieval/hybrid_retriever.filter_noise` keeps an appendix whose real title is content ("Bình định mức - Yêu cầu chung") even when `vectorstore/noise.py` flags its bare or "(Quy định)" path; appendices titled "Mẫu ..." stay filtered.
+- `knowledge/doc_summary.py` - LLM summary written after ingestion (background thread, table `document_summary`, migration 016).
+  It stays a draft until an approver approves it in the "Tóm tắt và phê duyệt" tab (`api/routes/summaries.py`); only an approved summary answers "tóm tắt / nói về gì".
+  Numbers in the summary that are absent from the document are listed as warnings for the reviewer; re-processing a document whose Markdown changed turns its summary back into a new draft.
+  Backfill existing documents with `python -m knowledge.doc_summary [stems] [--force]`.
 - `evaluation/run_eval.py` - Spike E regression harness. Computes recall@k + MRR for hybrid vs
   dense-only against `evaluation/eval_set.jsonl` (question → expected file_stem + section_path).
   Run this after any retrieval change. Pass goal is recall@5 ≥ 0.85.
+- `windows/` - native Windows bundle (no Docker): `build_bundle.py` creates a self-contained folder
+  (portable Python 3.12, qdrant.exe, Postgres, ollama.exe, Ruby 3.3, wheels for win_amd64/cp312,
+  frontend dist); `install.py` installs per-user under `%LOCALAPPDATA%\QTKD-RAG` with data in
+  `data/` (TC_DL, build, Postgres, Qdrant, registry), generates `.env`, initialises Postgres,
+  downloads models, runs migration/registration/index, and writes shortcuts + Apps & features entry.
+  `launcher.py` starts the stack in GPU-priority order (Ollama → reranker → embedding → API), hosts
+  one port (:8080), keeps children in a Windows Job Object, and exposes `setup|models|index|migrate|status`.
+  `scripts/migrate_documents.py --source/--out` lets the installer register the seeded corpus.
+  Settings: `paths.frontend_dist`, `ingestion.ruby_bin` (portable Ruby); `QTKD_SOURCE_DIR` /
+  `QTKD_MARKDOWN_DIR` point data outside the install tree.
+  `windows/README.md` is the operator guide.
 - `evaluation/answer_eval.py` - answer-quality harness (coverage / citation / refusal / hallucination)
   against `evaluation/answer_set.jsonl`; `make answer-eval` needs Ollama + services.
 
@@ -250,6 +286,9 @@ python -m api.main
 # Eval — retrieval regression (run after any retrieval change)
 python -m evaluation.run_eval                    # hybrid vs dense, recall@k + MRR
 python -m evaluation.run_eval --mode hybrid -v
+
+# Windows native bundle (no Docker; build once, install per machine)
+python windows/build_bundle.py --out dist/QTKD-RAG --zip
 ```
 
 Verification gates: `extraction_report.json` (Stage 1 formula fidelity), `evaluation/run_eval.py`

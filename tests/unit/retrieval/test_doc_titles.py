@@ -69,3 +69,13 @@ def test_scope_title_when_document_has_no_cover_page():
         == "Thiết bị chuyển đổi nhiệt độ"
     )
     assert scope_title(["Không có câu phạm vi."]) == ""
+
+
+def test_source_header_names_the_document_by_its_code(monkeypatch):
+    # LLM gọi tài liệu là "QTKĐ 1.071:2022" thay cho tên tệp "QTKD_1.071_2022_FINAL_2".
+    monkeypatch.setattr(doc_titles, "title_for", lambda s: "ÁP KẾ PÍT TÔNG")
+    monkeypatch.setattr(doc_titles, "code_for", lambda s: "QTKĐ 1.071:2022")
+    assert (
+        _source_header(1, {"file_stem": "S9", "section_path": "6 Xử lý chung"})
+        == "[1] Nguồn: QTKĐ 1.071:2022 - ÁP KẾ PÍT TÔNG — 6 Xử lý chung\n---\n"
+    )

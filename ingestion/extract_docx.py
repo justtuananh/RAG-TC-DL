@@ -45,6 +45,15 @@ def _q(tag: str) -> str:
     return f"{{{NS[prefix]}}}{local}"
 
 
+# Nhiều văn bản gõ độ bằng chữ "o" thường rồi "C"/"F" ("35 oC", "Đơn vị tính: oC"), không dùng chữ chỉ số trên.
+# Chỉ đổi khi "o" không nằm giữa một từ (không đứng sau chữ cái) và C/F là một ký tự đơn.
+_DEGREE_TEXT = re.compile(r"(?<![^\W\d_])o(?=[CF](?!\w))")
+
+
+def _fix_degree_text(markdown: str) -> str:
+    return _DEGREE_TEXT.sub("°", markdown)
+
+
 def _local(tag) -> str:
     return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
 
@@ -245,6 +254,9 @@ def _is_body_masquerading_as_heading(text: str) -> bool:
 _FONT_GLYPHS: dict[str, dict[str, str]] = {"doluong": {"Û": "≤"}}
 T_RPR = _q("w:rPr")
 T_RFONTS = _q("w:rFonts")
+T_VERTALIGN = _q("w:vertAlign")
+T_R = _q("w:r")
+W_VAL = f"{{{NS['w']}}}val"
 W_ASCII = f"{{{NS['w']}}}ascii"
 W_HANSI = f"{{{NS['w']}}}hAnsi"
 
@@ -261,6 +273,21 @@ def _font_text(t_node) -> str:
     if not glyphs:
         return text
     return "".join(glyphs.get(char, char) for char in text)
+
+
+def _is_degree_sign(t_node) -> bool:
+    """Chữ "o" chỉ số trên ngay trước "C" hoặc "F" là ký hiệu độ (°C, °F) trong văn bản gốc."""
+    run = t_node.getparent()
+    if run is None or (t_node.text or "") != "o":
+        return False
+    vert = run.find(f"{T_RPR}/{T_VERTALIGN}")
+    if vert is None or vert.get(W_VAL) != "superscript":
+        return False
+    following = run.getnext()
+    if following is None or following.tag != T_R:
+        return False
+    next_text = following.find(T_T)
+    return next_text is not None and (next_text.text or "")[:1] in ("C", "F")
 
 
 def _inline(el, rels, formulas, section_path, *, in_table=False, counter=None):
@@ -293,7 +320,7 @@ def _inline(el, rels, formulas, section_path, *, in_table=False, counter=None):
             out.append(f" $ {latex} $ ")
             skip_until.append(node)  # don't let .iter() re-emit its m:t runs
         elif tag == T_T:
-            out.append(_font_text(node))
+            out.append("°" if _is_degree_sign(node) else _font_text(node))
         elif tag in (T_TAB,):
             out.append(" ")
         elif tag in (T_BR, T_CR):
@@ -409,7 +436,7 @@ def extract_docx(path: str) -> DocResult:
                 md.append("\n" + tbl_md + "\n")
 
     return DocResult(
-        markdown="\n\n".join(md).strip() + "\n",
+        markdown=_fix_degree_text("\n\n".join(md).strip() + "\n"),
         formulas=formulas,
         n_headings=n_headings,
         n_tables=n_tables,

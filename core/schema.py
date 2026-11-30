@@ -42,6 +42,9 @@ class PathSettings(_Section):
     source_dir: Path
     markdown_dir: Path
     formula_registry_db: Path
+    frontend_dist: Path
+    approval_copies_dir: Path
+    registry_dir: Path = Path("registry_sources")  # file danh mục 877 đã nạp (sổ đăng ký), không vào Qdrant
 
 
 class ServiceSettings(_Section):
@@ -83,6 +86,8 @@ class ChunkingSettings(_Section):
     synth_section_chars: Positive
     max_table_rows: Positive
     table_group_rows: Positive
+    # Trần ký tự một nhóm dòng bảng: giữ chunk con trong cửa sổ reranker (max_length token).
+    table_group_chars: Positive = 1500
 
 
 class RetrievalSettings(_Section):
@@ -139,8 +144,12 @@ class ContextSettings(_Section):
     quote_anchors: Positive
     formula_line_slack: Positive
     linearize_tables: bool = True
-    linearize_value_tables: bool = True   # bảng tra giá trị không có cột TT -> dòng 'nhãn hàng: nhãn cột = giá trị'
-    long_table_rows: Annotated[int, Field(ge=0)] = 12  # bảng dài hơn: chỉ giữ dòng khớp từ khóa câu hỏi (0 = tắt)
+    linearize_value_tables: bool = (
+        True  # bảng tra giá trị không có cột TT -> dòng 'nhãn hàng: nhãn cột = giá trị'
+    )
+    long_table_rows: Annotated[int, Field(ge=0)] = (
+        12  # bảng dài hơn: chỉ giữ dòng khớp từ khóa câu hỏi (0 = tắt)
+    )
     source_abs_floor: Annotated[float, Field(ge=0)]
     source_rel_floor: Annotated[float, Field(ge=0, le=1)]
 
@@ -166,21 +175,39 @@ class MultiDocumentSettings(_Section):
     evidence_max_candidates: Positive = 96
     evidence_min_score: Annotated[float, Field(ge=0, le=1)] = 0.35
     evidence_relative_floor: Annotated[float, Field(ge=0, le=1)] = 0.35
-    min_documents: Positive = 2           # ít hơn số tài liệu này thì trả lời một lượt như thường
-    max_documents: Positive = 6           # trần số tài liệu xét bổ sung
-    max_followups: Positive = 2           # trần số lượt hỏi riêng sau câu trả lời chung (giữ p95)
-    max_followups_named: Positive = 4     # trần khi câu hỏi nêu rõ ≥ 2 QTKĐ (mọi tài liệu được nêu đều đáng hỏi)
-    min_followup_score: Annotated[float, Field(ge=0, le=1)] = 0.3  # câu chung: chỉ hỏi tài liệu có nguồn rerank_score ≥ mức này
-    time_budget_s: PositiveFloat = 6.0    # quá ngần này giây từ lúc bắt đầu sinh thì bỏ các lượt hỏi riêng còn lại
-    generic_device_words: tuple[str, ...] = ()  # từ đầu tên thiết bị quá chung, không tính là nêu một loại thiết bị
-    context_chars: Positive = 5000        # trần ngữ cảnh mỗi lượt (chỉ nguồn của một tài liệu)
-    num_predict: Positive = 90            # trần token mỗi lượt hỏi riêng
-    merge_identical: bool = True          # tài liệu cùng bộ số liệu gộp một dòng
-    merge_max_chars: Positive = 80        # giá trị dùng ở dòng gộp dài hơn mức này thì không gộp
-    grounding_min_coverage: Annotated[float, Field(ge=0, le=1)] = 0.6          # trích thay cho sinh: tỷ lệ từ khóa câu hỏi phải có trong đoạn trích
-    grounding_min_coverage_refusal: Annotated[float, Field(ge=0, le=1)] = 0.8  # trích thay cho câu từ chối: chặt hơn
-    grounding_absent_term_coverage: Annotated[float, Field(ge=0, le=1)] = 0.9  # có từ khóa vắng khỏi mọi nguồn thì cần phủ ≥ mức này
-    grounding_stop_words: tuple[str, ...] = ()  # từ hỏi/từ chức năng không tính là từ khóa đối tượng
+    # Bảng dài hơn mức này: mỗi dòng (kèm tiêu đề cột) là một đơn vị trích dẫn riêng.
+    evidence_table_chars: Positive = 1500
+    min_documents: Positive = 2  # ít hơn số tài liệu này thì trả lời một lượt như thường
+    max_documents: Positive = 6  # trần số tài liệu xét bổ sung
+    max_followups: Positive = 2  # trần số lượt hỏi riêng sau câu trả lời chung (giữ p95)
+    max_followups_named: Positive = (
+        4  # trần khi câu hỏi nêu rõ ≥ 2 QTKĐ (mọi tài liệu được nêu đều đáng hỏi)
+    )
+    min_followup_score: Annotated[float, Field(ge=0, le=1)] = (
+        0.3  # câu chung: chỉ hỏi tài liệu có nguồn rerank_score ≥ mức này
+    )
+    time_budget_s: PositiveFloat = (
+        6.0  # quá ngần này giây từ lúc bắt đầu sinh thì bỏ các lượt hỏi riêng còn lại
+    )
+    generic_device_words: tuple[
+        str, ...
+    ] = ()  # từ đầu tên thiết bị quá chung, không tính là nêu một loại thiết bị
+    context_chars: Positive = 5000  # trần ngữ cảnh mỗi lượt (chỉ nguồn của một tài liệu)
+    num_predict: Positive = 90  # trần token mỗi lượt hỏi riêng
+    merge_identical: bool = True  # tài liệu cùng bộ số liệu gộp một dòng
+    merge_max_chars: Positive = 80  # giá trị dùng ở dòng gộp dài hơn mức này thì không gộp
+    grounding_min_coverage: Annotated[float, Field(ge=0, le=1)] = (
+        0.6  # trích thay cho sinh: tỷ lệ từ khóa câu hỏi phải có trong đoạn trích
+    )
+    grounding_min_coverage_refusal: Annotated[float, Field(ge=0, le=1)] = (
+        0.8  # trích thay cho câu từ chối: chặt hơn
+    )
+    grounding_absent_term_coverage: Annotated[float, Field(ge=0, le=1)] = (
+        0.9  # có từ khóa vắng khỏi mọi nguồn thì cần phủ ≥ mức này
+    )
+    grounding_stop_words: tuple[
+        str, ...
+    ] = ()  # từ hỏi/từ chức năng không tính là từ khóa đối tượng
 
 
 class NumberCheckSettings(_Section):
@@ -194,9 +221,11 @@ class CitationSettings(_Section):
     """Khối 'Nguồn:' dựng tất định từ các nguồn được [n] tham chiếu (llm/citations.py)."""
 
     enabled: bool = True
-    min_keyword_len: Positive = 5          # từ khóa của câu trả lời: chữ có ít nhất N ký tự
-    min_keyword_hits: Positive = 2         # số từ khóa tối thiểu có trong nguồn khi câu trả lời không có số
-    max_auto_sources: Positive = 1         # số nguồn tự gắn khi câu trả lời thiếu [n]
+    min_keyword_len: Positive = 5  # từ khóa của câu trả lời: chữ có ít nhất N ký tự
+    min_keyword_hits: Positive = (
+        2  # số từ khóa tối thiểu có trong nguồn khi câu trả lời không có số
+    )
+    max_auto_sources: Positive = 1  # số nguồn tự gắn khi câu trả lời thiếu [n]
 
 
 class LlmSettings(_Section):
@@ -217,6 +246,7 @@ class LlmSettings(_Section):
 
 class IngestionSettings(_Section):
     soffice_bin: OptionalStr = None
+    ruby_bin: OptionalStr = None
     convert_timeout_s: PositiveFloat
     max_upload_bytes: Positive
     marker_python: OptionalStr = None
@@ -257,19 +287,180 @@ class CalcSettings(_Section):
     min_variable_coverage: Annotated[float, Field(ge=0, le=1)] = 0.6
     num_predict: Positive = 300
     timeout_s: PositiveFloat = 60
-    convert_enabled: bool = True          # câu quy đổi đơn vị thuần túy: trả lời tất định bằng bảng UNITS, không qua LLM
-    convert_verbs: str = r"quy đổi|chuyển đổi|đổi|chuyển"  # động từ đứng trước "<số> <đv> sang <đv>"
+    convert_enabled: bool = (
+        True  # câu quy đổi đơn vị thuần túy: trả lời tất định bằng bảng UNITS, không qua LLM
+    )
+    convert_verbs: str = (
+        r"quy đổi|chuyển đổi|đổi|chuyển"  # động từ đứng trước "<số> <đv> sang <đv>"
+    )
 
 
 class ObjectScopeSettings(_Section):
     """Từ chối khi câu hỏi về quy trình/điều kiện kiểm định của một đối tượng không thuộc các QTKĐ trong kho."""
 
     enabled: bool = True
-    trigger_pattern: str = r"quy trình|trình tự|phép kiểm định|điều kiện|chu kỳ|phương pháp|yêu cầu|nội dung|thời hạn"
-    scope_section_pattern: str = r"phạm vi áp dụng"  # mục nguồn nêu đối tượng được kiểm định (ngoài tiêu đề tài liệu)
-    generic_words: tuple[str, ...] = ()   # từ chỉ loại chung ("thiết bị", "đo"...): không đủ để nhận diện đối tượng
-    ignore_words: tuple[str, ...] = ()    # từ chức năng/đại từ đứng sau "kiểm định" (này, lại, định kỳ...)
-    stop_words: tuple[str, ...] = ()      # từ kết thúc cụm tên đối tượng (gồm, là, có, cần...)
+    trigger_pattern: str = (
+        r"quy trình|trình tự|phép kiểm định|điều kiện|chu kỳ|phương pháp|yêu cầu|nội dung|thời hạn"
+    )
+    scope_section_pattern: str = (
+        r"phạm vi áp dụng"  # mục nguồn nêu đối tượng được kiểm định (ngoài tiêu đề tài liệu)
+    )
+    generic_words: tuple[
+        str, ...
+    ] = ()  # từ chỉ loại chung ("thiết bị", "đo"...): không đủ để nhận diện đối tượng
+    ignore_words: tuple[
+        str, ...
+    ] = ()  # từ chức năng/đại từ đứng sau "kiểm định" (này, lại, định kỳ...)
+    stop_words: tuple[str, ...] = ()  # từ kết thúc cụm tên đối tượng (gồm, là, có, cần...)
+
+
+class DocProfileSettings(_Section):
+    """Trả lời tất định câu hỏi "tài liệu này để làm gì / nói về gì / gồm những mục nào" từ hồ sơ tài liệu.
+
+    Mẫu so trên câu hỏi đã bỏ dấu, chữ thường. Câu khớp ``exclude_pattern`` (hỏi chu kỳ, sai số,
+    điều kiện...) đi pipeline RAG như cũ dù có từ khoá ý định.
+    """
+
+    enabled: bool = True
+    max_scope_chars: int = 1500
+    max_documents: int = 3
+    purpose_pattern: str = r"\b(?:de lam gi|dung de|dung cho|ap dung cho|pham vi ap dung)\b"
+    overview_pattern: str = r"\b(?:noi ve (?:\w+ ){0,2}(?:gi|nao)|tom tat)\b"
+    toc_pattern: str = r"\b(?:muc luc|gom (?:nhung|cac) (?:muc|phan) nao)\b"
+    exclude_pattern: str = r"\b(?:chu ky|sai so|cong thuc|dieu kien)\b"
+
+
+class FaqSettings(_Section):
+    """Bộ câu hỏi - đáp án nạp sẵn (bảng có cột câu hỏi và cột đáp án): câu khớp thì trả đúng đáp án,
+    trước RAG. Mẫu so trên tiêu đề cột đã bỏ dấu, chữ thường."""
+
+    enabled: bool = True
+    files: list[str] = Field(default_factory=list)  # Markdown của các bộ, đường dẫn từ gốc dự án
+    min_score: Annotated[float, Field(ge=0, le=1)] = 0.8
+    max_candidates: Positive = 30
+    show_sources: bool = True  # False: ẩn [1] và nguồn của câu trả lời từ bộ (tạm tắt, không xóa code)
+    answer_delay_s: Annotated[float, Field(ge=0)] = 0.0  # chờ trước khi trả lời (như đang tra cứu)
+    stream_chunk_words: Positive = 3  # số từ mỗi lần hiện chữ
+    stream_interval_s: Annotated[float, Field(ge=0)] = 0.0  # khoảng nghỉ giữa hai lần hiện chữ
+    question_header_pattern: str = r"\bcau hoi\b"
+    answer_header_pattern: str = r"\bdap an\b"
+
+
+class DocSectionsSettings(_Section):
+    """Câu hỏi về một mục cấu trúc (phương tiện, điều kiện, chu kỳ, cơ quan, định nghĩa) của tài liệu chỉ
+    đích danh: trả lời bằng nguyên văn mục đó. Mẫu so trên câu hỏi đã bỏ dấu, chữ thường."""
+
+    enabled: bool = True
+    max_documents: int = 3
+    max_section_chars: int = 8000
+    equipment_pattern: str = r"\bphuong tien kiem dinh\b"
+    conditions_pattern: str = r"\bdieu kien kiem dinh\b"
+    cycle_pattern: str = r"\bchu ky kiem dinh\b"
+    agency_pattern: str = r"\bco quan bien soan\b"
+    exclude_pattern: str = r"\b(?:tai sao|vi sao|cach tinh|tinh toan|cong thuc)\b"
+    comparison_pattern: str = r"\b(?:so sanh|khac nhau)\b"
+    max_fact_chars: int = 1500  # mục điều kiện dài hơn thì không đưa vào khối thông tin so sánh
+
+
+class DocCatalogSettings(_Section):
+    """Câu "những QTKĐ nào liên quan đến X": tìm X trong tên và phạm vi áp dụng của mọi tài liệu đã nạp."""
+
+    enabled: bool = True
+    question_pattern: str = r"\bnhung (?:qtkd|quy trinh) nao\b"
+    topic_pattern: str = r"\b(?:lien quan (?:den|toi)|ap dung cho|dung cho|ve)\s+(.+)$"
+    topic_prefix_pattern: str = r"^(?:cac |nhung )?(?:viec |thiet bi |phuong tien )?(?:do |co )?"
+    max_documents: int = 10
+
+
+class LimitClarifySettings(_Section):
+    """Câu "có đạt không" mà giới hạn phải tra bảng theo thông số chưa nêu: hỏi lại thay vì kết luận.
+    Mẫu so trên câu hỏi / tên bảng đã bỏ dấu, chữ thường."""
+
+    enabled: bool = True
+    question_pattern: str = r"\b(?:co dat|dat khong)\b"
+    limit_pattern: str = r"\bsai so cho phep\b"
+    max_tables: int = 8
+
+
+class DocScope(_Section):
+    """Một loại câu hỏi và nhóm tài liệu được tìm cho nó. Mẫu so trên chữ đã bỏ dấu, chữ thường.
+
+    Tài liệu thuộc nhóm khi khớp MỘT trong các bộ chọn: tên tệp (``stem_pattern``), tên tài liệu trong
+    hồ sơ (``title_pattern``) hoặc tên một mục cấp 1-2 (``section_pattern``). ``priority``: loại này thắng
+    cả tên thiết bị router nhận ra ngoài nhóm ("thiết bị chuẩn mẫu áp kế píttông" chỉ tìm trong A_*).
+    """
+
+    name: str
+    label: str = ""
+    question_pattern: str
+    stem_pattern: str = ""
+    title_pattern: str = ""
+    section_pattern: str = ""
+    priority: bool = False
+
+
+class DocScopesSettings(_Section):
+    """Câu hỏi không nêu đích danh tài liệu: chỉ tìm trong nhóm tài liệu của loại câu hỏi."""
+
+    enabled: bool = True
+    fallback_min_score: float = 0.1  # nguồn tốt nhất trong nhóm dưới mức này thì tìm lại toàn kho
+    # Câu liệt kê cả nhóm ("những thiết bị chuẩn mẫu nào có trong kho") trả lời tất định từ hồ sơ tài liệu;
+    # câu có điều kiện lọc (exclude) để RAG chọn tài liệu khớp.
+    list_pattern: str = r"\b(?:liet ke|danh sach|co bao nhieu)\b"
+    list_exclude_pattern: str = r"\d"
+    scopes: list[DocScope] = Field(default_factory=list)
+
+
+class QuerySynonym(_Section):
+    term: str
+    adds: str
+
+
+class RegistryAlias(_Section):
+    """Tên gọi khác của một phương tiện / chuẩn trong sổ đăng ký: ``name`` là một đoạn tên (đã bỏ dấu)."""
+
+    name: str
+    aliases: list[str] = Field(default_factory=list)
+
+
+class RegistrySettings(_Section):
+    """Sổ đăng ký danh mục 877 (docs/KIEN_TRUC_DANH_MUC_877.md): tra trước mọi câu hỏi.
+
+    Câu hỏi chung trả lời tất định từ bảng; câu hỏi sâu chỉ tìm trong tài liệu sổ đăng ký chỉ ra.
+    Mẫu ``*_pattern`` so trên chữ đã bỏ dấu, chữ thường; riêng ``followup_pattern`` so trên chữ CÓ dấu
+    (bỏ dấu thì "đó" trùng "đo"/"độ").
+    """
+
+    enabled: bool = True
+    max_upload_mb: Positive = 20  # file danh mục tải lên lớn hơn thì từ chối
+    cache_ttl_s: PositiveFloat = 60  # đọc lại bản đã duyệt sau khoảng này (duyệt từ tiến trình khác, CLI)
+    min_match_chars: Positive = 5  # tên khớp ngắn hơn (đã bỏ dấu và khoảng trắng) thì bỏ qua
+    min_coverage: float = Field(default=0.5, ge=0, le=1)  # phần đầu tên khớp / độ dài tên, để ghim tài liệu
+    fuzzy_min_ratio: float = Field(default=0.9, ge=0, le=1)  # khớp gần đúng khi gõ sai chính tả
+    generic_words: list[str] = Field(default_factory=list)  # từ chung chung: phần khớp chỉ gồm chúng thì bỏ
+    max_list: Positive = 40  # câu liệt kê dài hơn thì chỉ nêu số lượng + gợi ý thu hẹp
+    fallback_min_score: NonNegativeFloat = 0.1  # tìm sâu trong tài liệu đã ghim mà điểm rerank thấp hơn: tìm toàn kho
+    followup_max_words: Positive = 10  # câu hỏi tiếp ngắn không nêu đối tượng thì dùng tiêu điểm lượt trước
+    general_patterns: dict[str, str] = Field(default_factory=dict)  # loại câu chung → mẫu
+    deep_pattern: str = r"\b(?:cach|the nao|ra sao|dieu kien|cac buoc|cong thuc)\b"
+    standard_pattern: str = r"\bchuan mau\b"
+    procedure_pattern: str = r"\b(?:quy trinh|qtkd|qthc|dlvn|van ban)\b"
+    followup_pattern: str = r"\b(?:đó|này|kia|trên|nó)\b|\bthứ\s+\d+\b"
+    aliases: list[RegistryAlias] = Field(default_factory=list)
+
+
+class DocSummarySettings(_Section):
+    """Bản tóm tắt tài liệu do LLM viết lúc nạp; chat chỉ dùng bản người duyệt đã phê duyệt.
+
+    ``max_input_chars`` + câu trả lời phải nằm trong ``llm.chat.num_ctx`` (2,5 ký tự/token).
+    """
+
+    enabled: bool = True
+    generate_on_ingest: bool = True
+    use_in_chat: bool = True
+    max_input_chars: int = 14000
+    max_new_tokens: int = 700
+    timeout_s: float = 600
 
 
 class Settings(_Section):
@@ -289,6 +480,15 @@ class Settings(_Section):
     api: ApiSettings
     calc: CalcSettings = Field(default_factory=CalcSettings)
     object_scope: ObjectScopeSettings = Field(default_factory=ObjectScopeSettings)
+    doc_profile: DocProfileSettings = Field(default_factory=DocProfileSettings)
+    doc_summary: DocSummarySettings = Field(default_factory=DocSummarySettings)
+    doc_sections: DocSectionsSettings = Field(default_factory=DocSectionsSettings)
+    faq: FaqSettings = Field(default_factory=FaqSettings)
+    doc_catalog: DocCatalogSettings = Field(default_factory=DocCatalogSettings)
+    query_synonyms: list[QuerySynonym] = Field(default_factory=list)
+    limit_clarify: LimitClarifySettings = Field(default_factory=LimitClarifySettings)
+    doc_scopes: DocScopesSettings = Field(default_factory=DocScopesSettings)
+    registry: RegistrySettings = Field(default_factory=RegistrySettings)
 
     def llm_model(self, role: LlmRole) -> str:
         """Model chat (vai trò LLM duy nhất còn lại)."""

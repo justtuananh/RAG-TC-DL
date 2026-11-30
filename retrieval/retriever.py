@@ -6,13 +6,18 @@ Mỗi hit trả về có: payload (chunk con), rerank_score, rrf_score, parent_p
 
 from __future__ import annotations
 
+import logging
+from collections.abc import Iterable
+
 from core.settings_loader import get_settings
 from embedding import embedder
 from reranking import reranker
+from retrieval import doc_scope, reference_lookup, router, subsection
 from retrieval import hybrid_retriever as hybrid
-from retrieval import reference_lookup, router, subsection
 from retrieval.normalize import fold, semantic_query
 from retrieval.query_expansion import expand_query
+
+logger = logging.getLogger(__name__)
 
 
 def _section_pool(hits: list[dict], limit: int) -> list[dict]:
@@ -57,6 +62,36 @@ def retrieve(query: str, top_k: int | None = None, top_n: int | None = None) -> 
     return annotate_subsections(_retrieve(query, top_k, top_n))
 
 
+def retrieve_pinned(
+    query: str, stems: Iterable[str], top_k: int | None = None, top_n: int | None = None
+) -> list[dict]:
+    """Tìm sâu CHỈ trong các tài liệu sổ đăng ký danh mục chỉ ra (tầng 2, docs/KIEN_TRUC_DANH_MUC_877.md).
+
+    Mỗi tài liệu có phễu và ngân sách riêng như câu so sánh nhiều thiết bị. Nguồn tốt nhất dưới
+    ``registry.fallback_min_score`` (tài liệu đã chọn không chứa câu trả lời) thì tìm như cũ trên toàn kho.
+    """
+    pinned = frozenset(stems)
+    if not pinned:
+        return retrieve(query, top_k, top_n)
+    cfg = get_settings().retrieval
+    top_k = top_k or cfg.top_k
+    top_n = top_n or cfg.top_n
+    topic = semantic_query(query) if len(pinned) >= 2 else query
+    expanded = expand_query(topic)
+    ranking_query = expanded if fold(topic) == topic.lower() else topic
+    vec = embedder.embed_query(expanded)
+    if len(pinned) == 1:
+        hits = _retrieve_single(ranking_query, vec, expanded, next(iter(pinned)), top_k=top_k, top_n=top_n)
+    else:
+        hits = _retrieve_per_file(ranking_query, vec, expanded, pinned, top_k=top_k, top_n=top_n)
+    best = max((hit.get("rerank_score", 0.0) for hit in hits), default=0.0)
+    if best < get_settings().registry.fallback_min_score:
+        logger.info("Tài liệu theo danh mục %s không có nguồn đủ tin cậy (%.3f): tìm toàn kho", sorted(pinned), best)
+        return retrieve(query, top_k, top_n)
+    logger.info("Tìm sâu theo danh mục trong %d tài liệu", len(pinned))
+    return annotate_subsections(hits)
+
+
 def _retrieve(query: str, top_k: int | None = None, top_n: int | None = None) -> list[dict]:
     settings = get_settings()
     multi = settings.llm.multi_document
@@ -74,26 +109,63 @@ def _retrieve(query: str, top_k: int | None = None, top_n: int | None = None) ->
     vec = embedder.embed_query(expanded)
     if len(stems) >= 2:
         return _retrieve_per_file(ranking_query, vec, expanded, stems, top_k=top_k, top_n=top_n)
+    if not stems:
+        scoped = _retrieve_scoped(query, ranking_query, vec, expanded, top_k=top_k, top_n=top_n)
+        if scoped:
+            return scoped
     if not stems and cfg.coverage_per_file > 0:
-        covered = _retrieve_coverage(ranking_query, vec, expanded, top_k=top_k)
+        covered = _retrieve_coverage(
+            ranking_query, vec, expanded, top_k=top_k, files=router.known_files()
+        )
         if covered:
             return covered
     file_stem = next(iter(stems)) if stems else None
-    dense, sparse = hybrid.search_both(vec, expanded, top_k=top_k, file_stem=file_stem)
-    # Định tuyến thu hẹp quá ít ứng viên: tìm lại toàn kho.
-    if file_stem and len(dense) + len(sparse) < cfg.min_routed_candidates:
-        dense, sparse = hybrid.search_both(vec, expanded, top_k=top_k)
-    fused = _section_pool(hybrid.filter_noise(hybrid.rrf_fuse(dense, sparse)), cfg.rerank_pool)
-    hits = reranker.rerank_hits(ranking_query, fused, top_n=top_n)
+    hits = _retrieve_single(ranking_query, vec, expanded, file_stem, top_k=top_k, top_n=top_n)
     if file_stem and cfg.routed_alias_min_score > 0 and not router.names_number(query):
         # Ghim theo tên thiết bị (không nêu số QTKĐ) mà mục tốt nhất vẫn khớp kém: tên thiết bị
         # có thể chỉ là bộ phận của thiết bị khác ("van an toàn" của bàn tạo áp). Tìm lại phủ
         # mọi tài liệu và dùng kết quả đó nếu khớp tốt hơn.
         best = hits[0].get("rerank_score", 0.0) if hits else 0.0
         if best < cfg.routed_alias_min_score:
-            wider = _retrieve_coverage(ranking_query, vec, expanded, top_k=top_k)
+            wider = _retrieve_coverage(
+                ranking_query, vec, expanded, top_k=top_k, files=router.known_files()
+            )
             if wider and wider[0].get("rerank_score", 0.0) > best:
                 return wider
+    return hits
+
+
+def _retrieve_single(
+    query: str, vec: list[float], expanded: str, file_stem: str | None, *, top_k: int, top_n: int
+) -> list[dict]:
+    cfg = get_settings().retrieval
+    dense, sparse = hybrid.search_both(vec, expanded, top_k=top_k, file_stem=file_stem)
+    # Định tuyến thu hẹp quá ít ứng viên: tìm lại toàn kho.
+    if file_stem and len(dense) + len(sparse) < cfg.min_routed_candidates:
+        dense, sparse = hybrid.search_both(vec, expanded, top_k=top_k)
+    fused = _section_pool(hybrid.filter_noise(hybrid.rrf_fuse(dense, sparse)), cfg.rerank_pool)
+    return reranker.rerank_hits(query, fused, top_n=top_n)
+
+
+def _retrieve_scoped(
+    question: str, query: str, vec: list[float], expanded: str, *, top_k: int, top_n: int
+) -> list[dict]:
+    """Câu không nêu đích danh tài liệu nhưng thuộc một loại câu hỏi (``doc_scopes``): chỉ tìm trong
+    nhóm tài liệu của loại đó. Trả [] (tìm như cũ trên toàn kho) khi không loại nào khớp hoặc nguồn tốt
+    nhất trong nhóm dưới ``doc_scopes.fallback_min_score`` - nhóm "ưu tiên", không phải rào cứng."""
+    scope = doc_scope.match(question, router.known_files())
+    if scope is None:
+        return []
+    files = sorted(scope.stems)
+    if len(files) == 1:
+        hits = _retrieve_single(query, vec, expanded, files[0], top_k=top_k, top_n=top_n)
+    else:
+        hits = _retrieve_coverage(query, vec, expanded, top_k=top_k, files=files)
+    best = max((hit.get("rerank_score", 0.0) for hit in hits), default=0.0)
+    if best < get_settings().doc_scopes.fallback_min_score:
+        logger.info("Phạm vi %s không có nguồn đủ tin cậy (%.3f): tìm toàn kho", scope.names, best)
+        return []
+    logger.info("Phạm vi %s: tìm trong %d tài liệu", scope.names, len(files))
     return hits
 
 
@@ -119,9 +191,11 @@ def _retrieve_per_file(
     return hybrid.merge_per_file(reranked, stems, top_n)
 
 
-def _retrieve_coverage(query: str, vec: list[float], expanded: str, *, top_k: int) -> list[dict]:
-    """Câu hỏi KHÔNG nêu thiết bị/QTKĐ nào: phễu riêng cho từng tài liệu, rerank chung, giữ
-    ``coverage_per_file`` mục tốt nhất mỗi tài liệu.
+def _retrieve_coverage(
+    query: str, vec: list[float], expanded: str, *, top_k: int, files: Iterable[str]
+) -> list[dict]:
+    """Câu hỏi KHÔNG nêu thiết bị/QTKĐ nào: phễu riêng cho từng tài liệu trong ``files`` (cả kho, hoặc
+    nhóm của loại câu hỏi), rerank chung, giữ ``coverage_per_file`` mục tốt nhất mỗi tài liệu.
 
     Một phễu toàn kho bị vài tài liệu cùng từ vựng áp đảo nên top-N thiếu hẳn tài liệu khác
     (đo bộ 200 câu: câu hỏi chung chung chỉ có nguồn của 5/7 tài liệu) và model chỉ trả lời
@@ -129,7 +203,7 @@ def _retrieve_coverage(query: str, vec: list[float], expanded: str, *, top_k: in
     loại sau đó; trả [] (rơi về phễu toàn kho) khi có < 2 tài liệu.
     """
     cfg = get_settings().retrieval
-    files = sorted(router.known_files())
+    files = sorted(files)
     if len(files) < 2:
         return []
     fused: list[dict] = []
