@@ -522,3 +522,31 @@ def test_calc_follow_up_cites_the_formula_document(monkeypatch):
     assert asked in questions[0]
     assert '4903,325' in events[-1]['answer']
     assert {s['file_stem'] for s in events[-1]['sources']} == {'T09'}
+
+
+def test_recheck_answer_is_deterministic(monkeypatch):
+    """Báo tính sai: trả kết quả của bộ tính, không qua model (model hay nhận số người dùng nêu là đúng)."""
+    from query.chat_calc import CalcOutcome
+
+    outcome = CalcOutcome(
+        'answer',
+        block='KẾT QUẢ TÍNH:\n• Áp suất thủy tĩnh → kết quả = 4903,325 Pa',
+        summary='• Áp suất thủy tĩnh → kết quả = 4903,325 Pa',
+        results=[{'formula': {'source': {'document_id': 'T09'}}}],
+        question='Tính áp suất ...\nSai rồi, phải là 4903325 Pa',
+        recheck=True,
+    )
+    monkeypatch.setattr(chat_stream.chat_calc, 'try_calc', lambda *a, **k: outcome)
+
+    def forbidden(*a, **k):
+        raise AssertionError('Lượt tính lại không qua model.')
+
+    monkeypatch.setattr(chat_stream.generator, 'stream_ollama', forbidden)
+    monkeypatch.setattr(
+        chat_stream.retriever, 'retrieve_pinned', lambda q, stems, *a, **k: [_hit('T09', 'p = ρ·g·h'), _hit('X', 'y')]
+    )
+    events = _events(
+        chat_stream.chat_stream_events(ChatRequest(message='Sai rồi, phải là 4903325 Pa'), None)
+    )
+    assert len(events) == 1 and '4903,325 Pa' in events[0]['answer']
+    assert [s['file_stem'] for s in events[0]['sources']] == ['T09']

@@ -57,6 +57,26 @@ def _sse(obj: dict) -> str:
     return f"data: {json.dumps(obj, ensure_ascii=False)}\n\n"
 
 
+def _recheck_answer(calc: chat_calc.CalcOutcome) -> str:
+    return (
+        "Đã tính lại bằng công thức đã được phê duyệt (bộ tính Decimal), theo số liệu mới nhất trong hội thoại:\n\n"
+        + "\n\n".join(calc.summary.splitlines())
+        + "\n\nKết quả do bộ tính xác định từ số liệu đầu vào, không theo con số nêu trong câu hỏi. "
+        "Nếu vẫn thấy khác, hãy kiểm tra lại số liệu và đơn vị đầu vào."
+    )
+
+
+def _calc_sources(calc: chat_calc.CalcOutcome) -> list[dict]:
+    """Nguồn của lượt tính lại: đoạn trong chính tài liệu chứa công thức đã tính."""
+    stems = sorted({r["formula"]["source"]["document_id"] for r in calc.results})
+    try:
+        hits = retriever.retrieve_pinned(calc.question, stems)
+    except Exception as exc:  # noqa: BLE001 - không có nguồn vẫn trả kết quả tính
+        logger.warning("Không tìm được nguồn cho kết quả tính lại: %s", exc)
+        return []
+    return _build_sources_payload([h for h in hits if h.get("payload", {}).get("file_stem") in stems])
+
+
 def _history_to_prior(history: list[ChatMessage]) -> list[list[str]]:
     """Flatten flat message list → [[user, assistant], ...] for build_messages."""
     prior: list[list[str]] = []
@@ -384,9 +404,14 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
     if conv is not None:
         yield _sse({"type": "done", "answer": conv.text, "sources": []})
         return
-    calc = chat_calc.try_calc(req.message, prior=tuple(turns[-1]) if turns else None)
+    calc = chat_calc.try_calc(req.message, history=[tuple(t) for t in turns])
     if calc is not None and calc.kind in ("ask", "invalid"):
         yield _sse({"type": "done", "answer": calc.text, "sources": []})
+        return
+    if calc is not None and calc.kind == "answer" and calc.recheck:
+        # Người dùng báo tính sai / sửa số liệu: trả kết quả của bộ tính, không để model diễn đạt
+        # (model hay xin lỗi rồi nhận con số người dùng nêu là đúng).
+        yield _sse({"type": "done", "answer": _recheck_answer(calc), "sources": _calc_sources(calc)})
         return
     if calc is None and is_calculation_request(req.message):
         yield _sse({"type": "done", "answer": CALCULATION_GUIDE, "sources": []})

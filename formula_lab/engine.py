@@ -9,7 +9,7 @@ UNITS={'Pa':('pressure','1'),'kPa':('pressure','1000'),'MPa':('pressure','100000
        'Pa.s':('viscosity','1'),'mPa.s':('viscosity','0.001'),'mm/min':('speed','1'),'mm/s':('speed','60'),
        'm/s2':('acceleration','1'),'delta_degC':('temperature_difference','1'),'%':('percent','1')}
 UNITS.update({'1':('dimensionless','1'), 'kg/m3':('density','1'),
-              'm':('length','1'), 'mm':('length','0.001'),
+              'm':('length','1'), 'cm':('length','0.01'), 'mm':('length','0.001'),
               'm2':('area','1'), 'mm2':('area','0.000001'),
               'kg':('mass','1'), 'g':('mass','0.001'),
               '1/Pa':('inverse_pressure','1'), '1/bar':('inverse_pressure','0.00001')})

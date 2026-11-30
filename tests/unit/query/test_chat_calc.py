@@ -168,3 +168,57 @@ def test_ask_text_keeps_the_closing_sentence_out_of_the_list():
     }
     text = _ask(f, [{'key': 'h', 'label': 'Chiều cao', 'unit': 'm'}]).text
     assert '- Chiều cao (h), đơn vị m\n\nVui lòng' in text
+
+
+def _llm_by_line(monkeypatch, by_number):
+    """Model trích theo dòng: trả số liệu của dòng có chứa số khoá trong ``by_number``."""
+
+    def chat_once(messages, **kwargs):
+        question = messages[-1]["content"].split("\n\nCông thức:")[0]
+        for number, payload in by_number.items():
+            if number in question:
+                return json.dumps(payload)
+        return "{}"
+
+    monkeypatch.setattr(generator, "chat_once", chat_once)
+
+
+BOTH = {"F1": {"pm": {"value": "42", "unit": "bar"}, "pcd": {"value": "40", "unit": "bar"}}}
+
+
+def test_correction_recomputes_with_the_new_value(monkeypatch):
+    _llm_by_line(monkeypatch, {"42 bar": BOTH, "44": {"F1": {"pm": {"value": "44", "unit": "bar"}}}})
+    reg = FakeRegistry([_formula()])
+    out = chat_calc.try_calc(
+        "Nhầm, áp suất mở van là 44 bar, tính lại", history=[(Q, "kết quả = 200000 Pa")], registry=reg
+    )
+    assert out.kind == "answer" and out.recheck
+    assert reg.calls[-1][2]["pm"] == {"value": "44", "unit": "bar"} and "400000 Pa" in out.block
+
+
+def test_reported_wrong_answer_is_recomputed_from_the_original_values(monkeypatch):
+    _llm_by_line(monkeypatch, {"42 bar": BOTH})
+    reg = FakeRegistry([_formula()])
+    wrong = "Sai số = 42 - 40 = 2000 Pa"
+    out = chat_calc.try_calc("Kết quả sai rồi, tính lại giúp tôi", history=[(Q, wrong)], registry=reg)
+    assert out.kind == "answer" and out.recheck and "200000 Pa" in out.block
+
+
+def test_result_claimed_by_the_user_is_not_taken_as_an_input(monkeypatch):
+    _llm_by_line(monkeypatch, {"42 bar": BOTH, "2 kg": {"F1": {"pm": {"value": "2", "unit": "kg"}}}})
+    reg = FakeRegistry([_formula()])
+    out = chat_calc.try_calc("Sai rồi, phải là 2 kg chứ", history=[(Q, "200000 Pa")], registry=reg)
+    assert out.recheck and reg.calls[-1][2]["pm"] == {"value": "42", "unit": "bar"}
+
+
+def test_new_question_about_sai_so_is_not_a_correction():
+    cfg = chat_calc.get_settings().calc
+    assert chat_calc._recheck_chain("Tính sai số áp suất chỉnh đặt", [(Q, "200000 Pa")], cfg) is None
+    assert chat_calc._recheck_chain("Kết quả sai rồi", [("Áp suất chỉnh đặt là gì?", "...")], cfg) is None
+
+
+def test_correction_chain_reaches_back_over_earlier_corrections():
+    cfg = chat_calc.get_settings().calc
+    turns = [(Q, "200000 Pa"), ("Nhầm, áp suất mở van 44 bar, tính lại", "400000 Pa")]
+    chain = chat_calc._recheck_chain("Sửa lại áp suất chỉnh đặt 41 bar", turns, cfg)
+    assert chain == [Q, turns[1][0], "Sửa lại áp suất chỉnh đặt 41 bar"]
