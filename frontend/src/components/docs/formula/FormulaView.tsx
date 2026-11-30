@@ -7,6 +7,17 @@ import FormulaEditor from "./FormulaEditor";
 import { button, notice, primaryButton, tone, type FormulaPermissions } from "./shared";
 
 const when = (at: string) => new Date(at).toLocaleString("vi-VN");
+// Mã hành động trong lịch sử của sổ công thức (formula_registry/store.py) -> nhãn tiếng Việt.
+const ACTION_LABELS: Record<string, string> = {
+  draft_created: "Tạo bản nháp",
+  draft_updated: "Sửa bản nháp",
+  approve: "Duyệt",
+  reject: "Từ chối",
+  document_deleted: "Tài liệu nguồn bị xoá",
+  source_superseded: "Nguồn được thay bằng phiên bản mới",
+  source_restored_for_review: "Khôi phục nguồn, chờ rà soát lại",
+};
+const actionLabel = (action: string) => ACTION_LABELS[action] ?? action;
 
 /**
  * Chi tiết một công thức. Mặc định chỉ xem: công thức, biến, đơn vị, nguồn.
@@ -184,7 +195,8 @@ export default function FormulaView({
           <ul className="space-y-0.5">
             {draft.history.map((event, index) => (
               <li key={index}>
-                Phiên bản {event.revision} · {event.action} · {when(event.at)} {event.reviewer && `· ${event.reviewer}`} {event.note && `- ${event.note}`}
+                Phiên bản {event.revision} · {actionLabel(event.action)} · {when(event.at)} {event.reviewer && `· ${event.reviewer}`}{" "}
+                {event.note && `- ${event.note}`}
               </li>
             ))}
           </ul>
