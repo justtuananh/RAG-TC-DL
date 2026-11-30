@@ -37,3 +37,24 @@ export function missingFields(p: FormulaProposal): string[] {
   }
   return out;
 }
+
+const GREEK: Record<string, string> = Object.fromEntries(
+  ["alpha", "beta", "gamma", "delta", "epsilon", "eta", "theta", "lambda", "mu", "nu", "rho", "sigma", "tau", "phi", "omega"].map((g) => [g, `\\${g}`]),
+);
+
+/** Tên biến -> ký hiệu hiển thị: "t_k_tb" -> t̄_k, "delta_t" -> Δt, "rho" -> ρ, "h_ref" -> h_ref. */
+export function keyToLatex(key: string): string {
+  if (!/^[a-z][a-z0-9_]*$/.test(key)) return "";
+  let parts = key.split("_");
+  const bar = parts.length > 1 && parts[parts.length - 1] === "tb";
+  if (bar) parts = parts.slice(0, -1);
+  let prefix = "";
+  if (parts[0] === "delta" && parts.length > 1) {
+    prefix = "\\Delta ";
+    parts = parts.slice(1);
+  }
+  const base = GREEK[parts[0]] ?? (parts[0].length > 2 ? `\\mathrm{${parts[0]}}` : parts[0]);
+  const sub = parts.slice(1).join(",");
+  const symbol = sub ? `${base}_{${sub}}` : base;
+  return prefix + (bar ? `\\overline{${symbol}}` : symbol);
+}

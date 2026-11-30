@@ -248,3 +248,17 @@
     display: none !important;
   }
 }
+
+/* Ô soạn công thức (MathLive) trong form sửa: chữ to như công thức hiển thị, dùng nút bàn phím của form. */
+.formula-mathfield math-field {
+  display: block;
+  width: 100%;
+  font-size: 26px;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+.formula-mathfield math-field::part(virtual-keyboard-toggle),
+.formula-mathfield math-field::part(menu-toggle) {
+  display: none;
+}

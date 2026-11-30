@@ -136,7 +136,8 @@ export default function FormulaView({
           Đã từ chối bởi {draft.review.reviewer}: {draft.review.note}
         </p>
       )}
-      {pending && (can.edit || can.approve) && draft.validation_errors.length > 0 && (
+      {/* Đang sửa: form tự liệt kê phần còn thiếu theo bản đang sửa, không hiện lỗi của bản đã lưu. */}
+      {mode !== "edit" && pending && (can.edit || can.approve) && draft.validation_errors.length > 0 && (
         <div className={notice} style={tone.pending_review} role="status">
           <strong>Cần bổ sung trước khi duyệt</strong>
           <ul className="list-disc pl-5">

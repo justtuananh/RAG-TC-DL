@@ -4,7 +4,8 @@ import type { FormulaCase, FormulaDraft, FormulaProposal, FormulaSuggestion, For
 import { COLOR } from "../../../theme";
 import ErrorNote from "./ErrorNote";
 import MathInput from "./MathInput";
-import { applySuggestion, missingFields } from "./suggest";
+import Markdown from "../../common/Markdown";
+import { applySuggestion, keyToLatex, missingFields } from "./suggest";
 import { button, clone, field, notice, primaryButton, tone } from "./shared";
 
 const caseValue = (c: FormulaCase, key: string) => {
@@ -224,20 +225,27 @@ export default function FormulaEditor({
       </div>
 
       <div>
-        <div className="grid grid-cols-[7rem_minmax(0,1fr)_8rem_auto] gap-2 text-[14px] text-secondary">
+        <div className="grid grid-cols-[11rem_minmax(0,1fr)_8rem_auto] gap-2 text-[14px] text-secondary">
           <span>Ký hiệu</span>
           <span>Ý nghĩa</span>
           <span>Đơn vị</span>
           <span className="w-8" />
         </div>
         {proposal.variables.map((v, index) => (
-          <div key={index} className="grid grid-cols-[7rem_minmax(0,1fr)_8rem_auto] gap-2 items-center">
-            <input
-              aria-label={`Tên biến ${index + 1}`}
-              className={`${field} font-mono`}
-              value={v.key}
-              onChange={(e) => editVariable(index, { key: e.target.value })}
-            />
+          <div key={index} className="grid grid-cols-[11rem_minmax(0,1fr)_8rem_auto] gap-2 items-center">
+            <div className="flex items-center gap-1 min-w-0">
+              {keyToLatex(v.key) && (
+                <span className="shrink-0 mt-1 text-[17px]" title="Ký hiệu trong công thức">
+                  <Markdown>{`$${keyToLatex(v.key)}$`}</Markdown>
+                </span>
+              )}
+              <input
+                aria-label={`Tên biến ${index + 1}`}
+                className={`${field} font-mono`}
+                value={v.key}
+                onChange={(e) => editVariable(index, { key: e.target.value })}
+              />
+            </div>
             <input
               aria-label={`Ý nghĩa biến ${index + 1}`}
               className={field}

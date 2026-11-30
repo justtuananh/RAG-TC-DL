@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FormulaProposal } from "../../../services/formulaApi";
-import { applySuggestion, missingFields } from "./suggest";
+import { applySuggestion, keyToLatex, missingFields } from "./suggest";
 
 const base: FormulaProposal = { title: "F001 — 5.3", expression: "", unit: "", variables: [], conditions: [], test_cases: [] };
 const s = {
@@ -32,5 +32,15 @@ describe("applySuggestion", () => {
   });
   it("liệt kê chỗ còn thiếu", () => {
     expect(missingFields({ ...base, variables: [{ key: "h", label: "", unit: "m" }] })).toEqual(["Biểu thức tính", "Đơn vị kết quả", "Ý nghĩa của h"]);
+  });
+});
+
+describe("keyToLatex", () => {
+  it("dựng lại ký hiệu từ tên biến", () => {
+    expect(keyToLatex("t_k_tb")).toBe("\\overline{t_{k}}");
+    expect(keyToLatex("delta_t_k")).toBe("\\Delta t_{k}");
+    expect(keyToLatex("rho")).toBe("\\rho");
+    expect(keyToLatex("h_ref")).toBe("h_{ref}");
+    expect(keyToLatex("Sai")).toBe("");
   });
 });
