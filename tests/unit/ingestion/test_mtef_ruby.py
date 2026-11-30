@@ -76,3 +76,34 @@ def test_bin_to_mathml_runs_configured_ruby(monkeypatch, settings_override):
     assert mtef_to_latex._bin_to_mathml("formula.bin") == "<math/>"
     assert seen["cmd"][0] == "C:/tools/ruby/bin/ruby.exe"
     assert seen["env"]["GEM_PATH"] == "C:/tools/ruby/gems"
+
+
+def test_mtef_v3_goes_through_libreoffice_not_the_gem(monkeypatch):
+    """Equation Editor 3.0 (MTEF v3): gem không đọc được, dùng LibreOffice Math."""
+    monkeypatch.setattr(mtef_to_latex, "analyze", lambda p: SimpleNamespace(mtef_version=3))
+
+    def gem(*a, **k):
+        raise AssertionError("MTEF v3 không gọi gem")
+
+    monkeypatch.setattr(mtef_to_latex, "_bin_to_mathml", gem)
+    m = "http://www.w3.org/1998/Math/MathML"
+    monkeypatch.setattr(
+        mtef_to_latex,
+        "_lo_bin_to_mathml",
+        lambda p: f'<math xmlns="{m}"><msub><mi>t</mi><mi>c</mi></msub></math>',
+    )
+    assert mtef_to_latex.mtef_bin_to_latex("F001.bin") == "t_{c}"
+    monkeypatch.setattr(
+        mtef_to_latex, "_lo_bin_to_mathml", lambda p: f'<math xmlns="{m}"><mrow/></math>'
+    )
+    assert mtef_to_latex.mtef_bin_to_latex("F001.bin") == ""
+
+
+def test_gem_failure_falls_back_to_libreoffice(monkeypatch):
+    monkeypatch.setattr(mtef_to_latex, "analyze", lambda p: SimpleNamespace(mtef_version=5))
+    monkeypatch.setattr(mtef_to_latex, "_bin_to_mathml", lambda *a, **k: None)
+    m = "http://www.w3.org/1998/Math/MathML"
+    monkeypatch.setattr(
+        mtef_to_latex, "_lo_bin_to_mathml", lambda p: f'<math xmlns="{m}"><mi>x</mi></math>'
+    )
+    assert mtef_to_latex.mtef_bin_to_latex("F002.bin") == "x"

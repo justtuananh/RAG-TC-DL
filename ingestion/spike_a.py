@@ -96,6 +96,7 @@ def _process_docx(source: Path, out_dir: Path, file_name: str | None = None) -> 
     assets_root = out_dir / "assets"
 
     per_formula = []
+    empty: list[str] = []
     n_ole = n_omml = 0
     with zipfile.ZipFile(source) as z:
         for fm in res.formulas:
@@ -116,6 +117,11 @@ def _process_docx(source: Path, out_dir: Path, file_name: str | None = None) -> 
             img_n = _dump_asset(z, fm.img_target, img_dst)
             mt = analyze(str(ole_dst)) if ole_n else None
             latex = mtef_bin_to_latex(str(ole_dst)) if ole_n else None
+            if latex == "":
+                # Đối tượng công thức rỗng (khung trống trong tài liệu): không phải công thức, bỏ chỗ giữ.
+                n_ole -= 1
+                empty.append(fm.fid)
+                continue
             if latex:
                 fm.latex = latex
             per_formula.append({
@@ -130,14 +136,17 @@ def _process_docx(source: Path, out_dir: Path, file_name: str | None = None) -> 
             })
     # Replace ⟦Fxxx⟧ placeholders with $LaTeX$ in Markdown
     md = res.markdown
+    formulas = [fm for fm in res.formulas if fm.fid not in empty]
+    for fid in empty:
+        md = md.replace(f"⟦{fid}⟧", "")
     cursor = 0
-    for fm, detail in zip(res.formulas, per_formula):
+    for fm, detail in zip(formulas, per_formula):
         token = f'⟦{fm.fid}⟧' if fm.kind == 'ole' else f'${fm.latex}$'
         at = res.markdown.find(token, cursor)
         if at >= 0:
             detail['context'] = res.markdown[max(0, at-700):at+len(token)+1200]
             cursor = at+len(token)
-    for fm in res.formulas:
+    for fm in formulas:
         if fm.kind == "ole":
             replacement = f"${fm.latex}$" if fm.latex else "[công thức không đọc được]"
             md = md.replace(f"⟦{fm.fid}⟧", replacement)
@@ -149,9 +158,10 @@ def _process_docx(source: Path, out_dir: Path, file_name: str | None = None) -> 
         "headings": res.n_headings, "tables": res.n_tables,
         "paragraphs": res.n_paragraphs,
         "media_parts": len(res.media), "embedded_ole": len(res.embeddings),
-        "formulas_found": len(res.formulas),
+        "formulas_found": len(formulas),
         "formulas_ole": n_ole, "formulas_omml": n_omml,
         "formula_detail": per_formula,
+        **({"empty_equations": empty} if empty else {}),
     }
 
 

@@ -312,3 +312,30 @@ def test_formula_section_from_numbered_paragraphs_without_heading_styles(tmp_pat
     )
     sections = [f.section for f in extract_docx(path).formulas]
     assert sections == ["(root)", "2. Công thức"]
+
+
+def test_only_equation_ole_objects_are_formulas(tmp_path):
+    """Ảnh Paintbrush nhúng dạng OLE (QTKĐ 1.141 phụ lục A) không phải công thức; Equation.3 / DSMT4 là."""
+    import zipfile
+
+    from ingestion.extract_docx import extract_docx
+
+    o = "urn:schemas-microsoft-com:office:office"
+    r = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+
+    def obj(prog_id):
+        return f'<w:p><w:r><w:object><o:OLEObject ProgID="{prog_id}" r:id="rId1"/></w:object></w:r></w:p>'
+
+    xml = (
+        f'<w:document xmlns:w="{W}" xmlns:o="{o}" xmlns:r="{r}"><w:body>'
+        + obj("Equation.3")
+        + obj("PBrush")
+        + obj("Equation.DSMT4")
+        + "</w:body></w:document>"
+    )
+    path = tmp_path / "ole.docx"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("word/document.xml", xml)
+    res = extract_docx(str(path))
+    assert [f.fid for f in res.formulas] == ["F001", "F002"]
+    assert "⟦F003⟧" not in res.markdown

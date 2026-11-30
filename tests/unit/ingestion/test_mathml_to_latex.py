@@ -80,3 +80,32 @@ def test_empty_limits_and_scripts_are_dropped():
     sum_ = "<munderover><mo>∑</mo><mrow/><mrow/></munderover><msub><mi>X</mi><mi>i</mi></msub>"
     assert mathml_to_latex(_w(sum_)) == r"\sum X_{i}"
     assert mathml_to_latex(_w("<msup><mi>a</mi><mrow/></msup>")) == "a"
+
+
+def test_libreoffice_semantics_keeps_expression_and_drops_starmath_annotation():
+    """LibreOffice Math (MTEF v3) bọc biểu thức trong <semantics> kèm <annotation> StarMath."""
+    mml = _w(
+        '<semantics><mrow><msub><mi>t</mi><mi>k</mi></msub></mrow>'
+        '<annotation encoding="StarMath 5.0">t rSub { k }</annotation></semantics>'
+    )
+    assert mathml_to_latex(mml) == "t_{k}"
+
+
+def test_prescripts_are_kept():
+    """Equation Editor 3.0: "t_k" dưới gạch trên = t + (gốc rỗng có chỉ số trước k); không được mất k."""
+    mml = _w(
+        '<mover accent="true"><mrow><mi>t</mi><mmultiscripts><mtext/><mprescripts/>'
+        "<mi>k</mi><none/></mmultiscripts></mrow><mo>¯</mo></mover>"
+    )
+    assert mathml_to_latex(mml) == r"\overline{t_{k}}"
+    pre_sup = _w("<mmultiscripts><mi>X</mi><mprescripts/><mn>1</mn><mn>2</mn></mmultiscripts>")
+    assert mathml_to_latex(pre_sup) == "{}_{1}^{2}X"
+
+
+def test_empty_equation_is_detected():
+    from ingestion.mtef_to_latex import is_empty_mathml
+
+    assert is_empty_mathml(
+        _w('<semantics><mrow/><annotation encoding="StarMath 5.0">{}</annotation></semantics>')
+    )
+    assert not is_empty_mathml(_w("<mi>x</mi>"))
