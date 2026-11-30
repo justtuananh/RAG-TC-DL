@@ -432,8 +432,17 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
     if registry_plan is not None and registry_plan.subject:
         llm_question = f"{req.message} (đối tượng: {registry_plan.subject})"
         retrieval_query = f"{registry_plan.subject}: {req.message}"
+    calc_stems: list[str] = []
+    if calc is not None and calc.kind == "answer":
+        calc_stems = sorted({r["formula"]["source"]["document_id"] for r in calc.results})
+    if calc_stems:
+        # Đã tính bằng công thức đã duyệt: ngữ cảnh và nguồn lấy từ chính tài liệu chứa công thức, theo câu
+        # đã ghép (lượt chỉ bổ sung số liệu không có tên đại lượng để tìm), để LLM trích đúng công thức và nguồn.
+        retrieval_query = llm_question = calc.question or req.message
     try:
-        if registry_plan is not None:
+        if calc_stems:
+            results = retriever.retrieve_pinned(retrieval_query, calc_stems)
+        elif registry_plan is not None:
             # Tầng 2: chỉ tìm trong tài liệu sổ đăng ký chỉ ra; điểm thấp thì tự tìm toàn kho.
             results = retriever.retrieve_pinned(retrieval_query, registry_plan.stems)
         else:

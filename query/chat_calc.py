@@ -50,6 +50,7 @@ class CalcOutcome:
     block: str = ""  # khối KẾT QUẢ TÍNH cho ngữ cảnh LLM (answer)
     summary: str = ""  # cùng nội dung không kèm dòng hướng dẫn: câu trả lời tất định khi model diễn đạt sai số
     results: list[dict] = field(default_factory=list)
+    question: str = ""  # câu hỏi đã ghép với lượt hỏi lại số liệu: dùng để tìm nguồn và hỏi LLM (answer)
 
 
 def _fold(text: str) -> str:
@@ -252,7 +253,7 @@ def _ask(f: dict, missing: list[dict]) -> CalcOutcome:
         "ask",
         text=(
             f"{ASK_PREFIX} «{f['proposal']['title']}» "
-            f"({f['source']['file']}). Còn thiếu:\n{items}\n"
+            f"({f['source']['file']}). Còn thiếu:\n\n{items}\n\n"
             "Vui lòng cho biết các giá trị này (kèm đơn vị) rồi hỏi lại."
         ),
     )
@@ -331,7 +332,9 @@ def try_calc(
             )
         if errors:
             lines.append("Không tính được: " + " | ".join(errors))
-        return CalcOutcome("answer", block="\n".join(lines), summary="\n".join(lines[1:]), results=done)
+        return CalcOutcome(
+            "answer", block="\n".join(lines), summary="\n".join(lines[1:]), results=done, question=message
+        )
     if errors:
         return CalcOutcome("invalid", text="Không tính được vì số liệu không hợp lệ: " + " | ".join(errors) + ". Vui lòng kiểm tra lại số liệu.")
     if partial is not None:

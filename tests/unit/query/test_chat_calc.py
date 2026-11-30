@@ -156,3 +156,15 @@ def test_dimensionless_values_are_extracted(monkeypatch):
     _llm(monkeypatch, {"F1": {"x_tb": {"value": "99.2", "unit": None}, "x_ref": {"value": "100.0", "unit": None}}})
     out = chat_calc.try_calc("Tính độ lệch khi giá trị trung bình 99.2 và giá trị quy chiếu 100.0", registry=reg)
     assert out.kind == "answer" and "-0,8" in out.block
+
+
+def test_ask_text_keeps_the_closing_sentence_out_of_the_list():
+    """Markdown: dòng ngay sau gạch đầu dòng bị nối vào mục cuối; câu kết phải cách bằng dòng trống."""
+    from query.chat_calc import _ask
+
+    f = {
+        'proposal': {'title': 'Áp suất thủy tĩnh'},
+        'source': {'file': 'T09.docx'},
+    }
+    text = _ask(f, [{'key': 'h', 'label': 'Chiều cao', 'unit': 'm'}]).text
+    assert '- Chiều cao (h), đơn vị m\n\nVui lòng' in text
