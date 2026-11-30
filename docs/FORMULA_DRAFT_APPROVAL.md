@@ -3,10 +3,13 @@
 Luồng trong ứng dụng chính: **Tài liệu → chọn tài liệu → Công thức và phê duyệt**.
 
 1. Ingestion DOCX trích công thức, vị trí và ngữ cảnh; lưu bản nháp trước bước embedding. Tài liệu lỗi embedding vẫn mở được phần rà soát.
-2. Người rà soát đối chiếu nguồn, sửa biểu thức, ý nghĩa biến, đơn vị, miền giá trị, điều kiện và thêm ít nhất một ca có đáp án đối chứng.
-3. Lưu bản nháp, nhập tên và căn cứ quyết định, xác nhận đã đối chiếu rồi phê duyệt; có thể từ chối nếu chưa đủ căn cứ.
-4. Công thức đã duyệt có form nhập số liệu/đơn vị và xác nhận điều kiện. Backend kiểm tra rồi tính bằng bộ máy số học giới hạn, trả giá trị, đơn vị, phiên bản và nguồn.
-5. Sửa định nghĩa đã duyệt làm trở lại chờ duyệt; đổi hoặc xóa nguồn chặn tính. Xung đột phiên bản trả HTTP 409 để người dùng tải lại.
+2. Màn hình mặc định chỉ để xem: mỗi công thức một dòng (trạng thái, mã, tên rút gọn, đơn vị); bấm vào để xem công thức, bảng biến (ký hiệu, ý nghĩa, đơn vị) và nguồn. Người xem chỉ thấy công thức đã duyệt; Kỹ thuật viên/Người duyệt/Quản trị mở vào bộ lọc "Chờ duyệt" nếu còn việc.
+3. Kỹ thuật viên/Quản trị bấm **✎ Chỉnh sửa** để sửa tên, biểu thức, đơn vị và biến. Giới hạn giá trị, điều kiện áp dụng và ca đối chứng nằm trong mục **Nâng cao** (tự mở khi chưa có ca đối chứng). Cần ít nhất một ca có đáp án tính độc lập.
+4. Người duyệt/Quản trị tick xác nhận đã đối chiếu rồi **Duyệt**; nhận xét không bắt buộc khi duyệt nhưng bắt buộc khi **Từ chối**.
+5. Công thức đã duyệt có nút **Tính thử**: nhập số liệu/đơn vị và xác nhận điều kiện. Backend kiểm tra rồi tính bằng bộ máy số học giới hạn, trả giá trị, đơn vị, phiên bản và nguồn.
+6. Sửa định nghĩa đã duyệt làm trở lại chờ duyệt; đổi hoặc xóa nguồn chặn tính. Xung đột phiên bản trả HTTP 409 để người dùng tải lại.
+
+Tên hiển thị bỏ tiền tố kiểu "[Chờ chuyên gia]" và đuôi " — QTKĐ x.xxx (…)"; dữ liệu lưu giữ nguyên tên đầy đủ. Gợi ý lúc trích xuất (`warnings`), SHA-256, trích đoạn nguồn và lịch sử nằm trong mục "Chi tiết nguồn và lịch sử"; gợi ý chỉ hiện khi công thức còn chờ duyệt.
 
 ## API dùng chung với React
 
@@ -18,8 +21,8 @@ Router `formula_registry/api.py` được gắn vào `api/main.py` (`_ROUTERS`).
 | POST | `/documents/{document_id}/formula-drafts/generate` | Tạo bổ sung từ DOCX hiện có, không cần embedding |
 | GET | `/formula-drafts/{id}` | Chi tiết và lỗi kiểm tra |
 | PUT | `/formula-drafts/{id}` | `{revision, proposal}` |
-| POST | `/formula-drafts/{id}/approve` | `{revision, reviewer, note, confirmed: true}` |
-| POST | `/formula-drafts/{id}/reject` | `{revision, reviewer, note, confirmed: false}` |
+| POST | `/formula-drafts/{id}/approve` | `{revision, note?, confirmed: true}` (nhận xét tùy chọn) |
+| POST | `/formula-drafts/{id}/reject` | `{revision, note, confirmed: false}` (bắt buộc nêu lý do) |
 | POST | `/formula-drafts/{id}/calculate` | `{revision, inputs, confirmations}` |
 
 `proposal` gồm đúng `title`, `expression`, `unit`, `variables`, `conditions`, `test_cases`. Ví dụ một đầu vào: `"a": {"value": "2", "unit": "kPa"}`; chuỗi số đo dùng mảng chuỗi ở `value`. `confirmations` là ánh xạ mã điều kiện sang boolean. `revision` phải là số nguyên của bản ghi vừa đọc. Không được gửi trực tiếp trạng thái/phê duyệt/nguồn để ghi đè. Nháp có thể thiếu nội dung ngữ nghĩa nhưng phải đúng cấu trúc kiểu dữ liệu; sai cấu trúc trả 422 và giữ nguyên bản đã lưu. FE cũng kiểm cấu trúc phản hồi để báo lỗi thay vì trắng trang khi gặp bản ghi hỏng cũ.

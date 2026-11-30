@@ -131,6 +131,7 @@ export default function DocViewerPanel({
       {formulaOpened && (
         <div style={{ flex: 1, minHeight: 0, overflow: "auto", display: tab === "formulas" ? "block" : "none" }}>
           <FormulaReviewPanel
+            role={role}
             onDirtyChange={setFormulaDirty}
             key={viewingDoc.code}
             documentId={viewingDoc.code}

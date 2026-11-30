@@ -1,0 +1,195 @@
+import { useState } from "react";
+import type { FormulaDraft } from "../../../services/formulaApi";
+import Markdown from "../../common/Markdown";
+import FormulaCalculator from "./FormulaCalculator";
+import FormulaDecision from "./FormulaDecision";
+import FormulaEditor from "./FormulaEditor";
+import { button, notice, primaryButton, tone, type FormulaPermissions } from "./shared";
+
+const when = (at: string) => new Date(at).toLocaleString("vi-VN");
+
+/**
+ * Chi tiết một công thức. Mặc định chỉ xem: công thức, biến, đơn vị, nguồn.
+ * Form sửa, form tính và phần duyệt chỉ mở khi cần và khi tài khoản có quyền.
+ */
+export default function FormulaView({
+  draft,
+  units,
+  can,
+  reviewer,
+  locked,
+  onUpdated,
+  onDirtyChange,
+  onBusyChange,
+}: {
+  draft: FormulaDraft;
+  units: string[];
+  can: FormulaPermissions;
+  reviewer: string;
+  locked: boolean;
+  onUpdated: (draft: FormulaDraft) => void;
+  onDirtyChange: (dirty: boolean) => void;
+  onBusyChange: (busy: boolean) => void;
+}) {
+  const [mode, setMode] = useState<"view" | "edit" | "calc">("view");
+  const [dirty, setDirty] = useState(false);
+  const { proposal, source, status } = draft;
+  const stale = status === "stale";
+  const pending = status === "pending_review";
+
+  function reportDirty(value: boolean) {
+    setDirty(value);
+    onDirtyChange(value);
+  }
+  function closeEditor() {
+    if (dirty && !window.confirm("Có chỉnh sửa chưa lưu. Bỏ các chỉnh sửa này?")) return;
+    reportDirty(false);
+    setMode("view");
+  }
+
+  return (
+    <div className="space-y-3 px-3 pb-3 pt-1">
+      {source.latex ? (
+        <Markdown className="overflow-x-auto rounded-lg bg-surface-container-low px-3 py-1">{`$$\n${source.latex}\n$$`}</Markdown>
+      ) : (
+        <p className={notice} style={tone.pending_review}>
+          Chưa đọc được công thức từ tài liệu. Xem tài liệu gốc.
+        </p>
+      )}
+
+      {/* Khi sửa, form đã có các trường này; ẩn bản xem để không lặp. */}
+      {mode !== "edit" && (
+        <>
+          {proposal.variables.length > 0 ? (
+            <table className="w-full text-[12.5px]">
+              <thead className="text-left text-secondary">
+                <tr>
+                  <th className="font-normal pr-3 w-28">Ký hiệu</th>
+                  <th className="font-normal pr-3">Ý nghĩa</th>
+                  <th className="font-normal w-24">Đơn vị</th>
+                </tr>
+              </thead>
+              <tbody>
+                {proposal.variables.map((v) => (
+                  <tr key={v.key} className="border-t border-line align-top">
+                    <td className="pr-3 py-1 font-mono">{v.key}</td>
+                    <td className="pr-3 py-1">{v.label || "—"}</td>
+                    <td className="py-1">{v.unit || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p className="text-secondary">Chưa khai báo biến đầu vào.</p>
+          )}
+          <p className="text-secondary">
+            Kết quả: <strong className="text-on-surface">{proposal.unit || "chưa có đơn vị"}</strong>
+            {proposal.expression && (
+              <>
+                {" "}
+                · tính theo <code className="font-mono text-on-surface">{proposal.expression}</code>
+              </>
+            )}
+          </p>
+          {proposal.conditions.length > 0 && (
+            <div className="text-secondary">
+              Điều kiện áp dụng:
+              <ul className="list-disc pl-5">
+                {proposal.conditions.map((c) => (
+                  <li key={c.key}>{c.label}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      )}
+
+      {stale && (
+        <p className={notice} style={tone.stale}>
+          Tài liệu nguồn đã thay đổi hoặc bị xóa nên công thức này không còn dùng được. Hãy tạo lại bản nháp từ tài liệu hiện tại.
+        </p>
+      )}
+      {status === "rejected" && draft.review && (
+        <p className={notice} style={tone.rejected}>
+          Đã từ chối bởi {draft.review.reviewer}: {draft.review.note}
+        </p>
+      )}
+      {pending && (can.edit || can.approve) && draft.validation_errors.length > 0 && (
+        <div className={notice} style={tone.pending_review} role="status">
+          <strong>Cần bổ sung trước khi duyệt</strong>
+          <ul className="list-disc pl-5">
+            {draft.validation_errors.map((e, i) => (
+              <li key={i}>{e}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {mode !== "edit" && (
+        <div className="flex flex-wrap items-center gap-2">
+          {status === "approved" && (
+            <button className={mode === "calc" ? button : primaryButton} onClick={() => setMode(mode === "calc" ? "view" : "calc")}>
+              {mode === "calc" ? "Đóng form tính" : "Tính thử"}
+            </button>
+          )}
+          {can.edit && !stale && (
+            <button className={button} disabled={locked} onClick={() => setMode("edit")}>
+              ✎ Chỉnh sửa
+            </button>
+          )}
+          <a className="text-brand underline ml-auto" href={`/api/documents/${encodeURIComponent(source.document_id)}/file`} target="_blank" rel="noreferrer">
+            Mở tài liệu gốc
+          </a>
+        </div>
+      )}
+      {mode === "calc" && status === "approved" && <FormulaCalculator draft={draft} units={units} />}
+      {mode === "edit" && (
+        <FormulaEditor
+          draft={draft}
+          units={units}
+          locked={locked}
+          onSaved={(value) => {
+            reportDirty(false);
+            onUpdated(value);
+          }}
+          onCancel={closeEditor}
+          onDirtyChange={reportDirty}
+          onBusyChange={onBusyChange}
+        />
+      )}
+      {mode !== "edit" && pending && can.approve && <FormulaDecision draft={draft} reviewer={reviewer} onDecided={onUpdated} />}
+
+      <details className="text-xs text-secondary">
+        <summary className="cursor-pointer">Chi tiết nguồn và lịch sử</summary>
+        <div className="space-y-1 pt-2">
+          <p>
+            {source.file} · {source.section} · phiên bản {draft.revision}
+          </p>
+          {status === "approved" && draft.review && (
+            <p>
+              Duyệt bởi {draft.review.reviewer} lúc {when(draft.review.at)}
+              {draft.review.note && ` - ${draft.review.note}`}
+            </p>
+          )}
+          {/* Gợi ý lúc trích xuất chỉ còn ý nghĩa khi công thức đang chờ duyệt. */}
+          {pending && draft.warnings.length > 0 && (
+            <ul className="list-disc pl-5" style={{ color: tone.pending_review.color }}>
+              {draft.warnings.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          )}
+          <pre className="whitespace-pre-wrap">{source.context || "Không có trích đoạn định vị."}</pre>
+          <p className="break-all">SHA-256: {source.sha256}</p>
+          <ul className="space-y-0.5">
+            {draft.history.map((event, index) => (
+              <li key={index}>
+                Phiên bản {event.revision} · {event.action} · {when(event.at)} {event.reviewer && `· ${event.reviewer}`} {event.note && `- ${event.note}`}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+    </div>
+  );
+}

@@ -223,8 +223,11 @@ class Registry:
     def decide(self, id, revision, decision, reviewer, note, confirmed):
         if decision not in ('approve', 'reject'):
             raise ValueError('Quyết định không hợp lệ.')
-        if not reviewer.strip() or not note.strip():
-            raise ValueError('Cần tên người rà soát và nhận xét/căn cứ quyết định.')
+        if not reviewer.strip():
+            raise ValueError('Cần tên người rà soát.')
+        # Từ chối phải nêu lý do; duyệt đã có xác nhận đối chiếu nên nhận xét là tùy chọn.
+        if decision == 'reject' and not note.strip():
+            raise ValueError('Cần nêu lý do từ chối.')
         if decision == 'approve' and confirmed is not True:
             raise ValueError(
                 'Cần xác nhận đã đối chiếu công thức, biến, đơn vị, điều kiện và đáp án với nguồn.'

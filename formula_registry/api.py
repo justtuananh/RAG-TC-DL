@@ -30,7 +30,7 @@ class EditRequest(Request):
 class DecisionRequest(Request):
     # Giữ để tương thích client cũ; người duyệt ghi vào hồ sơ luôn là tài khoản đã đăng nhập.
     reviewer: str | None = Field(default=None, max_length=200)
-    note: str = Field(min_length=1, max_length=4000)
+    note: str = Field(default='', max_length=4000)
     confirmed: StrictBool = False
 
 

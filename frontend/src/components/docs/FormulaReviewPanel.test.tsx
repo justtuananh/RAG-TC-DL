@@ -7,9 +7,11 @@ import type { FormulaDraft } from "../../services/formulaApi";
 
 vi.mock("../../services/formulaApi");
 // Người phê duyệt lấy từ tài khoản đang đăng nhập, không phải ô nhập tay.
+// Người phê duyệt lấy từ tài khoản đang đăng nhập, không phải ô nhập tay.
+const auth = vi.hoisted(() => ({ role: "admin" }));
 vi.mock("../../services/auth", () => ({
   getToken: () => "token",
-  userFromToken: () => ({ id: 7, username: "nguoi_duyet", full_name: null, role: "approver" }),
+  userFromToken: () => ({ id: 7, username: "nguoi_duyet", full_name: null, role: auth.role }),
 }));
 const sample = (id = "first", status: FormulaDraft["status"] = "pending_review"): FormulaDraft => ({
   id,
@@ -57,6 +59,7 @@ async function mount(drafts: FormulaDraft[] = [sample()]) {
 }
 beforeEach(() => {
   vi.resetAllMocks();
+  auth.role = "admin";
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   host = document.createElement("div");
   document.body.append(host);
@@ -71,25 +74,73 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
+const field = (label: string) => host.querySelector(`[aria-label="${label}"]`) as HTMLInputElement | null;
+const checkbox = (text: string) =>
+  [...host.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')].find((e) => e.parentElement?.textContent?.includes(text))!;
+
 describe("Formula review workflow", () => {
-  it("requires rationale and explicit confirmation before registering, as the signed-in reviewer", async () => {
+  it("opens in read-only view: formula, variables and unit without form fields", async () => {
+    await mount([sample("first", "approved")]);
+    expect(host.textContent).toContain("Chiều dài");
+    expect(host.textContent).toContain("Kết quả: m");
+    expect(field("Tên công thức")).toBeNull();
+    expect(field("Tính x")).toBeNull();
+    await click(button("Chỉnh sửa"));
+    expect(field("Tên công thức")?.value).toBe("Formula first");
+  });
+
+  it("shortens titles for display only and hides extraction hints once approved", async () => {
+    const draft = sample("F001", "approved");
+    draft.proposal.title = "[Chờ chuyên gia] F001 — Bù áp suất — QTKĐ 1.160 (áp kế chuẩn hiện số/lò xo)";
+    draft.warnings = ["Bản nháp chưa được người dùng phê duyệt."];
+    await mount([draft]);
+    expect(host.textContent).toContain("Bù áp suất");
+    expect(host.textContent).not.toContain("QTKĐ 1.160");
+    expect(host.textContent).not.toContain("[Chờ chuyên gia]");
+    expect(host.textContent).not.toContain("Bản nháp chưa được người dùng phê duyệt.");
+  });
+
+  it("viewers only see approved formulas, with no edit or decision controls", async () => {
+    auth.role = "viewer";
+    await mount([sample("pending"), sample("done", "approved")]);
+    expect(host.textContent).toContain("done");
+    expect(host.textContent).not.toContain("pending");
+    expect(field("Lọc trạng thái công thức")).toBeNull();
+    expect(host.textContent).not.toContain("Chỉnh sửa");
+    expect(host.textContent).not.toContain("Tạo bản nháp từ DOCX");
+    expect(field("Nhận xét và căn cứ")).toBeNull();
+  });
+
+  it("approvers can decide but not edit", async () => {
+    auth.role = "approver";
+    await mount();
+    expect(field("Nhận xét và căn cứ")).not.toBeNull();
+    expect(host.textContent).not.toContain("Chỉnh sửa");
+  });
+
+  it("requires explicit confirmation to approve, note optional, as the signed-in reviewer", async () => {
     const draft = sample();
     vi.mocked(api.decideFormulaDraft).mockResolvedValue({ ...draft, revision: 2, status: "approved" });
     await mount([draft]);
-    expect(host.textContent).toContain("Người phê duyệt: nguoi_duyet");
-    expect(button("Phê duyệt và đăng ký").disabled).toBe(true);
-    expect(host.textContent).not.toContain("Sử dụng bộ tính đã duyệt");
-    await input("Nhận xét và căn cứ", "Đối chiếu nguồn và đáp án độc lập");
-    expect(button("Phê duyệt và đăng ký").disabled).toBe(true);
-    const confirm = [...host.querySelectorAll('input[type="checkbox"]')].find((e) => e.parentElement?.textContent?.includes("Tôi đã đối chiếu"))!;
-    await click(confirm as HTMLElement);
-    expect(button("Phê duyệt và đăng ký").disabled).toBe(false);
-    await click(button("Phê duyệt và đăng ký"));
-    expect(api.decideFormulaDraft).toHaveBeenCalledWith(draft, "approve", "nguoi_duyet", "Đối chiếu nguồn và đáp án độc lập", true);
-    expect(host.textContent).toContain("Sử dụng bộ tính đã duyệt");
+    expect(host.textContent).toContain("Ghi nhận với tài khoản: nguoi_duyet");
+    expect(button("Duyệt").disabled).toBe(true);
+    expect(host.textContent).not.toContain("Tính thử");
+    await click(checkbox("Tôi đã đối chiếu"));
+    expect(button("Duyệt").disabled).toBe(false);
+    await click(button("Duyệt"));
+    expect(api.decideFormulaDraft).toHaveBeenCalledWith(draft, "approve", "nguoi_duyet", "", true);
+    expect(host.textContent).toContain("Tính thử");
   });
 
-  it("rejects with rationale as the signed-in reviewer, without enabling calculation", async () => {
+  it("blocks approval while validation errors remain", async () => {
+    const draft = { ...sample(), validation_errors: ["Cần ít nhất một ca đối chứng."] };
+    await mount([draft]);
+    expect(host.textContent).toContain("Cần bổ sung trước khi duyệt");
+    await click(checkbox("Tôi đã đối chiếu"));
+    expect(button("Duyệt").disabled).toBe(true);
+  });
+
+  it("rejects only with a reason, without enabling calculation", async () => {
     const draft = sample();
     vi.mocked(api.decideFormulaDraft).mockResolvedValue({ ...draft, revision: 2, status: "rejected" });
     await mount([draft]);
@@ -98,43 +149,50 @@ describe("Formula review workflow", () => {
     await click(button("Từ chối"));
     expect(api.decideFormulaDraft).toHaveBeenCalledWith(draft, "reject", "nguoi_duyet", "Thiếu điều kiện nguồn", false);
     expect(host.textContent).toContain("Đã từ chối");
-    expect(host.textContent).not.toContain("Sử dụng bộ tính đã duyệt");
+    expect(host.textContent).not.toContain("Tính thử");
   });
 
   it("saving changes to an approved definition returns to review", async () => {
     const draft = sample("first", "approved");
     await mount([draft]);
     vi.mocked(api.saveFormulaDraft).mockImplementation(async (_, proposal) => ({ ...draft, proposal, revision: 2, status: "pending_review" }));
+    await click(button("Chỉnh sửa"));
     await input("Tên công thức", "Cần duyệt lại");
-    expect(host.textContent).not.toContain("Sử dụng bộ tính đã duyệt");
-    await click(button("Lưu bản nháp"));
-    expect(host.textContent).toContain("Phiên bản 2");
-    expect(button("Phê duyệt và đăng ký").disabled).toBe(true);
-    expect(host.textContent).not.toContain("Sử dụng bộ tính đã duyệt");
+    expect(host.textContent).toContain("Lưu sẽ thu hồi duyệt");
+    await click(button("Lưu thay đổi"));
+    expect(field("Tên công thức")).toBeNull();
+    expect(host.textContent).toContain("Cần duyệt lại");
+    expect(host.textContent).toContain("phiên bản 2");
+    expect(button("Duyệt").disabled).toBe(true);
+    expect(host.textContent).not.toContain("Tính thử");
   });
 
-  it("keeps unsaved edits if switching or refresh is cancelled", async () => {
+  it("keeps unsaved edits if switching, cancelling or refresh is declined", async () => {
     await mount([sample(), sample("second")]);
     const confirm = vi.fn().mockReturnValue(false);
     vi.stubGlobal("confirm", confirm);
+    await click(button("Chỉnh sửa"));
     await input("Tên công thức", "Chỉnh sửa chưa lưu");
     await click(button("second"));
-    expect((host.querySelector('[aria-label="Tên công thức"]') as HTMLInputElement).value).toBe("Chỉnh sửa chưa lưu");
+    await click(button("Hủy"));
+    expect(field("Tên công thức")?.value).toBe("Chỉnh sửa chưa lưu");
     await click(button("Tải lại danh sách"));
     expect(api.listFormulaDrafts).toHaveBeenCalledTimes(1);
-    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(confirm).toHaveBeenCalledTimes(3);
     confirm.mockReturnValue(true);
     await click(button("Tải lại danh sách"));
-    expect((host.querySelector('[aria-label="Tên công thức"]') as HTMLInputElement).value).toBe("Formula first");
+    expect(field("Tên công thức")).toBeNull();
+    expect(host.textContent).toContain("Formula first");
   });
 
   it("retains edits and shows version conflicts without approving", async () => {
     await mount();
     vi.mocked(api.saveFormulaDraft).mockRejectedValue(new Error("Phiên bản đã thay đổi"));
+    await click(button("Chỉnh sửa"));
     await input("Tên công thức", "Bản của tôi");
-    await click(button("Lưu bản nháp"));
+    await click(button("Lưu thay đổi"));
     expect(host.querySelector('[role="alert"]')?.textContent).toContain("Phiên bản đã thay đổi");
-    expect((host.querySelector('[aria-label="Tên công thức"]') as HTMLInputElement).value).toBe("Bản của tôi");
+    expect(field("Tên công thức")?.value).toBe("Bản của tôi");
     expect(api.decideFormulaDraft).not.toHaveBeenCalled();
   });
 
@@ -142,6 +200,7 @@ describe("Formula review workflow", () => {
     const draft = sample("first", "approved");
     await mount([draft]);
     vi.mocked(api.calculateFormula).mockResolvedValue({ value: "6", unit: "m", source: "test.docx", source_hash: "hash", approved_by: "Reviewer" });
+    await click(button("Tính thử"));
     expect(button("Tính kết quả").disabled).toBe(true);
     await input("Tính x", "3");
     expect(button("Tính kết quả").disabled).toBe(true);
@@ -152,23 +211,37 @@ describe("Formula review workflow", () => {
     expect(host.textContent).toContain("6 m - test.docx - người duyệt: Reviewer");
     await input("Tính x", "4");
     expect(host.textContent).not.toContain("6 m - test.docx");
-    await input("Biểu thức tính", "x*3");
-    expect(host.textContent).not.toContain("Sử dụng bộ tính đã duyệt");
   });
 
   it("renames a variable in test case inputs so saved cases remain editable", async () => {
     await mount();
     vi.mocked(api.saveFormulaDraft).mockResolvedValue({ ...sample(), revision: 2 });
+    await click(button("Chỉnh sửa"));
     await input("Tên biến 1", "length");
-    await click(button("Lưu bản nháp"));
+    await click(button("Lưu thay đổi"));
     const proposal = vi.mocked(api.saveFormulaDraft).mock.calls[0][1];
     expect(proposal.test_cases[0].inputs).toEqual({ length: { value: "2", unit: "m" } });
   });
 
+  it("opens the advanced section when test cases are missing", async () => {
+    const draft = sample();
+    draft.proposal.test_cases = [];
+    await mount([draft]);
+    await click(button("Chỉnh sửa"));
+    expect(host.querySelector("details[open]")?.textContent).toContain("Chưa có ca đối chứng");
+  });
+
   it("disables stale definitions and reports loading failures", async () => {
     await mount([sample("old", "stale")]);
-    expect((host.querySelector('[aria-label="Tên công thức"]') as HTMLInputElement).closest("fieldset")?.disabled).toBe(true);
-    expect(host.textContent).not.toContain("Sử dụng bộ tính đã duyệt");
+    await act(async () => {
+      const select = field("Lọc trạng thái công thức") as unknown as HTMLSelectElement;
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(select, "stale");
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await click(button("old"));
+    expect(host.textContent).toContain("không còn dùng được");
+    expect(host.textContent).not.toContain("Chỉnh sửa");
+    expect(host.textContent).not.toContain("Tính thử");
     vi.mocked(api.listFormulaDrafts).mockRejectedValue(new Error("Mất kết nối máy chủ"));
     await click(button("Tải lại danh sách"));
     expect(host.querySelector('[role="alert"]')?.textContent).toContain("Mất kết nối máy chủ");
@@ -180,6 +253,7 @@ it("handles constructor variables and conditions without inherited values", asyn
   draft.proposal.variables.push({ key: "constructor", label: "Second", unit: "m" });
   draft.proposal.conditions.push({ key: "constructor", label: "Explicit second condition" });
   await mount([draft]);
+  await click(button("Tính thử"));
   const checks = [...host.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')].filter((c) =>
     ["Số liệu phù hợp", "Explicit second condition"].includes(c.parentElement?.textContent ?? ""),
   );

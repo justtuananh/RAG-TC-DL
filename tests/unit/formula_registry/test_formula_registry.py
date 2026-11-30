@@ -125,13 +125,17 @@ def test_approval_persists_with_audit_and_calculation(env):
 def test_decision_requires_actor_note_and_explicit_approval(env, decision):
     _, registry, draft = env
     draft = registry.update(draft['id'], 1, complete_proposal(draft))
-    for actor, note, confirmed in [('', 'Checked', True), ('Reviewer', ' ', True)]:
-        with pytest.raises(ValueError):
-            registry.decide(draft['id'], 2, decision, actor, note, confirmed)
+    with pytest.raises(ValueError):
+        registry.decide(draft['id'], 2, decision, '', 'Checked', True)
     if decision == 'approve':
         with pytest.raises(ValueError):
             registry.decide(draft['id'], 2, decision, 'Reviewer', 'Checked', False)
+        # Nhận xét là tùy chọn khi duyệt.
+        approved = registry.decide(draft['id'], 2, decision, 'Reviewer', ' ', True)
+        assert approved['status'] == 'approved' and approved['review']['note'] == ''
     else:
+        with pytest.raises(ValueError):
+            registry.decide(draft['id'], 2, decision, 'Reviewer', ' ', False)
         rejected = registry.decide(
             draft['id'], 2, decision, 'Reviewer', 'Insufficient source', False
         )
