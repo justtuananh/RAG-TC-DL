@@ -93,6 +93,12 @@ def _heading_levels(lines: list[str]) -> dict[int, int] | None:
     return levels
 
 
+def numbered_heading_levels(lines: list[str]) -> dict[int, int] | None:
+    """Chỉ số dòng → cấp tiêu đề (1-2) theo cùng quy tắc ``promote_numbered_headings``; None khi không có
+    ít nhất 2 mục cấp 1 liên tiếp. ``ingestion.extract_docx`` dùng cho đoạn văn để gán mục cho công thức."""
+    return _heading_levels(lines)
+
+
 def _split_oversized(blocks: list[tuple[str, list[str]]], limit: int, window: int) -> list[str]:
     """Mục dài hơn ``limit`` (bảng thuật ngữ TCVN 6165 ~48K ký tự) chia theo ranh giới dòng thành
     "<tiêu đề> (phần i)" khoảng ``window`` ký tự - không cắt giữa một dòng bảng."""

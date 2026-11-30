@@ -138,6 +138,8 @@ calc:                                     # tính trong chat bằng công thức
   intent_pattern: '\b(tính|quy đổi|đổi sang|xác định|hiệu chỉnh|chuyển đổi)\b'
   max_formulas: 3
   min_variable_coverage: 0.6              # tỷ lệ từ nhãn biến phải có trong câu hỏi để chọn công thức
+  min_title_coverage: 0.75                # hoặc: tỷ lệ từ của tên công thức có trong câu hỏi ("Tính hệ số biến thiên" -> hỏi lại số liệu)
+  explain_pattern: 'cách tính|công thức|như thế nào|thế nào|là gì|ý nghĩa|tại sao|vì sao'   # hỏi cách tính: để RAG trả lời, không hỏi số liệu
   num_predict: 300
   timeout_s: 60
   convert_enabled: true                   # "<số> <đv> sang <đv>" thuần túy: trả lời tất định bằng bảng UNITS, không qua LLM

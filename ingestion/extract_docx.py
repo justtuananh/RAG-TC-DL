@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 
 from lxml import etree
 
+from core import outline
+
 from .docx_grid import grid_slots
 from .omml import omml_to_latex
 
@@ -346,6 +348,25 @@ def _inline(el, rels, formulas, section_path, *, in_table=False, counter=None):
     return re.sub(r"[ \t]{2,}", " ", text).strip()
 
 
+def _assign_numbered_sections(md: list[str], formulas: list[Formula], md_index: list[int]) -> None:
+    """Tài liệu không dùng style heading nhưng đánh số mục bằng đoạn thường ("2. Công thức"): gán mục cho
+    công thức theo cùng cách hiểu với chunker (``core.outline``) thay vì "(root)"."""
+    levels = outline.numbered_heading_levels([m.strip() for m in md])
+    if not levels:
+        return
+    path: list[str] = []
+    section_at: list[str] = []
+    for i, line in enumerate(md):
+        level = levels.get(i)
+        if level is not None:
+            path[:] = path[: level - 1]
+            path.append(line.strip())
+        section_at.append(" > ".join(path) or "(root)")
+    for formula, i in zip(formulas, md_index):
+        if 0 <= i < len(section_at) and formula.section == "(root)":
+            formula.section = section_at[i]
+
+
 def _cell_md(cell, rels, formulas, section_path, counter) -> str:
     """Văn bản một ô bảng: mỗi đoạn (``w:p``) render riêng, nối bằng " / ".
 
@@ -410,7 +431,10 @@ def extract_docx(path: str) -> DocResult:
     section_path: list[str] = []
     n_headings = n_tables = n_paragraphs = 0
 
+    # công thức → vị trí đoạn trong md, để gán mục đánh số khi tài liệu không có style heading
+    formula_md_index: list[int] = []
     for child in body:
+        n_before = len(formulas)
         tag = child.tag
         if tag == _q("w:p"):
             n_paragraphs += 1
@@ -434,6 +458,10 @@ def extract_docx(path: str) -> DocResult:
             tbl_md = _table_md(child, rels, formulas, section_path, counter)
             if tbl_md:
                 md.append("\n" + tbl_md + "\n")
+        formula_md_index.extend([len(md) - 1] * (len(formulas) - n_before))
+
+    if n_headings == 0:
+        _assign_numbered_sections(md, formulas, formula_md_index)
 
     return DocResult(
         markdown=_fix_degree_text("\n\n".join(md).strip() + "\n"),

@@ -384,7 +384,7 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
     if conv is not None:
         yield _sse({"type": "done", "answer": conv.text, "sources": []})
         return
-    calc = chat_calc.try_calc(req.message)
+    calc = chat_calc.try_calc(req.message, prior=tuple(turns[-1]) if turns else None)
     if calc is not None and calc.kind in ("ask", "invalid"):
         yield _sse({"type": "done", "answer": calc.text, "sources": []})
         return

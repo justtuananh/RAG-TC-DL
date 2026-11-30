@@ -247,6 +247,15 @@ def test_registry_digest_detects_unapproved_storage_mutation(env):
         (r'z=\sum{x}', ''),
         ('x=x=y', ''),
         ('z=__import__("os")', ''),
+        # tích viết liền: A_{2}R_{tb} là A_2·R_tb, không phải một biến (test chức năng tính toán, T04)
+        (r'UCL_{X} = X_{tb} + A_{2}R_{tb}', 'x_tb+a_2*r_tb'),
+        (r'R_{t} = R_{0}(1 + A·t + B·t^{2})', 'r_0*(1+a*t+b*t**(2))'),
+        (r'A=\frac{πd^{2}}{4}', '((3.141592653589793*d**(2))/(4))'),
+        (r't=\frac{\left| b \right|\sqrt{n}}{s}', '((abs(b)*sqrt(n))/(s))'),
+        (r'LOD = \frac{3.3·σ}{S}', '((3.3*sigma)/(s))'),
+        # u(x) là ký hiệu hàm, không đoán thành tích u·x
+        (r'u_{r}(x) = \frac{u(x)}{|x|}', ''),
+        (r'CV = \frac{s}{x_{tb}} × 100 \%', ''),
     ],
 )
 def test_conservative_suggestions(latex, expected):

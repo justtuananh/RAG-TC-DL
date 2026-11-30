@@ -10,6 +10,41 @@ from pathlib import Path
 from .store import ROOT, Registry
 
 
+_FUNCTIONS = ('sqrt', 'abs')
+_TOKEN = re.compile(r'\s+|\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)?|\*\*|.')
+
+
+def _explicit_products(text):
+    """Phép nhân viết liền trong LaTeX ("4B", "πd", "R_0(1 + ...)", ")(") thành ``*``.
+
+    ``u(x)`` (một tên đứng sát ngoặc chỉ chứa một tên) là ký hiệu hàm, không phải tích: không đoán, bỏ gợi ý.
+    """
+    tokens = _TOKEN.findall(text)
+    out = []
+    prev = None  # (loại, chữ) của token có nghĩa trước đó; loại: name | func | num | ) | op
+    spaced = False
+    for i, tok in enumerate(tokens):
+        if tok.isspace():
+            spaced = True
+            continue
+        kind = (
+            'func' if tok in _FUNCTIONS
+            else 'name' if tok[0].isalpha()
+            else 'num' if tok[0].isdigit()
+            else tok if tok in '()' else 'op'
+        )
+        if prev in ('name', 'num', ')') and kind in ('name', 'func', 'num', '('):
+            if prev == 'name' and kind == '(' and not spaced:
+                rest = [x for x in tokens[i + 1 :] if not x.isspace()]
+                if len(rest) >= 2 and rest[0][0].isalpha() and rest[1] == ')':
+                    raise ValueError()
+            out.append('*')
+        out.append(tok)
+        prev = kind
+        spaced = False
+    return ''.join(out)
+
+
 def simple_expression(latex):
     """Conservative syntax-only suggestion. Units and meaning stay unresolved."""
     if not isinstance(latex, str) or len(latex) > 2000 or latex.count('=') != 1:
@@ -31,6 +66,9 @@ def simple_expression(latex):
     def translate(text):
         if len(text) > 2000:
             raise ValueError()
+        # |x| (cả \left| x \right|) là trị tuyệt đối; không lồng nhau
+        text = re.sub(r'\\left\|(.*?)\\right\|', r' abs(\1)', text)
+        text = re.sub(r'\|([^|]+)\|', r' abs(\1)', text)
         for macro, args in [('\\frac', 2), ('\\sqrt', 1)]:
             while macro in text:
                 start = text.index(macro)
@@ -41,16 +79,29 @@ def simple_expression(latex):
                         index += 1
                     value, index = group(text, index)
                     values.append(translate(value))
-                value = f'(({values[0]})/({values[1]}))' if args == 2 else f'sqrt({values[0]})'
+                value = f' (({values[0]})/({values[1]}))' if args == 2 else f' sqrt({values[0]})'
                 text = text[:start] + value + text[index:]
         return text
 
     try:
+        for source, target in {'\\left(': '(', '\\right)': ')', '\\left[': '(', '\\right]': ')'}.items():
+            rhs = rhs.replace(source, target)
         rhs = translate(rhs)
         for source, target in {
             '\\times': '*',
             '\\cdot': '*',
+            '·': '*',
             '×': '*',
+            '\\pi': ' 3.141592653589793 ',
+            'π': ' 3.141592653589793 ',
+            'Δ': 'delta',
+            'σ': 'sigma',
+            'ν': 'nu',
+            'α': 'alpha',
+            'β': 'beta',
+            'θ': 'theta',
+            'ω': 'omega',
+            'φ': 'phi',
             '−': '-',
             '\\rho': 'rho',
             'ρ': 'rho',
@@ -66,8 +117,10 @@ def simple_expression(latex):
             'λ': 'lambda',
         }.items():
             rhs = rhs.replace(source, target)
-        rhs = re.sub(r'([A-Za-z][A-Za-z0-9]*)_\{([A-Za-z0-9]+)\}', r'\1_\2', rhs)
+        # khoảng trắng sau chỉ số: "A_{2}R_{tb}" là tích A_2·R_tb, không phải một biến "A_2R_tb"
+        rhs = re.sub(r'([A-Za-z][A-Za-z0-9]*)_\{([A-Za-z0-9]+)\}', r'\1_\2 ', rhs)
         rhs = rhs.replace('^', '**').replace('{', '(').replace('}', ')')
+        rhs = _explicit_products(rhs)
         if '\\' in rhs or len(rhs) > 600:
             raise ValueError()
         symbols = re.findall(r'[A-Za-z][A-Za-z0-9_]*', rhs)
@@ -98,7 +151,7 @@ def simple_expression(latex):
                 raise ValueError()
             if isinstance(node, ast.Call) and (
                 not isinstance(node.func, ast.Name)
-                or node.func.id != 'sqrt'
+                or node.func.id not in _FUNCTIONS
                 or len(node.args) != 1
                 or node.keywords
             ):
@@ -106,7 +159,7 @@ def simple_expression(latex):
             if isinstance(node, ast.Constant) and type(node.value) not in (int, float):
                 raise ValueError()
         keys = sorted(
-            {node.id for node in ast.walk(tree) if isinstance(node, ast.Name) and node.id != 'sqrt'}
+            {node.id for node in ast.walk(tree) if isinstance(node, ast.Name) and node.id not in _FUNCTIONS}
         )
         if (
             not keys
