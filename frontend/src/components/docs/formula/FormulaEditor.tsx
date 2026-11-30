@@ -6,7 +6,7 @@ import ErrorNote from "./ErrorNote";
 import MathInput from "./MathInput";
 import UnitField from "./UnitField";
 import FormulaMath from "./FormulaMath";
-import { exprToLatex } from "./expr";
+import { exprToLatex, leftSide } from "./expr";
 import Markdown from "../../common/Markdown";
 import { applySuggestion, keyToLatex, missingFields } from "./suggest";
 import { button, clone, field, notice, primaryButton, tone } from "./shared";
@@ -93,7 +93,7 @@ export default function FormulaEditor({
   const missing = missingFields(proposal);
   const readable = exprToLatex(proposal.expression);
   // Vế trái của công thức (t̄_k) là kết quả; không có "=" thì ghi "Kết quả".
-  const resultSymbol = latex.split("=").length === 2 ? latex.split("=")[0].trim() || "\\text{Kết quả}" : "\\text{Kết quả}";
+  const resultSymbol = leftSide(latex) || "\\text{Kết quả}";
   // Hệ thống đã tự điền và đọc được thì đóng sẵn phần sửa dạng máy; còn trống hoặc không đọc được thì mở.
   const [expressionOpen, setExpressionOpen] = useState(() => !exprToLatex(draft.proposal.expression) && !!draft.proposal.expression.trim());
   const dirty = JSON.stringify(proposal) !== JSON.stringify(draft.proposal);

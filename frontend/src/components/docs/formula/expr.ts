@@ -115,3 +115,16 @@ export function exprToLatex(expression: string): string {
     return "";
   }
 }
+
+/** Vế trái của công thức LaTeX khi có đúng một "=" ngoài ngoặc nhọn ("\\sum_{i=1}" không tính), hoặc "". */
+export function leftSide(latex: string): string {
+  let depth = 0;
+  const at: number[] = [];
+  for (let i = 0; i < latex.length; i += 1) {
+    const ch = latex[i];
+    if (ch === "{") depth += 1;
+    else if (ch === "}") depth -= 1;
+    else if (ch === "=" && depth === 0) at.push(i);
+  }
+  return at.length === 1 ? latex.slice(0, at[0]).trim() : "";
+}
