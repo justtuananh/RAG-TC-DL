@@ -50,6 +50,8 @@ class CalcOutcome:
     block: str = ""  # khối KẾT QUẢ TÍNH cho ngữ cảnh LLM (answer)
     summary: str = ""  # cùng nội dung không kèm dòng hướng dẫn: câu trả lời tất định khi model diễn đạt sai số
     results: list[dict] = field(default_factory=list)
+    question: str = ""  # câu hỏi đã ghép với lượt hỏi lại số liệu: dùng để tìm nguồn và hỏi LLM (answer)
+    recheck: bool = False  # lượt "tính sai / tính lại": trả lời tất định, không qua LLM
 
 
 def _fold(text: str) -> str:
@@ -195,6 +197,8 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
                 continue
             unit = _norm_unit(e.get("unit")) or (v["unit"] if v["unit"] == "1" else None)
             raw = e.get("value")
+            if v.get("kind") != "series" and isinstance(raw, list) and len(raw) == 1:
+                raw = raw[0]  # model đôi khi bọc một số trong mảng: "h": {"value": [0.5]}
             if v.get("kind") == "series":
                 items = raw if isinstance(raw, list) else re.split(r"[;\s]+", str(raw or "").strip())
                 values = [_verbatim(x, msg_numbers) for x in items if str(x).strip()]
@@ -252,22 +256,76 @@ def _ask(f: dict, missing: list[dict]) -> CalcOutcome:
         "ask",
         text=(
             f"{ASK_PREFIX} «{f['proposal']['title']}» "
-            f"({f['source']['file']}). Còn thiếu:\n{items}\n"
+            f"({f['source']['file']}). Còn thiếu:\n\n{items}\n\n"
             "Vui lòng cho biết các giá trị này (kèm đơn vị) rồi hỏi lại."
         ),
     )
 
 
+def _recheck_chain(message: str, turns: list[tuple[str, str]], cfg) -> list[str] | None:
+    """Câu "sai rồi / nhầm, h = 0,5 m / tính lại với ...": các dòng [câu tính gốc, ..., câu này].
+
+    Lùi qua lịch sử: lượt cũng là câu sửa, hoặc là số liệu trả lời câu hỏi lại, thì gom vào; gặp câu tính
+    (có ý định tính, không phải hỏi cách tính) thì đó là câu gốc. Không có câu gốc thì không phải tính lại.
+    """
+    intent = lambda s: re.search(cfg.intent_pattern, s, re.IGNORECASE)  # noqa: E731
+    fix = lambda s: re.search(cfg.recheck_pattern, s, re.IGNORECASE)  # noqa: E731
+    if not turns or not fix(message):
+        return None
+    lines = [message]
+    for i in range(len(turns) - 1, -1, -1):
+        user = turns[i][0]
+        after_ask = i > 0 and turns[i - 1][1].startswith(ASK_PREFIX)
+        if fix(user) or (after_ask and not intent(user)):
+            lines.insert(0, user)
+            continue
+        if intent(user) and not re.search(cfg.explain_pattern, user, re.IGNORECASE):
+            lines.insert(0, user)
+            return lines
+        return None
+    return None
+
+
+def _same_kind(unit: str, var_unit: str) -> bool:
+    return UNITS.get(unit, ("?",))[0] == UNITS.get(var_unit, ("!",))[0]
+
+
+def _extract_lines(lines: list[str], cands: list[dict], cfg) -> dict[str, dict[str, tuple[str, str]]]:
+    """Trích từng dòng theo thứ tự; dòng sau ghi đè đại lượng dòng trước (câu sửa số liệu). Giá trị ở dòng
+    sửa mà khác loại đơn vị với biến ("phải là 4903325 Pa" cho biến chiều cao) bị bỏ: đó là kết quả người dùng
+    tự nêu, không phải số liệu đầu vào."""
+    units = {f["id"]: {v["key"]: v["unit"] for v in f["proposal"]["variables"]} for f in cands}
+    out: dict[str, dict[str, tuple[str, str]]] = {}
+    for n, line in enumerate(lines):
+        if not _NUMBER.search(line):
+            continue
+        for fid, vals in _extract(line, cands, cfg).items():
+            for key, (value, unit) in vals.items():
+                if n and not isinstance(value, list) and not _same_kind(unit, units[fid][key]):
+                    continue
+                out.setdefault(fid, {})[key] = (value, unit)
+    return out
+
+
 def try_calc(
-    message: str, *, prior: tuple[str, str] | None = None, registry: Registry | None = None
+    message: str,
+    *,
+    prior: tuple[str, str] | None = None,
+    history: list[tuple[str, str]] | None = None,
+    registry: Registry | None = None,
 ) -> CalcOutcome | None:
-    """``prior``: (câu hỏi, câu trả lời) lượt trước. Lượt trước hỏi lại số liệu thì câu này là phần số liệu
-    bổ sung: ghép với câu hỏi trước rồi tính."""
+    """``history``: các lượt (câu hỏi, câu trả lời) trước, cũ trước mới sau (``prior``: chỉ lượt ngay trước).
+    Lượt trước hỏi lại số liệu thì câu này là phần số liệu bổ sung: ghép với câu hỏi trước rồi tính.
+    Câu báo tính sai / sửa số liệu thì tính lại theo câu tính gần nhất, số liệu mới ghi đè."""
     cfg = get_settings().calc
     if not cfg.enabled:
         return None
-    if prior and prior[1].startswith(ASK_PREFIX) and not re.search(cfg.intent_pattern, message, re.IGNORECASE):
-        message = f"{prior[0]}\n{message}"
+    turns = [tuple(t) for t in history] if history is not None else ([tuple(prior)] if prior else [])
+    chain = _recheck_chain(message, turns, cfg)
+    if chain:
+        message = "\n".join(chain)
+    elif turns and turns[-1][1].startswith(ASK_PREFIX) and not re.search(cfg.intent_pattern, message, re.IGNORECASE):
+        message = f"{turns[-1][0]}\n{message}"
     if not re.search(cfg.intent_pattern, message, re.IGNORECASE):
         return None
     if re.search(cfg.explain_pattern, message, re.IGNORECASE):
@@ -283,7 +341,7 @@ def try_calc(
     if not _NUMBER.search(message):  # chỉ nêu tên công thức: hỏi đủ số liệu của công thức khớp nhất
         return _ask(cands[0], cands[0]["proposal"]["variables"])
     try:
-        extracted = _extract(message, cands, cfg)
+        extracted = _extract_lines(chain, cands, cfg) if chain else _extract(message, cands, cfg)
     except Exception as exc:  # noqa: BLE001
         logger.warning("Không trích được số liệu để tính: %s", exc)
         return None
@@ -331,7 +389,14 @@ def try_calc(
             )
         if errors:
             lines.append("Không tính được: " + " | ".join(errors))
-        return CalcOutcome("answer", block="\n".join(lines), summary="\n".join(lines[1:]), results=done)
+        return CalcOutcome(
+            "answer",
+            block="\n".join(lines),
+            summary="\n".join(lines[1:]),
+            results=done,
+            question=message,
+            recheck=bool(chain),
+        )
     if errors:
         return CalcOutcome("invalid", text="Không tính được vì số liệu không hợp lệ: " + " | ".join(errors) + ". Vui lòng kiểm tra lại số liệu.")
     if partial is not None:

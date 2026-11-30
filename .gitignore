@@ -74,3 +74,6 @@ backups/
 
 # File danh mục 877 đã nạp (sổ đăng ký)
 registry_sources/
+
+# Bộ test chấp nhận (test-case/): chỉ giữ trên máy chạy test, không commit
+test-case/
