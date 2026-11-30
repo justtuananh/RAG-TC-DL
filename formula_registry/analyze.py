@@ -94,7 +94,9 @@ _UNIT_ALIASES = {
     'mpa·s': 'mPa.s',
 }
 
-_TOKEN = re.compile(r'\\[A-Za-z]+|\\.|\d+(?:[.,]\d+)?|[A-Za-z]{3,}|[A-Za-z]|[^\sA-Za-z\d]|\s+')
+_TOKEN = re.compile(
+    r'\\[A-Za-z]+|\\.|\d+(?:[.,]\d+)?|[A-Za-z]{3,}|[A-Z]{2}(?![a-z])|[A-Za-z]|[^\sA-Za-z\d]|\s+'
+)
 
 
 class _Unsupported(ValueError):
@@ -415,51 +417,84 @@ def _symbol_match(latex):
         return None
 
 
+def _segments(line):
+    """Tách một dòng theo ";" nằm ngoài ngoặc và ngoài $...$ ("ρ: ... (kg/m³); g: ... (m/s²)")."""
+    out, buf, depth, math = [], [], 0, False
+    for ch in line:
+        if ch == '$':
+            math = not math
+        elif not math and ch in '([':
+            depth += 1
+        elif not math and ch in ')]':
+            depth = max(0, depth - 1)
+        if ch == ';' and depth == 0 and not math:
+            out.append(''.join(buf))
+            buf = []
+            continue
+        buf.append(ch)
+    out.append(''.join(buf))
+    return [s.strip() for s in out if s.strip()]
+
+
 def definitions(context, siblings=None):
-    """Các dòng định nghĩa sau "trong đó" -> {dạng so khớp: (ý nghĩa, đơn vị gốc, khoá đơn vị)}."""
+    """Dòng định nghĩa ký hiệu ("trong đó: ...", mục "Tham số", "x - ...", "x: ...") ->
+    {dạng so khớp: (ý nghĩa, đơn vị gốc, khoá đơn vị)}. Ký hiệu gặp trước được giữ."""
     found = {}
     siblings = siblings or {}
-    lines = (context or '').splitlines()
-    active = False
-    for line in lines:
-        text = line.strip()
-        if not text:
-            continue
-        if re.match(r'^(trong đó|ở đây|với)\b', text, re.IGNORECASE):
-            active = True
-            text = re.sub(r'^(trong đó|ở đây|với)\s*[:,]?\s*', '', text, flags=re.IGNORECASE)
-            if not text:
+    for line in (context or '').splitlines():
+        text = re.sub(r'^(trong đó|ở đây|với)\s*[:,]?\s*', '', line.strip(), flags=re.IGNORECASE)
+        for segment in _segments(text):
+            segment = _PLACEHOLDER.sub(
+                lambda m: f'${siblings[m[1]]}$' if siblings.get(m[1]) else m[0], segment
+            )
+            m = _DEF_LINE.match(segment)
+            if not m:
                 continue
-        if not active:
-            continue
-        text = _PLACEHOLDER.sub(
-            lambda m: f'${siblings[m[1]]}$' if siblings.get(m[1]) else m[0], text
-        )
-        m = _DEF_LINE.match(text)
-        if not m:
-            active = False
-            continue
-        sym_text = m['sym'].strip()
-        if sym_text.startswith('$'):
-            match = _symbol_match(sym_text.strip('$'))
-        else:
-            match = re.sub(r'[\s_{}]', '', sym_text).lower()
-            for g, name in _GREEK_NAME.items():
-                match = match.replace(g.lower(), name)
-        if not match:
-            active = False
-            continue
-        rest = m['rest']
-        unit_raw = ''
-        um = _UNIT_TAIL.search(rest) or _UNIT_PAREN.search(rest)
-        if um and unit_key(um[1]):
-            unit_raw = um[1].strip()
-            rest = rest[: um.start()].rstrip(' ,;')
-        meaning = rest.strip().rstrip('.;,')
-        if meaning:
+            sym_text = m['sym'].strip()
+            if sym_text.startswith('$'):
+                match = _symbol_match(sym_text.strip('$'))
+            else:
+                match = re.sub(r'[\s_{}]', '', sym_text).lower()
+                for g, name in _GREEK_NAME.items():
+                    match = match.replace(g.lower(), name)
+            if not match or not re.fullmatch(r'[a-z0-9]+', match):
+                continue
+            rest = m['rest']
+            unit_raw = ''
+            um = _UNIT_TAIL.search(rest) or _UNIT_PAREN.search(rest)
+            if um and unit_key(um[1]):
+                unit_raw = um[1].strip()
+                rest = rest[: um.start()].rstrip(' ,;')
+            meaning = rest.strip().rstrip('.;,')
+            if not meaning:
+                continue
             meaning = meaning[0].upper() + meaning[1:]
-        found.setdefault(match, (meaning, unit_raw, unit_key(unit_raw)))
+            found.setdefault(match, (meaning, unit_raw, unit_key(unit_raw)))
     return found
+
+
+def _around(context, latex):
+    """Vị trí công thức trong đoạn ngữ cảnh (để ưu tiên định nghĩa sau công thức), -1 nếu không thấy."""
+    for probe in (latex, latex.replace(' ', '')):
+        at = (context or '').find(probe)
+        if at >= 0:
+            return at
+    return -1
+
+
+def _lead_in(before):
+    """Dòng dẫn ngay trước công thức ("Áp suất thủy tĩnh:") làm tên khi tài liệu không định nghĩa vế trái."""
+    # Bỏ phần đầu của chính dòng công thức ("$ " hoặc "⟦F001⟧ ") nếu công thức không đứng đầu dòng.
+    if before and not before.endswith('\n'):
+        before = before.rsplit('\n', 1)[0] if '\n' in before else ''
+    lines = [x.strip() for x in before.splitlines() if x.strip()]
+    if not lines:
+        return ''
+    last = re.sub(r'^[-–•+]\s*', '', lines[-1])
+    if last.endswith(':') and 3 <= len(last) <= 150 and '$' not in last and '⟦' not in last:
+        title = last.rstrip(':').strip()
+        return title[0].upper() + title[1:]
+    return ''
 
 
 def _variables_from_expression(expression):
@@ -477,18 +512,31 @@ def analyze(latex, context='', siblings=None):
         result['missing'].append('Chưa có công thức.')
         return result
     lhs, rhs = _split_equation(latex)
+    percent = False
+    if lhs is not None:
+        lhs = re.sub(r'^\\?%\s*', '', lhs)
+        stripped = re.sub(r'\s*\\?%\s*$', '', rhs)
+        percent, rhs = stripped != rhs, stripped
     if lhs is None:
         result['notes'].append(
             'Công thức không có đúng một dấu "=" nên không tạo được biểu thức tính.'
         )
         return result
-    defs = definitions(context, siblings)
+    at = _around(context, latex)
+    after, before = (context[at:], context[:at]) if at >= 0 else (context or '', '')
+    defs = definitions(after, siblings)
+    for key, value in definitions(before, siblings).items():
+        defs.setdefault(key, value)
 
     lhs_match = _symbol_match(lhs) if lhs else None
     if lhs_match and lhs_match in defs:
         meaning, _raw, unit = defs[lhs_match]
         result['title'] = meaning
         result['unit'] = unit
+    # Dòng dẫn ngay trước công thức ("Áp suất thủy tĩnh:") là tên rõ nhất; không có thì dùng định nghĩa vế trái.
+    result['title'] = _lead_in(before) or result['title']
+    if percent and not result['unit']:
+        result['unit'] = '%'
     parser = _Parser(_tokens(rhs))
     try:
         expression = parser.full()

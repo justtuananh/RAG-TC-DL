@@ -94,3 +94,39 @@ def test_definition_parsing_and_units():
 def test_product_with_parentheses_is_still_a_product():
     assert analyze(r'p = \rho g (h + 1)')['expression'] == 'rho*g*(h+1)'
     assert analyze(r'R = R_{0}(1 + \alpha t)')['expression'] == 'r_0*(1+alpha*t)'
+
+
+# Dạng tài liệu mẫu T03/T09: định nghĩa trong mục "Tham số", nhiều ký hiệu một dòng, ngăn bằng ";".
+THAM_SO = """2. Công thức
+
+Áp suất thủy tĩnh:
+
+$ p = ρ·g·h $
+
+Phần trăm GRR:
+
+$ \\%GRR = \\frac{GRR}{TV} × 100 \\% $
+
+3. Tham số
+
+ρ: khối lượng riêng chất lỏng (kg/m³); g: gia tốc trọng trường (m/s²); h: chiều cao cột chất lỏng (m)
+
+GRR: độ lặp lại và tái lập; TV: tổng biến thiên
+"""
+
+
+def test_parameters_section_with_several_definitions_per_line():
+    a = analyze('p = ρ·g·h', THAM_SO)
+    assert a['title'] == 'Áp suất thủy tĩnh'
+    assert [(v['key'], v['label'], v['unit']) for v in a['variables']] == [
+        ('g', 'Gia tốc trọng trường', 'm/s2'),
+        ('h', 'Chiều cao cột chất lỏng', 'm'),
+        ('rho', 'Khối lượng riêng chất lỏng', 'kg/m3'),
+    ]
+
+
+def test_percent_and_uppercase_acronyms():
+    a = analyze(r'\%GRR = \frac{GRR}{TV} × 100 \%', THAM_SO)
+    assert a['expression'] == '(grr)/(tv)*100'
+    assert a['unit'] == '%' and a['title'] == 'Phần trăm GRR'
+    assert analyze(r'GRR = \sqrt{EV^{2} + AV^{2}}')['expression'] == 'sqrt(ev**(2)+av**(2))'
