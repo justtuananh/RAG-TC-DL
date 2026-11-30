@@ -55,6 +55,7 @@ retrieval:
   locate_subsection: true                 # nguồn hiển thị kèm mục con đánh số (vd. 6.3.2) chứa đoạn khớp nhất trong section cha
   subsection_title_chars: 120             # tiêu đề mục con dài hơn mức này không coi là tiêu đề
   min_routed_candidates: 6                # ít hơn thì bỏ lọc theo file, tìm toàn kho
+  routed_alias_min_score: 0.3             # ghim theo tên thiết bị mà rerank tốt nhất < mức này: tìm lại phủ mọi tài liệu (0 = tắt)
   coverage_per_file: 6                    # câu không nêu thiết bị: lấy N mục tốt nhất MỖI tài liệu (0 = tắt)
   coverage_pool_per_file: 8               # ứng viên RRF mỗi tài liệu vào cross-encoder ở chế độ trên
   coverage_max_sources: 32               # trần số nguồn ở chế độ trên (nguồn điểm thấp vẫn bị lọc tin cậy)

@@ -12,6 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from core.settings_loader import get_settings
+from knowledge.procedure import scope_title
 
 _CODE = re.compile(r"^QTK[DĐ]\s*[\d.]+\s*:\s*\d{4}", re.IGNORECASE)
 _END = re.compile(r"^QUY\s+TR[ÌI]NH\s+KI[ỂE]M\s+Đ[ỊI]NH", re.IGNORECASE)
@@ -35,7 +36,8 @@ def parse_title(head_lines: list[str]) -> str:
 def title_for(file_stem: str) -> str:
     path = Path(get_settings().paths.markdown_dir) / f"{file_stem}.md"
     try:
-        with path.open(encoding="utf-8") as f:
-            return parse_title([next(f, "") for _ in range(40)])
+        lines = path.read_text(encoding="utf-8").splitlines()
     except OSError:
         return ""
+    # Không có trang bìa (mã QTKĐ chỉ nằm trong biểu mẫu phụ lục): lấy đối tượng từ câu phạm vi.
+    return parse_title(lines[:40]) or scope_title(lines[:400]).upper()

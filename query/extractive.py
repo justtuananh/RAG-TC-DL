@@ -18,6 +18,56 @@ from retrieval.normalize import semantic_query
 logger = logging.getLogger(__name__)
 
 
+# Dòng định nghĩa ký hiệu sau "trong đó": "$x$ là ...", "$x$ - ..." hoặc ký hiệu trần "ρ là ...".
+_DEFINITION = re.compile(r'^(?:\$[^$]+\$|[^\s$|#*+-][^\s$|#]{0,11})\s*(?:là\b|[-–])')
+_LIST_ITEM = re.compile(r'^(?:[-*+] |\d+[.)] )')
+_LEAD_IN_MAX_ITEMS = 12
+_LEAD_IN_MAX_PLAIN = 2
+
+
+def _is_plain(block: str) -> bool:
+    """Đoạn văn tiếp nối thường (không phải tiêu đề, mục liệt kê, bảng, chú thích hình/bảng)."""
+    return not (
+        block.startswith('#')
+        or _LIST_ITEM.match(block)
+        or re.match(r'^(?:Hình|Bảng)\s', block)
+        or any(line.lstrip().startswith('|') for line in block.splitlines())
+    )
+
+
+def _plain_after(blocks: list[str], i: int) -> list[str]:
+    out = []
+    j = i + 1
+    while j < len(blocks) and len(out) < _LEAD_IN_MAX_PLAIN and _is_plain(blocks[j]):
+        out.append(blocks[j])
+        if blocks[j].endswith(':'):
+            break
+        j += 1
+    return out
+
+
+def _lead_in_continuation(blocks: list[str], i: int) -> list[str]:
+    """Nội dung mà câu dẫn kết thúc bằng ":" giới thiệu.
+
+    Câu dẫn đứng một mình ("tuân theo dãy sau:", "gồm các nội dung sau:") không trả lời được
+    câu hỏi: kéo theo danh sách liệt kê ngay sau (mục nào cũng kết thúc bằng ":" thì kéo cả
+    đoạn tiếp nối của mục đó), hoặc tối đa hai đoạn văn tiếp nối."""
+    if i + 1 >= len(blocks):
+        return []
+    if not _LIST_ITEM.match(blocks[i + 1]):
+        return _plain_after(blocks, i)
+    out: list[str] = []
+    j = i + 1
+    items = 0
+    while j < len(blocks) and _LIST_ITEM.match(blocks[j]) and items < _LEAD_IN_MAX_ITEMS:
+        out.append(blocks[j])
+        items += 1
+        extra = _plain_after(blocks, j) if blocks[j].endswith(':') else []
+        out.extend(extra)
+        j += 1 + len(extra)
+    return out
+
+
 def evidence_units(text: str) -> list[str]:
     """Keep paragraphs intact, tables/formulas with adjacent qualifications."""
     return [quote for _, quote in _evidence_pairs(text)]
@@ -63,7 +113,7 @@ def _evidence_pairs(text: str) -> list[tuple[str, str]]:
         end = i + 1
         if end < len(blocks) and re.match(r'^trong đó\b', blocks[end], re.IGNORECASE):
             end += 1
-            while end < len(blocks) and re.match(r'^\$[^$]+\$\s*(?:là\b|[-–])', blocks[end]):
+            while end < len(blocks) and _DEFINITION.match(blocks[end]):
                 end += 1
         for index in range(start, end):
             formulas[index] = '\n\n'.join(blocks[start:end])
@@ -79,6 +129,10 @@ def _evidence_pairs(text: str) -> list[tuple[str, str]]:
             if start > 0 and re.match(r'^(?:#+\s*|Bảng\s)', blocks[start]):
                 start -= 1
             block = '\n\n'.join(blocks[start : i + 2])
+        elif blocks[i].endswith(':'):
+            follow = _lead_in_continuation(blocks, i)
+            if follow:
+                block = '\n\n'.join([block, *follow])
         ranking_text = block
         if re.match(r'^(?:[-*+] |\d+[.)] )', blocks[i]):
             intro = i - 1
@@ -189,9 +243,16 @@ def _quotes(
             parent = hit.get('parent_payload') or hit['payload']
             units = _evidence_pairs(parent['text'])
             anchors = hit.get('anchor_texts') or [hit['payload']['text']]
+            # Đơn vị chứa đoạn con khớp tốt hơn (anchor đứng trước theo thứ hạng) được xét trước;
+            # mục dài khớp gần hết đoạn con nên chỉ "có khớp hay không" thì bị cắt theo thứ tự văn bản.
             units.sort(
-                key=lambda unit: (
-                    not any(anchor[:80] in unit[0] for anchor in anchors if anchor.strip())
+                key=lambda unit: next(
+                    (
+                        rank
+                        for rank, anchor in enumerate(anchors)
+                        if anchor.strip() and anchor[:80] in unit[0]
+                    ),
+                    len(anchors),
                 )
             )
             sources.append(

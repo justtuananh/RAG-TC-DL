@@ -140,7 +140,10 @@ def test_build_and_apply_procedure_plan(session, md_dir):
 
     rows = {row.number: row for row in session.query(Procedure).all()}
     assert set(rows) == {number for number, _, _ in EXPECTED.values()}
-    for number, device_type_name in KNOWN_PROCEDURE_DEVICE_TYPES.items():
+    covered = [n for n in KNOWN_PROCEDURE_DEVICE_TYPES if n in rows]
+    assert len(covered) == len(rows)  # mọi QTKĐ của bộ mẫu đều có loại thiết bị đã biết
+    for number in covered:
+        device_type_name = KNOWN_PROCEDURE_DEVICE_TYPES[number]
         assert rows[number].device_type is not None
         assert rows[number].device_type.name_vi == device_type_name
         assert rows[number].document_id is not None  # P1: truy nguyên tài liệu

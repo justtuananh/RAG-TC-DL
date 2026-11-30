@@ -11,13 +11,23 @@ Env:
   RERANKER_MODEL       default: BAAI/bge-reranker-v2-m3
   GPU_MIN_FREE_MB      default: 1536 — VRAM trống tối thiểu để model lên GPU, thiếu thì
                        chạy CPU (GPU ưu tiên Ollama, rồi reranker, rồi embedding)
+  DEVICE               default: auto — "cpu" ép chạy CPU ngay (không chờ, không đụng VRAM);
+                       "auto" chọn theo VRAM trống lúc nạp
+  WAIT_OLLAMA_URL      (tuỳ chọn) chờ Ollama nạp xong model chat rồi mới chọn thiết bị,
+                       để service này nạp thư viện SONG SONG với Ollama mà vẫn không
+                       giành VRAM của nó
+  WAIT_OLLAMA_MODEL    tên model chờ trong /api/ps (cùng giá trị OLLAMA_MODEL)
+  WAIT_OLLAMA_TIMEOUT  default: 300 — hết giờ vẫn nạp (tự chọn CPU nếu VRAM không đủ)
   RERANKER_MAX_LENGTH  default: 1024 — token cap của cross-encoder; 512 cắt mất
                        nội dung section dài (đo được Q39/Q48 bị giáng hạng vì vậy)
   PORT                 default: 8000
 """
 
 import os
+import json
 import logging
+import time
+import urllib.request
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -32,6 +42,10 @@ EMBEDDING_MODEL     = os.getenv("EMBEDDING_MODEL", "BAAI/bge-large-en-v1.5")
 RERANKER_MODEL      = os.getenv("RERANKER_MODEL",  "BAAI/bge-reranker-v2-m3")
 RERANKER_MAX_LENGTH = int(os.getenv("RERANKER_MAX_LENGTH", "1024"))
 MODE                = os.getenv("MODE", "embedding")
+DEVICE              = os.getenv("DEVICE", "auto").lower()
+WAIT_OLLAMA_URL     = os.getenv("WAIT_OLLAMA_URL", "").rstrip("/")
+WAIT_OLLAMA_MODEL   = os.getenv("WAIT_OLLAMA_MODEL", "")
+WAIT_OLLAMA_TIMEOUT = float(os.getenv("WAIT_OLLAMA_TIMEOUT", "300"))
 
 _embedder: SentenceTransformer | None = None
 _reranker: CrossEncoder | None = None
@@ -58,11 +72,36 @@ def vram_fraction(free_vram_bytes: int, total_vram_bytes: int) -> float:
     return max(free_vram_bytes - _VRAM_SAFETY_MARGIN_BYTES, 0) / total_vram_bytes
 
 
+def wait_for_ollama_model() -> None:
+    """Chờ Ollama giữ model chat trên GPU (có trong /api/ps) trước khi đo VRAM trống.
+
+    Chọn thiết bị trước lúc đó sẽ thấy VRAM chưa bị Ollama chiếm và giành mất phần
+    của nó (đo 2026-11-10: LLM tụt còn 76% GPU). Hết giờ thì thôi chờ: ``choose_device``
+    vẫn tự về CPU khi VRAM không đủ."""
+    if not WAIT_OLLAMA_URL or not WAIT_OLLAMA_MODEL:
+        return
+    deadline = time.monotonic() + WAIT_OLLAMA_TIMEOUT
+    while time.monotonic() < deadline:
+        try:
+            with urllib.request.urlopen(f"{WAIT_OLLAMA_URL}/api/ps", timeout=3) as resp:
+                names = [m.get("name") for m in json.load(resp).get("models", [])]
+            if WAIT_OLLAMA_MODEL in names:
+                log.info("Ollama đã nạp %s - chọn thiết bị", WAIT_OLLAMA_MODEL)
+                return
+        except Exception:  # noqa: BLE001 - Ollama chưa lên: thử lại
+            pass
+        time.sleep(0.5)
+    log.warning("Hết %.0f s chờ Ollama nạp %s - chọn thiết bị theo VRAM hiện có",
+                WAIT_OLLAMA_TIMEOUT, WAIT_OLLAMA_MODEL)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global _embedder, _reranker
     import torch
-    cuda = torch.cuda.is_available()
+    if DEVICE != "cpu":
+        wait_for_ollama_model()
+    cuda = torch.cuda.is_available() and DEVICE != "cpu"
     free, total = torch.cuda.mem_get_info() if cuda else (None, None)
     device = choose_device(free)
     if cuda:

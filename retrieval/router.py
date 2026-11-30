@@ -199,6 +199,13 @@ def route_files(query: str) -> frozenset[str]:
     return frozenset(stems)
 
 
+def names_number(query: str) -> bool:
+    """Câu hỏi nêu tường minh số QTKĐ/QTHC đã biết (không chỉ tên thiết bị)?"""
+    mapping = _ensure_mapping()
+    q = fold(query)
+    return any(key in mapping for match in _NUMBER_RE.finditer(q) for key in _number_keys(q, match))
+
+
 def device_aliases() -> dict[str, tuple[str, ...]]:
     """Từ điển thiết bị: alias (chữ thường) → các số QTKĐ (đã nạp từ DB, dự phòng bằng hằng số)."""
     return dict(_ensure_device_aliases())

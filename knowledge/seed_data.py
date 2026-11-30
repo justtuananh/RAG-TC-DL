@@ -72,6 +72,10 @@ DEVICE_TYPES: list[dict] = [
     {"id": 5, "name_vi": "Áp kế píttông tiêu chuẩn", "aliases": ["áp kế píttông tiêu chuẩn", "áp kế pittông tiêu chuẩn", "pittông áp kế", "píttông áp kế"], "quantity_id": 1},
     {"id": 6, "name_vi": "Thiết bị đo áp suất số", "aliases": ["thiết bị đo áp suất số", "akkđ", "akkd"], "quantity_id": 1},
     {"id": 7, "name_vi": "Thiết bị hiệu chuẩn áp suất", "aliases": ["dpi 610", "dpi610", "thiết bị hiệu chuẩn áp suất"], "quantity_id": 1},
+    {"id": 8, "name_vi": "Nhiệt kế chỉ thị kim", "aliases": ["nhiệt kế chỉ thị kim", "nhiet ke chi thi kim"], "quantity_id": 2},
+    {"id": 9, "name_vi": "Thiết bị đo nhiệt độ kiểu chỉ thị số", "aliases": ["thiết bị đo nhiệt độ kiểu chỉ thị số", "thiết bị đo nhiệt độ chỉ thị số", "thiết bị đo nhiệt độ hiện số", "nhiệt kế chỉ thị số", "đnđhs", "dndhs"], "quantity_id": 2},
+    {"id": 10, "name_vi": "Tủ vi khí hậu", "aliases": ["tủ vi khí hậu", "tu vi khi hau", "tủ khí hậu"], "quantity_id": 2},
+    {"id": 11, "name_vi": "Thiết bị chuyển đổi nhiệt độ", "aliases": ["thiết bị chuyển đổi nhiệt độ", "bộ chuyển đổi nhiệt độ", "transmitter nhiệt độ", "transducer nhiệt độ"], "quantity_id": 2},
 ]
 
 # Ánh xạ QTKĐ đang có → tên loại thiết bị (khớp `DEVICE_TYPES.name_vi`). Dùng làm
@@ -85,6 +89,10 @@ KNOWN_PROCEDURE_DEVICE_TYPES: dict[str, str] = {
     "1.159": "Áp kế píttông tiêu chuẩn",
     "1.160": "Thiết bị đo áp suất số",
     "1.190": "Thiết bị hiệu chuẩn áp suất",
+    "1.133": "Nhiệt kế chỉ thị kim",
+    "1.158": "Thiết bị đo nhiệt độ kiểu chỉ thị số",
+    "QTHC 1.021": "Thiết bị chuyển đổi nhiệt độ",
+    "QTHC 1.024": "Tủ vi khí hậu",
 }
 
 

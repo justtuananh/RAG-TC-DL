@@ -57,7 +57,7 @@ def _create_procedures(session) -> None:
 
 def test_seed_counts(session):
     assert len(load_quantities(session)) == 7
-    assert len(load_device_types(session)) == len(DEVICE_TYPES) == 7
+    assert len(load_device_types(session)) == len(DEVICE_TYPES) == 11
 
 
 def test_device_type_aliases_include_name_and_dedupe(session):

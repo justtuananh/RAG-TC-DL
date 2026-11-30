@@ -9,6 +9,7 @@ from alembic import command
 from sqlalchemy import create_engine, inspect, text
 
 from core import settings_loader
+from knowledge.seed_data import DEVICE_TYPES
 from scripts.migrate import _config
 
 NEW_TABLES = {"quantity", "unit", "device_type", "procedure"}
@@ -53,7 +54,7 @@ def test_migration_up_down_up(monkeypatch, tmp_path):
     assert NEW_TABLES <= tables
     assert _count(url, "quantity") == 7
     assert _count(url, "unit") == 28
-    assert _count(url, "device_type") == 7
+    assert _count(url, "device_type") == len(DEVICE_TYPES)
 
     _downgrade(url, "base")
     tables = _table_names(url)

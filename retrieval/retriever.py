@@ -84,7 +84,17 @@ def _retrieve(query: str, top_k: int | None = None, top_n: int | None = None) ->
     if file_stem and len(dense) + len(sparse) < cfg.min_routed_candidates:
         dense, sparse = hybrid.search_both(vec, expanded, top_k=top_k)
     fused = _section_pool(hybrid.filter_noise(hybrid.rrf_fuse(dense, sparse)), cfg.rerank_pool)
-    return reranker.rerank_hits(ranking_query, fused, top_n=top_n)
+    hits = reranker.rerank_hits(ranking_query, fused, top_n=top_n)
+    if file_stem and cfg.routed_alias_min_score > 0 and not router.names_number(query):
+        # Ghim theo tên thiết bị (không nêu số QTKĐ) mà mục tốt nhất vẫn khớp kém: tên thiết bị
+        # có thể chỉ là bộ phận của thiết bị khác ("van an toàn" của bàn tạo áp). Tìm lại phủ
+        # mọi tài liệu và dùng kết quả đó nếu khớp tốt hơn.
+        best = hits[0].get("rerank_score", 0.0) if hits else 0.0
+        if best < cfg.routed_alias_min_score:
+            wider = _retrieve_coverage(ranking_query, vec, expanded, top_k=top_k)
+            if wider and wider[0].get("rerank_score", 0.0) > best:
+                return wider
+    return hits
 
 
 def _retrieve_per_file(

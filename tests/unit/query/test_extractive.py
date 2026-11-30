@@ -343,11 +343,61 @@ def test_term_absent_from_every_source_blocks_even_with_high_coverage():
 
 
 def test_answer_drops_ungrounded_quotes_and_keeps_grounded(monkeypatch):
-    setup(monkeypatch, grounding_min_coverage=0.6, grounding_min_coverage_refusal=0.8,
-          grounding_absent_term_coverage=0.9, grounding_stop_words=STOP)
+    setup(
+        monkeypatch,
+        grounding_min_coverage=0.6,
+        grounding_min_coverage_refusal=0.8,
+        grounding_absent_term_coverage=0.9,
+        grounding_stop_words=STOP,
+    )
     monkeypatch.setattr(extractive.reranker, 'score_documents', lambda q, docs: [0.9] * len(docs))
     results = [hit('QTKD_1.061', 'Chu kỳ của van an toàn là 12 tháng.')]
     groups = [multi_document.DocumentGroup('QTKD_1.061', [0])]
-    ok = extractive.answer('Chu kỳ van an toàn là bao nhiêu', results, groups, allow_single=True, replaces_refusal=True)
+    ok = extractive.answer(
+        'Chu kỳ van an toàn là bao nhiêu', results, groups, allow_single=True, replaces_refusal=True
+    )
     assert ok and '12 tháng' in ok
-    assert extractive.answer('Sai số của ca đong bình đong', results, groups, allow_single=True, replaces_refusal=True) is None
+    assert (
+        extractive.answer(
+            'Sai số của ca đong bình đong',
+            results,
+            groups,
+            allow_single=True,
+            replaces_refusal=True,
+        )
+        is None
+    )
+
+
+def test_lead_in_keeps_the_content_it_introduces():
+    """Câu dẫn kết thúc bằng ":" phải kéo theo nội dung ngay sau (dãy giá trị, đoạn tiếp nối)."""
+    from query.extractive import evidence_units
+
+    text = (
+        "Phải kiểm tra kỹ thuật theo các nội dung và yêu cầu sau:\n\n"
+        "- Độ kín của hệ thống tạo áp suất;\n\n"
+        "- Giá trị độ phân giải chỉ thị phải tuân theo dãy sau:\n\n"
+        "1 10n 2 10n 5 10n\n\nTrong đó n là một số nguyên.\n\n"
+        "## 5.3 Kiểm tra đo lường\n\n"
+        "- Chu trình kiểm định B được thực hiện như Hình 5 sau:\n\n"
+        "Thực hiện các loạt đo M1, M2, M3\n\nHình 5 - Chu trình kiểm định B"
+    )
+    units = evidence_units(text)
+    intro = next(u for u in units if u.startswith("Phải kiểm tra kỹ thuật"))
+    assert "Độ kín" in intro and "Trong đó n là một số nguyên." in intro
+    assert "## 5.3" not in intro
+    cycle = next(u for u in units if "Chu trình kiểm định B" in u)
+    assert "M1, M2, M3" in cycle and "Hình 5 - Chu trình" not in cycle
+
+
+def test_formula_keeps_bare_symbol_definitions():
+    """Dòng định nghĩa ký hiệu không bọc $ ("ρ là ...") vẫn thuộc khối công thức."""
+    from query.extractive import evidence_units
+
+    text = (
+        "Phải tính bù áp suất theo công thức:\n\n$ \\Delta P_{0}=ρ×g×h (1) $\n\ntrong đó:\n\n"
+        "ΔP0 là áp suất do chênh lệch chiều cao, Pa;\n\nρ là khối lượng riêng, kg/m3;\n\n"
+        "g là gia tốc, m/s2;\n\nh là chênh lệch chiều cao, m.\n\n- Mục khác."
+    )
+    formula = next(u for u in evidence_units(text) if "Delta" in u)
+    assert "h là chênh lệch chiều cao, m." in formula and "Mục khác" not in formula

@@ -5111,22 +5111,1880 @@
       "file": "TIEN_DO_NGHIEN_CUU_CONG_THUC.md",
       "status": "skipped-legacy",
       "note": "định dạng chưa được hỗ trợ"
+    },
+    {
+      "file": "QTKĐ_1.133_2020.docx",
+      "status": "ok",
+      "headings": 15,
+      "tables": 5,
+      "paragraphs": 159,
+      "media_parts": 0,
+      "embedded_ole": 0,
+      "formulas_found": 2,
+      "formulas_ole": 0,
+      "formulas_omml": 2,
+      "formula_detail": [
+        {
+          "fid": "F001",
+          "kind": "omml",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\Delta_{tg/g}=t_{k, tg/g}-(t_{ch}+δ_{ch})"
+        },
+        {
+          "fid": "F002",
+          "kind": "omml",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\Delta_{hs}=t_{k, g}-t_{k,tg}"
+        }
+      ]
+    },
+    {
+      "file": "QTKĐ_1.158_2021.docx",
+      "status": "ok",
+      "headings": 22,
+      "tables": 15,
+      "paragraphs": 236,
+      "media_parts": 8,
+      "embedded_ole": 8,
+      "formulas_found": 8,
+      "formulas_ole": 8,
+      "formulas_omml": 0,
+      "formula_detail": [
+        {
+          "fid": "F001",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.1 Xác định sai số",
+          "in_table": true,
+          "latex": "\\overline{t_{ch(tg/g)}} = \\frac{\\sum_{i = 1}^{n}t_{ch(tg/g),i}}{n}",
+          "ole": "word/embeddings/oleObject1.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image1.wmf",
+          "img_bytes": 2118,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 393
+          },
+          "context": "ừ nhiệt độ thấp nhất đến nhiệt độ cao nhất;\n\n- Thiết lập điểm nhiệt độ đầu tiên cần kiểm tra trên thiết bị tạo môi trường nhiệt độ chuẩn, sau khi nhiệt độ ổn định được 5 min, tiến hành đọc giá trị nhiệt độ của tổ hợp chuẩn và thiết bị cần kiểm định không ít hơn 3 lần, mỗi lần cách nhau không ít hơn 30 s;\n\nHình 1. Sơ đồ kiểm địnhThiết bị đo nhiệt độ kiểu chỉ thị sốNhiệt kế chuẩnThiết bị tạo môi trường nhiệt độ chuẩn\n\n- Tiếp tục kiểm tra các điểm nhiệt độ tiếp theo đến điểm nhiệt độ cao nhất sau đó tiến hành kiểm tra theo chiều giảm từ điểm nhiệt độ cao nhất trở về điểm nhiệt độ đầu tiên cần kiểm tra;\n\n- Giá trị nhiệt độ chuẩn trung bình theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F001⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F002⟧ là giá trị nhiệt độ đọc trên chuẩn theo chiều tăng hoặc giảm tại lần đọc thứ i, oC;\n\nn là số lần đọc.\n\n- Giá trị nhiệt độ trung bình đọc trên ĐNĐHS theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F003⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F004⟧ là giá trị nhiệt độ đọc trên ĐNĐHS theo chiều tăng hoặc giảm tại lần đọc thứ i, oC.\n\n- Sai số tại điểm nhiệt độ kiểm tra theo chiều tăng hoặc giảm được tính theo công thức sau:\n\n\n| ⟦F005⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nch là số hiệu chính của chuẩn (nếu có), oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu sai số đo được nằm trong giới hạn của sai số cho phép của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai (nếu có)\n\n\nĐộ hồi sai tại điểm nhiệt độ kiểm tra được tính theo công thức sau:\n\n\n| ⟦F006⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nhs là độ hồi sai tại điểm nhiệt độ kiểm tra, oC;\n\n⟦F007⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều giảm, oC;\n\n⟦F008⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều tăng, oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu độ hồi sai đo được nằm trong giới hạn"
+        },
+        {
+          "fid": "F002",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.1 Xác định sai số",
+          "in_table": false,
+          "latex": "t_{ch(tg/g),i}",
+          "ole": "word/embeddings/oleObject2.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image2.wmf",
+          "img_bytes": 878,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 259
+          },
+          "context": "hất;\n\n- Thiết lập điểm nhiệt độ đầu tiên cần kiểm tra trên thiết bị tạo môi trường nhiệt độ chuẩn, sau khi nhiệt độ ổn định được 5 min, tiến hành đọc giá trị nhiệt độ của tổ hợp chuẩn và thiết bị cần kiểm định không ít hơn 3 lần, mỗi lần cách nhau không ít hơn 30 s;\n\nHình 1. Sơ đồ kiểm địnhThiết bị đo nhiệt độ kiểu chỉ thị sốNhiệt kế chuẩnThiết bị tạo môi trường nhiệt độ chuẩn\n\n- Tiếp tục kiểm tra các điểm nhiệt độ tiếp theo đến điểm nhiệt độ cao nhất sau đó tiến hành kiểm tra theo chiều giảm từ điểm nhiệt độ cao nhất trở về điểm nhiệt độ đầu tiên cần kiểm tra;\n\n- Giá trị nhiệt độ chuẩn trung bình theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F001⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F002⟧ là giá trị nhiệt độ đọc trên chuẩn theo chiều tăng hoặc giảm tại lần đọc thứ i, oC;\n\nn là số lần đọc.\n\n- Giá trị nhiệt độ trung bình đọc trên ĐNĐHS theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F003⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F004⟧ là giá trị nhiệt độ đọc trên ĐNĐHS theo chiều tăng hoặc giảm tại lần đọc thứ i, oC.\n\n- Sai số tại điểm nhiệt độ kiểm tra theo chiều tăng hoặc giảm được tính theo công thức sau:\n\n\n| ⟦F005⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nch là số hiệu chính của chuẩn (nếu có), oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu sai số đo được nằm trong giới hạn của sai số cho phép của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai (nếu có)\n\n\nĐộ hồi sai tại điểm nhiệt độ kiểm tra được tính theo công thức sau:\n\n\n| ⟦F006⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nhs là độ hồi sai tại điểm nhiệt độ kiểm tra, oC;\n\n⟦F007⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều giảm, oC;\n\n⟦F008⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều tăng, oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu độ hồi sai đo được nằm trong giới hạn của độ hồi sai của thiết bị đo nhiệt đ"
+        },
+        {
+          "fid": "F003",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.1 Xác định sai số",
+          "in_table": true,
+          "latex": "\\overline{t_{k(tg/g)}} = \\frac{\\sum_{i = 1}^{n}t_{k(tg/g),i}}{n}",
+          "ole": "word/embeddings/oleObject3.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image3.wmf",
+          "img_bytes": 2102,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 383
+          },
+          "context": "hông ít hơn 3 lần, mỗi lần cách nhau không ít hơn 30 s;\n\nHình 1. Sơ đồ kiểm địnhThiết bị đo nhiệt độ kiểu chỉ thị sốNhiệt kế chuẩnThiết bị tạo môi trường nhiệt độ chuẩn\n\n- Tiếp tục kiểm tra các điểm nhiệt độ tiếp theo đến điểm nhiệt độ cao nhất sau đó tiến hành kiểm tra theo chiều giảm từ điểm nhiệt độ cao nhất trở về điểm nhiệt độ đầu tiên cần kiểm tra;\n\n- Giá trị nhiệt độ chuẩn trung bình theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F001⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F002⟧ là giá trị nhiệt độ đọc trên chuẩn theo chiều tăng hoặc giảm tại lần đọc thứ i, oC;\n\nn là số lần đọc.\n\n- Giá trị nhiệt độ trung bình đọc trên ĐNĐHS theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F003⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F004⟧ là giá trị nhiệt độ đọc trên ĐNĐHS theo chiều tăng hoặc giảm tại lần đọc thứ i, oC.\n\n- Sai số tại điểm nhiệt độ kiểm tra theo chiều tăng hoặc giảm được tính theo công thức sau:\n\n\n| ⟦F005⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nch là số hiệu chính của chuẩn (nếu có), oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu sai số đo được nằm trong giới hạn của sai số cho phép của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai (nếu có)\n\n\nĐộ hồi sai tại điểm nhiệt độ kiểm tra được tính theo công thức sau:\n\n\n| ⟦F006⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nhs là độ hồi sai tại điểm nhiệt độ kiểm tra, oC;\n\n⟦F007⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều giảm, oC;\n\n⟦F008⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều tăng, oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu độ hồi sai đo được nằm trong giới hạn của độ hồi sai của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì dán Tem kiểm định, dán Tem niêm pho"
+        },
+        {
+          "fid": "F004",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.1 Xác định sai số",
+          "in_table": false,
+          "latex": "t_{k(tg/g),i}",
+          "ole": "word/embeddings/oleObject4.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image4.wmf",
+          "img_bytes": 872,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 254
+          },
+          "context": "ông ít hơn 30 s;\n\nHình 1. Sơ đồ kiểm địnhThiết bị đo nhiệt độ kiểu chỉ thị sốNhiệt kế chuẩnThiết bị tạo môi trường nhiệt độ chuẩn\n\n- Tiếp tục kiểm tra các điểm nhiệt độ tiếp theo đến điểm nhiệt độ cao nhất sau đó tiến hành kiểm tra theo chiều giảm từ điểm nhiệt độ cao nhất trở về điểm nhiệt độ đầu tiên cần kiểm tra;\n\n- Giá trị nhiệt độ chuẩn trung bình theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F001⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F002⟧ là giá trị nhiệt độ đọc trên chuẩn theo chiều tăng hoặc giảm tại lần đọc thứ i, oC;\n\nn là số lần đọc.\n\n- Giá trị nhiệt độ trung bình đọc trên ĐNĐHS theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F003⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F004⟧ là giá trị nhiệt độ đọc trên ĐNĐHS theo chiều tăng hoặc giảm tại lần đọc thứ i, oC.\n\n- Sai số tại điểm nhiệt độ kiểm tra theo chiều tăng hoặc giảm được tính theo công thức sau:\n\n\n| ⟦F005⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nch là số hiệu chính của chuẩn (nếu có), oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu sai số đo được nằm trong giới hạn của sai số cho phép của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai (nếu có)\n\n\nĐộ hồi sai tại điểm nhiệt độ kiểm tra được tính theo công thức sau:\n\n\n| ⟦F006⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nhs là độ hồi sai tại điểm nhiệt độ kiểm tra, oC;\n\n⟦F007⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều giảm, oC;\n\n⟦F008⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều tăng, oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu độ hồi sai đo được nằm trong giới hạn của độ hồi sai của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì dán Tem kiểm định, dán Tem niêm phong (nếu cần); cấp Giấy chứng nhận kiểm "
+        },
+        {
+          "fid": "F005",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.1 Xác định sai số",
+          "in_table": true,
+          "latex": "\\Delta_{tg/g} = \\overline{t_{k(tg/g)}} - (\\overline{t_{ch(tg/g)}} + \\delta_{ch})",
+          "ole": "word/embeddings/oleObject5.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image5.wmf",
+          "img_bytes": 1470,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 416
+          },
+          "context": "nhiệt độ cao nhất sau đó tiến hành kiểm tra theo chiều giảm từ điểm nhiệt độ cao nhất trở về điểm nhiệt độ đầu tiên cần kiểm tra;\n\n- Giá trị nhiệt độ chuẩn trung bình theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F001⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F002⟧ là giá trị nhiệt độ đọc trên chuẩn theo chiều tăng hoặc giảm tại lần đọc thứ i, oC;\n\nn là số lần đọc.\n\n- Giá trị nhiệt độ trung bình đọc trên ĐNĐHS theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F003⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F004⟧ là giá trị nhiệt độ đọc trên ĐNĐHS theo chiều tăng hoặc giảm tại lần đọc thứ i, oC.\n\n- Sai số tại điểm nhiệt độ kiểm tra theo chiều tăng hoặc giảm được tính theo công thức sau:\n\n\n| ⟦F005⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nch là số hiệu chính của chuẩn (nếu có), oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu sai số đo được nằm trong giới hạn của sai số cho phép của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai (nếu có)\n\n\nĐộ hồi sai tại điểm nhiệt độ kiểm tra được tính theo công thức sau:\n\n\n| ⟦F006⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nhs là độ hồi sai tại điểm nhiệt độ kiểm tra, oC;\n\n⟦F007⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều giảm, oC;\n\n⟦F008⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều tăng, oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu độ hồi sai đo được nằm trong giới hạn của độ hồi sai của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì dán Tem kiểm định, dán Tem niêm phong (nếu cần); cấp Giấy chứng nhận kiểm định; ghi kết luận và đóng dấu kiểm định vào lý lịch phương tiện đo;\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số không đạt một trong các chỉ tiêu, yêu cầu kỹ thuật trong ph"
+        },
+        {
+          "fid": "F006",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.2 Xác định độ hồi sai (nếu có)",
+          "in_table": true,
+          "latex": "\\Delta_{hs} = \\overline{t_{k(g)}} - \\overline{t_{k(tg)}}",
+          "ole": "word/embeddings/oleObject6.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image6.wmf",
+          "img_bytes": 1150,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 330
+          },
+          "context": "á trị nhiệt độ trung bình đọc trên ĐNĐHS theo chiều tăng hoặc giảm được tính theo công thức:\n\n\n| ⟦F003⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F004⟧ là giá trị nhiệt độ đọc trên ĐNĐHS theo chiều tăng hoặc giảm tại lần đọc thứ i, oC.\n\n- Sai số tại điểm nhiệt độ kiểm tra theo chiều tăng hoặc giảm được tính theo công thức sau:\n\n\n| ⟦F005⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nch là số hiệu chính của chuẩn (nếu có), oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu sai số đo được nằm trong giới hạn của sai số cho phép của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai (nếu có)\n\n\nĐộ hồi sai tại điểm nhiệt độ kiểm tra được tính theo công thức sau:\n\n\n| ⟦F006⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nhs là độ hồi sai tại điểm nhiệt độ kiểm tra, oC;\n\n⟦F007⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều giảm, oC;\n\n⟦F008⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều tăng, oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu độ hồi sai đo được nằm trong giới hạn của độ hồi sai của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì dán Tem kiểm định, dán Tem niêm phong (nếu cần); cấp Giấy chứng nhận kiểm định; ghi kết luận và đóng dấu kiểm định vào lý lịch phương tiện đo;\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số không đạt một trong các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì cấp Biên bản kiểm định không đạt (nếu cần); ghi kết luận vào lý lịch phương tiện đo; xóa bỏ Tem kiểm định cũ (nếu có);\n\nChu kỳ kiểm định của thiết bị đo nhiệt độ kiểu chỉ thị số là 01 năm.\n\n\n# Phụ lục A\n\n\n\n# (Quy định)\n\n\n\n# Mẫu biên bản kiểm định\n\n\n\n| ĐƠN VỊ / (2 cấp) | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập – Tự do – Hạnh phúc / (Địa danh"
+        },
+        {
+          "fid": "F007",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.2 Xác định độ hồi sai (nếu có)",
+          "in_table": false,
+          "latex": "\\overline{t_{k(g)}}",
+          "ole": "word/embeddings/oleObject7.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image7.wmf",
+          "img_bytes": 906,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 237
+          },
+          "context": "ức:\n\n\n| ⟦F003⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\n⟦F004⟧ là giá trị nhiệt độ đọc trên ĐNĐHS theo chiều tăng hoặc giảm tại lần đọc thứ i, oC.\n\n- Sai số tại điểm nhiệt độ kiểm tra theo chiều tăng hoặc giảm được tính theo công thức sau:\n\n\n| ⟦F005⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nch là số hiệu chính của chuẩn (nếu có), oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu sai số đo được nằm trong giới hạn của sai số cho phép của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai (nếu có)\n\n\nĐộ hồi sai tại điểm nhiệt độ kiểm tra được tính theo công thức sau:\n\n\n| ⟦F006⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nhs là độ hồi sai tại điểm nhiệt độ kiểm tra, oC;\n\n⟦F007⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều giảm, oC;\n\n⟦F008⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều tăng, oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu độ hồi sai đo được nằm trong giới hạn của độ hồi sai của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì dán Tem kiểm định, dán Tem niêm phong (nếu cần); cấp Giấy chứng nhận kiểm định; ghi kết luận và đóng dấu kiểm định vào lý lịch phương tiện đo;\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số không đạt một trong các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì cấp Biên bản kiểm định không đạt (nếu cần); ghi kết luận vào lý lịch phương tiện đo; xóa bỏ Tem kiểm định cũ (nếu có);\n\nChu kỳ kiểm định của thiết bị đo nhiệt độ kiểu chỉ thị số là 01 năm.\n\n\n# Phụ lục A\n\n\n\n# (Quy định)\n\n\n\n# Mẫu biên bản kiểm định\n\n\n\n| ĐƠN VỊ / (2 cấp) | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập – Tự do – Hạnh phúc / (Địa danh), ngày.....tháng......năm......... |\n| --- | --- |\n\n\nBIÊN BẢN KIỂM ĐỊNH\n\nSố: ….\n\nTên tra"
+        },
+        {
+          "fid": "F008",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.2 Xác định độ hồi sai (nếu có)",
+          "in_table": false,
+          "latex": "\\overline{t_{k(tg)}}",
+          "ole": "word/embeddings/oleObject8.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image8.wmf",
+          "img_bytes": 916,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 242
+          },
+          "context": "c trên ĐNĐHS theo chiều tăng hoặc giảm tại lần đọc thứ i, oC.\n\n- Sai số tại điểm nhiệt độ kiểm tra theo chiều tăng hoặc giảm được tính theo công thức sau:\n\n\n| ⟦F005⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nch là số hiệu chính của chuẩn (nếu có), oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu sai số đo được nằm trong giới hạn của sai số cho phép của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai (nếu có)\n\n\nĐộ hồi sai tại điểm nhiệt độ kiểm tra được tính theo công thức sau:\n\n\n| ⟦F006⟧ |  |\n| --- | --- |\n\n\ntrong đó:\n\nhs là độ hồi sai tại điểm nhiệt độ kiểm tra, oC;\n\n⟦F007⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều giảm, oC;\n\n⟦F008⟧ là giá trị nhiệt độ đọc trên nhiệt kế cần kiểm theo chiều tăng, oC.\n\n- Ghi kết quả đo vào Bảng A.1 của Phụ lục A.\n\n- Kết quả đo đạt yêu cầu nếu độ hồi sai đo được nằm trong giới hạn của độ hồi sai của thiết bị đo nhiệt độ hiện số cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì dán Tem kiểm định, dán Tem niêm phong (nếu cần); cấp Giấy chứng nhận kiểm định; ghi kết luận và đóng dấu kiểm định vào lý lịch phương tiện đo;\n\nNếu sau khi kiểm định thiết bị đo nhiệt độ kiểu chỉ thị số không đạt một trong các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì cấp Biên bản kiểm định không đạt (nếu cần); ghi kết luận vào lý lịch phương tiện đo; xóa bỏ Tem kiểm định cũ (nếu có);\n\nChu kỳ kiểm định của thiết bị đo nhiệt độ kiểu chỉ thị số là 01 năm.\n\n\n# Phụ lục A\n\n\n\n# (Quy định)\n\n\n\n# Mẫu biên bản kiểm định\n\n\n\n| ĐƠN VỊ / (2 cấp) | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập – Tự do – Hạnh phúc / (Địa danh), ngày.....tháng......năm......... |\n| --- | --- |\n\n\nBIÊN BẢN KIỂM ĐỊNH\n\nSố: ….\n\nTên trang bị ĐL-TN: Thiết bị đo nhiệt độ kiểu chỉ thị số\n\nKý hiệu: Số hiệu:\n\nNước ("
+        }
+      ]
+    },
+    {
+      "file": "Danh_mục_Quy_trinh_Kiểm_định_Hiệu_chuẩn.doc",
+      "status": "ok",
+      "headings": 0,
+      "tables": 2,
+      "paragraphs": 30,
+      "media_parts": 0,
+      "embedded_ole": 0,
+      "formulas_found": 0,
+      "formulas_ole": 0,
+      "formulas_omml": 0,
+      "formula_detail": [],
+      "converted_from": "/app/build/converted/62df61b23cfdc678cd4226815aaf3000dfaadf01cf960eccbb380beb29eaa2dc.docx"
+    },
+    {
+      "file": "QTKĐ_1.016_2014.doc",
+      "status": "ok",
+      "headings": 13,
+      "tables": 8,
+      "paragraphs": 178,
+      "media_parts": 5,
+      "embedded_ole": 5,
+      "formulas_found": 5,
+      "formulas_ole": 5,
+      "formulas_omml": 0,
+      "formula_detail": [
+        {
+          "fid": "F001",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\Delta P_{CL} = \\rho gh",
+          "ole": "word/embeddings/oleObject1.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image1.wmf",
+          "img_bytes": 938,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 252
+          },
+          "context": "tiến hành đo chiều giảm và loạt đo tiếp theo.\n\nBảng 5 - Thời gian quy định khi tiến hành đo\n\n\n| TT | Độ chính xác của thiết bị cần kiểm định (%) | Số lần tăng giảm áp suất trước khi đo | Thời gian thay đổi giá trị đo + thời gian chờ / (s) | Thời gian chờ ở điểm giới hạn đo trên / (min) |  |\n| --- | --- | --- | --- | --- | --- |\n|  |  |  |  | Áp kế hiện số | Áp kế lò xo |\n| 1 | < 0,1 | 3 | > 30 | 2 | - |\n| 2 | 0,1 đến 0,6 | 2 | > 30 | 2 | 5 |\n| 3 | > 0,6 | 1 | > 30 | 2 | 5 |\n\n\n- Khi sử dụng môi trường truyền áp suất là chất lỏng, nếu có chênh lệch chiều cao giữa vị trí làm việc của chuẩn và thiết bị cần kiểm định thì phải hiệu chính giá trị áp suất do chiều cao cột chất lỏng gây ra.\n\n(1)(1)\n\n⟦F001⟧ , Pa\n\ntrong đó:\n\nρ - khối lượng riêng của chất lỏng, kg/m3;\n\ng - gia tốc trọng trường tại nơi kiểm định, m/s2;\n\nh - chênh lệch chiều cao cột chất lỏng, m.\n\n* Sai số cơ bản cho phép của áp kế khi kiểm định bằng:\n\n± 0,8K đối với áp kế được kiểm định ban đầu.\n\n± K đối với áp kế được kiểm định định kỳ và bất thường.\n\ntrong đó:\n\nK = Phạm vi đo × Độ chính xác\n\n⟦F002⟧ Cấp chính xác × Phạm vi đo100Cấp chính xác × Phạm vi đo100\n\nhoặc K =\n\n* Căn cứ vào kết quả quan trắc có được khi đo để tính toán sai số của thiết bị cần kiểm định.\n\n- Sai số của áp kế cần kiểm định được xác định theo công thức sau:(2)(2)\n\n⟦F003⟧ , Pa\n\ntrong đó:\n\nPc - giá trị áp suất đọc trên chuẩn, Pa;\n\nPt/g - giá trị áp suất đọc trên áp kế cần kiểm định theo chiều tăng và giảm, Pa.\n\n- Sai số đàn hồi (độ hồi sai) của áp kế được xác định theo công thức sau:(3)(3)\n\n⟦F004⟧ , Pa\n\ntrong đó:\n\nPt - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều tăng, Pa;\n\nPg - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều giảm, Pa.\n\nYêu cầu:\n\n- Nếu có chênh lệch chiều cao cột chất lỏng thì khi đó sai số của áp kế cần kiểm định là:\n\n⟦F005⟧ , Pa\n\nLấy dấu “+” khi vị trí làm việc của áp kế cần kiểm định nằm cao hơn vị trí "
+        },
+        {
+          "fid": "F002",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": null,
+          "ole": "word/embeddings/oleObject2.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image2.wmf",
+          "img_bytes": 394,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 193
+          },
+          "context": "ế lò xo |\n| 1 | < 0,1 | 3 | > 30 | 2 | - |\n| 2 | 0,1 đến 0,6 | 2 | > 30 | 2 | 5 |\n| 3 | > 0,6 | 1 | > 30 | 2 | 5 |\n\n\n- Khi sử dụng môi trường truyền áp suất là chất lỏng, nếu có chênh lệch chiều cao giữa vị trí làm việc của chuẩn và thiết bị cần kiểm định thì phải hiệu chính giá trị áp suất do chiều cao cột chất lỏng gây ra.\n\n(1)(1)\n\n⟦F001⟧ , Pa\n\ntrong đó:\n\nρ - khối lượng riêng của chất lỏng, kg/m3;\n\ng - gia tốc trọng trường tại nơi kiểm định, m/s2;\n\nh - chênh lệch chiều cao cột chất lỏng, m.\n\n* Sai số cơ bản cho phép của áp kế khi kiểm định bằng:\n\n± 0,8K đối với áp kế được kiểm định ban đầu.\n\n± K đối với áp kế được kiểm định định kỳ và bất thường.\n\ntrong đó:\n\nK = Phạm vi đo × Độ chính xác\n\n⟦F002⟧ Cấp chính xác × Phạm vi đo100Cấp chính xác × Phạm vi đo100\n\nhoặc K =\n\n* Căn cứ vào kết quả quan trắc có được khi đo để tính toán sai số của thiết bị cần kiểm định.\n\n- Sai số của áp kế cần kiểm định được xác định theo công thức sau:(2)(2)\n\n⟦F003⟧ , Pa\n\ntrong đó:\n\nPc - giá trị áp suất đọc trên chuẩn, Pa;\n\nPt/g - giá trị áp suất đọc trên áp kế cần kiểm định theo chiều tăng và giảm, Pa.\n\n- Sai số đàn hồi (độ hồi sai) của áp kế được xác định theo công thức sau:(3)(3)\n\n⟦F004⟧ , Pa\n\ntrong đó:\n\nPt - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều tăng, Pa;\n\nPg - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều giảm, Pa.\n\nYêu cầu:\n\n- Nếu có chênh lệch chiều cao cột chất lỏng thì khi đó sai số của áp kế cần kiểm định là:\n\n⟦F005⟧ , Pa\n\nLấy dấu “+” khi vị trí làm việc của áp kế cần kiểm định nằm cao hơn vị trí làm việc của chuẩn và ngược lại.\n\n- Sai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của áp kế cần kiểm định.\n\n- Sai số đàn hồi không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của áp kế cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\n- Nếu sau khi kiểm định mà các Áp kế chuẩn hiện số và lò xo có phạm vi đo (-1 đến 2500) bar, độ "
+        },
+        {
+          "fid": "F003",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\Delta P = P_{t/g} - P_{c}",
+          "ole": "word/embeddings/oleObject3.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image3.wmf",
+          "img_bytes": 956,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 294
+          },
+          "context": "kiểm định thì phải hiệu chính giá trị áp suất do chiều cao cột chất lỏng gây ra.\n\n(1)(1)\n\n⟦F001⟧ , Pa\n\ntrong đó:\n\nρ - khối lượng riêng của chất lỏng, kg/m3;\n\ng - gia tốc trọng trường tại nơi kiểm định, m/s2;\n\nh - chênh lệch chiều cao cột chất lỏng, m.\n\n* Sai số cơ bản cho phép của áp kế khi kiểm định bằng:\n\n± 0,8K đối với áp kế được kiểm định ban đầu.\n\n± K đối với áp kế được kiểm định định kỳ và bất thường.\n\ntrong đó:\n\nK = Phạm vi đo × Độ chính xác\n\n⟦F002⟧ Cấp chính xác × Phạm vi đo100Cấp chính xác × Phạm vi đo100\n\nhoặc K =\n\n* Căn cứ vào kết quả quan trắc có được khi đo để tính toán sai số của thiết bị cần kiểm định.\n\n- Sai số của áp kế cần kiểm định được xác định theo công thức sau:(2)(2)\n\n⟦F003⟧ , Pa\n\ntrong đó:\n\nPc - giá trị áp suất đọc trên chuẩn, Pa;\n\nPt/g - giá trị áp suất đọc trên áp kế cần kiểm định theo chiều tăng và giảm, Pa.\n\n- Sai số đàn hồi (độ hồi sai) của áp kế được xác định theo công thức sau:(3)(3)\n\n⟦F004⟧ , Pa\n\ntrong đó:\n\nPt - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều tăng, Pa;\n\nPg - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều giảm, Pa.\n\nYêu cầu:\n\n- Nếu có chênh lệch chiều cao cột chất lỏng thì khi đó sai số của áp kế cần kiểm định là:\n\n⟦F005⟧ , Pa\n\nLấy dấu “+” khi vị trí làm việc của áp kế cần kiểm định nằm cao hơn vị trí làm việc của chuẩn và ngược lại.\n\n- Sai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của áp kế cần kiểm định.\n\n- Sai số đàn hồi không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của áp kế cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\n- Nếu sau khi kiểm định mà các Áp kế chuẩn hiện số và lò xo có phạm vi đo (-1 đến 2500) bar, độ chính xác đến 0,025% đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì: Dán tem kiểm định; Cấp giấy chứng nhận kiểm định; Ghi kết luận vào lý lịch máy.\n\n- Nếu sau khi kiểm định mà các Áp kế chuẩn hiện số và lò xo không đạt m"
+        },
+        {
+          "fid": "F004",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\Delta P_{hs} = P_{g} - P_{t}",
+          "ole": "word/embeddings/oleObject4.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image4.wmf",
+          "img_bytes": 882,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 287
+          },
+          "context": " cao cột chất lỏng, m.\n\n* Sai số cơ bản cho phép của áp kế khi kiểm định bằng:\n\n± 0,8K đối với áp kế được kiểm định ban đầu.\n\n± K đối với áp kế được kiểm định định kỳ và bất thường.\n\ntrong đó:\n\nK = Phạm vi đo × Độ chính xác\n\n⟦F002⟧ Cấp chính xác × Phạm vi đo100Cấp chính xác × Phạm vi đo100\n\nhoặc K =\n\n* Căn cứ vào kết quả quan trắc có được khi đo để tính toán sai số của thiết bị cần kiểm định.\n\n- Sai số của áp kế cần kiểm định được xác định theo công thức sau:(2)(2)\n\n⟦F003⟧ , Pa\n\ntrong đó:\n\nPc - giá trị áp suất đọc trên chuẩn, Pa;\n\nPt/g - giá trị áp suất đọc trên áp kế cần kiểm định theo chiều tăng và giảm, Pa.\n\n- Sai số đàn hồi (độ hồi sai) của áp kế được xác định theo công thức sau:(3)(3)\n\n⟦F004⟧ , Pa\n\ntrong đó:\n\nPt - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều tăng, Pa;\n\nPg - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều giảm, Pa.\n\nYêu cầu:\n\n- Nếu có chênh lệch chiều cao cột chất lỏng thì khi đó sai số của áp kế cần kiểm định là:\n\n⟦F005⟧ , Pa\n\nLấy dấu “+” khi vị trí làm việc của áp kế cần kiểm định nằm cao hơn vị trí làm việc của chuẩn và ngược lại.\n\n- Sai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của áp kế cần kiểm định.\n\n- Sai số đàn hồi không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của áp kế cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\n- Nếu sau khi kiểm định mà các Áp kế chuẩn hiện số và lò xo có phạm vi đo (-1 đến 2500) bar, độ chính xác đến 0,025% đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì: Dán tem kiểm định; Cấp giấy chứng nhận kiểm định; Ghi kết luận vào lý lịch máy.\n\n- Nếu sau khi kiểm định mà các Áp kế chuẩn hiện số và lò xo không đạt một trong các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì: Cấp biên bản kiểm định; Ghi kết luận vào lý lịch máy; Xóa bỏ tem kiểm định cũ (nếu có).\n\n\n# Phụ lục A\n\n\n(Quy định)\n\n(Mẫu biên bản kiểm định)\n\n\n| CỤC TI"
+        },
+        {
+          "fid": "F005",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\Delta P \\pm \\Delta P_{CL}",
+          "ole": "word/embeddings/oleObject5.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image5.wmf",
+          "img_bytes": 832,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 246
+          },
+          "context": "ạm vi đo100\n\nhoặc K =\n\n* Căn cứ vào kết quả quan trắc có được khi đo để tính toán sai số của thiết bị cần kiểm định.\n\n- Sai số của áp kế cần kiểm định được xác định theo công thức sau:(2)(2)\n\n⟦F003⟧ , Pa\n\ntrong đó:\n\nPc - giá trị áp suất đọc trên chuẩn, Pa;\n\nPt/g - giá trị áp suất đọc trên áp kế cần kiểm định theo chiều tăng và giảm, Pa.\n\n- Sai số đàn hồi (độ hồi sai) của áp kế được xác định theo công thức sau:(3)(3)\n\n⟦F004⟧ , Pa\n\ntrong đó:\n\nPt - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều tăng, Pa;\n\nPg - giá trị áp suất đọc được trên áp kế cần kiểm định theo chiều giảm, Pa.\n\nYêu cầu:\n\n- Nếu có chênh lệch chiều cao cột chất lỏng thì khi đó sai số của áp kế cần kiểm định là:\n\n⟦F005⟧ , Pa\n\nLấy dấu “+” khi vị trí làm việc của áp kế cần kiểm định nằm cao hơn vị trí làm việc của chuẩn và ngược lại.\n\n- Sai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của áp kế cần kiểm định.\n\n- Sai số đàn hồi không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của áp kế cần kiểm định.\n\n\n# 6 Xử lý chung\n\n\n- Nếu sau khi kiểm định mà các Áp kế chuẩn hiện số và lò xo có phạm vi đo (-1 đến 2500) bar, độ chính xác đến 0,025% đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì: Dán tem kiểm định; Cấp giấy chứng nhận kiểm định; Ghi kết luận vào lý lịch máy.\n\n- Nếu sau khi kiểm định mà các Áp kế chuẩn hiện số và lò xo không đạt một trong các chỉ tiêu, yêu cầu kỹ thuật trong phần “Tiến hành kiểm định” thì: Cấp biên bản kiểm định; Ghi kết luận vào lý lịch máy; Xóa bỏ tem kiểm định cũ (nếu có).\n\n\n# Phụ lục A\n\n\n(Quy định)\n\n(Mẫu biên bản kiểm định)\n\n\n| CỤC TIÊU CHUẨN / ĐO LƯỜNG - CHẤT LƯỢNG / TRUNG TÂM ĐO LƯỜNG | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập – Tự do – Hạnh phúc / Hà Nội, ngày tháng năm |\n| --- | --- |\n\n\nBIÊN BẢN KIỂM ĐỊNH\n\nSố: ….\n\nTên phương tiện đo: Áp kế chuẩn hiện số/lò xo\n\nKiểu: Số:\n\nNơi sản xuất: Năm sản xuất:\n\n"
+        }
+      ],
+      "converted_from": "/app/build/converted/1e50da500dc5bb84bcc9750f41170c6a3d747e81df332a4387c1b389a58f9a9d.docx"
+    },
+    {
+      "file": "QTKĐ_1.061_2016.doc",
+      "status": "ok",
+      "headings": 22,
+      "tables": 6,
+      "paragraphs": 146,
+      "media_parts": 7,
+      "embedded_ole": 7,
+      "formulas_found": 7,
+      "formulas_ole": 7,
+      "formulas_omml": 0,
+      "formula_detail": [
+        {
+          "fid": "F001",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.1 Xác định sai số",
+          "in_table": false,
+          "latex": null,
+          "ole": "word/embeddings/oleObject1.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image1.wmf",
+          "img_bytes": 394,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 193
+          },
+          "context": " áp kế tương tự kim chỉ thị phải chuyển động trơn chu không bị giật cục.\n\n- Đơn vị đo áp suất ghi trên khí áp kế cần kiểm định là mmHg hoặc các đơn vị đo áp suất khác do nhà sản xuất ghi trên khí áp kế.\n\n- Đối với khí áp kế tương tự, giá trị độ chia nhỏ nhất của thang đo phải phù hợp với độ chính xác và tuân theo dãy sau:\n\n110n 210n 510n\n\nTrong đó n là một số nguyên.\n\n\n## 5.3 Kiểm tra đo lường\n\n\nKhí áp kế được kiểm tra đo lường theo trình tự nội dung phương pháp và yêu cầu sau đây:\n\n\n### 5.3.1 Xác định sai số\n\n\nSai số cơ bản cho phép của khí áp kế bằng:\n\n± 0,8K đối với khí áp kế được kiểm định ban đầu.\n\n± K đối với khí áp kế được kiểm định định kỳ.\n\nTrong đó:\n\nK = Phạm vi đo × Độ chính xác\n\n⟦F001⟧ Cấp chính xác × Phạm vi đo100Cấp chính xác × Phạm vi đo100\n\nhoặc K =\n\nĐối với các khí áp kế tương tự, trong trường hợp độ chính xác hoặc cấp chính xác không được công bố thì sai số cho phép được xác định bằng giá trị độ chia nhỏ nhất trên thang đo.\n\nKiểm tra sai số của khí áp kế cần kiểm định bằng phương pháp so sánh trực tiếp kết quả đo của khí áp kế cần kiểm định với khí áp kế chuẩn. Tiến hành kiểm tra sai số của khí áp kế cần kiểm định ở ít nhất 5 điểm phân bố tương đối đều trên toàn bộ phạm vi đo, ở cả chiều tăng và chiều giảm áp suất theo trình tự sau:\n\nGiới hạn đo trênGiới hạn đo dướiÁp suất khí quyểnPtM1M2M1- loạt đo theo chiều tăng áp suấtM2- loạt đo theo chiều giảm áp suấtGiới hạn đo trênGiới hạn đo dướiÁp suất khí quyểnPtM1M2M1- loạt đo theo chiều tăng áp suấtM2- loạt đo theo chiều giảm áp suất\n\nHình 1 – Giản đồ kiểm tra đo lường\n\n- Tại mỗi điểm đo để áp suất ổn định trong 2 phút, tại giới hạn đo trên để áp suất ổn định trong 5 phút, đọc kết quả hiển thị trên thiết bị chuẩn và khí áp kế cần kiểm định, ghi vào biên bản kiểm định theo mẫu phụ lục A.\n\n- Sai số của khí áp kế cần kiểm định được xác định theo công thức sau:(1)(1)\n\nTheo chiều tăng: ⟦F002⟧\n\nTheo chiều giảm: ⟦F00"
+        },
+        {
+          "fid": "F002",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.1 Xác định sai số",
+          "in_table": false,
+          "latex": "\\Delta P = P_{t} - P_{c}",
+          "ole": "word/embeddings/oleObject2.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image2.wmf",
+          "img_bytes": 866,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 277
+          },
+          "context": "ơng đối đều trên toàn bộ phạm vi đo, ở cả chiều tăng và chiều giảm áp suất theo trình tự sau:\n\nGiới hạn đo trênGiới hạn đo dướiÁp suất khí quyểnPtM1M2M1- loạt đo theo chiều tăng áp suấtM2- loạt đo theo chiều giảm áp suấtGiới hạn đo trênGiới hạn đo dướiÁp suất khí quyểnPtM1M2M1- loạt đo theo chiều tăng áp suấtM2- loạt đo theo chiều giảm áp suất\n\nHình 1 – Giản đồ kiểm tra đo lường\n\n- Tại mỗi điểm đo để áp suất ổn định trong 2 phút, tại giới hạn đo trên để áp suất ổn định trong 5 phút, đọc kết quả hiển thị trên thiết bị chuẩn và khí áp kế cần kiểm định, ghi vào biên bản kiểm định theo mẫu phụ lục A.\n\n- Sai số của khí áp kế cần kiểm định được xác định theo công thức sau:(1)(1)\n\nTheo chiều tăng: ⟦F002⟧\n\nTheo chiều giảm: ⟦F003⟧ (2)(2)\n\nTrong đó:\n\nPc - giá trị áp suất đọc trên chuẩn;\n\nPt - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều tăng;\n\nPg - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều giảm.\n\nSai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai\n\n\n- Độ hồi sai của khí áp kế cần kiểm định được xác định theo công thức sau:\n\n⟦F004⟧ (3)(3)\n\n- Độ hồi sai không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n- Trong quá trình kiểm định, nếu nhiệt độ môi trường sai lệch so với quy định tại điều 4.1 thì phải hiệu chính áp suất. Đối với khí áp kế hộp màng, số hiệu chính được tính theo công thức sau:(4)(4)\n\n⟦F005⟧\n\nTrong đó: ⟦F006⟧ - hệ số giãn nở nhiệt của vật liệu chế tạo hộp màng, 1/oC;\n\n⟦F007⟧ - áp suất tại mỗi điểm đo;\n\nT - nhiệt độ môi trường làm việc của hộp màng, oC.\n\nĐối với các loại khí áp kế khác thì hiệu chính áp suất dựa theo thông số kỹ thuật do nhà sản xuất công bố.\n\n\n# 6 Xử lý chung:\n\n\n- Nếu sau khi kiểm định khí áp kế mà đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: dán tem kiểm "
+        },
+        {
+          "fid": "F003",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.1 Xác định sai số",
+          "in_table": false,
+          "latex": "\\Delta P = P_{g} - P_{c}",
+          "ole": "word/embeddings/oleObject3.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image3.wmf",
+          "img_bytes": 866,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 277
+          },
+          "context": "phạm vi đo, ở cả chiều tăng và chiều giảm áp suất theo trình tự sau:\n\nGiới hạn đo trênGiới hạn đo dướiÁp suất khí quyểnPtM1M2M1- loạt đo theo chiều tăng áp suấtM2- loạt đo theo chiều giảm áp suấtGiới hạn đo trênGiới hạn đo dướiÁp suất khí quyểnPtM1M2M1- loạt đo theo chiều tăng áp suấtM2- loạt đo theo chiều giảm áp suất\n\nHình 1 – Giản đồ kiểm tra đo lường\n\n- Tại mỗi điểm đo để áp suất ổn định trong 2 phút, tại giới hạn đo trên để áp suất ổn định trong 5 phút, đọc kết quả hiển thị trên thiết bị chuẩn và khí áp kế cần kiểm định, ghi vào biên bản kiểm định theo mẫu phụ lục A.\n\n- Sai số của khí áp kế cần kiểm định được xác định theo công thức sau:(1)(1)\n\nTheo chiều tăng: ⟦F002⟧\n\nTheo chiều giảm: ⟦F003⟧ (2)(2)\n\nTrong đó:\n\nPc - giá trị áp suất đọc trên chuẩn;\n\nPt - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều tăng;\n\nPg - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều giảm.\n\nSai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai\n\n\n- Độ hồi sai của khí áp kế cần kiểm định được xác định theo công thức sau:\n\n⟦F004⟧ (3)(3)\n\n- Độ hồi sai không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n- Trong quá trình kiểm định, nếu nhiệt độ môi trường sai lệch so với quy định tại điều 4.1 thì phải hiệu chính áp suất. Đối với khí áp kế hộp màng, số hiệu chính được tính theo công thức sau:(4)(4)\n\n⟦F005⟧\n\nTrong đó: ⟦F006⟧ - hệ số giãn nở nhiệt của vật liệu chế tạo hộp màng, 1/oC;\n\n⟦F007⟧ - áp suất tại mỗi điểm đo;\n\nT - nhiệt độ môi trường làm việc của hộp màng, oC.\n\nĐối với các loại khí áp kế khác thì hiệu chính áp suất dựa theo thông số kỹ thuật do nhà sản xuất công bố.\n\n\n# 6 Xử lý chung:\n\n\n- Nếu sau khi kiểm định khí áp kế mà đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: dán tem kiểm định; cấp Giấy chứng nhận"
+        },
+        {
+          "fid": "F004",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.2 Xác định độ hồi sai",
+          "in_table": false,
+          "latex": "\\Delta P_{hs} = P_{g} - P_{t}",
+          "ole": "word/embeddings/oleObject4.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image4.wmf",
+          "img_bytes": 882,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 287
+          },
+          "context": "suất ổn định trong 5 phút, đọc kết quả hiển thị trên thiết bị chuẩn và khí áp kế cần kiểm định, ghi vào biên bản kiểm định theo mẫu phụ lục A.\n\n- Sai số của khí áp kế cần kiểm định được xác định theo công thức sau:(1)(1)\n\nTheo chiều tăng: ⟦F002⟧\n\nTheo chiều giảm: ⟦F003⟧ (2)(2)\n\nTrong đó:\n\nPc - giá trị áp suất đọc trên chuẩn;\n\nPt - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều tăng;\n\nPg - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều giảm.\n\nSai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai\n\n\n- Độ hồi sai của khí áp kế cần kiểm định được xác định theo công thức sau:\n\n⟦F004⟧ (3)(3)\n\n- Độ hồi sai không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n- Trong quá trình kiểm định, nếu nhiệt độ môi trường sai lệch so với quy định tại điều 4.1 thì phải hiệu chính áp suất. Đối với khí áp kế hộp màng, số hiệu chính được tính theo công thức sau:(4)(4)\n\n⟦F005⟧\n\nTrong đó: ⟦F006⟧ - hệ số giãn nở nhiệt của vật liệu chế tạo hộp màng, 1/oC;\n\n⟦F007⟧ - áp suất tại mỗi điểm đo;\n\nT - nhiệt độ môi trường làm việc của hộp màng, oC.\n\nĐối với các loại khí áp kế khác thì hiệu chính áp suất dựa theo thông số kỹ thuật do nhà sản xuất công bố.\n\n\n# 6 Xử lý chung:\n\n\n- Nếu sau khi kiểm định khí áp kế mà đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: dán tem kiểm định; cấp Giấy chứng nhận kiểm định; ghi kết luận vào lý lịch máy.\n\n- Nếu sau khi kiểm định khí áp kế mà không đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: ghi kết luận vào lý lịch máy; xoá bỏ tem kiểm định cũ (nếu có).\n\n\n# Phụ lục A\n\n\n\n# (Quy định)\n\n\n\n# (Mẫu biên bản kiểm định)\n\n\n\n| ĐƠN VỊ / (2 cấp) | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập – Tự do – Hạnh phúc / Địa danh, ngày tháng năm |\n| --- | --- |\n\n\nBIÊN BẢN KIỂM ĐỊNH\n"
+        },
+        {
+          "fid": "F005",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.2 Xác định độ hồi sai",
+          "in_table": false,
+          "latex": "\\Delta P = \\alpha \\times P_{i} \\times (T - 20)",
+          "ole": "word/embeddings/oleObject5.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image5.wmf",
+          "img_bytes": 1086,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 285
+          },
+          "context": "uẩn;\n\nPt - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều tăng;\n\nPg - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều giảm.\n\nSai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai\n\n\n- Độ hồi sai của khí áp kế cần kiểm định được xác định theo công thức sau:\n\n⟦F004⟧ (3)(3)\n\n- Độ hồi sai không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n- Trong quá trình kiểm định, nếu nhiệt độ môi trường sai lệch so với quy định tại điều 4.1 thì phải hiệu chính áp suất. Đối với khí áp kế hộp màng, số hiệu chính được tính theo công thức sau:(4)(4)\n\n⟦F005⟧\n\nTrong đó: ⟦F006⟧ - hệ số giãn nở nhiệt của vật liệu chế tạo hộp màng, 1/oC;\n\n⟦F007⟧ - áp suất tại mỗi điểm đo;\n\nT - nhiệt độ môi trường làm việc của hộp màng, oC.\n\nĐối với các loại khí áp kế khác thì hiệu chính áp suất dựa theo thông số kỹ thuật do nhà sản xuất công bố.\n\n\n# 6 Xử lý chung:\n\n\n- Nếu sau khi kiểm định khí áp kế mà đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: dán tem kiểm định; cấp Giấy chứng nhận kiểm định; ghi kết luận vào lý lịch máy.\n\n- Nếu sau khi kiểm định khí áp kế mà không đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: ghi kết luận vào lý lịch máy; xoá bỏ tem kiểm định cũ (nếu có).\n\n\n# Phụ lục A\n\n\n\n# (Quy định)\n\n\n\n# (Mẫu biên bản kiểm định)\n\n\n\n| ĐƠN VỊ / (2 cấp) | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập – Tự do – Hạnh phúc / Địa danh, ngày tháng năm |\n| --- | --- |\n\n\nBIÊN BẢN KIỂM ĐỊNH\n\nSố: ….\n\nTên phương tiện ĐL-TN: Khí áp kế\n\nKiểu: Số:\n\nCơ sở sản xuất: Năm sản xuất:\n\nĐơn vị sử dụng:\n\nĐặc tính đo lường:\n\nPhạm vi đo: (600 đến 800) mmHg\n\nSai số cho phép: ± 0,2 mmHg\n\nĐiều kiện môi trường:\n\nNhiệt độ: oC\n\nĐộ ẩm: %RH\n\nPhương pháp thực hiện: QTKĐ 1.061 : 2014\n\nPhương tiện kiểm định:\n\nNgày kiểm định:\n\nKẾT QUẢ"
+        },
+        {
+          "fid": "F006",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.2 Xác định độ hồi sai",
+          "in_table": false,
+          "latex": "\\alpha",
+          "ole": "word/embeddings/oleObject6.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image6.wmf",
+          "img_bytes": 578,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 202
+          },
+          "context": " áp suất đọc được trên khí áp kế cần kiểm định theo chiều tăng;\n\nPg - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều giảm.\n\nSai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai\n\n\n- Độ hồi sai của khí áp kế cần kiểm định được xác định theo công thức sau:\n\n⟦F004⟧ (3)(3)\n\n- Độ hồi sai không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n- Trong quá trình kiểm định, nếu nhiệt độ môi trường sai lệch so với quy định tại điều 4.1 thì phải hiệu chính áp suất. Đối với khí áp kế hộp màng, số hiệu chính được tính theo công thức sau:(4)(4)\n\n⟦F005⟧\n\nTrong đó: ⟦F006⟧ - hệ số giãn nở nhiệt của vật liệu chế tạo hộp màng, 1/oC;\n\n⟦F007⟧ - áp suất tại mỗi điểm đo;\n\nT - nhiệt độ môi trường làm việc của hộp màng, oC.\n\nĐối với các loại khí áp kế khác thì hiệu chính áp suất dựa theo thông số kỹ thuật do nhà sản xuất công bố.\n\n\n# 6 Xử lý chung:\n\n\n- Nếu sau khi kiểm định khí áp kế mà đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: dán tem kiểm định; cấp Giấy chứng nhận kiểm định; ghi kết luận vào lý lịch máy.\n\n- Nếu sau khi kiểm định khí áp kế mà không đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: ghi kết luận vào lý lịch máy; xoá bỏ tem kiểm định cũ (nếu có).\n\n\n# Phụ lục A\n\n\n\n# (Quy định)\n\n\n\n# (Mẫu biên bản kiểm định)\n\n\n\n| ĐƠN VỊ / (2 cấp) | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập – Tự do – Hạnh phúc / Địa danh, ngày tháng năm |\n| --- | --- |\n\n\nBIÊN BẢN KIỂM ĐỊNH\n\nSố: ….\n\nTên phương tiện ĐL-TN: Khí áp kế\n\nKiểu: Số:\n\nCơ sở sản xuất: Năm sản xuất:\n\nĐơn vị sử dụng:\n\nĐặc tính đo lường:\n\nPhạm vi đo: (600 đến 800) mmHg\n\nSai số cho phép: ± 0,2 mmHg\n\nĐiều kiện môi trường:\n\nNhiệt độ: oC\n\nĐộ ẩm: %RH\n\nPhương pháp thực hiện: QTKĐ 1.061 : 2014\n\nPhương tiện kiểm định:\n\nNgày kiểm định:\n\nKẾT QUẢ KIỂM ĐỊNH\n\nA.1 Ki"
+        },
+        {
+          "fid": "F007",
+          "kind": "ole",
+          "section": "5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường > 5.3.2 Xác định độ hồi sai",
+          "in_table": false,
+          "latex": "P_{i}",
+          "ole": "word/embeddings/oleObject7.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image7.wmf",
+          "img_bytes": 694,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 218
+          },
+          "context": " - giá trị áp suất đọc được trên khí áp kế cần kiểm định theo chiều giảm.\n\nSai số khi tăng và khi giảm áp suất không được vượt quá sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n\n### 5.3.2 Xác định độ hồi sai\n\n\n- Độ hồi sai của khí áp kế cần kiểm định được xác định theo công thức sau:\n\n⟦F004⟧ (3)(3)\n\n- Độ hồi sai không được vượt quá giá trị tuyệt đối của sai số cơ bản cho phép của khí áp kế cần kiểm định.\n\n- Trong quá trình kiểm định, nếu nhiệt độ môi trường sai lệch so với quy định tại điều 4.1 thì phải hiệu chính áp suất. Đối với khí áp kế hộp màng, số hiệu chính được tính theo công thức sau:(4)(4)\n\n⟦F005⟧\n\nTrong đó: ⟦F006⟧ - hệ số giãn nở nhiệt của vật liệu chế tạo hộp màng, 1/oC;\n\n⟦F007⟧ - áp suất tại mỗi điểm đo;\n\nT - nhiệt độ môi trường làm việc của hộp màng, oC.\n\nĐối với các loại khí áp kế khác thì hiệu chính áp suất dựa theo thông số kỹ thuật do nhà sản xuất công bố.\n\n\n# 6 Xử lý chung:\n\n\n- Nếu sau khi kiểm định khí áp kế mà đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: dán tem kiểm định; cấp Giấy chứng nhận kiểm định; ghi kết luận vào lý lịch máy.\n\n- Nếu sau khi kiểm định khí áp kế mà không đạt các chỉ tiêu, yêu cầu kỹ thuật trong phần \"Tiến hành kiểm định\" thì: ghi kết luận vào lý lịch máy; xoá bỏ tem kiểm định cũ (nếu có).\n\n\n# Phụ lục A\n\n\n\n# (Quy định)\n\n\n\n# (Mẫu biên bản kiểm định)\n\n\n\n| ĐƠN VỊ / (2 cấp) | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập – Tự do – Hạnh phúc / Địa danh, ngày tháng năm |\n| --- | --- |\n\n\nBIÊN BẢN KIỂM ĐỊNH\n\nSố: ….\n\nTên phương tiện ĐL-TN: Khí áp kế\n\nKiểu: Số:\n\nCơ sở sản xuất: Năm sản xuất:\n\nĐơn vị sử dụng:\n\nĐặc tính đo lường:\n\nPhạm vi đo: (600 đến 800) mmHg\n\nSai số cho phép: ± 0,2 mmHg\n\nĐiều kiện môi trường:\n\nNhiệt độ: oC\n\nĐộ ẩm: %RH\n\nPhương pháp thực hiện: QTKĐ 1.061 : 2014\n\nPhương tiện kiểm định:\n\nNgày kiểm định:\n\nKẾT QUẢ KIỂM ĐỊNH\n\nA.1 Kiểm tra bên ngoài: Đạt Không đạt\n\nA.2 Kiểm tra kỹ thuật: Đạt Không đ"
+        }
+      ],
+      "converted_from": "/app/build/converted/ed20387bd8b6382cde209c9de5cccbc32c9f648ade154362ca24b25c0daadd8d.docx"
+    },
+    {
+      "file": "QTHC_1.024_2021.docx",
+      "status": "ok",
+      "headings": 19,
+      "tables": 43,
+      "paragraphs": 320,
+      "media_parts": 6,
+      "embedded_ole": 0,
+      "formulas_found": 69,
+      "formulas_ole": 0,
+      "formulas_omml": 69,
+      "formula_detail": [
+        {
+          "fid": "F001",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "\\overline{t}_{c}=\\frac{1}{n}\\sum_{j=1}^{n}{t_{cj}}"
+        },
+        {
+          "fid": "F002",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\overline{t}_{c}"
+        },
+        {
+          "fid": "F003",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "t_{cj}"
+        },
+        {
+          "fid": "F004",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "\\overline{t}_{k}=\\frac{1}{n}\\sum_{j=1}^{n}{t_{kj}}"
+        },
+        {
+          "fid": "F005",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\overline{t}_{k}"
+        },
+        {
+          "fid": "F006",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "t_{kj}"
+        },
+        {
+          "fid": "F007",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "Δt= \\overline{t}_{c}+ δt_{c}-\\overline{t}_{k}"
+        },
+        {
+          "fid": "F008",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "Δt"
+        },
+        {
+          "fid": "F009",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "δt_{c}"
+        },
+        {
+          "fid": "F010",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "δt_{od}= ± \\frac{1}{2}\\max\\left( t_{imax}- t_{imin} \\right)"
+        },
+        {
+          "fid": "F011",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "δt_{od}"
+        },
+        {
+          "fid": "F012",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "t_{imax}"
+        },
+        {
+          "fid": "F013",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "t_{imin}"
+        },
+        {
+          "fid": "F014",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "i=1÷m"
+        },
+        {
+          "fid": "F015",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "δt_{dd}= ±\\max\\left( \\overline{t}_{c}- \\overline{t}_{i} \\right)"
+        },
+        {
+          "fid": "F016",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "δt_{dd}"
+        },
+        {
+          "fid": "F017",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\overline{t}_{c}"
+        },
+        {
+          "fid": "F018",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\overline{t}_{i}"
+        },
+        {
+          "fid": "F019",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "i=1÷m"
+        },
+        {
+          "fid": "F020",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "\\overline{φ}_{c}=\\frac{1}{n}\\sum_{j=1}^{n}{φ_{cj}}"
+        },
+        {
+          "fid": "F021",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\overline{φ}_{c}"
+        },
+        {
+          "fid": "F022",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "φ_{cj}"
+        },
+        {
+          "fid": "F023",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "\\overline{φ}_{k}=\\frac{1}{n}\\sum_{j=1}^{n}{φ_{kj}}"
+        },
+        {
+          "fid": "F024",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\overline{φ}_{k}"
+        },
+        {
+          "fid": "F025",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "φ_{kj}"
+        },
+        {
+          "fid": "F026",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "Δφ= \\overline{φ}_{c}+ δφ_{c}-\\overline{φ}_{k}"
+        },
+        {
+          "fid": "F027",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "δφ_{c}"
+        },
+        {
+          "fid": "F028",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "δφ_{od}= ± \\frac{1}{2}\\max\\left( φ_{imax}- φ_{imin} \\right)"
+        },
+        {
+          "fid": "F029",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "δφ_{od}"
+        },
+        {
+          "fid": "F030",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "φ_{imax}"
+        },
+        {
+          "fid": "F031",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "φ_{imin}"
+        },
+        {
+          "fid": "F032",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "i=1÷m"
+        },
+        {
+          "fid": "F033",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": true,
+          "latex": "δφ_{dd}= ±\\max\\left( \\overline{φ}_{c}- \\overline{φ}_{i} \\right)"
+        },
+        {
+          "fid": "F034",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "δ_{ddφ}"
+        },
+        {
+          "fid": "F035",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\overline{φ}_{c}"
+        },
+        {
+          "fid": "F036",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "\\overline{φ}_{i}"
+        },
+        {
+          "fid": "F037",
+          "kind": "omml",
+          "section": "5 Tiến hành hiệu chuẩn > 5.3 Kiểm tra đo lường",
+          "in_table": false,
+          "latex": "i=1÷m"
+        },
+        {
+          "fid": "F038",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{ch1}= \\sqrt{\\sum_{i=1}^{m}{u_{ch1i}^{2}}}"
+        },
+        {
+          "fid": "F039",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": false,
+          "latex": "u_{ch1i }"
+        },
+        {
+          "fid": "F040",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{ch1i}= \\sqrt{\\frac{S_{i}^{2}}{n}}"
+        },
+        {
+          "fid": "F041",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "S_{i}= \\sqrt{\\frac{\\sum_{j=1}^{n}{\\left( t_{ij}-\\overline{t}_{i} \\right)}}{\\left( n-1 \\right)}}"
+        },
+        {
+          "fid": "F042",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": false,
+          "latex": "\\overline{t}_{i}"
+        },
+        {
+          "fid": "F043",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{ch2}= \\frac{U}{2}"
+        },
+        {
+          "fid": "F044",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{ch}= \\sqrt{u_{ch1}^{2}+ u_{ch2}^{2}}"
+        },
+        {
+          "fid": "F045",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k1}= \\sqrt{\\frac{\\sum_{i=1}^{N}{S_{i}^{2}}}{n}}"
+        },
+        {
+          "fid": "F046",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "S_{i}= \\sqrt{\\frac{\\sum_{j=1}^{n}{\\left( t_{j}- \\overline{t} \\right)^{2}}}{\\left( n-1 \\right)}}"
+        },
+        {
+          "fid": "F047",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": false,
+          "latex": "\\overline{t}"
+        },
+        {
+          "fid": "F048",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k2}= \\frac{δt_{od}}{\\sqrt{3}}"
+        },
+        {
+          "fid": "F049",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k3}= \\frac{δt_{dd}}{\\sqrt{3}}"
+        },
+        {
+          "fid": "F050",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k4}= \\frac{d}{2\\sqrt{3}}"
+        },
+        {
+          "fid": "F051",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k}= \\sqrt{u_{k1}^{2}+ u_{k2}^{2}+ u_{k3}^{2}+ u_{k4}^{2}}"
+        },
+        {
+          "fid": "F052",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{c}= \\sqrt{u_{ch}^{2}+ u_{k}^{2}}"
+        },
+        {
+          "fid": "F053",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "U=2u_{c}"
+        },
+        {
+          "fid": "F054",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{ch1}= \\sqrt{\\sum_{i=1}^{m}{u_{ch1i}^{2}}}"
+        },
+        {
+          "fid": "F055",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": false,
+          "latex": "u_{ch1i }"
+        },
+        {
+          "fid": "F056",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{ch1i}= \\sqrt{\\frac{S_{i}^{2}}{n}}"
+        },
+        {
+          "fid": "F057",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "S_{i}= \\sqrt{\\frac{\\sum_{j=1}^{n}{\\left( φ_{ij}-φ_{i} \\right)}}{\\left( n-1 \\right)}}"
+        },
+        {
+          "fid": "F058",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": false,
+          "latex": "\\overline{φ}_{i}"
+        },
+        {
+          "fid": "F059",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{ch2}= \\frac{U}{2}"
+        },
+        {
+          "fid": "F060",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{ch}= \\sqrt{u_{ch1}^{2}+ u_{ch2}^{2}}"
+        },
+        {
+          "fid": "F061",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k1}= \\sqrt{\\frac{\\sum_{i=1}^{N}{S_{i}^{2}}}{n}}"
+        },
+        {
+          "fid": "F062",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "S_{i}= \\sqrt{\\frac{\\sum_{j=1}^{n}{\\left( φ_{j}- \\overline{φ} \\right)^{2}}}{\\left( n-1 \\right)}}"
+        },
+        {
+          "fid": "F063",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": false,
+          "latex": "\\overline{φ}"
+        },
+        {
+          "fid": "F064",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k2}= \\frac{δφ_{od}}{\\sqrt{3}}"
+        },
+        {
+          "fid": "F065",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k3}= \\frac{δφ_{dd}}{\\sqrt{3}}"
+        },
+        {
+          "fid": "F066",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k4}= \\frac{d}{2\\sqrt{3}}"
+        },
+        {
+          "fid": "F067",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{k}= \\sqrt{u_{k1}^{2}+ u_{k2}^{2}+ u_{k3}^{2}+ u_{k4}^{2}}"
+        },
+        {
+          "fid": "F068",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "u_{c}= \\sqrt{u_{ch}^{2}+ u_{k}^{2}}"
+        },
+        {
+          "fid": "F069",
+          "kind": "omml",
+          "section": "C.1 Độ không đảm bảo đo khi đo nhiệt độ",
+          "in_table": true,
+          "latex": "U=2u_{c}"
+        }
+      ]
+    },
+    {
+      "file": "QTHC_1.021_2020.doc",
+      "status": "ok",
+      "headings": 3,
+      "tables": 29,
+      "paragraphs": 134,
+      "media_parts": 50,
+      "embedded_ole": 50,
+      "formulas_found": 50,
+      "formulas_ole": 50,
+      "formulas_omml": 0,
+      "formula_detail": [
+        {
+          "fid": "F001",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": true,
+          "latex": "c = \\frac{x_{max} - x_{min}}{y_{max} - y_{min}}",
+          "ole": "word/embeddings/oleObject1.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image1.wmf",
+          "img_bytes": 1394,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 362
+          },
+          "context": "ị tạo môi trường nhiệt độ chuẩnThiết bị chuyển đổi nhiệt độNhiệt kế chuẩnThiết bị đo điện áp và dòng điện một chiều Hình 1. Sơ đồ đấu nối tổ hợp chuẩn với thiết bị chuyển đổi nhiệt độThiết bị tạo môi trường nhiệt độ chuẩnThiết bị chuyển đổi nhiệt độNhiệt kế chuẩnThiết bị đo điện áp và dòng điện một chiều Hình 1. Sơ đồ đấu nối tổ hợp chuẩn với thiết bị chuyển đổi nhiệt độ\n\nSau khi thực hiện xong chiều tăng nhiệt độ, tiến hành hiệu chuẩn theo chiều giảm nhiệt độ từ điểm nhiệt độ cao nhất đến điểm nhiệt độ thấp nhất trong dải nhiệt độ cần hiệu chuẩn, trình tự tiến hành tương tự như ở chiều tăng nhiệt độ.\n\n5.3.1.2 Xử lý kết quả hiệu chuẩn\n\nHệ số quy đổi tín hiệu điện c được tính như sau:\n\n\n|  | ⟦F001⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F002⟧ - lần lượt là giới hạn trên và giới hạn dưới của nhiệt độ đầu vào thiết bị chuyển đổi nhiệt độ, oC ;\n\n⟦F003⟧ - lần lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo côn"
+        },
+        {
+          "fid": "F002",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "x_{max},x_{min}",
+          "ole": "word/embeddings/oleObject2.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image2.wmf",
+          "img_bytes": 762,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 266
+          },
+          "context": "ển đổi nhiệt độNhiệt kế chuẩnThiết bị đo điện áp và dòng điện một chiều Hình 1. Sơ đồ đấu nối tổ hợp chuẩn với thiết bị chuyển đổi nhiệt độThiết bị tạo môi trường nhiệt độ chuẩnThiết bị chuyển đổi nhiệt độNhiệt kế chuẩnThiết bị đo điện áp và dòng điện một chiều Hình 1. Sơ đồ đấu nối tổ hợp chuẩn với thiết bị chuyển đổi nhiệt độ\n\nSau khi thực hiện xong chiều tăng nhiệt độ, tiến hành hiệu chuẩn theo chiều giảm nhiệt độ từ điểm nhiệt độ cao nhất đến điểm nhiệt độ thấp nhất trong dải nhiệt độ cần hiệu chuẩn, trình tự tiến hành tương tự như ở chiều tăng nhiệt độ.\n\n5.3.1.2 Xử lý kết quả hiệu chuẩn\n\nHệ số quy đổi tín hiệu điện c được tính như sau:\n\n\n|  | ⟦F001⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F002⟧ - lần lượt là giới hạn trên và giới hạn dưới của nhiệt độ đầu vào thiết bị chuyển đổi nhiệt độ, oC ;\n\n⟦F003⟧ - lần lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | ---"
+        },
+        {
+          "fid": "F003",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "y_{max},y_{min}",
+          "ole": "word/embeddings/oleObject3.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image3.wmf",
+          "img_bytes": 762,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 266
+          },
+          "context": "i thiết bị chuyển đổi nhiệt độThiết bị tạo môi trường nhiệt độ chuẩnThiết bị chuyển đổi nhiệt độNhiệt kế chuẩnThiết bị đo điện áp và dòng điện một chiều Hình 1. Sơ đồ đấu nối tổ hợp chuẩn với thiết bị chuyển đổi nhiệt độ\n\nSau khi thực hiện xong chiều tăng nhiệt độ, tiến hành hiệu chuẩn theo chiều giảm nhiệt độ từ điểm nhiệt độ cao nhất đến điểm nhiệt độ thấp nhất trong dải nhiệt độ cần hiệu chuẩn, trình tự tiến hành tương tự như ở chiều tăng nhiệt độ.\n\n5.3.1.2 Xử lý kết quả hiệu chuẩn\n\nHệ số quy đổi tín hiệu điện c được tính như sau:\n\n\n|  | ⟦F001⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F002⟧ - lần lượt là giới hạn trên và giới hạn dưới của nhiệt độ đầu vào thiết bị chuyển đổi nhiệt độ, oC ;\n\n⟦F003⟧ - lần lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧"
+        },
+        {
+          "fid": "F004",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": true,
+          "latex": "y_{dn} = y_{min} + \\frac{x - x_{min}}{c}",
+          "ole": "word/embeddings/oleObject4.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image4.wmf",
+          "img_bytes": 1422,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 330
+          },
+          "context": "n xong chiều tăng nhiệt độ, tiến hành hiệu chuẩn theo chiều giảm nhiệt độ từ điểm nhiệt độ cao nhất đến điểm nhiệt độ thấp nhất trong dải nhiệt độ cần hiệu chuẩn, trình tự tiến hành tương tự như ở chiều tăng nhiệt độ.\n\n5.3.1.2 Xử lý kết quả hiệu chuẩn\n\nHệ số quy đổi tín hiệu điện c được tính như sau:\n\n\n|  | ⟦F001⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F002⟧ - lần lượt là giới hạn trên và giới hạn dưới của nhiệt độ đầu vào thiết bị chuyển đổi nhiệt độ, oC ;\n\n⟦F003⟧ - lần lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,"
+        },
+        {
+          "fid": "F005",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "x",
+          "ole": "word/embeddings/oleObject5.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image5.wmf",
+          "img_bytes": 576,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 201
+          },
+          "context": "huẩn theo chiều giảm nhiệt độ từ điểm nhiệt độ cao nhất đến điểm nhiệt độ thấp nhất trong dải nhiệt độ cần hiệu chuẩn, trình tự tiến hành tương tự như ở chiều tăng nhiệt độ.\n\n5.3.1.2 Xử lý kết quả hiệu chuẩn\n\nHệ số quy đổi tín hiệu điện c được tính như sau:\n\n\n|  | ⟦F001⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F002⟧ - lần lượt là giới hạn trên và giới hạn dưới của nhiệt độ đầu vào thiết bị chuyển đổi nhiệt độ, oC ;\n\n⟦F003⟧ - lần lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung"
+        },
+        {
+          "fid": "F006",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "y_{dn}",
+          "ole": "word/embeddings/oleObject6.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image6.wmf",
+          "img_bytes": 700,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 223
+          },
+          "context": "ệt độ cao nhất đến điểm nhiệt độ thấp nhất trong dải nhiệt độ cần hiệu chuẩn, trình tự tiến hành tương tự như ở chiều tăng nhiệt độ.\n\n5.3.1.2 Xử lý kết quả hiệu chuẩn\n\nHệ số quy đổi tín hiệu điện c được tính như sau:\n\n\n|  | ⟦F001⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F002⟧ - lần lượt là giới hạn trên và giới hạn dưới của nhiệt độ đầu vào thiết bị chuyển đổi nhiệt độ, oC ;\n\n⟦F003⟧ - lần lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n"
+        },
+        {
+          "fid": "F007",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "\\overline{x}",
+          "ole": "word/embeddings/oleObject7.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image7.wmf",
+          "img_bytes": 654,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 210
+          },
+          "context": "tăng nhiệt độ.\n\n5.3.1.2 Xử lý kết quả hiệu chuẩn\n\nHệ số quy đổi tín hiệu điện c được tính như sau:\n\n\n|  | ⟦F001⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F002⟧ - lần lượt là giới hạn trên và giới hạn dưới của nhiệt độ đầu vào thiết bị chuyển đổi nhiệt độ, oC ;\n\n⟦F003⟧ - lần lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp"
+        },
+        {
+          "fid": "F008",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": true,
+          "latex": "\\overline{x} = \\frac{1}{n}\\sum_{i = 1}^{n}x_{i}",
+          "ole": "word/embeddings/oleObject8.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image8.wmf",
+          "img_bytes": 1668,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 303
+          },
+          "context": ":\n\n\n|  | ⟦F001⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F002⟧ - lần lượt là giới hạn trên và giới hạn dưới của nhiệt độ đầu vào thiết bị chuyển đổi nhiệt độ, oC ;\n\n⟦F003⟧ - lần lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn "
+        },
+        {
+          "fid": "F009",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "x_{i}",
+          "ole": "word/embeddings/oleObject9.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image9.wmf",
+          "img_bytes": 694,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 218
+          },
+          "context": " trên và giới hạn dưới của nhiệt độ đầu vào thiết bị chuyển đổi nhiệt độ, oC ;\n\n⟦F003⟧ - lần lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợ"
+        },
+        {
+          "fid": "F010",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "\\overline{y}",
+          "ole": "word/embeddings/oleObject10.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image10.wmf",
+          "img_bytes": 654,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 210
+          },
+          "context": "n lượt là giới hạn đo trên và giới hạn đo dưới của tín hiệu điện đầu ra của thiết bị chuyển đổi nhiệt độ, (mA,V) ;\n\nGiá trị chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG H"
+        },
+        {
+          "fid": "F011",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": true,
+          "latex": "\\overline{y} = \\frac{1}{n}\\sum_{i = 1}^{n}y_{i}",
+          "ole": "word/embeddings/oleObject11.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image11.wmf",
+          "img_bytes": 1668,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 303
+          },
+          "context": "chuyển đổi tương ứng từ nhiệt độ đầu vào sang tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng "
+        },
+        {
+          "fid": "F012",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "y_{i}",
+          "ole": "word/embeddings/oleObject12.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image12.wmf",
+          "img_bytes": 694,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 218
+          },
+          "context": "g tín hiệu điện một chiều đầu ra được tính như sau:\n\n\n|  | ⟦F004⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng … năm… |\n\n\nBIÊN BẢN HIỆU CHUẨN\n\nSố:....\n\nTên"
+        },
+        {
+          "fid": "F013",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "\\Delta y",
+          "ole": "word/embeddings/oleObject13.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image13.wmf",
+          "img_bytes": 682,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 207
+          },
+          "context": " | --- |\n\n\nTrong đó: ⟦F005⟧ - là giá trị nhiệt độ chuẩn, oC;\n\n⟦F006⟧ - là giá trị tín hiệu điện chuyển đổi tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng … năm… |\n\n\nBIÊN BẢN HIỆU CHUẨN\n\nSố:....\n\nTên phương tiện đo: Thiết bị chuyển đổi nhiệt độ\n\nKiểu: ... Số hiệu :................"
+        },
+        {
+          "fid": "F014",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": true,
+          "latex": "\\Delta y = \\overline{y}_{t} - y_{dn}",
+          "ole": "word/embeddings/oleObject14.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image14.wmf",
+          "img_bytes": 1036,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 278
+          },
+          "context": "tương ứng với nhiệt độ chuẩn, (mA,V).\n\nGiá trị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng … năm… |\n\n\nBIÊN BẢN HIỆU CHUẨN\n\nSố:....\n\nTên phương tiện đo: Thiết bị chuyển đổi nhiệt độ\n\nKiểu: ... Số hiệu :..........................................\n\nNước (hãng) sản xuất: .......................................\n\nĐặc tính kỹ thuậ"
+        },
+        {
+          "fid": "F015",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "\\overline{y}_{t}",
+          "ole": "word/embeddings/oleObject15.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image15.wmf",
+          "img_bytes": 770,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 227
+          },
+          "context": "rị nhiệt độ chuẩn trung bình ⟦F007⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng … năm… |\n\n\nBIÊN BẢN HIỆU CHUẨN\n\nSố:....\n\nTên phương tiện đo: Thiết bị chuyển đổi nhiệt độ\n\nKiểu: ... Số hiệu :..........................................\n\nNước (hãng) sản xuất: .......................................\n\nĐặc tính kỹ thuật: ........................................."
+        },
+        {
+          "fid": "F016",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "y_{dn}",
+          "ole": "word/embeddings/oleObject16.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image16.wmf",
+          "img_bytes": 700,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 223
+          },
+          "context": " kiểm tra tính theo công thức:\n\n\n|  | ⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng … năm… |\n\n\nBIÊN BẢN HIỆU CHUẨN\n\nSố:....\n\nTên phương tiện đo: Thiết bị chuyển đổi nhiệt độ\n\nKiểu: ... Số hiệu :..........................................\n\nNước (hãng) sản xuất: .......................................\n\nĐặc tính kỹ thuật: ..............................................................................\n\nCơ sở sử dụng: .................................."
+        },
+        {
+          "fid": "F017",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "x = \\overline{x}",
+          "ole": "word/embeddings/oleObject17.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image17.wmf",
+          "img_bytes": 766,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 221
+          },
+          "context": "⟦F008⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - số lần đo tại mỗi điểm kiểm tra;\n\n⟦F009⟧ - là giá trị nhiệt độ chuẩn tại lần đo thứ i, oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng … năm… |\n\n\nBIÊN BẢN HIỆU CHUẨN\n\nSố:....\n\nTên phương tiện đo: Thiết bị chuyển đổi nhiệt độ\n\nKiểu: ... Số hiệu :..........................................\n\nNước (hãng) sản xuất: .......................................\n\nĐặc tính kỹ thuật: ..............................................................................\n\nCơ sở sử dụng: ........................................................................"
+        },
+        {
+          "fid": "F018",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": true,
+          "latex": "\\varepsilon = \\overline{y}_{t} - \\overline{y}_{g}",
+          "ole": "word/embeddings/oleObject18.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image18.wmf",
+          "img_bytes": 1046,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 277
+          },
+          "context": " oC.\n\nGiá trị tín hiệu điện trung bình ⟦F010⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng … năm… |\n\n\nBIÊN BẢN HIỆU CHUẨN\n\nSố:....\n\nTên phương tiện đo: Thiết bị chuyển đổi nhiệt độ\n\nKiểu: ... Số hiệu :..........................................\n\nNước (hãng) sản xuất: .......................................\n\nĐặc tính kỹ thuật: ..............................................................................\n\nCơ sở sử dụng: ....................................................................................................................\n\nPhương pháp thực hiện: QTHC 1.021:2020\n\nĐiều kiện môi trường:\n\nNhiệt độ: ..............."
+        },
+        {
+          "fid": "F019",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "\\varepsilon",
+          "ole": "word/embeddings/oleObject19.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image19.wmf",
+          "img_bytes": 578,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 202
+          },
+          "context": "⟧ đo được theo chiều tăng (giảm) nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng … năm… |\n\n\nBIÊN BẢN HIỆU CHUẨN\n\nSố:....\n\nTên phương tiện đo: Thiết bị chuyển đổi nhiệt độ\n\nKiểu: ... Số hiệu :..........................................\n\nNước (hãng) sản xuất: .......................................\n\nĐặc tính kỹ thuật: ..............................................................................\n\nCơ sở sử dụng: ....................................................................................................................\n\nPhương pháp thực hiện: QTHC 1.021:2020\n\nĐiều kiện môi trường:\n\nNhiệt độ: ........................................................\n\nĐ"
+        },
+        {
+          "fid": "F020",
+          "kind": "ole",
+          "section": " > 1 Phạm vi áp dụng",
+          "in_table": false,
+          "latex": "\\overline{y}_{g}",
+          "ole": "word/embeddings/oleObject20.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image20.wmf",
+          "img_bytes": 770,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 227
+          },
+          "context": "nhiệt độ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ tính theo công thức:\n\n\n|  | ⟦F011⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F012⟧ - là giá trị tín hiệu điện tại lần đo thứ i, (mA,V).\n\nSai số tín hiệu điện ⟦F013⟧ tại mỗi điểm kiểm tra của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn được tính theo công thức:\n\n\n|  | ⟦F014⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F015⟧ - là giá trị tín hiệu điện trung bình theo chiều tăng nhiệt độ, (mA,V).\n\nGiá trị ⟦F016⟧ được tính theo công thức 2 với ⟦F017⟧ .\n\n5.3.2 Xác định độ hồi trễ\n\nĐộ hồi trễ tại mỗi điểm kiểm tra của bộ chuyển đổi nhiệt độ được tính theo công thức sau:\n\n\n|  | ⟦F018⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F019⟧ - là độ hồi trễ, (mA,V);\n\n⟦F020⟧ - là giá trị tín hiệu điện trung bình theo chiều giảm nhiệt độ, (mA,V).\n\n6 Xử lý chung\n\n- Thiết bị chuyển đổi nhiệt độ sau khi hiệu chuẩn được dán tem hiệu chuẩn, lập biên bản hiệu chuẩn, cấp giấy chứng nhận hiệu chuẩn, thông báo kết quả hiệu chuẩn (nếu có yêu cầu).\n\n- Chu kỳ hiệu chuẩn của Thiết bị chuyển đổi nhiệt độ được khuyến nghị là 01 năm.\n\n- Kết luận sự phù hợp (nếu có yêu cầu).\n\nPhụ lục A\n\n(Quy định)\n\n\n# Mẫu Biên bản hiệu chuẩn\n\n\n\n| ĐƠN VỊ | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM |\n| --- | --- |\n| (2 Cấp) | Độc lập - Tự do - Hạnh phúc |\n|  |  |\n|  | Địa danh, ngày …. tháng … năm… |\n\n\nBIÊN BẢN HIỆU CHUẨN\n\nSố:....\n\nTên phương tiện đo: Thiết bị chuyển đổi nhiệt độ\n\nKiểu: ... Số hiệu :..........................................\n\nNước (hãng) sản xuất: .......................................\n\nĐặc tính kỹ thuật: ..............................................................................\n\nCơ sở sử dụng: ....................................................................................................................\n\nPhương pháp thực hiện: QTHC 1.021:2020\n\nĐiều kiện môi trường:\n\nNhiệt độ: ........................................................\n\nĐộ ẩm: ..........................."
+        },
+        {
+          "fid": "F021",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "\\frac{|(6)| \\times 100%}{y_{max} - y_{min}}",
+          "ole": "word/embeddings/oleObject21.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image21.wmf",
+          "img_bytes": 1142,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 330
+          },
+          "context": ".........................\n\nChuẩn được sử dụng: ..........................................................................................................\n\nNgày hiệu chuẩn:.................................................. ...............................\n\nSố tem hiệu chuẩn: ....................................... .......................................\n\n\n# KẾT QUẢ HIỆU CHUẨN\n\n\n1. Kiểm tra bên ngoài: Đạt Không đạt\n\n2. Kiểm tra kỹ thuật: Đạt Không đạt\n\n3. Kiểm tra đo lường:\n\n\n| Giá trị nhiệt độ chuẩn / (C ) | Giá trị tín hiệu điện danh nghĩa tương ứng / (mA,V) | Giá trị tín hiệu điện đo được của bộ chuyển đổi nhiệt độ cần hiệu chuẩn / (mA,V) |  |  | Sai số / (mA,V) / (3) – (2) | Sai số / (%) / ⟦F021⟧ |\n| --- | --- | --- | --- | --- | --- | --- |\n|  |  | Chiều tăng nhiệt độ | Chiều giảm / nhiệt độ | Độ hồi trễ / (3) – (4) |  |  |\n| 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |\n\n\nNgười soát lại Người thực hiện\n\nPhụ lục B\n\n(Quy định)\n\nMẫu Giấy chứng nhận hiệu chuẩn\n\nB1. Mặt trước ghi như sau\n\n\n| CỤC TIÊU CHUẨN - ĐO LƯỜNG - CHẤT LƯỢNG / (Department for Standard, Metrology and Quality) |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| TRUNG TÂM ĐO LƯỜNG / (Metrology Centre) / (ĐK 35) |  |  |  |  |  |  |  |  |  |  |\n| Địa chỉ (Add): Số 11 Hoàng Sâm - Nghĩa Đô - Cầu Giấy - Hà Nội |  |  |  |  |  |  |  |  |  |  |\n| Điện thoại (Tel): 024.38361108 |  |  |  |  |  | Fax: 024.37563660 |  |  |  |  |\n| GIẤY CHỨNG NHẬN HIỆU CHUẨN / (Calibration Certificate) |  |  |  |  |  |  |  |  |  |  |\n| Số (No): |  |  |  |  |  |  |  |  |  |  |\n| Tên phương tiện đo (Object): |  |  | Thiết bị chuyển đổi nhiệt độ |  |  |  |  |  |  |  |\n| Kiểu (Type): |  |  |  |  |  | Số hiệu (Serial No): |  |  |  |  |\n| Nơi sản xuất (Manufacturer): |  |  |  |  |  |  |  |  |  |  |\n| Đặc trưng kỹ thuật (Technical Specification): |  |  |  |  |  |  | "
+        },
+        {
+          "fid": "F022",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch1} = U_{1}/k",
+          "ole": "word/embeddings/oleObject22.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image22.wmf",
+          "img_bytes": 1054,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 268
+          },
+          "context": ".. / Độ không đảm bảo đo mở rộng với xác suất tin cậy P = 95%, hệ số phủ k = 2. |  |  |  |  |  |  |  |  |  |  |\n| Kèm theo giấy chứng nhận hiệu chuẩn số: / (Attached to certificate No) |  |  |  |  |  |  |  |  |  | Trang: 2/2 |\n|  |  |  |  |  |  |  |  |  |  | (No of pages): |\n\n\nPhụ lục C\n\n(Tham khảo)\n\nĐánh giá độ không đảm bảo đo\n\nC.1 Độ không đảm bảo đo của tổ hợp chuẩn uch:\n\nC.1.1 Độ không đảm bảo đo của tổ hợp chuẩn xác định nhiệt độ chuẩn:\n\n- Độ không đảm bảo đo của nhiệt kế chuẩn: uch1 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng U1 của nhiệt kế chuẩn (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F022⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị chỉ thị chuẩn: uch2 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng U2 của thiết bị chỉ thị chuẩn (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F023⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ: uch3 (loại B)\n\nThành phần này được tính từ tổ hợp hai thành phần độ không đảm bảo đo của thiết bị theo độ ổn định t1 và độ đồng đều t2, các tham số t1 và t2 lấy trong giấy chứng nhận hiệu chuẩn của thiết bị tạo môi trường:\n\n\n|  | ⟦F024⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ ổn định u1 tính theo công thức:\n\n\n|  | ⟦F025⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ đồng đều u2 tính theo công thức:\n\n\n|  | ⟦F026⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | ---"
+        },
+        {
+          "fid": "F023",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch2} = U_{2}/k",
+          "ole": "word/embeddings/oleObject23.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image23.wmf",
+          "img_bytes": 1054,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 268
+          },
+          "context": "\n\nĐánh giá độ không đảm bảo đo\n\nC.1 Độ không đảm bảo đo của tổ hợp chuẩn uch:\n\nC.1.1 Độ không đảm bảo đo của tổ hợp chuẩn xác định nhiệt độ chuẩn:\n\n- Độ không đảm bảo đo của nhiệt kế chuẩn: uch1 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng U1 của nhiệt kế chuẩn (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F022⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị chỉ thị chuẩn: uch2 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng U2 của thiết bị chỉ thị chuẩn (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F023⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ: uch3 (loại B)\n\nThành phần này được tính từ tổ hợp hai thành phần độ không đảm bảo đo của thiết bị theo độ ổn định t1 và độ đồng đều t2, các tham số t1 và t2 lấy trong giấy chứng nhận hiệu chuẩn của thiết bị tạo môi trường:\n\n\n|  | ⟦F024⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ ổn định u1 tính theo công thức:\n\n\n|  | ⟦F025⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ đồng đều u2 tính theo công thức:\n\n\n|  | ⟦F026⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của"
+        },
+        {
+          "fid": "F024",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch3} = \\sqrt{u_{1}^{2} + u_{2}^{2}}",
+          "ole": "word/embeddings/oleObject24.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image24.wmf",
+          "img_bytes": 1328,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 309
+          },
+          "context": "ức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F022⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị chỉ thị chuẩn: uch2 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng U2 của thiết bị chỉ thị chuẩn (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F023⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ: uch3 (loại B)\n\nThành phần này được tính từ tổ hợp hai thành phần độ không đảm bảo đo của thiết bị theo độ ổn định t1 và độ đồng đều t2, các tham số t1 và t2 lấy trong giấy chứng nhận hiệu chuẩn của thiết bị tạo môi trường:\n\n\n|  | ⟦F024⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ ổn định u1 tính theo công thức:\n\n\n|  | ⟦F025⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ đồng đều u2 tính theo công thức:\n\n\n|  | ⟦F026⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đ"
+        },
+        {
+          "fid": "F025",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{1} = \\delta t_{1}/\\sqrt{3}",
+          "ole": "word/embeddings/oleObject25.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image25.wmf",
+          "img_bytes": 1284,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 276
+          },
+          "context": "t bị chỉ thị chuẩn: uch2 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng U2 của thiết bị chỉ thị chuẩn (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F023⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ: uch3 (loại B)\n\nThành phần này được tính từ tổ hợp hai thành phần độ không đảm bảo đo của thiết bị theo độ ổn định t1 và độ đồng đều t2, các tham số t1 và t2 lấy trong giấy chứng nhận hiệu chuẩn của thiết bị tạo môi trường:\n\n\n|  | ⟦F024⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ ổn định u1 tính theo công thức:\n\n\n|  | ⟦F025⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ đồng đều u2 tính theo công thức:\n\n\n|  | ⟦F026⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2."
+        },
+        {
+          "fid": "F026",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{2} = \\delta t_{2}/\\sqrt{3}",
+          "ole": "word/embeddings/oleObject26.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image26.wmf",
+          "img_bytes": 1284,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 276
+          },
+          "context": "ết bị chỉ thị chuẩn (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F023⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ: uch3 (loại B)\n\nThành phần này được tính từ tổ hợp hai thành phần độ không đảm bảo đo của thiết bị theo độ ổn định t1 và độ đồng đều t2, các tham số t1 và t2 lấy trong giấy chứng nhận hiệu chuẩn của thiết bị tạo môi trường:\n\n\n|  | ⟦F024⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ ổn định u1 tính theo công thức:\n\n\n|  | ⟦F025⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ đồng đều u2 tính theo công thức:\n\n\n|  | ⟦F026⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt"
+        },
+        {
+          "fid": "F027",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "S_{x,j} = \\sqrt{\\frac{\\sum_{i = 1}^{n}(x_{i} - x)^{2}}{(n - 1)}}",
+          "ole": "word/embeddings/oleObject27.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image27.wmf",
+          "img_bytes": 2504,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 390
+          },
+          "context": "của thiết bị theo độ ổn định t1 và độ đồng đều t2, các tham số t1 và t2 lấy trong giấy chứng nhận hiệu chuẩn của thiết bị tạo môi trường:\n\n\n|  | ⟦F024⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ ổn định u1 tính theo công thức:\n\n\n|  | ⟦F025⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ đồng đều u2 tính theo công thức:\n\n\n|  | ⟦F026⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điể"
+        },
+        {
+          "fid": "F028",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch}",
+          "ole": "word/embeddings/oleObject28.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image28.wmf",
+          "img_bytes": 700,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 223
+          },
+          "context": "ệt độ do độ ổn định u1 tính theo công thức:\n\n\n|  | ⟦F025⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo của thiết bị tạo môi trường nhiệt độ do độ đồng đều u2 tính theo công thức:\n\n\n|  | ⟦F026⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt "
+        },
+        {
+          "fid": "F029",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch1}",
+          "ole": "word/embeddings/oleObject29.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image29.wmf",
+          "img_bytes": 806,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 228
+          },
+          "context": "t bị tạo môi trường nhiệt độ do độ đồng đều u2 tính theo công thức:\n\n\n|  | ⟦F026⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấ"
+        },
+        {
+          "fid": "F030",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch2}",
+          "ole": "word/embeddings/oleObject30.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image30.wmf",
+          "img_bytes": 806,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 228
+          },
+          "context": ":\n\n\n|  | ⟦F026⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộ"
+        },
+        {
+          "fid": "F031",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch3}",
+          "ole": "word/embeddings/oleObject31.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image31.wmf",
+          "img_bytes": 806,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 228
+          },
+          "context": " của số đọc nhiệt kế chuẩn: uch4 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chấ"
+        },
+        {
+          "fid": "F032",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch4}",
+          "ole": "word/embeddings/oleObject32.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image32.wmf",
+          "img_bytes": 806,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 228
+          },
+          "context": "ép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sx,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F027⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: n - là số lần đo tại mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- |"
+        },
+        {
+          "fid": "F033",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch5}",
+          "ole": "word/embeddings/oleObject33.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image33.wmf",
+          "img_bytes": 806,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 228
+          },
+          "context": " mỗi điểm kiểm tra.\n\nBảng 3 – Bảng các thành phần ĐKĐBĐ\n\n\n| TT | Nguồn gây ra ĐKĐBĐ | Ký hiệu | Đánh giá | Phân bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho"
+        },
+        {
+          "fid": "F034",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch6}",
+          "ole": "word/embeddings/oleObject34.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image34.wmf",
+          "img_bytes": 806,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 228
+          },
+          "context": " bố |\n| --- | --- | --- | --- | --- |\n| I | Tổ hợp chuẩn | ⟦F028⟧ |  | Chuẩn |\n| I.1 | Tổ hợp chuẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của"
+        },
+        {
+          "fid": "F035",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{bk}",
+          "ole": "word/embeddings/oleObject35.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image35.wmf",
+          "img_bytes": 700,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 223
+          },
+          "context": "huẩn xác định nhiệt độ chuẩn |  |  |  |\n| I.1.1 | ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình"
+        },
+        {
+          "fid": "F036",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{c}",
+          "ole": "word/embeddings/oleObject36.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image36.wmf",
+          "img_bytes": 694,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 218
+          },
+          "context": " ĐKĐBĐ của nhiệt kế chuẩn | ⟦F029⟧ | B | Chuẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n"
+        },
+        {
+          "fid": "F037",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "U",
+          "ole": "word/embeddings/oleObject37.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image37.wmf",
+          "img_bytes": 576,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 201
+          },
+          "context": "uẩn |\n| I.1.2 | ĐKĐBĐ của thiết bị chỉ thị chuẩn | ⟦F030⟧ | B | Chuẩn |\n| I.1.3 | ĐKĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tr"
+        },
+        {
+          "fid": "F038",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "S_{x} = \\sqrt{\\frac{1}{N}\\sum_{i = 1}^{N}S_{x,j}^{2}}",
+          "ole": "word/embeddings/oleObject38.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image38.wmf",
+          "img_bytes": 2094,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 340
+          },
+          "context": "KĐBĐ của thiết bị tạo môi trường nhiệt độ | ⟦F031⟧ | B | Chữ nhật |\n| I.1.4 | ĐKĐBĐ do độ tản mạn kết quả đo nhiệt độ chuẩn | ⟦F032⟧ | A | Chuẩn |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S t"
+        },
+        {
+          "fid": "F039",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch4} = \\frac{S_{x}}{\\sqrt{n}}",
+          "ole": "word/embeddings/oleObject39.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image39.wmf",
+          "img_bytes": 1534,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 287
+          },
+          "context": "n |\n| I.2 | Tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi nhiệt độ |  |  |  |\n| I.2.1 | ĐKĐBĐ của thiết bị đo điện áp và dòng điện một chiều | ⟦F033⟧ | B | Chuẩn |\n| I.2.2 | ĐKĐBĐ do độ tản mạn kết quả đo của thiết bị đo điện áp và dòng điện một chiều | ⟦F034⟧ | A | Chuẩn |\n| II | Thiết bị chuyển đổi nhiệt độ |  |  |  |\n|  | ĐKĐBĐ do độ hồi trễ | ⟦F035⟧ | B | Chữ nhật |\n| III | ĐKĐBĐ liên hợp | ⟦F036⟧ |  | Chuẩn |\n| IV | ĐKĐBĐ mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | -"
+        },
+        {
+          "fid": "F040",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch5} = \\frac{c \\times U}{k}",
+          "ole": "word/embeddings/oleObject40.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image40.wmf",
+          "img_bytes": 1244,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 268
+          },
+          "context": "mở rộng | ⟦F037⟧ |  | Chuẩn |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F038⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: N - là số các điểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của"
+        },
+        {
+          "fid": "F041",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch5} = \\frac{\\Delta_{cp}}{\\sqrt{3}}",
+          "ole": "word/embeddings/oleObject41.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image41.wmf",
+          "img_bytes": 1470,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 293
+          },
+          "context": "iểm nhiệt độ kiểm tra.\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n"
+        },
+        {
+          "fid": "F042",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": false,
+          "latex": "\\Delta_{cp}",
+          "ole": "word/embeddings/oleObject42.bin",
+          "ole_bytes": 3584,
+          "img": "word/media/image42.wmf",
+          "img_bytes": 702,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 224
+          },
+          "context": "bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F039⟧ |  |\n| --- | --- | --- |\n\n\nC.1.2 Độ không đảm bảo đo của tổ hợp chuẩn xác định giá trị tín hiệu điện một chiều đầu ra của bộ chuyển đổi đo nhiệt độ.\n\n- Độ không đảm bảo đo của thiết bị đo điện áp và dòng điện một chiều: uch5 (loại B).\n\nThành phần này được lấy từ giấy chứng nhận hiệu chuẩn, tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n\n\nVới mức tin cậy 95% và hệ số phủ k = 2.\n"
+        },
+        {
+          "fid": "F043",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "S_{y,j} = \\sqrt{\\frac{\\sum_{i = 1}^{n}(y_{i} - y)^{2}}{(n - 1)}}",
+          "ole": "word/embeddings/oleObject43.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image43.wmf",
+          "img_bytes": 2504,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 390
+          },
+          "context": ", tính từ độ không đảm bảo đo mở rộng của thiết bị đo điện áp và dòng điện một chiều U (theo mức độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n\n\nVới mức tin cậy 95% và hệ số phủ k = 2.\n"
+        },
+        {
+          "fid": "F044",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "S_{y} = \\sqrt{\\frac{1}{N}\\sum_{i = 1}^{N}S_{y,j}^{2}}",
+          "ole": "word/embeddings/oleObject44.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image44.wmf",
+          "img_bytes": 2094,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 340
+          },
+          "context": "c độ tin cậy chất lượng P % và hệ số phủ k), tính theo công thức:\n\n\n|  | ⟦F040⟧ |  |\n| --- | --- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n\n\nVới mức tin cậy 95% và hệ số phủ k = 2.\n"
+        },
+        {
+          "fid": "F045",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch6} = \\frac{S_{y}}{\\sqrt{n}} \\times c",
+          "ole": "word/embeddings/oleObject45.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image45.wmf",
+          "img_bytes": 1550,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 299
+          },
+          "context": "-- | --- |\n\n\nTrong trường hợp thiết bị đo điện áp và dòng điện một chiều được kiểm định, uch5 được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n\n\nVới mức tin cậy 95% và hệ số phủ k = 2.\n"
+        },
+        {
+          "fid": "F046",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{ch} = \\sqrt{u_{ch1}^{2} + u_{ch2}^{2} + u_{ch3}^{2} + u_{ch4}^{2} + u_{ch5}^{2} + u_{ch6}^{2}}",
+          "ole": "word/embeddings/oleObject46.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image46.wmf",
+          "img_bytes": 1604,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 504
+          },
+          "context": "được tính theo công thức sau:\n\n\n|  | ⟦F041⟧ |  |\n| --- | --- | --- |\n\n\nTrong đó: ⟦F042⟧ - là sai số cho phép của thiết bị đo điện áp và dòng điện một chiều, (mA,V).\n\nĐộ không đảm bảo đo do độ tản mạn kết quả đo của ampe kế một chiều: uch6 (loại A)\n\nThành phần này được tính toán từ các phép đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n\n\nVới mức tin cậy 95% và hệ số phủ k = 2.\n"
+        },
+        {
+          "fid": "F047",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": false,
+          "latex": "\\varepsilon_{max}",
+          "ole": "word/embeddings/oleObject47.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image47.wmf",
+          "img_bytes": 710,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 229
+          },
+          "context": "p đo trong quá trình hiệu chuẩn và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n\n\nVới mức tin cậy 95% và hệ số phủ k = 2.\n"
+        },
+        {
+          "fid": "F048",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{bk} = \\frac{c \\times \\varepsilon_{max}}{2\\sqrt{3}}",
+          "ole": "word/embeddings/oleObject48.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image48.wmf",
+          "img_bytes": 1592,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 309
+          },
+          "context": "n và được đánh giá theo phân bố chuẩn.\n\n- Tính độ lệch chuẩn Sy,j tại điểm kiểm tra thứ j:\n\n\n|  | ⟦F043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n\n\nVới mức tin cậy 95% và hệ số phủ k = 2.\n"
+        },
+        {
+          "fid": "F049",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "u_{c} = \\sqrt{u_{ch}^{2} + u_{bk}^{2}}",
+          "ole": "word/embeddings/oleObject49.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image49.wmf",
+          "img_bytes": 1232,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 309
+          },
+          "context": "043⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ lệch chuẩn lũy tích S từ các độ lệch chuẩn:\n\n\n|  | ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n\n\nVới mức tin cậy 95% và hệ số phủ k = 2.\n"
+        },
+        {
+          "fid": "F050",
+          "kind": "ole",
+          "section": "KẾT QUẢ HIỆU CHUẨN",
+          "in_table": true,
+          "latex": "U = k.u_{c}",
+          "ole": "word/embeddings/oleObject50.bin",
+          "ole_bytes": 4096,
+          "img": "word/media/image50.wmf",
+          "img_bytes": 920,
+          "mtef": {
+            "ok": true,
+            "reason": "ok",
+            "version": 5,
+            "bytes": 239
+          },
+          "context": " ⟦F044⟧ |  |\n| --- | --- | --- |\n\n\n- Tính độ không đảm bảo đo do độ tản mạn của số đọc:\n\n\n|  | ⟦F045⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của tổ hợp chuẩn:\n\n\n|  | ⟦F046⟧ |  |\n| --- | --- | --- |\n\n\nC.2 Độ không đảm bảo đo của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn ubk\n\n- ubk chỉ có một thành phần là độ không đảm bảo đo do độ hồi trễ của bộ chuyển đổi đo nhiệt độ cần hiệu chuẩn, thành phần này được tính tại điểm kiểm tra nào có độ hồi trễ lớn nhất ⟦F047⟧ theo công thức:\n\n\n|  | ⟦F048⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo chuẩn liên hợp của phép hiệu chuẩn uc:\n\n\n|  | ⟦F049⟧ |  |\n| --- | --- | --- |\n\n\nĐộ không đảm bảo đo mở rộng của phép hiệu chuẩn U:\n\n\n|  | ⟦F050⟧ |  |\n| --- | --- | --- |\n\n\nVới mức tin cậy 95% và hệ số phủ k = 2.\n"
+        }
+      ],
+      "converted_from": "/app/build/converted/fc558164ff7a455922c9dc10e06e11215c9df9749e10eb13e81be246dd8d5b14.docx"
     }
   ],
   "totals": {
-    "docx_processed": 7,
+    "docx_processed": 14,
     "legacy_skipped": 1,
-    "formulas_found": 351,
-    "formulas_ole_mathtype": 232,
-    "formulas_omml_native": 119,
-    "ole_with_image": 232,
-    "ole_mtef_recoverable": 232,
+    "formulas_found": 492,
+    "formulas_ole_mathtype": 302,
+    "formulas_omml_native": 190,
+    "ole_with_image": 302,
+    "ole_mtef_recoverable": 302,
     "ole_mtef_rate": 1.0,
-    "ole_latex_converted": 232,
-    "ole_latex_rate": 1.0,
-    "omml_latex_converted": 119,
+    "ole_latex_converted": 300,
+    "ole_latex_rate": 0.9934,
+    "omml_latex_converted": 190,
     "omml_latex_rate": 1.0,
-    "formulas_latex_total": 351,
-    "latex_rate_total": 1.0
+    "formulas_latex_total": 490,
+    "latex_rate_total": 0.9959
   }
 }

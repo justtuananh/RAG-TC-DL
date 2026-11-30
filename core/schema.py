@@ -98,6 +98,7 @@ class RetrievalSettings(_Section):
     rrf_weight_dense: NonNegativeFloat
     rrf_weight_bm25: NonNegativeFloat
     min_routed_candidates: NonNegative
+    routed_alias_min_score: float = 0.0
     # Gắn mục con đánh số (6.3.2...) chứa đoạn khớp vào đường dẫn nguồn hiển thị.
     locate_subsection: bool = False
     subsection_title_chars: Positive = 120

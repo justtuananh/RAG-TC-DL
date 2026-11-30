@@ -36,3 +36,36 @@ def test_source_header_has_title_only_when_known(monkeypatch):
         _source_header(3, {"file_stem": "S2", "section_path": "5.1"})
         == "[3] Nguồn: S2 — 5.1\n---\n"
     )
+
+
+def test_scope_title_when_document_has_no_cover_page():
+    from knowledge.procedure import scope_title
+
+    assert (
+        scope_title(
+            [
+                "# Quy trình này quy định quy trình kiểm định ban đầu, kiểm định định kỳ "
+                "các nhiệt kế chỉ thị kim có phạm vi đo - 80 oC đến 700 oC."
+            ]
+        )
+        == "Nhiệt kế chỉ thị kim"
+    )
+    assert (
+        scope_title(
+            [
+                "Quy trình này quy định quy trình kiểm định các loại Áp kế chuẩn hiện số và "
+                "lò xo (gọi chung là Áp kế) có phạm vi đo"
+            ]
+        )
+        == "Áp kế chuẩn hiện số và lò xo"
+    )
+    assert (
+        scope_title(
+            [
+                "Quy trình này quy định quy trình hiệu chuẩn các thiết bị chuyển đổi nhiệt độ "
+                "loại điện áp (transducer)"
+            ]
+        )
+        == "Thiết bị chuyển đổi nhiệt độ"
+    )
+    assert scope_title(["Không có câu phạm vi."]) == ""

@@ -134,3 +134,54 @@ def test_embedding_runs_on_cpu_without_cuda(server_mod):
 def test_embedding_vram_cap_keeps_safety_margin(server_mod):
     fraction = server_mod.vram_fraction(free_vram_bytes=3 * _GB, total_vram_bytes=8 * _GB)
     assert 0 < fraction * 8 * _GB < 3 * _GB
+
+
+class _FakeResponse:
+    def __init__(self, models):
+        import json
+        import io
+
+        self._buf = io.BytesIO(json.dumps({"models": models}).encode())
+
+    def read(self, *a):
+        return self._buf.read(*a)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def test_wait_for_ollama_returns_at_once_without_url(server_mod, monkeypatch):
+    monkeypatch.setattr(server_mod, "WAIT_OLLAMA_URL", "")
+    monkeypatch.setattr(server_mod.urllib.request, "urlopen", lambda *a, **k: 1 / 0)
+    server_mod.wait_for_ollama_model()  # không gọi mạng
+
+
+def test_wait_for_ollama_polls_until_model_listed(server_mod, monkeypatch):
+    """Chọn thiết bị chỉ sau khi Ollama giữ model: lần 1 chưa lên, lần 2 rỗng, lần 3 có."""
+    monkeypatch.setattr(server_mod, "WAIT_OLLAMA_URL", "http://ollama:11434")
+    monkeypatch.setattr(server_mod, "WAIT_OLLAMA_MODEL", "qwen2.5:7b-instruct")
+    monkeypatch.setattr(server_mod.time, "sleep", lambda s: None)
+    answers = iter([OSError("refused"), [], [{"name": "qwen2.5:7b-instruct"}]])
+    calls = []
+
+    def fake_urlopen(url, timeout):
+        calls.append(url)
+        answer = next(answers)
+        if isinstance(answer, Exception):
+            raise answer
+        return _FakeResponse(answer)
+
+    monkeypatch.setattr(server_mod.urllib.request, "urlopen", fake_urlopen)
+    server_mod.wait_for_ollama_model()
+    assert calls == ["http://ollama:11434/api/ps"] * 3
+
+
+def test_wait_for_ollama_gives_up_after_timeout(server_mod, monkeypatch):
+    monkeypatch.setattr(server_mod, "WAIT_OLLAMA_URL", "http://ollama:11434")
+    monkeypatch.setattr(server_mod, "WAIT_OLLAMA_MODEL", "m")
+    monkeypatch.setattr(server_mod, "WAIT_OLLAMA_TIMEOUT", 0.0)
+    monkeypatch.setattr(server_mod.urllib.request, "urlopen", lambda *a, **k: 1 / 0)
+    server_mod.wait_for_ollama_model()  # hết giờ thì thoát, không treo

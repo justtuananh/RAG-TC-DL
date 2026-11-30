@@ -30,6 +30,31 @@ QTHC_PREFIX = "QTHC "
 _QTHC_SKIP_RE = re.compile(r"^QUY TRÌNH HIỆU CHUẨN\b", re.IGNORECASE)
 
 
+# Câu đầu mục "Phạm vi áp dụng" của mọi QTKĐ/QTHC: "Quy trình này quy định quy trình kiểm định
+# [ban đầu, định kỳ, ...] [đối với|các [loại]] <đối tượng> [(gọi chung ...)|có ...|loại ...|, ...]".
+_SCOPE_RE = re.compile(
+    r"Quy trình này quy định\s+(?:quy trình|phương pháp(?: và phương tiện)?)?\s*"
+    r"(?:kiểm định|hiệu chuẩn)"
+    r"(?:\s+(?:ban đầu|định kỳ|sau sửa chữa)|\s*,\s*(?:kiểm định|hiệu chuẩn)|\s+và\s+(?:kiểm định|hiệu chuẩn))*"
+    r"\s+(?:đối với\s+)?(?:các loại\s+|các\s+)?"
+    r"(?P<obj>.+?)(?=\s*\(|\s+có\s|\s+loại\s|\s*,|\s*\.|$)",
+    re.IGNORECASE,
+)
+_APPENDIX_RE = re.compile(r"^#*\s*Phụ lục\b", re.IGNORECASE)
+
+
+def scope_title(lines: list[str]) -> str:
+    """Tên đối tượng rút từ câu phạm vi áp dụng; dùng khi tài liệu không có trang bìa
+    (mã QTKĐ chỉ xuất hiện trong biểu mẫu ở phụ lục). Rỗng nếu không thấy câu phạm vi."""
+    for line in lines:
+        match = _SCOPE_RE.search(line)
+        if match:
+            obj = " ".join(match.group("obj").split()).strip(" -:")
+            if 3 <= len(obj) <= 120:
+                return obj[0].upper() + obj[1:]
+    return ""
+
+
 def is_qthc_number(number: str) -> bool:
     return (number or "").startswith(QTHC_PREFIX)
 
@@ -73,7 +98,12 @@ def parse_procedure_header(text: str) -> ProcedureHeader | None:
     if is_qthc_number(number):
         # Mã QTHC chỉ có trong biên bản/giấy chứng nhận ở phụ lục; các dòng sau nó
         # là nội dung biểu mẫu. Tiêu đề là các dòng đầu tài liệu, trước mục đầu tiên.
-        return ProcedureHeader(number=number, year=year, title=_leading_title(lines))
+        title = _leading_title(lines) or scope_title(lines)
+        return ProcedureHeader(number=number, year=year, title=title)
+    if any(_APPENDIX_RE.match(line) for line in lines[:index]):
+        # Không có trang bìa: mã chỉ nằm trong biểu mẫu phụ lục, các dòng sau nó là nội dung
+        # biểu mẫu chứ không phải tên đối tượng.
+        return ProcedureHeader(number=number, year=year, title=scope_title(lines))
 
     title_lines: list[str] = []
     for line in lines[index + 1 :]:

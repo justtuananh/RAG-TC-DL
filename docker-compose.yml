@@ -82,6 +82,7 @@ services:
     environment:
       MODE: embedding
       EMBEDDING_MODEL: BAAI/bge-m3
+      DEVICE: cpu
       PORT: "8010"
       # Model đã nằm sẵn trong image/volume. Không bật offline thì huggingface_hub
       # vẫn gọi huggingface.co kiểm tra metadata lúc load; mất mạng là startup
@@ -96,12 +97,9 @@ services:
     ports:
       - "8010:8010"
     restart: unless-stopped
-    # Nạp sau cùng (Ollama -> reranker -> embedding): lấy VRAM còn dư nếu đủ
-    # (GPU_MIN_FREE_MB), không thì CPU. Trên GPU 8 GB phần dư chỉ đủ cho một model
-    # fp16 nên embedding chạy CPU: mỗi câu hỏi chỉ nhúng một câu ngắn (~0,1 s).
-    depends_on:
-      reranker:
-        condition: service_healthy
+    # Ép CPU và KHÔNG chờ service nào: trên GPU 8 GB phần dư sau Ollama chỉ đủ cho một
+    # model fp16 (dành cho reranker), mỗi câu hỏi chỉ nhúng một câu ngắn (~0,1 s) nên
+    # CPU đủ. Không đụng VRAM nên bật song song với Ollama và reranker được.
     deploy:
       resources:
         reservations:
@@ -133,6 +131,8 @@ services:
       # (đo được Q39/Q48 bị giáng hạng). retrieval đã tự cắt doc ≈1.5k ký tự
       # quanh child match nên 1024 là dư an toàn.
       RERANKER_MAX_LENGTH: "1024"
+      WAIT_OLLAMA_URL: http://ollama:11434
+      WAIT_OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b-instruct}
       PORT: "8011"
       HF_HUB_OFFLINE: "1"  # xem giải thích ở service embedding
       PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True"
@@ -141,11 +141,13 @@ services:
     ports:
       - "8011:8011"
     restart: unless-stopped
-    # Nạp ngay sau Ollama, trước embedding: chấm 60 ứng viên trên CPU mất ~54 s mỗi câu
-    # hỏi, là bước chậm nhất nên được phần VRAM còn dư trước (server.py tự về CPU nếu thiếu).
+    # Chấm 60 ứng viên trên CPU mất ~54 s mỗi câu hỏi, nên reranker được phần VRAM còn dư
+    # sau Ollama (server.py tự về CPU nếu thiếu). Bật SONG SONG với Ollama (service_started):
+    # nạp thư viện (~9 s) chồng lên lúc Ollama nạp model, rồi server.py chờ /api/ps báo
+    # Ollama đã giữ model mới đo VRAM trống - không giành VRAM của Ollama.
     depends_on:
       ollama:
-        condition: service_healthy
+        condition: service_started
     deploy:
       resources:
         reservations:
