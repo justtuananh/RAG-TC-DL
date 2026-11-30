@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { generateFormulaDrafts, listFormulaDrafts } from "../../services/formulaApi";
+import { dismissFormulaDraft, generateFormulaDrafts, listFormulaDrafts } from "../../services/formulaApi";
 import type { FormulaDraft } from "../../services/formulaApi";
 import { getToken, userFromToken } from "../../services/auth";
 import type { UserRole } from "../../types";
+import FormulaMath from "./formula/FormulaMath";
 import FormulaView from "./formula/FormulaView";
 import ErrorNote from "./formula/ErrorNote";
-import { button, field, labels, notice, permissionsFor, shortTitle, tone } from "./formula/shared";
+import { button, dismissed, field, labels, notice, permissionsFor, shortTitle, symbolOnly, tone } from "./formula/shared";
 
 type Filter = FormulaDraft["status"] | "all";
 
@@ -124,6 +125,40 @@ export default function FormulaReviewPanel({
     setActiveId(id);
   }
 
+  async function dismissMany(list: FormulaDraft[]) {
+    setBusy(true);
+    setError("");
+    setMessage("");
+    let done = 0;
+    try {
+      for (const d of list) {
+        const value = await dismissFormulaDraft(d);
+        done += 1;
+        setDrafts((all) => all.map((x) => (x.id === value.id ? value : x)));
+      }
+      setMessage(`Đã bỏ qua ${done} công thức. Xem lại ở bộ lọc "Từ chối / bỏ qua"; mở từng công thức để khôi phục nếu cần.`);
+    } catch (e) {
+      setError(`Đã bỏ qua ${done} công thức, sau đó lỗi: ${e instanceof Error ? e.message : "không rõ"}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+  function dismissOne(d: FormulaDraft) {
+    if (busy || editorBusy || (d.id === activeId && !mayDiscard())) return;
+    if (!window.confirm(`Bỏ qua ${d.source.fid}? Công thức chuyển sang "Từ chối / bỏ qua"; có thể khôi phục lại sau.`)) return;
+    if (d.id === activeId) reportDirty(false);
+    void dismissMany([d]);
+  }
+  const symbolDrafts = drafts.filter((d) => d.status === "pending_review" && symbolOnly(d));
+  function dismissSymbols() {
+    if (!symbolDrafts.length || editorBusy || !mayDiscard()) return;
+    if (!window.confirm(`Bỏ qua ${symbolDrafts.length} công thức chỉ là ký hiệu (không có dấu "=")? Có thể khôi phục từng công thức sau.`)) return;
+    reportDirty(false);
+    void dismissMany(symbolDrafts);
+  }
+  // Đơn vị đã dùng trong tài liệu (kể cả đơn vị tự nhập) cũng có trong danh sách chọn.
+  const allUnits = [...new Set([...units, ...drafts.flatMap((d) => [d.proposal.unit, ...d.proposal.variables.map((v) => v.unit)])])].filter(Boolean).sort();
+
   const count = (status: Filter) => (status === "all" ? drafts.length : drafts.filter((d) => d.status === status).length);
   const needle = query.trim().toLowerCase();
   // Công thức đang mở luôn hiện, kể cả khi vừa duyệt xong và không còn khớp bộ lọc.
@@ -172,6 +207,15 @@ export default function FormulaReviewPanel({
             <button className={`${button} justify-start border-transparent`} disabled={busy || editorBusy || loading} onClick={() => reload(false)}>
               Tải lại danh sách
             </button>
+            {reviewing && (
+              <button
+                className={`${button} justify-start border-transparent`}
+                disabled={busy || editorBusy || loading || !symbolDrafts.length}
+                onClick={dismissSymbols}
+              >
+                Bỏ qua các công thức chỉ là ký hiệu ({symbolDrafts.length})
+              </button>
+            )}
           </div>
         </details>
       </div>
@@ -196,28 +240,57 @@ export default function FormulaReviewPanel({
           const open = d.id === activeId;
           return (
             <li key={d.id} className={open ? "bg-surface-container-low" : undefined}>
-              <button
-                className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-primary-container disabled:cursor-not-allowed"
-                aria-expanded={open}
-                disabled={busy || editorBusy}
-                onClick={() => select(d.id)}
-              >
-                <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: tone[d.status].color }} />
-                <span className="sr-only">{labels[d.status]}</span>
-                <strong className="w-12 shrink-0 text-brand">{d.source.fid}</strong>
-                <span className="min-w-0 flex-1 truncate" title={d.proposal.title}>
-                  {shortTitle(d.proposal.title, d.source.fid)}
-                </span>
-                <span className="shrink-0 text-secondary">{d.proposal.unit || "—"}</span>
-                <span aria-hidden className="shrink-0 text-icon-muted">
-                  {open ? "▾" : "▸"}
-                </span>
-              </button>
+              <div className="flex items-stretch hover:bg-primary-container">
+                <button
+                  className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left disabled:cursor-not-allowed"
+                  aria-expanded={open}
+                  disabled={busy || editorBusy}
+                  onClick={() => select(d.id)}
+                >
+                  <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: tone[d.status].color }} />
+                  <span className="sr-only">{dismissed(d) ? "Đã bỏ qua" : labels[d.status]}</span>
+                  <strong className="w-12 shrink-0 text-brand">{d.source.fid}</strong>
+                  <span className="formula-row min-w-0 max-w-[45%] shrink-0 overflow-hidden whitespace-nowrap text-[18px]">
+                    {d.proposal.latex || d.source.latex ? (
+                      <FormulaMath latex={d.proposal.latex ?? d.source.latex} />
+                    ) : (
+                      <em className="text-secondary text-[14px]">chưa đọc được</em>
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-secondary" title={d.proposal.title}>
+                    {shortTitle(d.proposal.title, d.source.fid)}
+                  </span>
+                  {symbolOnly(d) && d.status === "pending_review" && (
+                    <span
+                      className="shrink-0 rounded-full border border-line px-2 text-[13px] text-secondary"
+                      title='Không có dấu "=": thường chỉ là ký hiệu nhắc lại'
+                    >
+                      chỉ là ký hiệu
+                    </span>
+                  )}
+                  {dismissed(d) && <span className="shrink-0 rounded-full border border-line px-2 text-[13px] text-secondary">đã bỏ qua</span>}
+                  <span className="shrink-0 text-secondary">{d.proposal.unit || "—"}</span>
+                  <span aria-hidden className="shrink-0 text-icon-muted">
+                    {open ? "▾" : "▸"}
+                  </span>
+                </button>
+                {reviewing && d.status === "pending_review" && (
+                  <button
+                    className="shrink-0 px-3 text-[17px] text-icon-muted hover:text-error disabled:opacity-40"
+                    title={`Bỏ qua ${d.source.fid} (không cần tính)`}
+                    aria-label={`Bỏ qua ${d.source.fid}`}
+                    disabled={busy || editorBusy}
+                    onClick={() => dismissOne(d)}
+                  >
+                    🗑
+                  </button>
+                )}
+              </div>
               {open && (
                 <FormulaView
                   key={`${d.id}:${d.revision}:${version}`}
                   draft={d}
-                  units={units}
+                  units={allUnits}
                   can={can}
                   reviewer={reviewer}
                   locked={busy}

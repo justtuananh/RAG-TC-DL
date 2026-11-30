@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { dismissFormulaDraft, saveFormulaDraft } from "../../../services/formulaApi";
 import type { FormulaDraft } from "../../../services/formulaApi";
 import { COLOR } from "../../../theme";
-import Markdown from "../../common/Markdown";
+import FormulaMath from "./FormulaMath";
 import FormulaCalculator from "./FormulaCalculator";
 import FormulaDecision from "./FormulaDecision";
 import FormulaEditor from "./FormulaEditor";
@@ -49,6 +50,25 @@ export default function FormulaView({
   const stale = status === "stale";
   const pending = status === "pending_review";
 
+  const [working, setWorking] = useState(false);
+  const [actionError, setActionError] = useState("");
+  async function run(action: () => Promise<FormulaDraft>) {
+    setWorking(true);
+    setActionError("");
+    try {
+      onUpdated(await action());
+    } catch (e) {
+      setActionError(e instanceof Error ? e.message : "Không thực hiện được.");
+    } finally {
+      setWorking(false);
+    }
+  }
+  const dismiss = () => {
+    if (window.confirm(`Bỏ qua ${source.fid}? Công thức chuyển sang "Từ chối / bỏ qua"; có thể khôi phục lại sau.`)) void run(() => dismissFormulaDraft(draft));
+  };
+  // Lưu lại đúng bản nháp thì máy chủ đưa về "Chờ duyệt".
+  const restore = () => void run(() => saveFormulaDraft(draft, draft.proposal));
+
   function reportDirty(value: boolean) {
     setDirty(value);
     onDirtyChange(value);
@@ -65,11 +85,19 @@ export default function FormulaView({
       {mode !== "edit" &&
         (proposal.latex || source.latex ? (
           <>
-            <Markdown className="overflow-x-auto rounded-lg bg-surface-container-low px-3 py-1">{`$$\n${proposal.latex ?? source.latex}\n$$`}</Markdown>
+            <div className="formula-display overflow-x-auto rounded-xl border border-line bg-surface px-4 py-5 text-center">
+              <FormulaMath latex={proposal.latex ?? source.latex} display />
+            </div>
             {proposal.latex !== undefined && (
               <div className="text-[14px] text-secondary">
                 <span style={{ color: COLOR.warning }}>Công thức đã được sửa so với tài liệu.</span> Bản trích từ tài liệu:
-                {source.latex ? <Markdown className="overflow-x-auto">{`$$\n${source.latex}\n$$`}</Markdown> : " (không đọc được)"}
+                {source.latex ? (
+                  <div className="overflow-x-auto text-center">
+                    <FormulaMath latex={source.latex} display />
+                  </div>
+                ) : (
+                  " (không đọc được)"
+                )}
               </div>
             )}
           </>
@@ -131,7 +159,17 @@ export default function FormulaView({
           Tài liệu nguồn đã thay đổi hoặc bị xóa nên công thức này không còn dùng được. Hãy tạo lại bản nháp từ tài liệu hiện tại.
         </p>
       )}
-      {status === "rejected" && draft.review && (
+      {status === "rejected" && draft.review && draft.review.decision === "dismiss" && (
+        <div className={`${notice} flex flex-wrap items-center gap-2`} style={tone.stale}>
+          <span className="mr-auto">Đã bỏ qua (không cần tính) bởi {draft.review.reviewer}.</span>
+          {(can.edit || can.approve) && (
+            <button className={button} disabled={locked || working} onClick={restore}>
+              Khôi phục để rà soát
+            </button>
+          )}
+        </div>
+      )}
+      {status === "rejected" && draft.review && draft.review.decision !== "dismiss" && (
         <p className={notice} style={tone.rejected}>
           Đã từ chối bởi {draft.review.reviewer}: {draft.review.note}
         </p>
@@ -160,10 +198,20 @@ export default function FormulaView({
               ✎ Chỉnh sửa
             </button>
           )}
+          {pending && (can.edit || can.approve) && (
+            <button className={button} disabled={locked || working} onClick={dismiss} title="Công thức không cần tính (ký hiệu nhắc lại, ví dụ minh hoạ)">
+              🗑 Bỏ qua công thức này
+            </button>
+          )}
           <a className="text-brand underline ml-auto" href={`/api/documents/${encodeURIComponent(source.document_id)}/file`} target="_blank" rel="noreferrer">
             Mở tài liệu gốc
           </a>
         </div>
+      )}
+      {actionError && (
+        <p className="text-[14px]" style={{ color: COLOR.danger }}>
+          {actionError}
+        </p>
       )}
       {mode === "calc" && status === "approved" && <FormulaCalculator draft={draft} units={units} />}
       {mode === "edit" && (

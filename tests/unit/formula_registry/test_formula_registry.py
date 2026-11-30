@@ -542,3 +542,39 @@ def test_proposal_may_carry_an_edited_latex(tmp_path):
     validate_shape(dict(base, latex=r'\overline{t_{k}}'))
     with pytest.raises(ValueError):
         validate_shape(dict(base, latex=1))
+
+
+def test_dismiss_marks_a_non_calculation_formula(env):
+    """Công thức chỉ là ký hiệu: bỏ qua nhanh, có lý do mặc định; sửa và lưu lại thì quay về chờ duyệt."""
+    _, registry, draft = env
+    done = registry.dismiss(draft['id'], draft['revision'], 'Kỹ thuật viên')
+    assert done['status'] == 'rejected'
+    assert done['review']['decision'] == 'dismiss' and done['review']['note'].startswith('Bỏ qua')
+    assert done['history'][-1]['action'] == 'dismiss'
+    from formula_registry.store import Conflict
+
+    with pytest.raises(Conflict):
+        registry.dismiss(done['id'], done['revision'], 'Kỹ thuật viên')
+    again = registry.update(done['id'], done['revision'], copy.deepcopy(done['proposal']))
+    assert again['status'] == 'pending_review'
+
+
+def test_custom_unit_is_valid_but_never_converted(env):
+    """Đơn vị tự nhập (không có trong danh sách): duyệt được, số liệu phải đúng đơn vị đó."""
+    from formula_lab.engine import Invalid, calculate, unit_info
+
+    assert unit_info('vòng/phút') == ('custom:vòng/phút', '1')
+    assert unit_info('N.m') is not None and unit_info('Pa')[0] == 'pressure'
+    for bad in ('', '12', 'a b', '<b>', 'x' * 21):
+        assert unit_info(bad) is None
+    spec = dict(
+        id='demo',
+        expression='n*2',
+        unit='vòng/phút',
+        variables=[dict(key='n', label='Tốc độ', unit='vòng/phút')],
+        conditions=[],
+        revision='1',
+    )
+    assert calculate(spec, {'n': {'value': '3', 'unit': 'vòng/phút'}}, {})['value'] == '6'
+    with pytest.raises(Invalid):
+        calculate(spec, {'n': {'value': '3', 'unit': 'Pa'}}, {})

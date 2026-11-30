@@ -4,6 +4,7 @@ import type { FormulaCase, FormulaDraft, FormulaProposal, FormulaSuggestion, For
 import { COLOR } from "../../../theme";
 import ErrorNote from "./ErrorNote";
 import MathInput from "./MathInput";
+import UnitField from "./UnitField";
 import Markdown from "../../common/Markdown";
 import { applySuggestion, keyToLatex, missingFields } from "./suggest";
 import { button, clone, field, notice, primaryButton, tone } from "./shared";
@@ -151,12 +152,7 @@ export default function FormulaEditor({
   }
 
   const unitSelect = (value: string, onChange: (unit: string) => void, name: string, empty = false) => (
-    <select aria-label={name} className={field} style={need(empty)} value={value} onChange={(e) => onChange(e.target.value)}>
-      <option value="">{empty ? "Cần chọn đơn vị" : "Chọn đơn vị"}</option>
-      {units.map((u) => (
-        <option key={u}>{u}</option>
-      ))}
-    </select>
+    <UnitField value={value} units={units} onChange={onChange} label={name} empty={empty} />
   );
 
   return (

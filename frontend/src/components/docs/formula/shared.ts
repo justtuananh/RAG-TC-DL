@@ -20,9 +20,13 @@ export const tone = {
 export const labels: Record<FormulaDraft["status"], string> = {
   pending_review: "Chờ duyệt",
   approved: "Đã duyệt",
-  rejected: "Đã từ chối",
+  rejected: "Đã từ chối / bỏ qua",
   stale: "Nguồn hết hiệu lực",
 };
+
+/** Công thức chỉ là ký hiệu nhắc lại (không có "="): thường không cần tính, bỏ qua được. */
+export const symbolOnly = (d: FormulaDraft) => !(d.proposal.latex ?? d.source.latex).includes("=");
+export const dismissed = (d: FormulaDraft) => d.status === "rejected" && d.review?.decision === "dismiss";
 
 export const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 

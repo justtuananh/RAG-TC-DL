@@ -175,3 +175,5 @@ export const analyzeFormula = async (draft: FormulaDraft, latex: string) =>
       Array.isArray(data.variables) &&
       data.variables.every((v) => record(v) && fields(v, ["key", "label", "unit"])),
   );
+export const dismissFormulaDraft = async (draft: FormulaDraft, note = "") =>
+  checked<FormulaDraft>(await request<unknown>(`/api/formula-drafts/${draft.id}/dismiss`, "POST", { revision: draft.revision, note }), draftShape);

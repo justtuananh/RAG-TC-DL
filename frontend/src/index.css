@@ -262,3 +262,14 @@
 .formula-mathfield math-field::part(menu-toggle) {
   display: none;
 }
+
+/* Công thức trong khung xem chi tiết: to, rõ, căn giữa. */
+.formula-display .katex-display {
+  margin: 0;
+}
+.formula-display .katex {
+  font-size: 1.75em;
+}
+.formula-row .katex {
+  font-size: 1em;
+}

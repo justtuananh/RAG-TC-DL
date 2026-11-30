@@ -45,6 +45,22 @@ UNITS.update(
 )
 
 
+# Đơn vị người rà soát tự nhập khi danh sách thiếu ("N.m", "vòng/phút", "Ω"): không quy đổi được,
+# chỉ khớp đúng chính nó (số liệu phải nhập đúng đơn vị đó). Không khoảng trắng, không ký tự mã.
+CUSTOM_UNIT = re.compile(r'(?=.*[^\d.,+\-])[^\s<>"\'`$\\{}]{1,20}\Z')
+
+
+def unit_info(unit):
+    """(loại, hệ số về đơn vị gốc) của một đơn vị, hoặc None nếu không hợp lệ."""
+    if not isinstance(unit, str):
+        return None
+    if unit in UNITS:
+        return UNITS[unit]
+    if CUSTOM_UNIT.fullmatch(unit):
+        return ('custom:' + unit, '1')
+    return None
+
+
 def number(raw):
     if (
         not isinstance(raw, str)
@@ -159,8 +175,8 @@ def calculate(spec, inputs, confirmations):
             raise Invalid('Thiếu giá trị hoặc đơn vị.')
         if not isinstance(entry.get('unit'), str):
             raise Invalid('Đơn vị phải là chuỗi ký tự.')
-        src = UNITS.get(entry.get('unit'))
-        dst = UNITS.get(v['unit'])
+        src = unit_info(entry.get('unit'))
+        dst = unit_info(v['unit'])
         if not src or not dst or src[0] != dst[0]:
             raise Invalid('Đơn vị không tương thích: ' + v['key'])
         raw = entry.get('value')

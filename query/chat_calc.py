@@ -29,7 +29,7 @@ from llm import generator
 
 logger = logging.getLogger(__name__)
 
-_UNIT_ALIASES = {"phút": "min", "giây": "s", "giờ": "h"}
+_UNIT_ALIASES = {"phút": "min", "giây": "s", "giờ": "h", "oc": "°C", "℃": "°C", "độ c": "°C"}
 _UNITS_BY_LOWER = {k.lower(): k for k in UNITS} | {
     k: v for k, v in _UNIT_ALIASES.items() if v in UNITS
 }
