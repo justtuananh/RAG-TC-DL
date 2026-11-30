@@ -217,7 +217,7 @@ def _constraint(v: dict) -> str:
         parts.append(("> " if v.get("exclusive_min") else "≥ ") + str(lo))
     if hi is not None:
         parts.append(("< " if v.get("exclusive_max") else "≤ ") + str(hi))
-    return f" (miền cho phép: {', '.join(parts)} {v['unit']})" if parts else ""
+    return f" (miền cho phép: {_with_unit(', '.join(parts), v['unit'])})" if parts else ""
 
 
 def _explain(err: Invalid, f: dict, inputs: dict) -> str:
@@ -226,6 +226,12 @@ def _explain(err: Invalid, f: dict, inputs: dict) -> str:
         if msg.endswith(": " + v["key"]):
             return f"{msg.split(':')[0]} đối với «{v.get('label', v['key'])}»{_constraint(v)}"
     return msg
+
+
+def _with_unit(text: str, unit: str) -> str:
+    """Số kèm đơn vị; đại lượng không thứ nguyên (đơn vị "1") không ghi đơn vị: "−0,8 1" hiển thị thành
+    "−0,81" khi công thức được render."""
+    return text if unit in ("1", "") else f"{text} {unit}"
 
 
 def _alt_units(value: Decimal, unit: str) -> str:
@@ -238,7 +244,10 @@ def _alt_units(value: Decimal, unit: str) -> str:
 
 
 def _ask(f: dict, missing: list[dict]) -> CalcOutcome:
-    items = "\n".join(f"- {v.get('label', v['key'])} ({v['key']}), đơn vị {v['unit']}" for v in missing)
+    items = "\n".join(
+        f"- {v.get('label', v['key'])} ({v['key']})" + ("" if v["unit"] in ("1", "") else f", đơn vị {v['unit']}")
+        for v in missing
+    )
     return CalcOutcome(
         "ask",
         text=(
@@ -310,13 +319,13 @@ def try_calc(
             f, res = d["formula"], d["result"]
             val = Decimal(res["value"])
             ins = "; ".join(
-                f"{k} = {'; '.join(_fmt(Decimal(x)) for x in v) if isinstance(v, list) else _fmt(Decimal(v))} {u}"
+                f"{k} = " + _with_unit("; ".join(_fmt(Decimal(x)) for x in v) if isinstance(v, list) else _fmt(Decimal(v)), u)
                 for k, (v, u) in d["inputs"].items()
             )
             conds = "; ".join(c["label"] for c in f["proposal"]["conditions"] if c.get("label"))
             lines.append(
                 f"• {f['proposal']['title']} — {f['source']['file']} ({f['source'].get('section', '')}): "
-                f"{f['proposal']['expression']} với {ins} → kết quả = {_fmt(val)} {res['unit']}"
+                f"{f['proposal']['expression']} với {ins} → kết quả = {_with_unit(_fmt(val), res['unit'])}"
                 f"{_alt_units(val, res['unit'])}."
                 + (f" Điều kiện áp dụng (người dùng tự đối chiếu): {conds}" if conds else "")
             )
