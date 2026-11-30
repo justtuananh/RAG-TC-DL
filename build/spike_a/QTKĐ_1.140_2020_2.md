@@ -91,7 +91,7 @@ Bảng 2 - Các phương tiện kiểm định
 | 2 | Áp kế chuẩn | (0 đến 60) mbar | 0,4 |  |
 | 3 | Thiết bị tạo áp suất khí | (0 đến 60) mbar | Sau khi duy trì ở áp suất 60 mbar trong 3 min, độ tụt áp không lớn hơn 0,6 mbar/1 min trong 2 min tiếp theo |  |
 | 4 | Đồng hồ bấm giây cơ khí | 60 s/ 30 min | ± 0,4 s/ 0,6 s |  |
-| 5 | Thiết bị đo nhiệt độ môi trường | (0 đến 40) oC | ± 0,1 oC |  |
+| 5 | Thiết bị đo nhiệt độ môi trường | (0 đến 40) °C | ± 0,1 °C |  |
 
 
 Chú thích:
@@ -108,7 +108,7 @@ Các phương tiện kiểm định phải được kiểm định hoặc hiệu
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-Nhiệt độ môi trường: (20 ± 5) oC;
+Nhiệt độ môi trường: (20 ± 5) °C;
 
 Độ ẩm tương đối: (30 đến 75) %.
 
@@ -202,8 +202,8 @@ của áp kế đo chênh áp
 
 | TT | Phạm vi đo | Cấp / chính xác | Độ thay đổi nhiệt độ cho phép trong quá trình kiểm định | Giá trị áp suất thay đổi cho phép khi kiểm tra độ kín giữa 2 khoang |
 | --- | --- | --- | --- | --- |
-| 1 | (0 đến 25) mbar | 1,6 | ± 0,5 oC | 1,75 mbar |
-| 2 | (0 đến 60) mbar | 1,6 | ± 0,5 oC | 1,8 mbar |
+| 1 | (0 đến 25) mbar | 1,6 | ± 0,5 °C | 1,75 mbar |
+| 2 | (0 đến 60) mbar | 1,6 | ± 0,5 °C | 1,8 mbar |
 
 
 Áp kế đo chênh áp cần kiểm địnhÁp kế chuẩn
@@ -327,7 +327,7 @@ Cấp chính xác:
 
 Điều kiện môi trường:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 

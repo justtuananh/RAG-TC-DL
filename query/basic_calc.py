@@ -41,7 +41,11 @@ _REFERENCE = r'(?:gia tri chuan|gia tri that|gia tri thuc|gia tri dung|chuan)'
 
 
 _LIMIT = rf'±\s*({_NUM})\s*%\s*(gia tri doc|gia tri do|gia tri chuan)'
-_BASIS_LABEL = {'gia tri doc': 'giá trị đọc', 'gia tri do': 'giá trị đo', 'gia tri chuan': 'giá trị chuẩn'}
+_BASIS_LABEL = {
+    'gia tri doc': 'giá trị đọc',
+    'gia tri do': 'giá trị đo',
+    'gia tri chuan': 'giá trị chuẩn',
+}
 
 
 def _labeled_number(text, labels):
@@ -70,7 +74,11 @@ def _reading_error(text):
 
     Δ = số chỉ − giá trị chuẩn; δ = Δ / giá trị chuẩn × 100 (cùng cách tính với công thức trong QTKĐ).
     """
-    if 'sai so' not in text or 'van an toan' in text or not re.search(r'tuyet doi|tuong doi|phan tram', text):
+    if (
+        'sai so' not in text
+        or 'van an toan' in text
+        or not re.search(r'tuyet doi|tuong doi|phan tram', text)
+    ):
         return None
     pair = _reading_pair(text)
     if not pair:
@@ -98,7 +106,10 @@ def _reading_compliance(text, question, retrieve):
     answer = f'Sai số Δ = số chỉ − giá trị chuẩn = **{_fmt(diff)}{unit}**.'
     rule, refs = _rule(question, retrieve, _LIMIT)
     if not rule:
-        return answer + '\n\nChưa đủ nguồn xác định giới hạn cho phép để kết luận đạt/không đạt.', []
+        return (
+            answer + '\n\nChưa đủ nguồn xác định giới hạn cho phép để kết luận đạt/không đạt.',
+            [],
+        )
     rate = number(normalize(rule[1]))
     basis = reference if rule[2] == 'gia tri chuan' else measured
     limit = expression('v*r/100', {'v': abs(basis), 'r': rate})
@@ -165,8 +176,7 @@ def _try_basic_calc(message, retrieve):
     if difference:
         return difference, []
     quantities = [
-        (number(normalize(m[1])), _UNITS[m[2].lower()], m.start())
-        for m in _QTY.finditer(message)
+        (number(normalize(m[1])), _UNITS[m[2].lower()], m.start()) for m in _QTY.finditer(message)
     ]
     if not quantities:
         return None
@@ -227,7 +237,11 @@ def _try_basic_calc(message, retrieve):
         return answer, refs
     tolerance = re.search(rf'({_NUM})\s*%', text)
     percent_of = re.search(rf'{_NUM}\s*%\s*cua\b', text)
-    if tolerance and len(quantities) == 1 and ('sai so tuyet doi' in text or 'tinh' in text or percent_of):
+    if (
+        tolerance
+        and len(quantities) == 1
+        and ('sai so tuyet doi' in text or 'tinh' in text or percent_of)
+    ):
         val, unit, _ = quantities[0]
         rate = number(normalize(tolerance[1]))
         if val < 0 or rate < 0:

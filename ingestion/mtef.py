@@ -71,7 +71,8 @@ def analyze(ole_path: str) -> MtefInfo:
     (cb_hdr,) = struct.unpack_from("<H", data, 0)
     body = data[EQNOLEFILEHDR_SIZE:] if cb_hdr == EQNOLEFILEHDR_SIZE else data
     ver, platform, product = body[0], body[1], body[2]
-    ok = ver in (4, 5)  # MathType MTEF versions seen in the wild
+    # 4/5: MathType; 3: Microsoft Equation Editor 3.0 (Equation.3), đọc qua LibreOffice (mtef_to_latex).
+    ok = ver in (3, 4, 5)
     return MtefInfo(
         ok=ok,
         reason="ok" if ok else f"unexpected-mtef-version-{ver}",

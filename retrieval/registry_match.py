@@ -291,7 +291,9 @@ def _standard_hits(question: str, standards: tuple[StandardEntry, ...]) -> list[
     q_compact = compact(question)
     q_tokens = set(words(question))
     by_serial = [
-        s for s in standards if s.serial and len(compact(s.serial)) >= 3 and compact(s.serial) in q_tokens
+        s
+        for s in standards
+        if s.serial and len(compact(s.serial)) >= 3 and compact(s.serial) in q_tokens
     ]
     by_model = [
         s
@@ -321,7 +323,8 @@ def _code_hits(codes: list[CatalogCode], data_: RegistryData) -> list[ProcedureE
 
 def _shares_code(capability: CapabilityEntry, code: CatalogCode) -> bool:
     return any(
-        c.base == code.base and (code.year is None or c.year in (None, code.year)) for c in capability.codes
+        c.base == code.base and (code.year is None or c.year in (None, code.year))
+        for c in capability.codes
     )
 
 
@@ -340,7 +343,9 @@ def match(question: str) -> RegistryMatch:
     by_code = _code_hits(codes, data_)
     by_standard = _standard_hits(question, data_.standards)
     if by_code or by_standard:
-        capabilities = [c for c in data_.capabilities if any(_shares_code(c, code) for code in codes)]
+        capabilities = [
+            c for c in data_.capabilities if any(_shares_code(c, code) for code in codes)
+        ]
         return RegistryMatch(
             capabilities=_ordered(capabilities, CapabilityEntry),
             procedures=_ordered(by_code, ProcedureEntry),
@@ -388,14 +393,22 @@ def field_terms(question: str) -> set[str]:
     snapshot = _current()
     if snapshot is None:
         return set()
-    values = [v for e in (*snapshot.data.capabilities, *snapshot.data.procedures) for v in _field_values(e)]
+    values = [
+        v
+        for e in (*snapshot.data.capabilities, *snapshot.data.procedures)
+        for v in _field_values(e)
+    ]
     values += list(QUANTITY_LABELS.values())
     q = " ".join(words(question))
     terms: set[str] = set()
     for value in values:
         for part in re.split(r",|\bva\b", " ".join(words(value))):
             term = re.sub(r"^(?:phuong tien do|phuong tien|linh vuc)\s+", "", part.strip())
-            if len(term) >= 4 and not term.isdigit() and re.search(rf"(?<!\w){re.escape(term)}(?!\w)", q):
+            if (
+                len(term) >= 4
+                and not term.isdigit()
+                and re.search(rf"(?<!\w){re.escape(term)}(?!\w)", q)
+            ):
                 terms.add(term)
     return terms
 
@@ -407,7 +420,9 @@ def in_field(entry: Entry, terms: set[str]) -> bool:
     return any(re.search(rf"(?<!\w){re.escape(t)}(?!\w)", haystack) for t in terms)
 
 
-def covering_ranges(ranges: tuple[CatalogRange, ...], quantities: list[Quantity]) -> list[CatalogRange] | None:
+def covering_ranges(
+    ranges: tuple[CatalogRange, ...], quantities: list[Quantity]
+) -> list[CatalogRange] | None:
     """Dải chứa đại lượng cùng loại trong câu hỏi; ``None`` khi câu hỏi không nêu đại lượng loại này."""
     relevant = [q for q in quantities if any(r.quantity == q.quantity for r in ranges)]
     if not relevant:
@@ -485,9 +500,13 @@ def docs_for_code(code: CatalogCode, title: str | None = None) -> tuple[DocLink,
     key = (code.key, title)
     if key in snapshot.links:
         return snapshot.links[key]
-    same_number = [(doc, c) for doc in _snapshot_corpus(snapshot) for c in doc.codes if c.base == code.base]
+    same_number = [
+        (doc, c) for doc in _snapshot_corpus(snapshot) for c in doc.codes if c.base == code.base
+    ]
     links = [
-        DocLink(doc.stem, code.key) for doc, c in same_number if code.year is not None and c.year == code.year
+        DocLink(doc.stem, code.key)
+        for doc, c in same_number
+        if code.year is not None and c.year == code.year
     ]
     if not links:
         for doc, c in same_number:

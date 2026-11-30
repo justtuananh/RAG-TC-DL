@@ -57,10 +57,14 @@ def _table_lines(lines: list[str], start: int) -> list[str] | None:
     return None
 
 
-def _split(block: list[str]) -> tuple[tuple[str, ...], list[tuple[str, ...]], list[tuple[str, ...]]]:
+def _split(
+    block: list[str],
+) -> tuple[tuple[str, ...], list[tuple[str, ...]], list[tuple[str, ...]]]:
     rows = [_cells(line) for line in block]
     header = rows[0]
-    body = [row for row in rows[1:] if not all(_SEPARATOR_CELL_RE.match(cell) for cell in row if cell)]
+    body = [
+        row for row in rows[1:] if not all(_SEPARATOR_CELL_RE.match(cell) for cell in row if cell)
+    ]
     subheaders = []
     while body and not body[0][0] and any(body[0][1:]):
         subheaders.append(body.pop(0))
@@ -80,6 +84,8 @@ def captioned_tables(markdown: str) -> list[CaptionedTable]:
         header, subheaders, rows = _split(block)
         text = f"{line.strip()}\n\n" + "\n".join(block)
         tables.append(
-            CaptionedTable(caption.group(1), caption.group(2), header, tuple(subheaders), tuple(rows), text)
+            CaptionedTable(
+                caption.group(1), caption.group(2), header, tuple(subheaders), tuple(rows), text
+            )
         )
     return tables

@@ -113,7 +113,7 @@ Các phương tiện kiểm định phải được kiểm định hoặc hiệu
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-- Nhiệt độ môi trường: (20 ± 5) oC;
+- Nhiệt độ môi trường: (20 ± 5) °C;
 
 - Độ ẩm tương đối: (65 ± 15) %.
 
@@ -337,7 +337,7 @@ Cấp chính xác:
 
 Điều kiện môi trường:
 
-Nhiệt độ: oC - Độ ẩm tương đối: %
+Nhiệt độ: °C - Độ ẩm tương đối: %
 
 Phương pháp thực hiện: QTKĐ 1.139 : 2020
 

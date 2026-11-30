@@ -6,7 +6,9 @@ from retrieval import retriever
 def _hit():
     return {
         "payload": {"section_path": "6 A > 6.3 B", "text": "nội dung hai", "file_stem": "f"},
-        "parent_payload": {"text": "## 6.3 B\n\n6.3.1 Một\n\nnội dung một\n\n6.3.2 Hai\n\nnội dung hai\n"},
+        "parent_payload": {
+            "text": "## 6.3 B\n\n6.3.1 Một\n\nnội dung một\n\n6.3.2 Hai\n\nnội dung hai\n"
+        },
         "anchor_texts": ["nội dung hai"],
     }
 

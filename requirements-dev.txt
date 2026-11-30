@@ -32,17 +32,7 @@ alembic>=1.13         # migration runner (scripts/migrate.py, db/migrations)
 gradio>=5.0
 markdown>=3.5
 
-# Pin tương thích: gradio 4.x gọi `from huggingface_hub import HfFolder` — symbol này
-# bị XOÁ ở huggingface_hub 1.0, nên một cài đặt mới của requirements-app.txt (không
-# ghim hub) sẽ vỡ khi import gradio. Ghim <1.0 cho cả .venv-dev lẫn CI.
-# (Cân nhắc ghim luôn trong requirements-app.txt để build Docker tái lập được.)
-huggingface_hub>=0.23,<1.0
 
-# Pin tương thích: code gọi QdrantClient.search() — method này bị XOÁ ở qdrant-client
-# ≥1.14 (thay bằng query_points). requirements-app.txt để `>=1.7,<2.0` nên cài mới sẽ
-# ra 1.18 và vỡ. Server đang chạy là 1.10.1 → ghim đúng để khớp cả API lẫn version.
-# (Đây là lỗi tiềm ẩn của requirements-app.txt — nên ghim luôn ở đó cho Docker.)
-qdrant-client==1.10.1
 
 # Cấu hình tập trung config/settings.yaml (core/settings_loader.py, core/schema.py)
 pyyaml>=6.0        # đọc config/settings.yaml + logging.yaml (core/settings_loader.py)

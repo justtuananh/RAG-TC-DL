@@ -70,8 +70,10 @@ def test_keeps_appendix_with_real_content_but_still_drops_forms(tmp_path, settin
     hits = [
         {"payload": {"section_path": "Phụ lục A", "file_stem": "DT"}},
         {"payload": {"section_path": "Phụ lục C", "file_stem": "DT"}},
-        {"payload": {"section_path": "Phụ lục C", "file_stem": "KHAC"}},  # không có hồ sơ: giữ quy tắc cũ
+        {
+            "payload": {"section_path": "Phụ lục C", "file_stem": "KHAC"}
+        },  # không có hồ sơ: giữ quy tắc cũ
     ]
-    assert [(h["payload"]["section_path"], h["payload"]["file_stem"]) for h in filter_noise(hits)] == [
-        ("Phụ lục C", "DT")
-    ]
+    assert [
+        (h["payload"]["section_path"], h["payload"]["file_stem"]) for h in filter_noise(hits)
+    ] == [("Phụ lục C", "DT")]

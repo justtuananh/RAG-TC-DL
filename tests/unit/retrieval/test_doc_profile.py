@@ -79,7 +79,10 @@ def test_old_format_takes_code_from_file_name_and_title_before_quy_trinh():
     p = build_profile("QTKĐ_1.062_2016_2", OLD_QTKD, 1500)
     assert p.label == "QTKĐ 1.062:2016"
     assert p.title == "Cột đo xăng dầu có lưu lượng đo đến 200 L/min, Cấp chính xác đến 0,5"
-    assert p.scope_text == "Quy trình này dùng để kiểm định ban đầu và định kỳ các loại cột đo xăng dầu."
+    assert (
+        p.scope_text
+        == "Quy trình này dùng để kiểm định ban đầu và định kỳ các loại cột đo xăng dầu."
+    )
 
 
 def test_tcvn_scope_skips_table_of_contents_entry():
@@ -141,7 +144,10 @@ def test_subject_is_the_device_name_before_qualifiers():
     assert parse_subject("Phương tiện đo dung tích thí nghiệm bằng thủy tinh Cấp chính xác B") == (
         "phuong tien do dung tich thi nghiem bang thuy tinh"
     )
-    assert parse_subject("THIẾT BỊ ĐO TIÊU HAO NHIÊN LIỆU ĐỘNG CƠ KIỂU FC9531") == "thiet bi do tieu hao nhien lieu dong co"
+    assert (
+        parse_subject("THIẾT BỊ ĐO TIÊU HAO NHIÊN LIỆU ĐỘNG CƠ KIỂU FC9531")
+        == "thiet bi do tieu hao nhien lieu dong co"
+    )
     assert parse_subject("Takhomet") == ""  # một từ: quá mơ hồ để ghim tài liệu
 
 

@@ -116,7 +116,7 @@ CHÚ THÍCH: Các phương tiện đo trên phải được kiểm định hoặ
 
 Phi tiến hành kiểm định phải đảm bảo các điều kiện sau:
 
-- Nhiệt độ môi trường: (23 ± 5) oC;
+- Nhiệt độ môi trường: (23 ± 5) °C;
 
 - Độ ẩm tương đối: không lớn hơn 80 %;
 
@@ -263,7 +263,7 @@ Môi chất làm việc:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 
@@ -344,7 +344,7 @@ Môi chất làm việc:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 

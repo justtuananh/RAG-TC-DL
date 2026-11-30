@@ -177,7 +177,9 @@ def _value_span(text: str, max_chars: int) -> str | None:
     return span if span and len(span) <= max_chars else None
 
 
-def merge_identical(entries: Sequence[tuple[str, str]], max_value_chars: int = 80) -> list[tuple[str, str]]:
+def merge_identical(
+    entries: Sequence[tuple[str, str]], max_value_chars: int = 80
+) -> list[tuple[str, str]]:
     """Gộp các tài liệu cùng bộ số liệu thành một dòng trung tính: ``tên1, tên2: giá trị [1][2]``.
 
     Dòng gộp được DỰNG từ giá trị đã trích (đoạn quanh các số, không lấy nguyên câu của một tài
@@ -199,7 +201,12 @@ def merge_identical(entries: Sequence[tuple[str, str]], max_value_chars: int = 8
             out.extend(members)
             continue
         refs = dict.fromkeys(n for _, t in members for n in _REF_RE.findall(t))
-        out.append((", ".join(label for label, _ in members), f"{span} {''.join(f'[{n}]' for n in refs)}".strip()))
+        out.append(
+            (
+                ", ".join(label for label, _ in members),
+                f"{span} {''.join(f'[{n}]' for n in refs)}".strip(),
+            )
+        )
     return out
 
 

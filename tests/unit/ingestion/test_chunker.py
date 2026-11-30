@@ -232,11 +232,15 @@ def _qa_md(tmp_path, n_rows: int = 40):
     """Bộ hỏi đáp: không có tiêu đề mục, một bảng dài các dòng nhiều chữ."""
     rows = [
         f"| {i} | Câu hỏi số {i} về độ nhạy, điều kiện, chuẩn bị? | "
-        + f"Đáp án số {i}: " + "nội dung trả lời dài " * 12 + "(nếu có). |"
+        + f"Đáp án số {i}: "
+        + "nội dung trả lời dài " * 12
+        + "(nếu có). |"
         for i in range(1, n_rows + 1)
     ]
     path = tmp_path / "hoi_dap.md"
-    path.write_text("\n".join(["BỘ CÂU HỎI VÀ ĐÁP ÁN", "", "", *QA_HEADER, *rows]) + "\n", encoding="utf-8")
+    path.write_text(
+        "\n".join(["BỘ CÂU HỎI VÀ ĐÁP ÁN", "", "", *QA_HEADER, *rows]) + "\n", encoding="utf-8"
+    )
     return rows, [c for c in parse_file(path) if not c.is_parent]
 
 

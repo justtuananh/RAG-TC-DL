@@ -46,6 +46,12 @@ def test_calculation_with_several_given_numbers_is_blocked_without_equals_sign()
 
 def test_lookup_about_how_to_calculate_is_not_blocked_by_the_number_rule():
     # Số hiệu QTKĐ, năm và số lần đo đơn lẻ không phải "số liệu cho sẵn".
-    assert not guards.is_calculation_request("Cách tính lưu lượng trung bình theo QTKĐ 1.205:2024 khi đọc 5 lần?")
-    assert not guards.is_calculation_request("Công thức tính E_min của cột đo xăng dầu theo QTKĐ 1.062:2016?")
-    assert not guards.is_calculation_request("Các bước tính sai số của lưu lượng kế 1.213 tại 5 điểm?")
+    assert not guards.is_calculation_request(
+        "Cách tính lưu lượng trung bình theo QTKĐ 1.205:2024 khi đọc 5 lần?"
+    )
+    assert not guards.is_calculation_request(
+        "Công thức tính E_min của cột đo xăng dầu theo QTKĐ 1.062:2016?"
+    )
+    assert not guards.is_calculation_request(
+        "Các bước tính sai số của lưu lượng kế 1.213 tại 5 điểm?"
+    )

@@ -9,7 +9,6 @@ from pathlib import Path
 
 from .store import ROOT, Registry
 
-
 _FUNCTIONS = ('sqrt', 'abs')
 _TOKEN = re.compile(r'\s+|\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)?|\*\*|.')
 
@@ -28,10 +27,15 @@ def _explicit_products(text):
             spaced = True
             continue
         kind = (
-            'func' if tok in _FUNCTIONS
-            else 'name' if tok[0].isalpha()
-            else 'num' if tok[0].isdigit()
-            else tok if tok in '()' else 'op'
+            'func'
+            if tok in _FUNCTIONS
+            else 'name'
+            if tok[0].isalpha()
+            else 'num'
+            if tok[0].isdigit()
+            else tok
+            if tok in '()'
+            else 'op'
         )
         if prev in ('name', 'num', ')') and kind in ('name', 'func', 'num', '('):
             if prev == 'name' and kind == '(' and not spaced:
@@ -84,7 +88,12 @@ def simple_expression(latex):
         return text
 
     try:
-        for source, target in {'\\left(': '(', '\\right)': ')', '\\left[': '(', '\\right]': ')'}.items():
+        for source, target in {
+            '\\left(': '(',
+            '\\right)': ')',
+            '\\left[': '(',
+            '\\right]': ')',
+        }.items():
             rhs = rhs.replace(source, target)
         rhs = translate(rhs)
         for source, target in {
@@ -159,7 +168,11 @@ def simple_expression(latex):
             if isinstance(node, ast.Constant) and type(node.value) not in (int, float):
                 raise ValueError()
         keys = sorted(
-            {node.id for node in ast.walk(tree) if isinstance(node, ast.Name) and node.id not in _FUNCTIONS}
+            {
+                node.id
+                for node in ast.walk(tree)
+                if isinstance(node, ast.Name) and node.id not in _FUNCTIONS
+            }
         )
         if (
             not keys

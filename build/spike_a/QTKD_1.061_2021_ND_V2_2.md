@@ -143,7 +143,7 @@ CHÚ THÍCH: Các phương tiện đo trên phải được kiểm định hoặ
 
 Phải tiến hành kiểm định phải đảm bảo các điều kiện sau:
 
-- Nhiệt độ môi trường: (20 ± 5) oC;
+- Nhiệt độ môi trường: (20 ± 5) °C;
 
 - Độ ẩm tương đối: (65 ± 15) %;
 
@@ -324,7 +324,7 @@ Sai số cho phép:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 

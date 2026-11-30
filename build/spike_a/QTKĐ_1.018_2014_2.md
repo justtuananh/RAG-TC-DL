@@ -4,7 +4,7 @@ QTKĐ 1.018: 2014
 
 NHIỆT KẾ ĐIỆN TRỞ CÔNG NGHIỆP
 
-PHẠM VI ĐO (-40 ĐẾN 650) oC
+PHẠM VI ĐO (-40 ĐẾN 650) °C
 
 QUY TRÌNH KIỂM ĐỊNH
 
@@ -61,7 +61,7 @@ Cơ quan trình duyệt: Phòng Quản lý Tiêu chuẩn/ Cục Tiêu chuẩn-Đ
 Cơ quan xét duyệt, ban hành: Cục Tiêu chuẩn-Đo lường-Chất lượng / Bộ Quốc phòng.
 
 
-# Nhiệt kế điện trở công nghiệp có phạm vi đo (-40 đến 650) oC
+# Nhiệt kế điện trở công nghiệp có phạm vi đo (-40 đến 650) °C
 
 
 
@@ -72,7 +72,7 @@ Cơ quan xét duyệt, ban hành: Cục Tiêu chuẩn-Đo lường-Chất lượ
 # 1 Phạm vi áp dụng
 
 
-Quy trình này quy định quy trình kiểm định các loại Nhiệt kế điện trở công nghiệp có phạm vi đo (-40 đến 650) oC; có các cấp chính xác phù hợp với DIN IEC 751. Dùng để kiểm định ban đầu và định kỳ.
+Quy trình này quy định quy trình kiểm định các loại Nhiệt kế điện trở công nghiệp có phạm vi đo (-40 đến 650) °C; có các cấp chính xác phù hợp với DIN IEC 751. Dùng để kiểm định ban đầu và định kỳ.
 
 
 # 2 Các phép kiểm định
@@ -103,7 +103,7 @@ Bảng 2 – Các phương tiện kiểm định
 | TT | Tên phương tiện / kiểm định | Đặc tính đo lường |  |
 | --- | --- | --- | --- |
 |  |  | Phạm vi đo | Cấp chính xác hoặc / Sai số cơ bản cho phép |
-| 1 | Tổ hợp chuẩn nhiệt độ: / - Nhiệt kế chuẩn; / - Thiết bị chỉ thị nhiệt độ chuẩn hoặc cầu đo điện trở dùng với nhiệt kế điện trở chuẩn và nhiệt kế cần kiểm; / - Thiết bị tạo môi trường nhiệt độ chuẩn (bình điều nhiệt, lò nhiệt, bình chuẩn điểm 0 oC) | (-40 đến 650) oC | $ ± \frac{1}{3}×\left( 0,15+0,002×\left\| t \right\| \right) $ / khi kiểm định nhiệt kế cấp chính xác A hoặc / $ ±\frac{1}{3}×(0,3+0,005×\left\| t \right\|) $ / khi kiểm định nhiệt kế cấp chính xác B. |
+| 1 | Tổ hợp chuẩn nhiệt độ: / - Nhiệt kế chuẩn; / - Thiết bị chỉ thị nhiệt độ chuẩn hoặc cầu đo điện trở dùng với nhiệt kế điện trở chuẩn và nhiệt kế cần kiểm; / - Thiết bị tạo môi trường nhiệt độ chuẩn (bình điều nhiệt, lò nhiệt, bình chuẩn điểm 0 °C) | (-40 đến 650) °C | $ ± \frac{1}{3}×\left( 0,15+0,002×\left\| t \right\| \right) $ / khi kiểm định nhiệt kế cấp chính xác A hoặc / $ ±\frac{1}{3}×(0,3+0,005×\left\| t \right\|) $ / khi kiểm định nhiệt kế cấp chính xác B. |
 
 
 Chú thích:
@@ -120,7 +120,7 @@ Phương tiện kiểm định phải là các phương tiện đã được ki�
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-Nhiệt độ môi trường: (23 ± 5) oC
+Nhiệt độ môi trường: (23 ± 5) °C
 
 Độ ẩm tương đối: (65 ± 15) %
 
@@ -180,7 +180,7 @@ Thiết bị cần được kiểm tra tại ít nhất 3 điểm nhiệt độ,
 
 Trong quá trình thực hiện phép đo, lưu ý cắm nhệt kế cần kiểm vào bình ổn nhiệt với chiều sâu nhúng không nhỏ hơn 10 lần đường kính của thân nhiệt kế.
 
-Dùng bình ổn nhiệt điểm không hoặc Bình ổn nhiệt kiểm tra giá trị nhiệt độ của nhiệt kê cần kiểm tại điểm 0 oC. Chờ đến khi giá trị nhiệt độ trên chuẩn ổn định tiến hành đọc và ghi lại ít nhất 5 lần (mỗi lần cách nhau 2 min) giá trị nhiệt độ chuẩn, giá trị nhiệt độ của nhiệt kế cần kiểm theo trình tự:
+Dùng bình ổn nhiệt điểm không hoặc Bình ổn nhiệt kiểm tra giá trị nhiệt độ của nhiệt kê cần kiểm tại điểm 0 °C. Chờ đến khi giá trị nhiệt độ trên chuẩn ổn định tiến hành đọc và ghi lại ít nhất 5 lần (mỗi lần cách nhau 2 min) giá trị nhiệt độ chuẩn, giá trị nhiệt độ của nhiệt kế cần kiểm theo trình tự:
 
 Chuần kiểm chuẩn kiểm chuẩn kiểm chuẩn kiểm chuẩn kiểm.
 
@@ -190,29 +190,29 @@ Tiếp tục thực hiện với các điểm nhiệt độ kiểm tra khác the
 
 Xác định giá trị trung bình số đọc nhiệt độ chuẩn theo biểu thức sau:
 
-$ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $ $ \overline{t_{c}}= \frac{\sum_{i=5}^{n}{t_{ci}}}{n} $ , oC (1)
+$ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $ $ \overline{t_{c}}= \frac{\sum_{i=5}^{n}{t_{ci}}}{n} $ , °C (1)
 
 trong đó:
 
-tci - số đọc nhiệt độ của chuẩn tại lần đo thứ i (i= [công thức không đọc được] ), oC
+tci - số đọc nhiệt độ của chuẩn tại lần đo thứ i (i= $\overline{1,n}$ ), °C
 
 n - số lần đọc
 
 Xác định giá trị trung bình số đọc nhiệt độ hoặc điện trở của nhiệt kế cần kiểm theo biểu thức sau:
 
-$ \overline{t_{k}}= \frac{\sum_{i=5}^{n}{t_{ki}}}{n} $ , oC hoặc $ \overline{R_{k}}= \frac{\sum_{i=5}^{n}{R_{ki}}}{n} $ , (2)
+$ \overline{t_{k}}= \frac{\sum_{i=5}^{n}{t_{ki}}}{n} $ , °C hoặc $ \overline{R_{k}}= \frac{\sum_{i=5}^{n}{R_{ki}}}{n} $ , (2)
 
 trong đó:
 
-tki - số đọc nhiệt độ của nhiệt kế cần kiểm tại lần đo thứ i (i= [công thức không đọc được] ), oC
+tki - số đọc nhiệt độ của nhiệt kế cần kiểm tại lần đo thứ i (i= $\overline{1,n}$ ), °C
 
-Rki - số đọc điện trở của nhiệt kế cần kiểm tại lần đo thứ i (i= [công thức không đọc được] ),
+Rki - số đọc điện trở của nhiệt kế cần kiểm tại lần đo thứ i (i= $\overline{1,n}$ ),
 
 n - số lần đọc
 
 Sai số đo nhiệt độ tại mỗi điểm kiểm tra được xác định như sau:
 
-$ \Delta t=\overline{t_{k}}-\overline{t_{c}} $ , oC (3)
+$ \Delta t=\overline{t_{k}}-\overline{t_{c}} $ , °C (3)
 
 Trong trường hợp xác định sai số theo điện trở thực hiện theo các bước tính toán sau:
 
@@ -224,17 +224,17 @@ trong đó:
 
 RC - giá trị điện trở chuẩn xác định theo IEC 751,
 
-Ro - giá trị điện trở tại 0 oC (Theo IEC 751 R0= 100 ),
+Ro - giá trị điện trở tại 0 °C (Theo IEC 751 R0= 100 ),
 
-t - giá trị nhiệt độ đo được trên nhiệt kế chuẩn, oC
+t - giá trị nhiệt độ đo được trên nhiệt kế chuẩn, °C
 
 A, B, C là các hệ số chuẩn với:
 
-A= 3,9083x10-3 , oC-1
+A= 3,9083x10-3 , °C-1
 
-B= -5,775x10-7, oC-2
+B= -5,775x10-7, °C-2
 
-C= -4,183x10-12, oC-4
+C= -4,183x10-12, °C-4
 
 - Xác định sai số đo điện trở tại điểm kiểm tra theo biểu thức:
 
@@ -242,11 +242,11 @@ $ \Delta R=\overline{R_{k}}-R_{C} $ ,
 
 Sai số tại mỗi điểm nhiệt độ kiểm tra không được vượt quá sai số cho phép của nhiệt kế cần kiểm quy định theo công thức sau:
 
-Cấp A: $ ±\left( 0,15+0,002×\left| t \right| \right) $ , oC hoặc
+Cấp A: $ ±\left( 0,15+0,002×\left| t \right| \right) $ , °C hoặc
 
 $ ±(0,06+0,0008×\left| t \right|-2×10^{-7}×t^{2}) $ ,
 
-Cấp B: $ ±(0,3+0,005×\left| t \right|) $ , oC hoặc
+Cấp B: $ ±(0,3+0,005×\left| t \right|) $ , °C hoặc
 
 $ ±(0,12+0,0019×\left| t \right|-6×10^{-7}×t^{2}) $ ,
 
@@ -283,7 +283,7 @@ Nơi sản xuất: Năm sản xuất:
 
 Đặc tính đo lường::
 
-Phạm vi đo: (-40 đến 650) oC
+Phạm vi đo: (-40 đến 650) °C
 
 Cấp chính xác: A
 
@@ -293,13 +293,13 @@ Phương pháp thực hiện: QTKĐ 1.018: 2014
 
 Chuẩn sử dụng:
 
-Nhiệt kế điện trở chuẩn SPRT; U= 0,002 oC
+Nhiệt kế điện trở chuẩn SPRT; U= 0,002 °C
 
 Chỉ thị nhiệt độ chuẩn TTI-2; U= 1 ppm
 
 Điều kiện kiểm tra:
 
-Nhiệt độ không khí: oC
+Nhiệt độ không khí: °C
 
 Độ ẩm tương đối: %
 
@@ -312,7 +312,7 @@ A.1 Kiểm tra bên ngoài: Đạt không đạt
 A.2 Kiểm tra kỹ thuật: Đạt không đạt
 
 
-| Giá trị điện trở tại 0 oC trước khi ủ, | Giá trị điện trở tại / 0 oC sau khi ủ, | Độ lệch điện trở trước và sau khi ủ, | Giá trị cho phép, |
+| Giá trị điện trở tại 0 °C trước khi ủ, | Giá trị điện trở tại / 0 °C sau khi ủ, | Độ lệch điện trở trước và sau khi ủ, | Giá trị cho phép, |
 | --- | --- | --- | --- |
 |  |  |  |  |
 
@@ -324,7 +324,7 @@ KẾT QUẢ KIỂM ĐỊNH
 A.3 - Kết quả đo nhiệt độ/ điện trở
 
 
-| TT | Điểm kiểm tra, oC |  |  |  |  |  |
+| TT | Điểm kiểm tra, °C |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- |
 |  | -40 |  | 0 |  | 650 |  |
 |  | tc | tk (Rk, ) | tc | tk (Rk, ) | tc | tk (Rk, ) |
@@ -333,9 +333,9 @@ A.3 - Kết quả đo nhiệt độ/ điện trở
 | 3 |  |  |  |  |  |  |
 | 4 |  |  |  |  |  |  |
 | 5 |  |  |  |  |  |  |
-| Trung bình, oC (Rk, ) |  |  |  |  |  |  |
-| Sai số, oC () |  |  |  |  |  |  |
-| Sai số cho phép, oC () |  |  |  |  |  |  |
+| Trung bình, °C (Rk, ) |  |  |  |  |  |  |
+| Sai số, °C () |  |  |  |  |  |  |
+| Sai số cho phép, °C () |  |  |  |  |  |  |
 
 
 Kết luận: Đạt (không đạt) yêu cầu kỹ thuật đo lường.
@@ -369,7 +369,7 @@ Nước (hãng) sản xuất: Năm sản xuất:
 
 Đặc tính đo lường
 
-Phạm vi đo: (-40 đến 650) oC
+Phạm vi đo: (-40 đến 650) °C
 
 Cấp chính xác: A
 
@@ -403,10 +403,10 @@ Phương tiện kiểm định
 
 Khái niệm độ không đảm bảo đo đã được đề cập trong các tài liệu khác, ở đây chúng ta chỉ cần làm rõ nội dung của quy định này. Theo quan điểm đo lường học, chuẩn đo lường nói chung là hệ thống thiết bị để thể hiện đơn vị / giá trị của đại lượng cần đo theo tiêu chuẩn quốc tế. Đối với lĩnh vực đo lường nhiệt độ, chuẩn nhiệt độ không chỉ đơn thuần là nhiệt kế chuẩn mà đi đôi với chúng là một hệ thống thiết bị để tái tạo và thể hiện giá trị nhiệt độ theo thang nhiệt độ quốc tế đang áp dụng (ITS-90). Vì vậy, trong quy trình này khi đề cập đến chuẩn dùng để kiểm định phải sử dụng thuật ngữ tổ hợp chuẩn. Vấn đề còn lại là kiểm định viên phải tính toán được độ không đảm bảo đo của những tổ hợp chuẩn hiện có, từ đó có thể chọn chuẩn cho phù hợp với yêu cầu kiểm định cụ thể.
 
-Ví dụ: Kiểm định nhiệt kế điện trở công nghiệp có phạm vi đo từ - 40 ºC đến 250 ºC, cấp chính xác B. Theo tiêu chuẩn quy định nhiệt kế có sai lệch cho phép lớn nhất là ± (0,3+ 0,005|t|) ºC. Như vậy tại các điểm kiểm tra - 40 oC; 0 oC và 250 oC ta có các sai số của nhiệt kế cần kiểm định tương ứng, từ đó có thể chọn tổ hợp chuẩn nhiệt độ có độ không đảm bảo đo hoặc sai số phù hợp.
+Ví dụ: Kiểm định nhiệt kế điện trở công nghiệp có phạm vi đo từ - 40 ºC đến 250 ºC, cấp chính xác B. Theo tiêu chuẩn quy định nhiệt kế có sai lệch cho phép lớn nhất là ± (0,3+ 0,005|t|) ºC. Như vậy tại các điểm kiểm tra - 40 °C; 0 °C và 250 °C ta có các sai số của nhiệt kế cần kiểm định tương ứng, từ đó có thể chọn tổ hợp chuẩn nhiệt độ có độ không đảm bảo đo hoặc sai số phù hợp.
 
 
-| Điểm kiểm tra, oC | Sai số cho phép, oC | Sai số hoặc độ không đảm bảo đo của tổ hợp chuẩn, oC |
+| Điểm kiểm tra, °C | Sai số cho phép, °C | Sai số hoặc độ không đảm bảo đo của tổ hợp chuẩn, °C |
 | --- | --- | --- |
 | - 40 | 0,5 | 1,7 |
 | 0 | 0,3 | 0,1 |

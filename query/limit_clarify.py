@@ -35,7 +35,9 @@ _MAX_OPTION_CHARS = 40
 _NUMBER_WORDS = {"tu", "den", "hoac", "va", "duoi", "tren", "khong", "qua", "lon", "nho", "hon"}
 _VARIANT_HEAD_WORDS = 2
 _NUMBER_RE = re.compile(r"-?\s*\d+(?:[.,]\d+)?")
-_QUESTION_RANGE_RE = re.compile(r"\btu\s*(-?\s*\d+(?:[.,]\d+)?)\s*(?:den|-)\s*(-?\s*\d+(?:[.,]\d+)?)")
+_QUESTION_RANGE_RE = re.compile(
+    r"\btu\s*(-?\s*\d+(?:[.,]\d+)?)\s*(?:den|-)\s*(-?\s*\d+(?:[.,]\d+)?)"
+)
 _MEASURED_RE = re.compile(r"\bsai so(?! cho phep)[^\d-]{0,15}(-?\d+(?:[.,]\d+)?)")
 _CLARIFY_MARK = "Chưa đủ thông tin để kết luận đạt hay không đạt"
 
@@ -142,7 +144,9 @@ def _missing(question: str, tables: list[CaptionedTable], table_chosen: bool) ->
     """Các dòng "thông số còn thiếu" để hỏi lại, theo thứ tự xuất hiện trong bảng."""
     lines: list[str] = []
     if not table_chosen:
-        listed = "; ".join(f"{r} ({t.label})" for t, r in zip(tables, _remainders(tables), strict=True) if r)
+        listed = "; ".join(
+            f"{r} ({t.label})" for t, r in zip(tables, _remainders(tables), strict=True) if r
+        )
         lines.append(f"Bảng áp dụng: {listed}")
     seen: set[str] = set()
     for table in tables:
@@ -170,7 +174,9 @@ def _numbers(text: str) -> list[Decimal]:
     return [_decimal(m) for m in _NUMBER_RE.findall(fold(text))]
 
 
-def _row_matches(table: CaptionedTable, index: int, question: str) -> Callable[[tuple[str, ...]], bool] | None:
+def _row_matches(
+    table: CaptionedTable, index: int, question: str
+) -> Callable[[tuple[str, ...]], bool] | None:
     """Bộ lọc dòng theo giá trị câu hỏi nêu cho cột ``index``; ``None`` nếu câu hỏi không nêu được giá trị."""
     options = _options(table, index)
     if options:
@@ -193,7 +199,9 @@ def _row_matches(table: CaptionedTable, index: int, question: str) -> Callable[[
     return lambda row: wanted_value in _numbers(row[index])
 
 
-def _verdict(stem: str, profile: doc_profile.DocProfile, table: CaptionedTable, question: str) -> ClarifyAnswer | None:
+def _verdict(
+    stem: str, profile: doc_profile.DocProfile, table: CaptionedTable, question: str
+) -> ClarifyAnswer | None:
     """Đủ thông số, còn đúng một bảng đơn giản: tra đúng một dòng rồi so sai số đo với sai số cho phép."""
     limits = [i for i, cell in enumerate(table.header) if cell and _is_limit(cell)]
     measured = _MEASURED_RE.findall(question)
@@ -213,7 +221,9 @@ def _verdict(stem: str, profile: doc_profile.DocProfile, table: CaptionedTable, 
     if len(limit_values) != 1:
         return None  # không đúng một dòng / ô giới hạn không phải một số: để pipeline trả lời
     limit, error = abs(limit_values[0]), abs(_decimal(measured[-1]))
-    unit = table.header[limits[0]].split(",", 1)[1].strip() if "," in table.header[limits[0]] else ""
+    unit = (
+        table.header[limits[0]].split(",", 1)[1].strip() if "," in table.header[limits[0]] else ""
+    )
     row = rows[0]
     picked = "\n".join(f"- {_name(table.header[i])}: {row[i]}" for i in used)
     allowed = f"{row[limits[0]]} {unit}".strip()

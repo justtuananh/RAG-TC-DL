@@ -111,7 +111,7 @@ CHÚ THÍCH: Phương tiện kiểm định phải được kiểm định hoặ
 
 Khi tiến hành kiểm định phải đảm bảo các điều kiện sau:
 
-- Nhiệt độ: (23 ± 5) oC;
+- Nhiệt độ: (23 ± 5) °C;
 
 - Độ ẩm tương đối: (65 ± 15) %;
 

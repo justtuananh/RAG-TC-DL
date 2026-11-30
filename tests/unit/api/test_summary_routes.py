@@ -21,22 +21,34 @@ URL = f"/api/documents/{STEM}/summary"
 
 @pytest.fixture
 def client(monkeypatch, tmp_path, settings_override):
-    engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
     Base.metadata.create_all(engine)
     factory = sessionmaker(bind=engine, autocommit=False, autoflush=False)
     monkeypatch.setattr(db_pkg, "SessionLocal", factory)
     settings_override({"auth.enabled": True, "paths.markdown_dir": str(tmp_path)})
-    (tmp_path / f"{STEM}.md").write_text("# 1 Phạm vi áp dụng\nVan an toàn đến 1 400 bar.\n", encoding="utf-8")
+    (tmp_path / f"{STEM}.md").write_text(
+        "# 1 Phạm vi áp dụng\nVan an toàn đến 1 400 bar.\n", encoding="utf-8"
+    )
     monkeypatch.setattr(doc_summary, "_call_llm", lambda _m: "- Van an toàn đến 1 400 bar.")
     session = factory()
     session.add(
         Document(
-            id=STEM, file_stem=STEM, display_name="a.docx", ext="DOCX",
-            doc_type=DocumentType.QTKD, sha256="0" * 64, size_bytes=1, ingest_status=IngestStatus.READY,
+            id=STEM,
+            file_stem=STEM,
+            display_name="a.docx",
+            ext="DOCX",
+            doc_type=DocumentType.QTKD,
+            sha256="0" * 64,
+            size_bytes=1,
+            ingest_status=IngestStatus.READY,
         )
     )
     for user_id, role in enumerate(UserRole, start=1):
-        session.add(AppUser(id=user_id, username=role.value, password_hash="x", role=role, is_active=1))
+        session.add(
+            AppUser(id=user_id, username=role.value, password_hash="x", role=role, is_active=1)
+        )
     session.commit()
     session.close()
 
@@ -64,7 +76,10 @@ def test_read_requires_login_and_is_empty_before_generation(client):
     assert client.get(URL).status_code == 401
     resp = client.get(URL, headers=_auth(UserRole.VIEWER))
     assert resp.status_code == 200 and resp.json() == {"summary": None, "queued": False}
-    assert client.get("/api/documents/khong_co/summary", headers=_auth(UserRole.VIEWER)).status_code == 404
+    assert (
+        client.get("/api/documents/khong_co/summary", headers=_auth(UserRole.VIEWER)).status_code
+        == 404
+    )
 
 
 def test_generate_is_for_editors_and_is_queued(client, monkeypatch):
@@ -81,7 +96,9 @@ def test_generate_is_for_editors_and_is_queued(client, monkeypatch):
 
 
 def test_generate_refuses_documents_that_cannot_be_summarised(client):
-    missing = client.post("/api/documents/khong_co/summary/generate", headers=_auth(UserRole.TECHNICIAN))
+    missing = client.post(
+        "/api/documents/khong_co/summary/generate", headers=_auth(UserRole.TECHNICIAN)
+    )
     assert missing.status_code == 404
     session = client.factory()
     session.get(Document, STEM).ingest_status = IngestStatus.SUPERSEDED
@@ -93,22 +110,37 @@ def test_generate_refuses_documents_that_cannot_be_summarised(client):
 def test_review_flow_respects_roles_and_writes_audit(client):
     revision = doc_summary.generate(STEM)["revision"]
     body = {"revision": revision, "note": ""}
-    assert client.post(f"{URL}/approve", json=body, headers=_auth(UserRole.TECHNICIAN)).status_code == 403
+    assert (
+        client.post(f"{URL}/approve", json=body, headers=_auth(UserRole.TECHNICIAN)).status_code
+        == 403
+    )
 
-    edited = client.put(URL, json={"revision": revision, "text": "- Bản sửa."}, headers=_auth(UserRole.TECHNICIAN))
+    edited = client.put(
+        URL, json={"revision": revision, "text": "- Bản sửa."}, headers=_auth(UserRole.TECHNICIAN)
+    )
     assert edited.status_code == 200 and edited.json()["summary"]["status"] == "draft"
     revision = edited.json()["summary"]["revision"]
 
-    stale = client.post(f"{URL}/approve", json={"revision": revision - 1, "note": ""}, headers=_auth(UserRole.APPROVER))
+    stale = client.post(
+        f"{URL}/approve",
+        json={"revision": revision - 1, "note": ""},
+        headers=_auth(UserRole.APPROVER),
+    )
     assert stale.status_code == 409
-    no_note = client.post(f"{URL}/reject", json={"revision": revision, "note": ""}, headers=_auth(UserRole.APPROVER))
+    no_note = client.post(
+        f"{URL}/reject", json={"revision": revision, "note": ""}, headers=_auth(UserRole.APPROVER)
+    )
     assert no_note.status_code == 422
 
-    approved = client.post(f"{URL}/approve", json={"revision": revision, "note": ""}, headers=_auth(UserRole.APPROVER))
+    approved = client.post(
+        f"{URL}/approve", json={"revision": revision, "note": ""}, headers=_auth(UserRole.APPROVER)
+    )
     assert approved.status_code == 200 and approved.json()["summary"]["status"] == "approved"
     assert doc_summary.approved_text(STEM) == "- Bản sửa."
 
     session = client.factory()
-    actions = [(row.action, row.entity_type) for row in session.query(AuditLog).order_by(AuditLog.id)]
+    actions = [
+        (row.action, row.entity_type) for row in session.query(AuditLog).order_by(AuditLog.id)
+    ]
     session.close()
     assert actions == [("edit", "document_summary"), ("approve", "document_summary")]

@@ -38,21 +38,24 @@ def test_reading_error_with_units_and_either_order():
 
 def test_reading_error_keeps_sign_and_thousands():
     answer, _ = try_basic_calc(
-        'Thiết bị chỉ 1 399,5 và giá trị chuẩn là 1 400. Tính sai số tuyệt đối và tương đối.', lambda q: []
+        'Thiết bị chỉ 1 399,5 và giá trị chuẩn là 1 400. Tính sai số tuyệt đối và tương đối.',
+        lambda q: [],
     )
     assert '**-0,5**' in answer and '**-0,0357 %**' in answer
 
 
 def test_reading_error_rounds_long_quotients():
     answer, _ = try_basic_calc(
-        'Thiết bị chỉ 3,2 còn giá trị chuẩn là 3. Tính sai số tuyệt đối và sai số tương đối.', lambda q: []
+        'Thiết bị chỉ 3,2 còn giá trị chuẩn là 3. Tính sai số tuyệt đối và sai số tương đối.',
+        lambda q: [],
     )
     assert '**6,6667 %**' in answer
 
 
 def test_reading_error_zero_reference_is_refused():
     answer, _ = try_basic_calc(
-        'Thiết bị chỉ 0,5 và giá trị chuẩn là 0. Tính sai số tuyệt đối và sai số tương đối.', lambda q: []
+        'Thiết bị chỉ 0,5 và giá trị chuẩn là 0. Tính sai số tuyệt đối và sai số tương đối.',
+        lambda q: [],
     )
     assert 'Không tính được' in answer
 

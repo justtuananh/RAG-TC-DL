@@ -81,7 +81,7 @@ Bảng 2 - Phương tiện kiểm định
 | 1 | Bộ bình chuẩn dung tích hạng 2 | - Đối với cột đo có lưu lượng ≤ 60 L/min: / + Bình chuẩn dung tích kim loại có dung tích không nhỏ hơn 20 L / + Bình chuẩn dung tích kim loại có dung tích 5 L / + Bình chuẩn dung tích kim loại có dung tích 2 L / - Đối với cột đo có lưu lượng > 60 L/min tới ≤ 90 L/min: / + Bình chuẩn dung tích kim loại có dung tích không nhỏ hơn 50 L / + Bình chuẩn dung tích kim loại có dung tích lớn hơn hoặc bằng 3 lần lượng đong tối thiểu / + Bình chuẩn dung tích kim loại có dung tích bằng lượng cấp phát tối thiểu / - Đối với cột đo có lưu lượng > 90 L/min: / + Bình chuẩn dung tích kim loại có dung tích không nhỏ hơn 100 L / + Bình chuẩn dung tích kim loại có dung tích lớn hơn hoặc bằng 3 lần lượng đong tối thiểu / + Bình chuẩn dung tích kim loại có dung tích bằng lượng cấp phát tối thiểu | 0,1 |
 | 2 | Ống đong chia độ | Phạm vi đo 100 mL, Giá trị độ chia: 5 mL | ± 5 mL |
 | 3 | Đồng hồ bấm giây điện tử | Phạm vi đo 10 h / Độ phân giải: ≤ 1 s | ± 2,4 s/d |
-| 4 | Nhiệt kế thủy tinh thủy ngân | Phạm vi đo: (0 đến 50) oC / Giá trị độ chia: ≤ 1 oC | ± 1 oC |
+| 4 | Nhiệt kế thủy tinh thủy ngân | Phạm vi đo: (0 đến 50) °C / Giá trị độ chia: ≤ 1 °C | ± 1 °C |
 
 
 Chú thích:
@@ -375,7 +375,7 @@ Chuẩn sử dụng:
 
 Điều kiện kiểm tra:
 
-Nhiệt độ không khí: oC
+Nhiệt độ không khí: °C
 
 Độ ẩm tương đối: %
 

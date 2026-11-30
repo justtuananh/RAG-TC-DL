@@ -74,7 +74,9 @@ def _calc_sources(calc: chat_calc.CalcOutcome) -> list[dict]:
     except Exception as exc:  # noqa: BLE001 - không có nguồn vẫn trả kết quả tính
         logger.warning("Không tìm được nguồn cho kết quả tính lại: %s", exc)
         return []
-    return _build_sources_payload([h for h in hits if h.get("payload", {}).get("file_stem") in stems])
+    return _build_sources_payload(
+        [h for h in hits if h.get("payload", {}).get("file_stem") in stems]
+    )
 
 
 def _history_to_prior(history: list[ChatMessage]) -> list[list[str]]:
@@ -397,7 +399,13 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
     turns = _history_to_prior(req.history)
     clarify = limit_clarify.try_clarify(req.message, tuple(turns[-1]) if turns else None)
     if clarify is not None:
-        yield _sse({"type": "done", "answer": clarify.text, "sources": _build_sources_payload(clarify.hits)})
+        yield _sse(
+            {
+                "type": "done",
+                "answer": clarify.text,
+                "sources": _build_sources_payload(clarify.hits),
+            }
+        )
         return
     # Tính toán chỉ bằng công thức ĐÃ DUYỆT (bộ tính Decimal), không để model tự tính.
     conv = unit_convert.try_convert(req.message)
@@ -411,7 +419,9 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
     if calc is not None and calc.kind == "answer" and calc.recheck:
         # Người dùng báo tính sai / sửa số liệu: trả kết quả của bộ tính, không để model diễn đạt
         # (model hay xin lỗi rồi nhận con số người dùng nêu là đúng).
-        yield _sse({"type": "done", "answer": _recheck_answer(calc), "sources": _calc_sources(calc)})
+        yield _sse(
+            {"type": "done", "answer": _recheck_answer(calc), "sources": _calc_sources(calc)}
+        )
         return
     if calc is None and is_calculation_request(req.message):
         yield _sse({"type": "done", "answer": CALCULATION_GUIDE, "sources": []})
@@ -428,7 +438,10 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
     # để làm gì / nói về gì / mục lục): trích nguyên văn từ chính tài liệu, không qua LLM. Cụ thể trước, chung sau.
     for answerer, message in (
         (doc_catalog.try_catalog_answer, req.message),
-        (doc_catalog.try_scope_listing, req.message),  # "những thiết bị chuẩn mẫu nào có trong kho": đủ cả nhóm
+        (
+            doc_catalog.try_scope_listing,
+            req.message,
+        ),  # "những thiết bị chuẩn mẫu nào có trong kho": đủ cả nhóm
         (doc_sections.try_section_answer, routed_message),
         (doc_overview.try_document_answer, routed_message),
     ):
@@ -517,7 +530,9 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
         if cell_answer is not None:
             cell_answer = citations.add_citations(cell_answer, sources, doc_titles.title_for)
             yield _sse({"type": "delta", "text": cell_answer + reg_post})
-            yield _sse({"type": "done", "answer": reg_pre + cell_answer + reg_post, "sources": sources})
+            yield _sse(
+                {"type": "done", "answer": reg_pre + cell_answer + reg_post, "sources": sources}
+            )
             return
 
     context_str, _ = build_context_and_citations(results, question=retrieval_query)

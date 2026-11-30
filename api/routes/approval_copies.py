@@ -19,7 +19,9 @@ from db.models import AppUser, UserRole
 from ingestion import jobs as ingestion_jobs
 from knowledge import approval_copies
 
-router = APIRouter(prefix="/api/documents", tags=["approval-copies"], dependencies=[Depends(get_current_user)])
+router = APIRouter(
+    prefix="/api/documents", tags=["approval-copies"], dependencies=[Depends(get_current_user)]
+)
 
 _uploader = require_role(UserRole.TECHNICIAN, UserRole.APPROVER, UserRole.ADMIN)
 _ENTITY = "approval_copy"
@@ -54,14 +56,23 @@ async def upload_approval_copy(
     data = await file.read()
     uploader = user.username if isinstance(user, AppUser) else None
     copy = _call(approval_copies.save_copy, file_stem, file.filename or "", data, uploader)
-    record_audit(db, user, "upload", _ENTITY, f"{file_stem}/{copy.id}", after={"name": copy.name, "size": copy.size})
+    record_audit(
+        db,
+        user,
+        "upload",
+        _ENTITY,
+        f"{file_stem}/{copy.id}",
+        after={"name": copy.name, "size": copy.size},
+    )
     return asdict(copy)
 
 
 @router.get("/{file_stem}/approval-copies/{copy_id}/file")
 def approval_copy_file(file_stem: str, copy_id: str):
     meta, path = _call(approval_copies.get_copy, file_stem, copy_id)
-    return FileResponse(path, media_type=meta.media_type, filename=meta.name, content_disposition_type="inline")
+    return FileResponse(
+        path, media_type=meta.media_type, filename=meta.name, content_disposition_type="inline"
+    )
 
 
 @router.delete("/{file_stem}/approval-copies/{copy_id}", status_code=204)
@@ -72,4 +83,11 @@ def delete_approval_copy(
     db: Session = Depends(get_db),
 ):
     meta = _call(approval_copies.delete_copy, file_stem, copy_id)
-    record_audit(db, user, "delete", _ENTITY, f"{file_stem}/{copy_id}", before={"name": meta.name, "size": meta.size})
+    record_audit(
+        db,
+        user,
+        "delete",
+        _ENTITY,
+        f"{file_stem}/{copy_id}",
+        before={"name": meta.name, "size": meta.size},
+    )

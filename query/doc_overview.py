@@ -35,7 +35,11 @@ def classify_intent(question: str) -> str | None:
     q = fold(question)
     if re.search(cfg.exclude_pattern, q):
         return None
-    for intent, pattern in ((TOC, cfg.toc_pattern), (OVERVIEW, cfg.overview_pattern), (PURPOSE, cfg.purpose_pattern)):
+    for intent, pattern in (
+        (TOC, cfg.toc_pattern),
+        (OVERVIEW, cfg.overview_pattern),
+        (PURPOSE, cfg.purpose_pattern),
+    ):
         if re.search(pattern, q):
             return intent
     return None
@@ -50,7 +54,12 @@ def _header(profile: doc_profile.DocProfile) -> str:
 
 
 def _hit(profile: doc_profile.DocProfile, section_path: str, text: str) -> dict:
-    payload = {"text": text, "file_stem": profile.file_stem, "section_path": section_path, "kind": "paragraph"}
+    payload = {
+        "text": text,
+        "file_stem": profile.file_stem,
+        "section_path": section_path,
+        "kind": "paragraph",
+    }
     return {"payload": payload, "rerank_score": 1.0}
 
 
@@ -76,7 +85,9 @@ def _render(intent: str, profile: doc_profile.DocProfile, ref: int) -> tuple[str
     if intent == OVERVIEW:
         summary = _approved_summary(profile.file_stem)
         if summary:
-            text = f"{_header(profile)}\n\nTóm tắt đã được người duyệt phê duyệt [{ref}]:\n\n{summary}"
+            text = (
+                f"{_header(profile)}\n\nTóm tắt đã được người duyệt phê duyệt [{ref}]:\n\n{summary}"
+            )
             return text, _hit(profile, SUMMARY_SECTION, summary)
     if not profile.scope_text:
         return None

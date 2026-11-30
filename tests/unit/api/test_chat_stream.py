@@ -513,7 +513,10 @@ def test_calc_follow_up_cites_the_formula_document(monkeypatch):
     monkeypatch.setattr(chat_stream.generator, 'stream_ollama', llm)
     history = [
         {'role': 'user', 'content': asked},
-        {'role': 'assistant', 'content': 'Chưa đủ số liệu để tính theo công thức «Áp suất thủy tĩnh».'},
+        {
+            'role': 'assistant',
+            'content': 'Chưa đủ số liệu để tính theo công thức «Áp suất thủy tĩnh».',
+        },
     ]
     events = _events(
         chat_stream.chat_stream_events(ChatRequest(message=numbers, history=history), None)
@@ -543,7 +546,9 @@ def test_recheck_answer_is_deterministic(monkeypatch):
 
     monkeypatch.setattr(chat_stream.generator, 'stream_ollama', forbidden)
     monkeypatch.setattr(
-        chat_stream.retriever, 'retrieve_pinned', lambda q, stems, *a, **k: [_hit('T09', 'p = ρ·g·h'), _hit('X', 'y')]
+        chat_stream.retriever,
+        'retrieve_pinned',
+        lambda q, stems, *a, **k: [_hit('T09', 'p = ρ·g·h'), _hit('X', 'y')],
     )
     events = _events(
         chat_stream.chat_stream_events(ChatRequest(message='Sai rồi, phải là 4903325 Pa'), None)

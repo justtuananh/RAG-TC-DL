@@ -328,6 +328,11 @@ def _inline(el, rels, formulas, section_path, *, in_table=False, counter=None):
         elif tag in (T_BR, T_CR):
             out.append(" ")
         elif tag == T_OLE:
+            # Chỉ OLE công thức (Equation.3, Equation.DSMT4, ...); ảnh Paintbrush, bảng tính, ... nhúng dạng
+            # OLE không phải công thức, bỏ như ảnh thường. Không có ProgID thì giữ như công thức (như cũ).
+            prog_id = node.get("ProgID") or ""
+            if prog_id and not prog_id.startswith("Equation"):
+                continue
             counter[0] += 1
             fid = f"F{counter[0]:03d}"
             ole_target = rels.get(node.get(R_ID))

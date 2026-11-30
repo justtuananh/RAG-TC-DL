@@ -25,7 +25,10 @@ PROFILE = DocProfile(
     [
         ("QTKĐ 1.061:2021 dùng để làm gì?", doc_overview.PURPOSE),
         ("QTKĐ 1.160 kiểm định loại áp kế nào, cấp chính xác đến bao nhiêu?", doc_overview.PURPOSE),
-        ("QTKĐ 1.085:2017 áp dụng cho những dụng cụ đo dung tích thủy tinh nào?", doc_overview.PURPOSE),
+        (
+            "QTKĐ 1.085:2017 áp dụng cho những dụng cụ đo dung tích thủy tinh nào?",
+            doc_overview.PURPOSE,
+        ),
         ("File QTKĐ 1.106_2018 nói về nội dung gì?", doc_overview.OVERVIEW),
         ("TCVN 6165:1996 là tài liệu gì?", doc_overview.OVERVIEW),
         ("QTKĐ 1.062 là quy trình kiểm định gì?", doc_overview.OVERVIEW),
@@ -43,7 +46,9 @@ def test_classify_intent(question, intent):
 
 @pytest.fixture
 def one_document(monkeypatch):
-    monkeypatch.setattr(doc_overview.router, "route_files", lambda q: frozenset({PROFILE.file_stem}))
+    monkeypatch.setattr(
+        doc_overview.router, "route_files", lambda q: frozenset({PROFILE.file_stem})
+    )
     monkeypatch.setattr(doc_overview.doc_profile, "profile_for", lambda stem: PROFILE)
     monkeypatch.setattr(doc_overview.doc_summary, "approved_text", lambda stem: None)
 
@@ -53,7 +58,9 @@ APPROVED = "- **Đối tượng và phạm vi:** van an toàn đến 1 400 bar."
 
 @pytest.fixture
 def approved_summary(one_document, monkeypatch):
-    monkeypatch.setattr(doc_overview.doc_summary, "approved_text", {PROFILE.file_stem: APPROVED}.get)
+    monkeypatch.setattr(
+        doc_overview.doc_summary, "approved_text", {PROFILE.file_stem: APPROVED}.get
+    )
 
 
 def test_overview_uses_the_approved_summary(approved_summary):

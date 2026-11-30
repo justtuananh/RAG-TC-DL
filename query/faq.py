@@ -117,7 +117,7 @@ def _overlap(question: str, pair: FaqPair) -> int:
 
 
 def format_answer(answer: str) -> str:
-    """"Mở đầu: / ý 1 / ý 2" → đoạn mở đầu rồi danh sách gạch đầu dòng, mỗi ý một dòng."""
+    """ "Mở đầu: / ý 1 / ý 2" → đoạn mở đầu rồi danh sách gạch đầu dòng, mỗi ý một dòng."""
     parts = [part.strip() for part in _PART_SPLIT_RE.split(answer) if part.strip()]
     if len(parts) <= 1:
         return answer.strip()

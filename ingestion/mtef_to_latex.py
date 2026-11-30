@@ -4,7 +4,9 @@
 
 Route:
   1. Call the ``mathtype_to_mathml`` Ruby gem as a subprocess (takes a file path,
-     returns MathML XML on stdout).
+     returns MathML XML on stdout). The gem only reads MTEF v5: Equation Editor 3.0
+     objects (MTEF v3) and objects the gem cannot read go through LibreOffice Math
+     ("MathType 3.x" import filter, ``soffice --convert-to mml``) instead.
   2. Parse the MathML with lxml.
   3. Walk the MathML element tree with a compact recursive Python converter that
      handles the element types observed in the QTKĐ corpus:
@@ -26,9 +28,14 @@ import functools
 import os
 import platform as _platform
 import re
+import shutil
 import subprocess
+import tempfile
+from pathlib import Path
 
 from lxml import etree
+
+from ingestion.mtef import analyze
 
 # ---------------------------------------------------------------------------
 # 1. Ruby gem invocation
@@ -118,6 +125,42 @@ def _bin_to_mathml(
             return None
         mathml = result.stdout.strip()
         return mathml if mathml else None
+    except (subprocess.TimeoutExpired, FileNotFoundError, OSError):
+        return None
+
+
+def _lo_bin_to_mathml(bin_path: str) -> str | None:
+    """MathML của một OLE công thức qua LibreOffice Math (bộ nhập "MathType 3.x"), hoặc None.
+
+    Đọc được MTEF v3 (Microsoft Equation Editor 3.0) mà gem không đọc. Bản sao tên ASCII và hồ sơ
+    người dùng riêng trong thư mục tạm, như ingestion.convert_legacy.
+    """
+    from core.settings_loader import get_settings
+    from ingestion.convert_legacy import _soffice_bin
+
+    try:
+        timeout_s = get_settings().ingestion.convert_timeout_s
+        with tempfile.TemporaryDirectory(prefix="mtef_lo_") as tmp_name:
+            tmp = Path(tmp_name)
+            src = tmp / "equation.bin"
+            shutil.copyfile(bin_path, src)
+            subprocess.run(
+                [
+                    _soffice_bin(),
+                    "--headless",
+                    f"-env:UserInstallation=file://{tmp / 'profile'}",
+                    "--convert-to",
+                    "mml",
+                    "--outdir",
+                    str(tmp),
+                    str(src),
+                ],
+                capture_output=True,
+                timeout=timeout_s,
+                check=False,
+            )
+            out = tmp / "equation.mml"
+            return out.read_text(encoding="utf-8") if out.exists() else None
     except (subprocess.TimeoutExpired, FileNotFoundError, OSError):
         return None
 
@@ -293,6 +336,13 @@ def _node(el) -> str:  # noqa: C901
     if tag in ("mrow", "math", "mstyle", "mpadded", "merror"):
         return _seq(el)
 
+    # LibreOffice: <semantics> = biểu thức + <annotation> StarMath; chỉ lấy biểu thức.
+    if tag == "semantics":
+        kids = _children(el)
+        return _node(kids[0]) if kids else ""
+    if tag in ("annotation", "annotation-xml"):
+        return ""
+
     # --- fraction ---
     if tag == "mfrac":
         kids = _children(el)
@@ -366,12 +416,24 @@ def _node(el) -> str:  # noqa: C901
 
     # --- mmultiscripts (pre-scripts) ---
     if tag == "mmultiscripts":
-        # Simplified: base + postscripts only (pre-scripts uncommon in corpus)
         kids = _children(el)
         if not kids:
             return ""
         base = _node(kids[0])
         out = base
+        # Chỉ số trước (sau <mprescripts/>): {}_{a}^{b}<gốc>. Equation Editor 3.0 viết "t_k" dưới gạch
+        # trên thành t + (gốc rỗng có chỉ số trước k); bỏ đi thì mất chữ k.
+        tags = [_tag(k) for k in kids]
+        if "mprescripts" in tags:
+            j = tags.index("mprescripts")
+            pre = ""
+            for sub_el, sup_el in zip(kids[j + 1 :: 2], kids[j + 2 :: 2] + [None]):
+                sub = _node(sub_el) if sub_el is not None else ""
+                sup = _node(sup_el) if sup_el is not None else ""
+                pre += (f"_{{{sub}}}" if sub else "") + (f"^{{{sup}}}" if sup else "")
+            if pre:
+                # Gốc rỗng: chỉ số gắn vào ký hiệu đứng trước (t + k -> t_{k}).
+                out = pre if not base.strip() else "{}" + pre + out
         i = 1
         while i < len(kids):
             ek = _tag(kids[i])
@@ -464,12 +526,32 @@ def mtef_bin_to_latex(bin_path: str) -> str | None:
     Never raises.
     """
     try:
-        mathml = _bin_to_mathml(bin_path)
-        if not mathml:
-            return None
-        return mathml_to_latex(mathml)
+        latex = None
+        if analyze(bin_path).mtef_version != 3:
+            mathml = _bin_to_mathml(bin_path)
+            latex = mathml_to_latex(mathml) if mathml else None
+        if latex is None:  # MTEF v3 hoặc gem không đọc được: LibreOffice Math
+            mathml = _lo_bin_to_mathml(bin_path)
+            if mathml and is_empty_mathml(mathml):
+                return ""
+            latex = mathml_to_latex(mathml) if mathml else None
+        return latex
     except Exception:  # noqa: BLE001
         return None
+
+
+def is_empty_mathml(mathml_str: str) -> bool:
+    """Đối tượng công thức rỗng (trong tài liệu chỉ là khung trống): không có chữ/ký hiệu nào."""
+    try:
+        root = etree.fromstring(mathml_str.encode("utf-8"))
+    except Exception:  # noqa: BLE001
+        return False
+    for node in root.iter():
+        if _tag(node) in ("annotation", "annotation-xml"):
+            continue
+        if _tag(node) in ("mi", "mn", "mo", "mtext", "ms") and (node.text or "").strip():
+            return False
+    return True
 
 
 # ---------------------------------------------------------------------------

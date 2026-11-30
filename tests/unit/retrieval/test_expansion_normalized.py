@@ -7,6 +7,7 @@ def test_unaccented_reinspection_maps_to_periodic_inspection_vocabulary():
 
 def test_accented_and_decomposed_triggers_work():
     import unicodedata
+
     question = 'điều kiện môi trường'
     assert 'nhiệt độ' in expand_query(unicodedata.normalize('NFD', question))
 

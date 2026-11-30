@@ -19,7 +19,9 @@ from ingestion.registry_import import CatalogFormatError
 from knowledge import registry
 from retrieval import registry_match
 
-router = APIRouter(prefix="/api/registry", tags=["registry"], dependencies=[Depends(get_current_user)])
+router = APIRouter(
+    prefix="/api/registry", tags=["registry"], dependencies=[Depends(get_current_user)]
+)
 
 _editor = require_role(UserRole.TECHNICIAN, UserRole.ADMIN)
 _approver = require_role(UserRole.APPROVER, UserRole.ADMIN)
@@ -71,8 +73,17 @@ async def upload_source(
     return {"source": source}
 
 
-def _decide(source_id: int, req: DecisionRequest, approve: bool, user: AppUser, db: Session) -> dict:
-    source = _call(registry.decide, source_id, req.revision, approve=approve, note=req.note, user=_account(user))
+def _decide(
+    source_id: int, req: DecisionRequest, approve: bool, user: AppUser, db: Session
+) -> dict:
+    source = _call(
+        registry.decide,
+        source_id,
+        req.revision,
+        approve=approve,
+        note=req.note,
+        user=_account(user),
+    )
     if approve:
         registry_match.reload()
     action = "approve" if approve else "reject"
@@ -82,14 +93,20 @@ def _decide(source_id: int, req: DecisionRequest, approve: bool, user: AppUser, 
 
 @router.post("/sources/{source_id}/approve")
 def approve_source(
-    source_id: int, req: DecisionRequest, user: AppUser = Depends(_approver), db: Session = Depends(get_db)
+    source_id: int,
+    req: DecisionRequest,
+    user: AppUser = Depends(_approver),
+    db: Session = Depends(get_db),
 ):
     return _decide(source_id, req, True, user, db)
 
 
 @router.post("/sources/{source_id}/reject")
 def reject_source(
-    source_id: int, req: DecisionRequest, user: AppUser = Depends(_approver), db: Session = Depends(get_db)
+    source_id: int,
+    req: DecisionRequest,
+    user: AppUser = Depends(_approver),
+    db: Session = Depends(get_db),
 ):
     return _decide(source_id, req, False, user, db)
 

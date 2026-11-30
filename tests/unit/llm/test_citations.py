@@ -2,10 +2,19 @@ from llm import citations
 from llm.guards import REFUSAL_SENTENCE
 
 
-def _src(i, stem="S1", section="5 Tiến hành > 5.2 Kiểm tra", page=7, exact=True, score=0.5, text=""):
+def _src(
+    i, stem="S1", section="5 Tiến hành > 5.2 Kiểm tra", page=7, exact=True, score=0.5, text=""
+):
     return {
-        "index": i, "file_stem": stem, "section_path": section, "page": page, "page_exact": exact,
-        "rerank_score": score, "child_text": text, "parent_text": text, "snippet": text,
+        "index": i,
+        "file_stem": stem,
+        "section_path": section,
+        "page": page,
+        "page_exact": exact,
+        "rerank_score": score,
+        "child_text": text,
+        "parent_text": text,
+        "snippet": text,
     }
 
 
@@ -44,14 +53,20 @@ def test_refusal_untouched():
 
 
 def test_missing_refs_pick_top_rerank_source_with_number():
-    srcs = [_src(1, score=0.9, text="không liên quan"), _src(2, score=0.6, text="Sai số cho phép 0,4 oC"),
-            _src(3, score=0.8, text="giá trị 0,4 oC khác")]
+    srcs = [
+        _src(1, score=0.9, text="không liên quan"),
+        _src(2, score=0.6, text="Sai số cho phép 0,4 oC"),
+        _src(3, score=0.8, text="giá trị 0,4 oC khác"),
+    ]
     out = citations.add_citations("Sai số là 0,4 oC.", srcs)
     assert out.startswith("Sai số là 0,4 oC. [3]") and "- [3] S1" in out
 
 
 def test_missing_refs_keywords_when_no_numbers():
-    srcs = [_src(1, score=0.9, text="nội dung khác hẳn"), _src(2, score=0.4, text="Môi trường truyền áp suất là nước cất")]
+    srcs = [
+        _src(1, score=0.9, text="nội dung khác hẳn"),
+        _src(2, score=0.4, text="Môi trường truyền áp suất là nước cất"),
+    ]
     out = citations.add_citations("Dùng nước cất làm môi trường truyền.", srcs)
     assert "[2]" in out.split("\n\nNguồn:")[0]
 
@@ -69,9 +84,19 @@ def test_language_fallback_gets_no_sources_block():
 
 def _inline_sources():
     return [
-        {'index': 1, 'file_stem': 'T09', 'section_path': 'T09 > 4. Ví dụ tính', 'rerank_score': 0.9},
+        {
+            'index': 1,
+            'file_stem': 'T09',
+            'section_path': 'T09 > 4. Ví dụ tính',
+            'rerank_score': 0.9,
+        },
         {'index': 2, 'file_stem': 'T09', 'section_path': 'T09 > 2. Công thức', 'rerank_score': 0.5},
-        {'index': 3, 'file_stem': 'QTKD_1.160', 'section_path': '4.2.1 Yêu cầu', 'rerank_score': 0.4},
+        {
+            'index': 3,
+            'file_stem': 'QTKD_1.160',
+            'section_path': '4.2.1 Yêu cầu',
+            'rerank_score': 0.4,
+        },
     ]
 
 

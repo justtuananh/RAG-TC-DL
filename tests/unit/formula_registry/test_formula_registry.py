@@ -338,13 +338,17 @@ def test_missing_equation_extraction_still_creates_incomplete_draft(env):
 
 
 def test_expression_without_equals_gets_a_non_computable_draft(env):
-    """"x ± U", "t ≈ ..." vẫn có bản nháp (ND-08) nhưng không có biểu thức tính nên không duyệt được."""
+    """ "x ± U", "t ≈ ..." vẫn có bản nháp (ND-08) nhưng không có biểu thức tính nên không duyệt được."""
     source, registry, _ = env
     count = register_extraction(
         source,
         'no-equation',
         hashlib.sha256(source.read_bytes()).hexdigest(),
-        {'formula_detail': [{'fid': 'F001', 'kind': 'omml', 'latex': 'x_{tb} ± U', 'section': '1. Công thức'}]},
+        {
+            'formula_detail': [
+                {'fid': 'F001', 'kind': 'omml', 'latex': 'x_{tb} ± U', 'section': '1. Công thức'}
+            ]
+        },
         '',
         registry,
     )

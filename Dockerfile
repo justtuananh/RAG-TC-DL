@@ -23,10 +23,11 @@ RUN gem install mathtype_to_mathml pry
 COPY requirements.txt requirements-app.txt ./
 RUN pip install --no-cache-dir --retries 10 --timeout 120 -r requirements.txt -r requirements-app.txt
 
-# LibreOffice headless: ingestion/convert_legacy.py chuyển .doc/.xls cũ sang .docx/.xlsx.
+# LibreOffice headless: ingestion/convert_legacy.py chuyển .doc/.xls cũ sang .docx/.xlsx;
+# libreoffice-math: công thức Equation Editor 3.0 (MTEF v3) mà gem mathtype không đọc (ingestion/mtef_to_latex.py).
 # Đặt sau pip install để thêm lớp này không làm mất cache của lớp cài thư viện Python.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libreoffice-writer libreoffice-calc fonts-dejavu-core \
+    libreoffice-writer libreoffice-calc libreoffice-math fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
 # Marker (PDF -> Markdown + công thức), venv riêng với torch bản CPU (chạy bằng CPU/RAM, không dùng GPU): ingestion/extract_pdf_marker.py

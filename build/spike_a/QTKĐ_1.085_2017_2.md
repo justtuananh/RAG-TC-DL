@@ -63,7 +63,7 @@ Bảng 2 - Phương tiện kiểm định
 | 1 | Bình chuẩn dung tích / bằng thủy tinh | (5 đến 5 000) mL | A |
 | 2 | Buret chuẩn | (10 đến 100) mL | A |
 | 3 | Pipet chuẩn | (0,5 đến 25) mL | A |
-| 4 | Nhiệt kế | (0 đến 50) ˚C; d 0,5 oC | ± 0,5 oC |
+| 4 | Nhiệt kế | (0 đến 50) ˚C; d 0,5 °C | ± 0,5 °C |
 | 5 | Thước cặp | (0 đến 150) mm; d 0,1 mm | ± 0,3 mm |
 | 6 | Đồng hồ bấm giây điện tử | (0 đến 60) min; d ≤ 1 s | ± 3 s/d |
 
@@ -82,7 +82,7 @@ Các phương tiện kiểm định phải được kiểm định hoặc hiệu
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-- Nhiệt độ môi trường: (20 ± 5) oC;
+- Nhiệt độ môi trường: (20 ± 5) °C;
 
 - Độ ẩm tương đối: (70 ± 5) %;
 

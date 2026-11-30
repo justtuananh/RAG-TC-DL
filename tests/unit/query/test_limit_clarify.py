@@ -39,9 +39,17 @@ def test_captioned_tables_read_caption_header_subheaders_and_rows():
     tables = captioned_tables(NHIET_KE)
     assert [t.label for t in tables] == ["Bảng C.1", "Bảng C.2", "Bảng C.3.1"]
     first = tables[0]
-    assert first.header == ("Phạm vi đo, oC", "Loại nhiệt kế", "Giá trị độ chia nhỏ nhất, oC", "Sai số cho phép (±), oC")
+    assert first.header == (
+        "Phạm vi đo, oC",
+        "Loại nhiệt kế",
+        "Giá trị độ chia nhỏ nhất, oC",
+        "Sai số cho phép (±), oC",
+    )
     assert first.column(1) == ["Chất lỏng hữu cơ", "Thủy ngân", "Thủy ngân"]
-    assert tables[2].subheaders == (("", "0,5", "1"), ("", "cấp 1", "cấp 2")) and len(tables[2].rows) == 1
+    assert (
+        tables[2].subheaders == (("", "0,5", "1"), ("", "cấp 1", "cấp 2"))
+        and len(tables[2].rows) == 1
+    )
     assert first.text.startswith("Bảng C.1: Sai số cho phép")
 
 
@@ -57,7 +65,9 @@ def _asks(answer) -> list[str]:
 
 
 def test_asks_for_every_table_parameter_instead_of_concluding(doc):
-    answer = limit_clarify.try_clarify("Nhiệt kế thủy tinh chất lỏng có sai số 0,5 °C thì có đạt không?")
+    answer = limit_clarify.try_clarify(
+        "Nhiệt kế thủy tinh chất lỏng có sai số 0,5 °C thì có đạt không?"
+    )
     assert "Chưa đủ thông tin để kết luận đạt hay không đạt" in answer.text
     assert _asks(answer) == [
         "- Bảng áp dụng: nhúng toàn phần (Bảng C.1); nhúng một phần (Bảng C.2); theo ΓOCT 28498 - 90 (Bảng C.3.1)",
@@ -74,7 +84,11 @@ def test_asks_for_every_table_parameter_instead_of_concluding(doc):
 def test_named_table_narrows_the_questions(doc):
     answer = limit_clarify.try_clarify("Nhiệt kế nhúng một phần sai số 0,5 °C có đạt không?")
     assert len(answer.hits) == 1 and "Bảng C.2" in answer.text
-    assert _asks(answer) == ["- Phạm vi đo", "- Loại nhiệt kế: Thủy ngân", "- Giá trị độ chia nhỏ nhất"]
+    assert _asks(answer) == [
+        "- Phạm vi đo",
+        "- Loại nhiệt kế: Thủy ngân",
+        "- Giá trị độ chia nhỏ nhất",
+    ]
 
 
 def test_fully_specified_question_is_decided_from_exactly_one_row(doc):
@@ -83,8 +97,14 @@ def test_fully_specified_question_is_decided_from_exactly_one_row(doc):
         "sai số 0,5 °C có đạt không?"
     )
     answer = limit_clarify.try_clarify(question)
-    assert "Theo Bảng C.1: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhúng toàn phần [1]:" in answer.text
-    assert "- Loại nhiệt kế: Thủy ngân\n- Giá trị độ chia nhỏ nhất: 0,1\n- Sai số cho phép: ± 0,3 oC" in answer.text
+    assert (
+        "Theo Bảng C.1: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhúng toàn phần [1]:"
+        in answer.text
+    )
+    assert (
+        "- Loại nhiệt kế: Thủy ngân\n- Giá trị độ chia nhỏ nhất: 0,1\n- Sai số cho phép: ± 0,3 oC"
+        in answer.text
+    )
     assert answer.text.endswith("Sai số 0,5 > 0,3: **Không đạt**.")
     within = question.replace("sai số 0,5", "sai số 0,3")
     assert limit_clarify.try_clarify(within).text.endswith("Sai số 0,3 ≤ 0,3: **Đạt**.")
@@ -106,6 +126,9 @@ def test_follow_up_with_the_missing_parameters_completes_the_first_question(doc)
 
 
 def test_not_a_compliance_question_or_no_limit_table(doc, settings_override):
-    assert limit_clarify.try_clarify("Sai số cho phép của nhiệt kế thủy tinh chất lỏng là bao nhiêu?") is None
+    assert (
+        limit_clarify.try_clarify("Sai số cho phép của nhiệt kế thủy tinh chất lỏng là bao nhiêu?")
+        is None
+    )
     settings_override({"limit_clarify.limit_pattern": r"\bkhong co bang nay\b"})
     assert limit_clarify.try_clarify("Nhiệt kế sai số 0,5 °C có đạt không?") is None

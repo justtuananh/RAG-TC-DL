@@ -29,7 +29,9 @@ SUMMARY = "- **Đối tượng và phạm vi:** van an toàn đến 1400 bar, c�
 
 @pytest.fixture
 def store(monkeypatch, tmp_path, settings_override):
-    engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
     Base.metadata.create_all(engine)
     factory = sessionmaker(bind=engine)
     monkeypatch.setattr(db_pkg, "SessionLocal", factory)
@@ -38,14 +40,27 @@ def store(monkeypatch, tmp_path, settings_override):
     session = factory()
     session.add(
         Document(
-            id=STEM, file_stem=STEM, display_name=f"{STEM}.docx", ext="DOCX",
-            doc_type=DocumentType.QTKD, sha256="0" * 64, size_bytes=1,
+            id=STEM,
+            file_stem=STEM,
+            display_name=f"{STEM}.docx",
+            ext="DOCX",
+            doc_type=DocumentType.QTKD,
+            sha256="0" * 64,
+            size_bytes=1,
         )
     )
-    session.add_all([
-        AppUser(id=1, username="tech", password_hash="x", role=UserRole.TECHNICIAN),
-        AppUser(id=2, username="duyet", full_name="Người duyệt", password_hash="x", role=UserRole.APPROVER),
-    ])
+    session.add_all(
+        [
+            AppUser(id=1, username="tech", password_hash="x", role=UserRole.TECHNICIAN),
+            AppUser(
+                id=2,
+                username="duyet",
+                full_name="Người duyệt",
+                password_hash="x",
+                role=UserRole.APPROVER,
+            ),
+        ]
+    )
     session.commit()
     session.close()
     calls: list[list[dict]] = []
@@ -82,7 +97,9 @@ def test_source_excerpt_is_capped_on_a_line_boundary():
 def test_number_warnings_ignore_thousand_spaces_and_decimal_comma():
     source = "áp suất đến 1 400 bar, cấp chính xác 0,5"
     assert doc_summary.number_warnings("đến 1400 bar, cấp 0.5", source) == []
-    assert doc_summary.number_warnings("chu kỳ 12 tháng", source) == ["Số liệu không thấy trong tài liệu: 12"]
+    assert doc_summary.number_warnings("chu kỳ 12 tháng", source) == [
+        "Số liệu không thấy trong tài liệu: 12"
+    ]
 
 
 def test_generate_writes_a_draft_from_the_document_text(store):
@@ -100,9 +117,13 @@ def test_generate_skips_unchanged_document_and_redrafts_changed_one(store):
     assert doc_summary.generate(STEM)["status"] == "approved"
     assert len(store["calls"]) == 1  # Markdown không đổi: không gọi lại LLM
 
-    (store["dir"] / f"{STEM}.md").write_text(MARKDOWN + "\n# 3 Chu kỳ\n12 tháng\n", encoding="utf-8")
+    (store["dir"] / f"{STEM}.md").write_text(
+        MARKDOWN + "\n# 3 Chu kỳ\n12 tháng\n", encoding="utf-8"
+    )
     assert doc_summary.get(STEM)["stale"] is True
-    assert doc_summary.approved_text(STEM) is None  # chưa sinh lại: bản đã duyệt không được dùng nữa
+    assert (
+        doc_summary.approved_text(STEM) is None
+    )  # chưa sinh lại: bản đã duyệt không được dùng nữa
     redrafted = doc_summary.generate(STEM)
     assert redrafted["status"] == "draft" and redrafted["revision"] > approved["revision"]
     assert redrafted["reviewed_by"] is None and doc_summary.approved_text(STEM) is None
@@ -122,7 +143,9 @@ def test_llm_failure_is_recorded_and_can_be_regenerated(store, monkeypatch):
 def test_edit_returns_to_draft_and_flags_invented_numbers(store):
     draft = doc_summary.generate(STEM)
     approved = doc_summary.decide(STEM, draft["revision"], True, "ok", _user(store, 2))
-    edited = doc_summary.edit(STEM, approved["revision"], "- Chu kỳ kiểm định 12 tháng.", _user(store, 1))
+    edited = doc_summary.edit(
+        STEM, approved["revision"], "- Chu kỳ kiểm định 12 tháng.", _user(store, 1)
+    )
     assert edited["status"] == "draft" and edited["edited_by"] == "tech"
     assert edited["warnings"] == ["Số liệu không thấy trong tài liệu: 12"]
     assert edited["generated_text"] == SUMMARY

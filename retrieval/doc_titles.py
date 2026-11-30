@@ -63,7 +63,7 @@ def code_for(file_stem: str) -> str:
 
 
 def display_label(file_stem: str) -> str:
-    """"QTKĐ 1.071:2022 - ÁP KẾ ..." khi biết mã; nếu không "<file_stem> (<tên>)" hoặc chỉ file_stem."""
+    """ "QTKĐ 1.071:2022 - ÁP KẾ ..." khi biết mã; nếu không "<file_stem> (<tên>)" hoặc chỉ file_stem."""
     code = code_for(file_stem)
     title = title_for(file_stem)
     if code:

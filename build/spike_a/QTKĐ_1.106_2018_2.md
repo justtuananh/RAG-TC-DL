@@ -58,7 +58,7 @@ Quy trình kiểm định
 # 1 Phạm vi áp dụng
 
 
-Quy trình này quy định quy trình kiểm định ban đầu, kiểm định định kỳ các Nhiệt kế thủy tinh chất lỏng có phạm vi đo (- 80 đến 600) oC, giá trị độ chia không lớn hơn 2 oC.
+Quy trình này quy định quy trình kiểm định ban đầu, kiểm định định kỳ các Nhiệt kế thủy tinh chất lỏng có phạm vi đo (- 80 đến 600) °C, giá trị độ chia không lớn hơn 2 °C.
 
 
 # 2 Các phép kiểm định
@@ -89,8 +89,8 @@ Bảng 2 - Các phương tiện kiểm định
 | TT | Tên phương tiện kiểm định | Đặc trưng kỹ thuật |  |
 | --- | --- | --- | --- |
 |  |  | Phạm vi đo | Cấp chính xác hoặc Sai số cơ bản cho phép |
-| 1 | Tổ hợp chuẩn gồm: / - Nhiệt kế điện trở platin chuẩn / - Thiết bị chỉ thị nhiệt độ chuẩn / - Thiết bị tạo môi trường chuẩn (bình điều nhiệt) / - Bình điểm 0 oC | Từ - 80 oC đến 600 oC | Độ không đảm bảo đo của tổ hợp chuẩn không được vượt quá 1/3 sai số cho phép của nhiệt kế cần kiểm định (Phụ lục C) |
-| 2 | Nhiệt kế phụ | Từ 0 oC đến 100 oC / Giá trị độ chia không lớn hơn 0,2 oC |  |
+| 1 | Tổ hợp chuẩn gồm: / - Nhiệt kế điện trở platin chuẩn / - Thiết bị chỉ thị nhiệt độ chuẩn / - Thiết bị tạo môi trường chuẩn (bình điều nhiệt) / - Bình điểm 0 °C | Từ - 80 °C đến 600 °C | Độ không đảm bảo đo của tổ hợp chuẩn không được vượt quá 1/3 sai số cho phép của nhiệt kế cần kiểm định (Phụ lục C) |
+| 2 | Nhiệt kế phụ | Từ 0 °C đến 100 °C / Giá trị độ chia không lớn hơn 0,2 °C |  |
 | 3 | Kính phóng đại | Độ phóng đại lớn hơn 4 |  |
 
 
@@ -108,7 +108,7 @@ Các phương tiện kiểm định phải được kiểm định hoặc hiệu
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-- Nhiệt độ môi trường: (23 ± 5) oC;
+- Nhiệt độ môi trường: (23 ± 5) °C;
 
 - Độ ẩm tương đối: không lớn hơn 80 %.
 
@@ -148,7 +148,7 @@ Phải kiểm tra bên ngoài theo các yêu cầu sau đây:
 
 + Vạch, số phải được khắc hoặc in rõ nét và không thể tẩy xóa được;
 
-+ Trên giới hạn đo cao nhất, dưới giới hạn đo thấp nhất có đánh số, trên và dưới vạch 0 oC đối với nhiệt kế có thang đo phụ khắc vạch “0 oC” phải có một số vạch phụ. Số vạch phụ không được nhỏ hơn 3;
++ Trên giới hạn đo cao nhất, dưới giới hạn đo thấp nhất có đánh số, trên và dưới vạch 0 °C đối với nhiệt kế có thang đo phụ khắc vạch “0 °C” phải có một số vạch phụ. Số vạch phụ không được nhỏ hơn 3;
 
 + Bảng thang đo (với nhiệt kế có chứa bảng thang đo) phải được gắn chắc vào thân nhiệt kế và được giữ cố định với mao quản sao cho thang đo và mao quản không được xê dịch tương đối với nhau.
 
@@ -184,17 +184,17 @@ Xác định sai số đo nhiệt độ
 
 Trình tự kiểm tra tại các điểm như sau:
 
-- Đối với nhiệt kế có điểm 0 oC
+- Đối với nhiệt kế có điểm 0 °C
 
-+ Kiểm tra tại điểm 0 oC;
++ Kiểm tra tại điểm 0 °C;
 
 + Lần lượt kiểm tra từ điểm nhiệt độ cao nhất đến điểm nhiệt độ thấp nhất (với dải nhiệt độ âm) và từ điểm nhiệt độ thấp nhất đến điểm nhiệt độ cao nhất (với dải nhiệt độ dương).
 
-- Đối với nhiệt kế không có điểm 0 oC
+- Đối với nhiệt kế không có điểm 0 °C
 
 + Lần lượt kiểm tra từ điểm nhiệt độ thấp nhất đến điểm nhiệt độ cao nhất.
 
-- Khi nhúng nhiệt kế cần kiểm định vào trong thiết bị tạo môi trường nhiệt độ chuẩn và bình điểm 0 oC, phải tuân theo quy định sau:
+- Khi nhúng nhiệt kế cần kiểm định vào trong thiết bị tạo môi trường nhiệt độ chuẩn và bình điểm 0 °C, phải tuân theo quy định sau:
 
 + Các nhiệt kế phải ở vị trí thẳng đứng;
 
@@ -208,13 +208,13 @@ trong đó: N1, N2, N3 …. là nhiệt kế cần kiểm định. Quá trình �
 
 - Số chỉ của nhiệt kế tại các điểm kiểm tra được đọc khi số đọc nhiệt độ của nhiệt kế chuẩn ổn định. Khi đọc số chỉ của nhiệt kế phải điều chỉnh hệ thống đọc bằng kính phóng đại sao cho nhìn rõ vạch chia và cột chất lỏng, đường ngắm phải vuông góc với cột chất lỏng và ngang bằng với mặt thoáng của cột chất lỏng.
 
-- Kiểm tra vạch 0 oC:
+- Kiểm tra vạch 0 °C:
 
-+ Nhúng nhiệt kế cần kiểm định và nhiệt kế chuẩn vào bình điểm 0 oC hoặc thiết bị tạo môi trường nhiệt độ chuẩn (bình điều nhiệt) đã đặt ở 0 oC;
++ Nhúng nhiệt kế cần kiểm định và nhiệt kế chuẩn vào bình điểm 0 °C hoặc thiết bị tạo môi trường nhiệt độ chuẩn (bình điều nhiệt) đã đặt ở 0 °C;
 
 + Khi nhiệt độ đã ổn định, đọc và ghi số chỉ của các nhiệt kế vào Bảng A của Phụ lục A.
 
-- Kiểm tra các vạch trên 0 oC (hoặc dưới 0 oC)
+- Kiểm tra các vạch trên 0 °C (hoặc dưới 0 °C)
 
 + Đặt nhiệt độ của bình điều nhiệt tương ứng điểm kiểm tra thấp nhất (hoặc cao nhất);
 
@@ -224,7 +224,7 @@ trong đó: N1, N2, N3 …. là nhiệt kế cần kiểm định. Quá trình �
 
 - Sau khi kiểm tra xong điểm kiểm tra cuối cùng, tất cả các nhiệt kế được lấy ra khỏi bình điều nhiệt và đặt trong phòng kiểm định ở tư thế thẳng đứng.
 
-- Số đọc trung bình của nhiệt kế chuẩn tại các điểm nhiệt độ kiểm tra ( [công thức không đọc được] )
+- Số đọc trung bình của nhiệt kế chuẩn tại các điểm nhiệt độ kiểm tra ( $\overline{t_{c}}$ )
 
 Giá trị trung bình số đọc nhiệt độ của nhiệt kế chuẩn được tính theo công thức sau:
 
@@ -232,9 +232,9 @@ $ \overline{t}_{c}= \frac{\sum_{i=1}^{3}{t_{ci}}}{3} $ (1) $ \overline{x_{c}}= \
 
 trong đó:
 
-[công thức không đọc được] - Số đọc của lần đo thứ i của nhiệt kế chuẩn ( $ i=\overline{1,3} $ ), oC.
+$t_{ci}$ - Số đọc của lần đo thứ i của nhiệt kế chuẩn ( $ i=\overline{1,3} $ ), °C.
 
-- Số đọc trung bình của các nhiệt kế cần kiểm tại các điểm nhiệt độ kiểm tra ( [công thức không đọc được] )
+- Số đọc trung bình của các nhiệt kế cần kiểm tại các điểm nhiệt độ kiểm tra ( $\overline{t_{k}}$ )
 
 Giá trị trung bình số đọc nhiệt độ của nhiệt kế cần kiểm định được tính theo công thức sau:
 
@@ -242,39 +242,39 @@ $ \overline{t}_{k}= \frac{\sum_{i=1}^{3}{t_{ki}}}{3} $ (2) $ \overline{x_{c}}= \
 
 trong đó:
 
-[công thức không đọc được] - Số đọc của lần đo thứ i của nhiệt kế cần kiểm định ( $ i=\overline{1,3} $ ), oC.
+$t_{ki}$ - Số đọc của lần đo thứ i của nhiệt kế cần kiểm định ( $ i=\overline{1,3} $ ), °C.
 
 - Tính số hiệu chính phần cột chất lỏng lộ ra ngoài theo công thức:
 
-[công thức không đọc được] $ \Delta t_{k}=k_{bk}m\left( \overline{t}_{1}-\overline{t}_{2} \right) $ (3)
+ $ \Delta t_{k}=k_{bk}m\left( \overline{t}_{1}-\overline{t}_{2} \right) $ (3)
 
 trong đó:
 
-[công thức không đọc được] - Số hiệu chính, oC;
+$\Delta t_{k}$ - Số hiệu chính, °C;
 
-[công thức không đọc được] - Hệ số dãn nở biểu kiến của chất lỏng so với thủy tinh, oC-1;
+$k_{bk}$ - Hệ số dãn nở biểu kiến của chất lỏng so với thủy tinh, °C-1;
 
-m - Số độ chia tương ứng với chiều dài phần cột chất lỏng lộ ra ngoài bao gồm cả phần ước tính nằm trên mức nhúng quy định, oC;
+m - Số độ chia tương ứng với chiều dài phần cột chất lỏng lộ ra ngoài bao gồm cả phần ước tính nằm trên mức nhúng quy định, °C;
 
-[công thức không đọc được] - Nhiệt độ trung bình của cột chất lỏng lộ ra ngoài ghi trên thân nhiệt kế, oC;
+$\overline{t_{1}}$ - Nhiệt độ trung bình của cột chất lỏng lộ ra ngoài ghi trên thân nhiệt kế, °C;
 
-[công thức không đọc được] - Nhiệt độ trung bình của của cột chất lỏng lộ ra ngoài đo được bằng nhiệt kế phụ trong quá trình kiểm định, oC.
+$\overline{t_{2}}$ - Nhiệt độ trung bình của của cột chất lỏng lộ ra ngoài đo được bằng nhiệt kế phụ trong quá trình kiểm định, °C.
 
 - Xác định sai số tại các điểm nhiệt độ kiểm tra:
 
 Sai số tại các điểm nhiệt độ kiểm tra được tính theo công thức sau:
 
-[công thức không đọc được] (4)
+$\Delta t = (\overline{t_{k}} + \Delta t_{k}) - (\overline{t_{c}} + \Delta t_{c})$ (4)
 
 trong đó:
 
-[công thức không đọc được] - Giá trị trung bình số đọc nhiệt độ của nhiệt kế chuẩn, oC;
+$\overline{t_{c}}$ - Giá trị trung bình số đọc nhiệt độ của nhiệt kế chuẩn, °C;
 
-[công thức không đọc được] - Giá trị trung bình số đọc nhiệt độ của nhiệt kế cần kiểm định, oC;
+$\overline{t_{k}}$ - Giá trị trung bình số đọc nhiệt độ của nhiệt kế cần kiểm định, °C;
 
-[công thức không đọc được] - Số hiệu chính số đọc của chuẩn cho trong giấy chứng nhận hiệu chuẩn của chuẩn, oC;
+$\Delta t_{c}$ - Số hiệu chính số đọc của chuẩn cho trong giấy chứng nhận hiệu chuẩn của chuẩn, °C;
 
-[công thức không đọc được] - Số hiệu chính phần cột chất lỏng lộ ra ngoài cho số đọc của nhiệt kế cần kiểm định, oC.
+$\Delta t_{k}$ - Số hiệu chính phần cột chất lỏng lộ ra ngoài cho số đọc của nhiệt kế cần kiểm định, °C.
 
 - Sai số tại mỗi điểm nhiệt độ kiểm tra không được vượt quá sai số cho phép của nhiệt kế cần kiểm (xem phụ lục C).
 
@@ -323,7 +323,7 @@ Phương tiện kiểm định:
 
 Điều kiện môi trường:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 
@@ -342,7 +342,7 @@ KẾT QUẢ KIỂM ĐỊNH
 Bảng A: Kết quả đo nhiệt độ:
 
 
-| Điểm kiểm tra, oC | Lượt đọc của / Nhiệt kế kiểm |  |  | [công thức không đọc được] , / oC | Lượt đọc của / Nhiệt kế chuẩn |  |  | [công thức không đọc được] , / oC | [công thức không đọc được] , / oC |
+| Điểm kiểm tra, °C | Lượt đọc của / Nhiệt kế kiểm |  |  | $\overline{t_{k}}$ , / °C | Lượt đọc của / Nhiệt kế chuẩn |  |  | $\overline{t_{c}}$ , / °C | $\Delta t$ , / °C |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | 1 | 2 | 3 |  | 1 | 2 | 3 |  |  |
 |  |  |  |  |  |  |  |  |  |  |
@@ -382,7 +382,7 @@ Sai số cho phép của nhiệt kế thủy tinh chất lỏng
 Bảng C.1: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhúng toàn phần
 
 
-| Phạm vi đo, oC | Loại nhiệt kế | Giá trị độ chia / nhỏ nhất, oC | Sai số / cho phép (±), oC |
+| Phạm vi đo, °C | Loại nhiệt kế | Giá trị độ chia / nhỏ nhất, °C | Sai số / cho phép (±), °C |
 | --- | --- | --- | --- |
 | từ - 80 đến 0 | Chất lỏng hữu cơ | 1,0 | 2,0 |
 | từ - 56 đến 0 | Thủy ngân thallium | 0,5 | 0,5 |
@@ -417,7 +417,7 @@ Bảng C.1: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhú
 | từ 0 đến 200 | Chất lỏng hữu cơ | 1,0 | 2,0 |
 
 
-Đối với nhiệt kế có độ chia nhỏ nhất nhỏ hơn 0,1 oC thì sai số cho phép được lấy như nhiệt kế có độ chia nhỏ nhất 0,1 oC.
+Đối với nhiệt kế có độ chia nhỏ nhất nhỏ hơn 0,1 °C thì sai số cho phép được lấy như nhiệt kế có độ chia nhỏ nhất 0,1 °C.
 
 
 # Phụ lục C (Tiếp theo)
@@ -426,7 +426,7 @@ Bảng C.1: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhú
 Bảng C.2: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhúng một phần
 
 
-| Phạm vi đo, oC | Loại nhiệt kế | Giá trị độ chia / nhỏ nhất, oC | Sai số / cho phép (±), oC |
+| Phạm vi đo, °C | Loại nhiệt kế | Giá trị độ chia / nhỏ nhất, °C | Sai số / cho phép (±), °C |
 | --- | --- | --- | --- |
 | từ - 80 đến 0 | Chất lỏng hữu cơ | 1,0 | 3,0 |
 | từ - 56 đến 0 | Thủy ngân thallium | 1,0 hoặc 0,5 | 0,5 |
@@ -458,7 +458,7 @@ Bảng C.2: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhú
 | từ 0 đến 200 | Chất lỏng hữu cơ | 1,0 | 2,0 |
 
 
-Đối với nhiệt kế có độ chia nhỏ nhất nhỏ hơn 0,1 oC thì sai số cho phép được lấy như nhiệt kế có độ chia nhỏ nhất 0,1 oC.
+Đối với nhiệt kế có độ chia nhỏ nhất nhỏ hơn 0,1 °C thì sai số cho phép được lấy như nhiệt kế có độ chia nhỏ nhất 0,1 °C.
 
 
 # Phụ lục C (Kết thúc)
@@ -467,7 +467,7 @@ Bảng C.2: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhú
 Bảng C.3.1: Sai số cho phép của nhiệt kế thủy tinh chất lỏng theo ΓOCT 28498 - 90
 
 
-| Phạm vi đo, oC | Sai số cho phép (±),oC / (Theo giá trị độ chia nhỏ nhất và cấp chính xác) |  |  |  |  |  |  |  |
+| Phạm vi đo, °C | Sai số cho phép (±),°C / (Theo giá trị độ chia nhỏ nhất và cấp chính xác) |  |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | 0,5 | 1 |  | 2 |  | 5 | 10 |  |
 |  | cấp 1 | cấp 1 | cấp 2 | cấp 1 | cấp 2 | cấp 1 | cấp 1 | cấp 2 |
@@ -485,7 +485,7 @@ Bảng C.3.1: Sai số cho phép của nhiệt kế thủy tinh chất lỏng th
 Bảng C.3.2: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhúng toàn phần theo ΓOCT 28498 - 90
 
 
-| Phạm vi đo, oC | Sai số cho phép (±),oC / (Theo giá trị độ chia nhỏ nhất và cấp chính xác của nhiệt kế thủy tinh chất lỏng nhúng toàn phần) |  |  |  |  |  |  |  |  |  |
+| Phạm vi đo, °C | Sai số cho phép (±),°C / (Theo giá trị độ chia nhỏ nhất và cấp chính xác của nhiệt kế thủy tinh chất lỏng nhúng toàn phần) |  |  |  |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | 0,1 |  | 0,2 |  | 0,5 |  | 1 |  | 2 |  |
 |  | cấp 1 | cấp 2 | cấp 1 | cấp 2 | cấp 1 | cấp 2 | cấp 1 | cấp 2 | cấp 1 | cấp 2 |
@@ -503,7 +503,7 @@ Bảng C.3.2: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nh
 Bảng C.3.3: Sai số cho phép của nhiệt kế thủy tinh chất lỏng nhúng một phần theo ΓOCT 28498 – 90
 
 
-| Phạm vi đo, oC | Sai số cho phép (±),oC / (Theo giá trị độ chia nhỏ nhất và cấp chính xác của nhiệt kế thủy tinh chất lỏng nhúng một phần) |  |  |  |  |  |  |  |  |  |
+| Phạm vi đo, °C | Sai số cho phép (±),°C / (Theo giá trị độ chia nhỏ nhất và cấp chính xác của nhiệt kế thủy tinh chất lỏng nhúng một phần) |  |  |  |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | 0,1 |  | 0,2 |  | 0,5 |  | 1 |  | 2 |  |
 |  | cấp 1 | cấp 2 | cấp 1 | cấp 2 | cấp 1 | cấp 2 | cấp 1 | cấp 2 | cấp 1 | cấp 2 |
@@ -537,7 +537,7 @@ Bảng D.1: Hệ số dãn nở biểu kiến của nhiệt kế thủy tinh th�
 
 | Nhiệt độ | Thủy tinh / Jena 16III | Thủy tinh / 2955III và 59III | Thủy tinh / Super | Thủy tinh / thạch anh |
 | --- | --- | --- | --- | --- |
-| (oC) | (oC-1) | (oC-1) | (oC-1) | (oC-1) |
+| (°C) | (°C-1) | (°C-1) | (°C-1) | (°C-1) |
 | - 50 | 0,000 157 | 0,000 163 | 0,000 171 | 0,000 181 |
 | 0 | 0,000 158 | 0,000 164 | 0,000 172 | 0,000 181 |
 | 50 | 0,000 158 | 0,000 164 | 0,000 172 | 0,000 181 |
@@ -559,7 +559,7 @@ Bảng D.2: Hệ số dãn nở biểu kiến của nhiệt kế thủy tinh ch�
 |  | Phentan | Rượu Etilen | Tôluenkxilon |
 |  | Loại thủy tinh |  |  |
 |  | Jena 16III | 2955III và 59III | Super và thạch anh |
-| (oC) | (oC-1) | (oC-1) | (oC-1) |
+| (°C) | (°C-1) | (°C-1) | (°C-1) |
 | - 80 | 0,001 0 | 0,000 9 | 0,001 0 |
 | - 60 | 0,001 1 | 0,000 9 | 0,001 0 |
 | - 40 | 0.001 2 | 0,001 0 | 0,001 0 |
@@ -574,11 +574,11 @@ Phụ lục E
 
 (Tham khảo)
 
-Hướng dẫn tính toán độ không đảm bảo đo của tổ hợp chuẩn, $ u_{ch} $ , oC
+Hướng dẫn tính toán độ không đảm bảo đo của tổ hợp chuẩn, $ u_{ch} $ , °C
 
 Độ không đảm bảo đo của tổ hợp chuẩn gồm các thành phần sau:
 
-- Độ không đảm bảo đo của nhiệt kế điện trở platin chuẩn: $ u_{ch1} $ , oC
+- Độ không đảm bảo đo của nhiệt kế điện trở platin chuẩn: $ u_{ch1} $ , °C
 
 Thành phần này được lấy từ giấy chứng nhận hiệu chuẩn của nhiệt kế điện trở platin chuẩn và được tính như sau:
 
@@ -586,11 +586,11 @@ $ u_{ch1} $ = $ \frac{U_{ch1}}{k} $
 
 trong đó:
 
-$ U_{ch1} $ : Độ không đảm bảo đo mở rộng, oC;
+$ U_{ch1} $ : Độ không đảm bảo đo mở rộng, °C;
 
 $ k $ : Hệ số phủ lấy từ giấy chứng nhận hiệu chuẩn.
 
-- Độ không đảm bảo đo của thiết bị chỉ thị nhiệt độ chuẩn: $ u_{ch2} $ , oC
+- Độ không đảm bảo đo của thiết bị chỉ thị nhiệt độ chuẩn: $ u_{ch2} $ , °C
 
 Thành phần này được lấy từ giấy chứng nhận hiệu chuẩn của thiết bị chỉ thị nhiệt độ chuẩn và được tính như sau:
 
@@ -598,11 +598,11 @@ $ u_{ch2} $ = $ \frac{U_{ch2}}{k} $
 
 trong đó:
 
-$ U_{ch2} $ : Độ không đảm bảo đo mở rộng, oC;
+$ U_{ch2} $ : Độ không đảm bảo đo mở rộng, °C;
 
 $ k $ : Hệ số phủ lấy từ giấy chứng nhận hiệu chuẩn.
 
-- Độ không đảm bảo đo do biến thiên của thiết bị tạo môi trường chuẩn: $ u_{ch3} $ , oC
+- Độ không đảm bảo đo do biến thiên của thiết bị tạo môi trường chuẩn: $ u_{ch3} $ , °C
 
 Độ không đảm bảo đo $ u_{ch3} $ gồm 2 thành phần:
 
@@ -612,7 +612,7 @@ $ k $ : Hệ số phủ lấy từ giấy chứng nhận hiệu chuẩn.
 
 $ u_{ch3} $ = $ \sqrt{\left( \frac{δt_{1}}{\sqrt{3}} \right)^{2}+ \left( \frac{δt_{2}}{\sqrt{3}} \right)^{2}} $
 
-- Độ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế điện trở platin chuẩn: $ u_{ch4} $ ,oC
+- Độ không đảm bảo đo do độ tản mạn của số đọc nhiệt kế điện trở platin chuẩn: $ u_{ch4} $ ,°C
 
 Thành phần này được tính toán như sau:
 
@@ -622,9 +622,9 @@ $ s_{c} $ = $ \sqrt{\frac{\sum_{i=1}^{n}{\left( t_{chi}- \overline{t_{ch}} \righ
 
 trong đó:
 
-$ t_{chi} $ : Giá trị nhiệt độ mỗi lần đo tại điểm nhiệt độ hiệu chuẩn, oC;
+$ t_{chi} $ : Giá trị nhiệt độ mỗi lần đo tại điểm nhiệt độ hiệu chuẩn, °C;
 
-$ \overline{t_{ch}} $ : Giá trị nhiệt độ trung bình tại điểm nhiệt độ hiệu chuẩn, oC;
+$ \overline{t_{ch}} $ : Giá trị nhiệt độ trung bình tại điểm nhiệt độ hiệu chuẩn, °C;
 
 $ n $ : Số lần đọc tại mỗi điểm nhiệt độ hiệu chuẩn.
 
@@ -642,13 +642,13 @@ $ m $ : Số các điểm nhiệt độ hiệu chuẩn.
 
 $ u_{ch4} $ = $ \frac{s_{cm}}{\sqrt{n}} $
 
-- Độ không đảm bảo đo của điểm băng tan: $ u_{ch5} $ , oC
+- Độ không đảm bảo đo của điểm băng tan: $ u_{ch5} $ , °C
 
 Độ không đảm bảo đo $ u_{ch5} $ gồm 2 thành phần:
 
-+ Độ không đảm bảo đo do độ ổn định $ δ_{t3} $ của bình điểm 0 oC;
++ Độ không đảm bảo đo do độ ổn định $ δ_{t3} $ của bình điểm 0 °C;
 
-+ Độ không đảm bảo đo do độ đồng đều $ δ_{t4} $ của bình điểm 0 oC.
++ Độ không đảm bảo đo do độ đồng đều $ δ_{t4} $ của bình điểm 0 °C.
 
 $ u_{ch5} $ = $ \sqrt{\left( \frac{δt_{3}}{\sqrt{3}} \right)^{2}+ \left( \frac{δt_{4}}{\sqrt{3}} \right)^{2}} $
 

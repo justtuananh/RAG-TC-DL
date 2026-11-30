@@ -53,10 +53,16 @@ def _no_audit(monkeypatch):
 
 
 def test_technician_uploads_and_viewer_sees_the_file(store, as_role):
-    resp = as_role(UserRole.TECHNICIAN).post(URL, files={"file": ("bản ký.pdf", PDF, "application/pdf")})
+    resp = as_role(UserRole.TECHNICIAN).post(
+        URL, files={"file": ("bản ký.pdf", PDF, "application/pdf")}
+    )
     assert resp.status_code == 201
     copy = resp.json()
-    assert copy["name"] == "bản ký.pdf" and copy["size"] == len(PDF) and copy["uploaded_by"] == "technician"
+    assert (
+        copy["name"] == "bản ký.pdf"
+        and copy["size"] == len(PDF)
+        and copy["uploaded_by"] == "technician"
+    )
 
     viewer = as_role(UserRole.VIEWER)
     listed = viewer.get(URL).json()["copies"]
@@ -82,7 +88,11 @@ def test_newest_copy_is_listed_first(store, as_role):
 
 
 def test_viewer_cannot_upload_or_delete(store, as_role):
-    copy = as_role(UserRole.TECHNICIAN).post(URL, files={"file": ("a.pdf", PDF, "application/pdf")}).json()
+    copy = (
+        as_role(UserRole.TECHNICIAN)
+        .post(URL, files={"file": ("a.pdf", PDF, "application/pdf")})
+        .json()
+    )
     viewer = as_role(UserRole.VIEWER)
     assert viewer.post(URL, files={"file": ("a.pdf", PDF, "application/pdf")}).status_code == 403
     assert viewer.delete(f"{URL}/{copy['id']}").status_code == 403
@@ -93,7 +103,9 @@ def test_viewer_cannot_upload_or_delete(store, as_role):
     [("a.docx", b"PK\x03\x04"), ("gia.pdf", b"MZ not a pdf"), ("gia.png", PDF), ("rong.pdf", b"")],
 )
 def test_rejects_wrong_type_or_disguised_file(store, as_role, name, data):
-    resp = as_role(UserRole.TECHNICIAN).post(URL, files={"file": (name, data, "application/octet-stream")})
+    resp = as_role(UserRole.TECHNICIAN).post(
+        URL, files={"file": (name, data, "application/octet-stream")}
+    )
     assert resp.status_code == 400
 
 
@@ -106,7 +118,12 @@ def test_rejects_oversized_file(store, as_role, settings_override):
 def test_unknown_document_and_copy_are_404(store, as_role):
     client = as_role(UserRole.ADMIN)
     assert client.get("/api/documents/khong_co/approval-copies").status_code == 404
-    assert client.post("/api/documents/khong_co/approval-copies", files={"file": ("a.pdf", PDF)}).status_code == 404
+    assert (
+        client.post(
+            "/api/documents/khong_co/approval-copies", files={"file": ("a.pdf", PDF)}
+        ).status_code
+        == 404
+    )
     assert client.get(f"{URL}/{'0' * 32}/file").status_code == 404
     assert client.get(f"{URL}/not-a-uuid/file").status_code == 404
 

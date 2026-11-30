@@ -131,13 +131,13 @@ Bảng 2 - Danh mục phương tiện kiểm định
 |  |  | Phạm vi đo | Độ chính xác hoặc sai số cho phép / hoặc độ không đảm bảo đo |
 | 1 | Áp kế píttông chuẩn | Phù hợp với áp kế cần kiểm định (sau đây viết tắt là AKKĐ) | - Trường hợp AKKĐ có độ chính xác / < 0,01 %, độ không đảm bảo đo (sau đây viết tắt là ĐKĐBĐ) < 1/2 sai số cho phép của AKKĐ. / - Trường hợp AKKĐ có độ chính xác / từ 0,01 % đến 0,02 %, ĐKĐBĐ < / 1/3 sai số cho phép của AKKĐ. / - Trường hợp AKKĐ có độ chính xác / > 0,02 %, ĐKĐBĐ < 1/4 sai số cho / phép của AKKĐ. |
 | 2 | Áp kế | < 30 Pa abs. | Sai số cho phép: ± 5 % |
-| 3 | Nhiệt kế | (18 đến 28) oC | Sai số cho phép: ± 0,2 oC |
+| 3 | Nhiệt kế | (18 đến 28) °C | Sai số cho phép: ± 0,2 °C |
 | 4 | Ẩm kế | (20 đến 90) % RH | Sai số cho phép: ± 10 %RH |
 | 5 | Phương tiện đo áp suất khí quyển | (950 đến 1 050) hPa abs | Sai số cho phép: ± 0,3 hPa |
 | 6 | Cảm biến đo độ cao | (0 đến 350) mm | Sai số cho phép: ± 0,5 mm |
 | 7 | Phương tiện đo tốc độ hạ của píttông | (0 đến 50) mm | Sai số cho phép: ± 0,1 mm |
 | 8 | Đồng hồ bấm giây điện tử | (0 đến 24) h; d = 0,01 s | Sai số cho phép: ± 4,8 s/d |
-| 9 | Nhiệt kế đo nhiệt độ của píttông/xylanh của áp kế píttông chuẩn | Giới hạn đo trên đến 35 oC | Sai số cho phép: ± 0,2 oC |
+| 9 | Nhiệt kế đo nhiệt độ của píttông/xylanh của áp kế píttông chuẩn | Giới hạn đo trên đến 35 °C | Sai số cho phép: ± 0,2 °C |
 | 10 | Ni vô |  | Sai số cho phép: ± 2' |
 | 11 | Van thể tích không đổi | Chịu được áp suất lớn hơn khả năng đo của AKKĐ |  |
 | 12 | Hệ thống tạo áp suất | Tạo được áp suất lớn hơn giới hạn đo trên của AKKĐ | Phải kín, tăng hoặc giảm áp suất đều đặn. Sau khi chịu tải ở giới hạn đo trên trong 15 min thì độ tụt áp ở giới hạn đo trên không vượt quá 5 % trong vòng 5 min |
@@ -155,7 +155,7 @@ CHÚ THÍCH: Các phương tiện kiểm định phải được kiểm định 
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau:
 
-Nhiệt độ môi trường: (23 ± 5) oC, nhiệt độ không được thay đổi quá 2 oC/h;
+Nhiệt độ môi trường: (23 ± 5) °C, nhiệt độ không được thay đổi quá 2 °C/h;
 
 Độ ẩm tương đối: ≤ 80 %;
 
@@ -295,7 +295,7 @@ Thời gian quay tự do của píttông được xác định trong các điề
 
 - Xác định thời gian quay tự do khi píttông quay cùng chiều và ngược chiều kim đồng hồ.
 
-Trong trường hợp chênh lệch nhiệt độ píttông/ xilanh lớn hơn 3 oC so với nhiệt độ tiêu chuẩn do nhà sản xuất quy định, thời gian quay tự do được tính như sau:
+Trong trường hợp chênh lệch nhiệt độ píttông/ xilanh lớn hơn 3 °C so với nhiệt độ tiêu chuẩn do nhà sản xuất quy định, thời gian quay tự do được tính như sau:
 
 
 | $\tau = \tau_{t}\frac{\eta_{t}}{\eta}$ |  |
@@ -316,7 +316,7 @@ Sai số cho phép của các phép đo đối với:
 
 - Thời gian quay tự do: ± 10 s;
 
-- Nhiệt độ môi trường truyền áp suất: ± 0,5 oC;
+- Nhiệt độ môi trường truyền áp suất: ± 0,5 °C;
 
 - Vận tốc góc ban đầu: ± 1,5 r/min.
 
@@ -348,7 +348,7 @@ Tốc độ hạ của píttông được xác định trong các điều kiện
 
 - Píttông đo được khoá kín và tách biệt với hệ thống tạo áp.
 
-Trường hợp chênh lệch nhiệt độ píttông so với nhiệt độ tiêu chuẩn lớn hơn 3 oC thì tốc độ hạ của píttông tính như sau:
+Trường hợp chênh lệch nhiệt độ píttông so với nhiệt độ tiêu chuẩn lớn hơn 3 °C thì tốc độ hạ của píttông tính như sau:
 
 
 | $V = V_{t}\frac{\eta_{t}}{\eta}$ |  |
@@ -491,11 +491,11 @@ $A_{0s}$ là diện tích hiệu dụng của píttông của áp kế píttông
 
 $\lambda_{s}$ là hệ số giãn nở do áp suất của píttông chuẩn, 1/Pa;
 
-$\alpha_{p,s},\alpha_{c,s}$ lần lượt là hệ số giãn nở nhiệt của píttông chuẩn, xylanh chuẩn, 1/oC;
+$\alpha_{p,s},\alpha_{c,s}$ lần lượt là hệ số giãn nở nhiệt của píttông chuẩn, xylanh chuẩn, 1/°C;
 
-$t_{s}$ là nhiệt độ của píttông/xylanh chuẩn, oC;
+$t_{s}$ là nhiệt độ của píttông/xylanh chuẩn, °C;
 
-$t_{r}$ là nhiệt độ tiêu chuẩn: 23 oC;
+$t_{r}$ là nhiệt độ tiêu chuẩn: 23 °C;
 
 $\rho_{f}$ là khối lượng riêng của chất lỏng, kg/m3;
 
@@ -514,7 +514,7 @@ $P_{a}$ là áp suất không khí, hPa;
 
 $H$ là độ ẩm tương đối không khí, %;
 
-$t$ là nhiệt độ không khí, oC.
+$t$ là nhiệt độ không khí, °C.
 
 - Áp suất chuẩn trong chế độ đo áp suất tuyệt đối được tính theo công thức sau:
 
@@ -574,11 +574,11 @@ $C_{t}$ là chu vi píttông của AKKĐ, m;
 
 $\lambda_{t}$ là hệ số giãn nở do áp suất của píttông của AKKĐ, 1/Pa;
 
-$\alpha_{p,t},\alpha_{c,t}$ lần lượt là hệ số giãn nở nhiệt của píttông và xylanh của AKKĐ, 1/oC;
+$\alpha_{p,t},\alpha_{c,t}$ lần lượt là hệ số giãn nở nhiệt của píttông và xylanh của AKKĐ, 1/°C;
 
-$t_{t}$ là nhiệt độ píttông/xilanh của AKKĐ, oC;
+$t_{t}$ là nhiệt độ píttông/xilanh của AKKĐ, °C;
 
-$t_{r}$ là nhiệt độ tiêu chuẩn: 23 oC.
+$t_{r}$ là nhiệt độ tiêu chuẩn: 23 °C.
 
 - Xác định hệ số tuyến tính R
 
@@ -719,14 +719,14 @@ $p_{0,s}$ là độ lệch áp suất của chuẩn tại điểm áp suất p =
 | --- | --- |
 
 
-ĐKĐBĐ nhiệt độ píttông/xylanh $u_{5}(p)$ . Nhiệt độ píttông/xylanh đo trực tiếp với điều kiện nhiệt độ duy trì trong khoảng ± 1 oC và ĐKĐBĐ có thể được lấy bằng: U(t) = 2 oC.
+ĐKĐBĐ nhiệt độ píttông/xylanh $u_{5}(p)$ . Nhiệt độ píttông/xylanh đo trực tiếp với điều kiện nhiệt độ duy trì trong khoảng ± 1 °C và ĐKĐBĐ có thể được lấy bằng: U(t) = 2 °C.
 
 
 | $u_{5}(p) = p \times (\alpha_{p,s} + \alpha_{c,s}) \times \frac{U(t)}{\sqrt{2}}$ |  |
 | --- | --- |
 
 
-ĐKĐBĐ hệ số dãn nở nhiệt $u_{6}(p)$ . ĐKĐBĐ của hệ số dãn nở nhiệt có thể lấy bằng 10 % và độ lệch so với nhiệt độ chuẩn là 2 oC.
+ĐKĐBĐ hệ số dãn nở nhiệt $u_{6}(p)$ . ĐKĐBĐ của hệ số dãn nở nhiệt có thể lấy bằng 10 % và độ lệch so với nhiệt độ chuẩn là 2 °C.
 
 
 | $u_{6}(p) = p_{s} \times U(\alpha_{p,s} - \alpha_{c,s}) \times \frac{\Delta t}{2}$ |  |
@@ -839,7 +839,7 @@ h0 là độ cao so với mực nước biển, m.
 | --- | --- |
 
 
-- ĐKĐBĐ hệ số dãn nở nhiệt $u_{19}(p)$ . ĐKĐBĐ hệ số dãn nở nhiệt có thể lấy bằng 10 % và độ lệch so với nhiệt độ chuẩn là 2 oC:
+- ĐKĐBĐ hệ số dãn nở nhiệt $u_{19}(p)$ . ĐKĐBĐ hệ số dãn nở nhiệt có thể lấy bằng 10 % và độ lệch so với nhiệt độ chuẩn là 2 °C:
 
 
 | $u_{19}(p) = p \times U(\alpha_{p,t} + \alpha_{c,t}) \times \frac{\Delta t}{\sqrt{2}}$ |  |
@@ -985,7 +985,7 @@ Phương tiện kiểm định:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 
@@ -1073,7 +1073,7 @@ A.3.2 Xác định diện tích hiệu dụng
 Bảng A.5 - Kết quả cân bằng áp suất
 
 
-| TT | Áp suất danh nghĩa | Áp kế píttông chuẩn |  |  |  | Áp kế píttông cần kiểm định |  |  |  | Áp suất khí quyển, hPa | Độ ẩm môi trường, %RH | Nhiệt độ môi trường, oC |
+| TT | Áp suất danh nghĩa | Áp kế píttông chuẩn |  |  |  | Áp kế píttông cần kiểm định |  |  |  | Áp suất khí quyển, hPa | Độ ẩm môi trường, %RH | Nhiệt độ môi trường, °C |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  | Quả cân chuẩn | Số gam thêm vào | Tổng khối lượng | Nhiệt độ pít tông | Quả cân | Số gam thêm vào | Tổng khối lượng | Nhiệt độ pít tông |  |  |  |
 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1141,7 +1141,7 @@ Phương tiện kiểm định:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 
@@ -1229,7 +1229,7 @@ B.3.2 Xác định diện tích hiệu dụng
 Bảng B.5 - Kết quả cân bằng áp suất
 
 
-| TT | Áp suất danh nghĩa | Áp kế píttông chuẩn |  |  |  | Áp kế píttông cần kiểm định |  |  |  | Áp suất khí quyển, hPa | Độ ẩm môi trường, %RH | Nhiệt độ môi trường, oC |
+| TT | Áp suất danh nghĩa | Áp kế píttông chuẩn |  |  |  | Áp kế píttông cần kiểm định |  |  |  | Áp suất khí quyển, hPa | Độ ẩm môi trường, %RH | Nhiệt độ môi trường, °C |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  | Quả cân chuẩn | Số gam thêm vào | Tổng khối lượng | Nhiệt độ pít tông | Quả cân | Số gam thêm vào | Tổng khối lượng | Nhiệt độ pít tông |  |  |  |
 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -1296,7 +1296,7 @@ U(A0s) = 3,73×10-9 m2
 
 Hệ số nở píttông và xy lanh do áp suất λ = 7,80×10-14 1/Pa
 
-Hệ số nhiệt của píttông và xy lanh chuẩn: 9,10×10-6 1/oC
+Hệ số nhiệt của píttông và xy lanh chuẩn: 9,10×10-6 1/°C
 
 Hệ số sức căng bề mặt: 0,030 93 N/m
 
@@ -1312,7 +1312,7 @@ Gia tốc trọng trường: 9,786 689 27 m/s2
 
 Chiều cao cột chất lỏng: 0,089 m
 
-Hệ số nhiệt của píttông và xylanh đo: 9,10×10-6 1/oC
+Hệ số nhiệt của píttông và xylanh đo: 9,10×10-6 1/°C
 
 Áp kế píttông cần kiểm định: AMETEK HK
 
@@ -1322,7 +1322,7 @@ Phạm vi đo (0 đến 50) bar
 
 Hệ số nở píttông và xy lanh do áp suất λ = 7,80×10-14 1/Pa
 
-Hệ số nhiệt của píttông và xy lanh chuẩn: 9,10×10-6 1/oC
+Hệ số nhiệt của píttông và xy lanh chuẩn: 9,10×10-6 1/°C
 
 Hệ số sức căng bề mặt: 0,030 93 N/m
 
@@ -1334,7 +1334,7 @@ Khối lượng riêng của chất lỏng: 912 kg/m3
 
 Gia tốc trọng trường: 9,784 825 30 m/s2
 
-Hệ số nhiệt của píttông và xylanh đo: 9,10×10-6 1/oC
+Hệ số nhiệt của píttông và xylanh đo: 9,10×10-6 1/°C
 
 Phụ lục D (tiếp theo)
 
@@ -1343,7 +1343,7 @@ Kết quả kiểm định
 
 | Áp suất / danh nghĩa, bar | Chuẩn |  |  | Điều kiện môi trường |  |  | Đối tượng hiệu chuẩn |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  | Quả cân số | Số gam / thêm, g | Nhiệt độ / Píttông, oC | Nhiệt độ, oC | Độ ẩm, %RH | Áp suất, hPa | Quả cân số | Số gam / thêm,g | Nhiệt độ / píttông, oC |
+|  | Quả cân số | Số gam / thêm, g | Nhiệt độ / Píttông, °C | Nhiệt độ, °C | Độ ẩm, %RH | Áp suất, hPa | Quả cân số | Số gam / thêm,g | Nhiệt độ / píttông, °C |
 | 5,0 | G.1.2.21.23.25 | 128,5 | 19 | 19,2 | 60 | 1009,8 | G.1 | 0 | 19 |
 | 10,0 | G.1.2.3.4.21.23.25 | 154 | 19 | 19,3 | 60 | 1009,7 | G.1.2 | 0 | 19 |
 | 15,0 | G.1.2.3.4.5.6.21.23.25 | 180 | 19 | 19,3 | 59 | 1009,6 | G.1.2.3 | 0 | 19 |
