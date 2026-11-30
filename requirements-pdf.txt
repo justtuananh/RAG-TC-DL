@@ -30,3 +30,6 @@ marker-pdf==1.10.1  # NOT 2.0.0+ — that version requires a Docker+vLLM inferen
                     # server even in --mode fast, unsuited to this project's
                     # offline/lean goals. 1.10.1 runs fully local via Surya+Texify.
 pymupdf>=1.24       # already in requirements.txt; used here for pdf_math_scan.py too
+# marker 1.10.1 (renderers/markdown.py) import six nhưng không khai báo; trước đây six đến
+# gián tiếp qua markdownify<=1.2.3. markdownify 1.2.4 bỏ six → Marker lỗi "No module named 'six'".
+six==1.17.0
