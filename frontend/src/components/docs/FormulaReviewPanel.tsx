@@ -259,6 +259,12 @@ export default function FormulaReviewPanel({
                   </span>
                   <span className="min-w-0 flex-1 truncate text-secondary" title={d.proposal.title}>
                     {shortTitle(d.proposal.title, d.source.fid)}
+                    {/* Mục của tài liệu luôn hiện (tên công thức có thể khác tên mục) để đối chiếu nguồn. */}
+                    {d.source.section && shortTitle(d.proposal.title, d.source.fid) !== d.source.section && (
+                      <span data-section className="ml-2 text-[13px] text-icon-muted">
+                        · {d.source.section}
+                      </span>
+                    )}
                   </span>
                   {symbolOnly(d) && d.status === "pending_review" && (
                     <span
