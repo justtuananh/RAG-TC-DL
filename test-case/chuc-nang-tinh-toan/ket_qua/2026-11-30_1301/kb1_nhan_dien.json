@@ -1,0 +1,1660 @@
+{
+  "chuc_nang": "Nhận diện công thức từ file",
+  "kich_ban": "06_ui_playwright/kb1_nhan_dien.md",
+  "mo_ta": "Mỗi mẫu là một tài liệu: tên tài liệu và danh sách công thức có trong đó (tên, LaTeX, mục chứa). Gồm 20 file tổng hợp (dễ → rất khó, data/D01..R20) và 10 tài liệu mẫu T01–T10 (data/omml, 26 công thức). Đáp án viết tay, không lấy từ hệ thống. Tải lên giao diện, mở tab Công thức và phê duyệt, đọc danh sách công thức. Bảng dễ đọc: DANH_SACH_CONG_THUC.md.",
+  "quy_tac_dat": "ĐẠT khi: (1) số công thức thấy trên giao diện = gold.so_cong_thuc; (2) mỗi công thức cùng thứ tự có LaTeX tương đương gold sau chuẩn hoá; (3) mục chứa (trong Chi tiết nguồn) kết thúc bằng gold.muc. Chuẩn hoá LaTeX: bỏ khoảng trắng, \\left \\right, ngoặc {} bọc 1 ký tự; \\times≡×, \\cdot≡·, -≡−, \\pm≡±, \\approx≡≈, lệnh Hy Lạp≡ký tự Unicode.",
+  "mau": [
+    {
+      "id": "D01",
+      "muc": "de",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Một công thức chỉ gồm chữ và dấu + (một run)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/D01.docx",
+      "ten_tai_lieu": "D01",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "D01-1",
+            "ten": "Một công thức chỉ gồm chữ và dấu + (một run)",
+            "latex": "y = a + b",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "y=a+b",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "D02",
+      "muc": "de",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Chỉ số dưới",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/D02.docx",
+      "ten_tai_lieu": "D02",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "D02-1",
+            "ten": "Chỉ số dưới",
+            "latex": "p_{abs} = p_{g} + p_{atm}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "p_{abs}=p_{g}+p_{atm}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "D03",
+      "muc": "de",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Số mũ",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/D03.docx",
+      "ten_tai_lieu": "D03",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "D03-1",
+            "ten": "Số mũ",
+            "latex": "S = a^{2}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "S=a^{2}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "D04",
+      "muc": "de",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Phân số",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/D04.docx",
+      "ten_tai_lieu": "D04",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "D04-1",
+            "ten": "Phân số",
+            "latex": "v = \\frac{l}{t}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "v=\\frac{l}{t}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "D05",
+      "muc": "de",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Căn bậc hai chứa số mũ",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/D05.docx",
+      "ten_tai_lieu": "D05",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "D05-1",
+            "ten": "Căn bậc hai chứa số mũ",
+            "latex": "u = \\sqrt{a^{2} + b^{2}}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "u=\\sqrt{a^{2}+b^{2}}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "T06",
+      "muc": "trung_binh",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Chữ Hy Lạp và dấu nhân ·",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/T06.docx",
+      "ten_tai_lieu": "T06",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T06-1",
+            "ten": "Chữ Hy Lạp và dấu nhân ·",
+            "latex": "p = ρ·g·h",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "p=ρ·g·h",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "T07",
+      "muc": "trung_binh",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Công thức nội dòng giữa câu văn",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/T07.docx",
+      "ten_tai_lieu": "T07",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T07-1",
+            "ten": "Công thức nội dòng giữa câu văn",
+            "latex": "δ = \\frac{Δ}{x_{0}}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "δ=\\frac{Δ}{x_{0}}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "T08",
+      "muc": "trung_binh",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Ba công thức liên tiếp, kiểm tra thứ tự",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/T08.docx",
+      "ten_tai_lieu": "T08",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 3,
+        "so_ban_nhap_mong_doi": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T08-1",
+            "ten": "Công thức 1",
+            "latex": "a = 1",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T08-2",
+            "ten": "Công thức 2",
+            "latex": "b = a + 2",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F003",
+            "ma": "T08-3",
+            "ten": "Công thức 3",
+            "latex": "c = a·b",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "a=1",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "b=a+2",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F003",
+            "latex": "c=a·b",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "3/3"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "T09",
+      "muc": "trung_binh",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Công thức nằm trong ô bảng",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/T09.docx",
+      "ten_tai_lieu": "T09",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T09-1",
+            "ten": "Công thức nằm trong ô bảng",
+            "latex": "A = \\frac{π d^{2}}{4}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "A=\\frac{πd^{2}}{4}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "T10",
+      "muc": "trung_binh",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Chỉ số và số mũ cùng lúc",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/T10.docx",
+      "ten_tai_lieu": "T10",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T10-1",
+            "ten": "Chỉ số và số mũ cùng lúc",
+            "latex": "u_{c}^{2} = s_{1}^{2} + s_{2}^{2}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "Vế trái dựng bằng sSup(sSub) nên LaTeX có thể là {u_{c}}^{2}; chấp nhận cả hai.",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "u_{c}^{2}=s_{1}^{2}+s_{2}^{2}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "K11",
+      "muc": "kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Tổng Σ có cận",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/K11.docx",
+      "ten_tai_lieu": "K11",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "K11-1",
+            "ten": "Tổng Σ có cận",
+            "latex": "\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_{i}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}{x_{i}}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "0/1"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 latex: thực tế \"\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}{x_{i}}\" ≠ gold \"\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_{i}\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "K12",
+      "muc": "kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Trị tuyệt đối và ngoặc tự giãn",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/K12.docx",
+      "ten_tai_lieu": "K12",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "K12-1",
+            "ten": "Trị tuyệt đối và ngoặc tự giãn",
+            "latex": "t = \\frac{|b| \\sqrt{n}}{s}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "t=\\frac{\\left| b \\right|\\sqrt{n}}{s}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "K13",
+      "muc": "kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Hàm min và ln",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/K13.docx",
+      "ten_tai_lieu": "K13",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 2,
+        "so_ban_nhap_mong_doi": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "K13-1",
+            "ten": "Công thức 1",
+            "latex": "C_{pk} = \\min(C_{pu}, C_{pl})",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "K13-2",
+            "ten": "Công thức 2",
+            "latex": "y = \\ln x",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "C_{pk}=\\min\\left( C_{pu},C_{pl} \\right)",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "y=\\ln x",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "2/2"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "K14",
+      "muc": "kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Công thức không có dấu = (± và ≈) vẫn phải nhận diện",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/K14.docx",
+      "ten_tai_lieu": "K14",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 2,
+        "so_ban_nhap_mong_doi": 0,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "K14-1",
+            "ten": "Công thức 1",
+            "latex": "x_{tb} ± U",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": false
+          },
+          {
+            "fid": "F002",
+            "ma": "K14-2",
+            "ten": "Công thức 2",
+            "latex": "t ≈ \\frac{R−100}{0,385}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": false
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 0,
+        "cong_thuc": [],
+        "thong_bao": "Công thức (0)\nChờ duyệt (0)\nĐã duyệt (0)\nĐã từ chối (0)\nNguồn hết hiệu lực (0)\nTất cả (0)\n⋯\n\nChưa có bản nháp công thức. Tài liệu DOCX mới được tạo bản nháp khi xử lý; với tài liệu đã có, chọn ⋯ → Tạo bản nháp từ DOCX.",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "0/0"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "số công thức 0 ≠ 2 (có '=': 0)",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02",
+        "ND-08"
+      ]
+    },
+    {
+      "id": "K15",
+      "muc": "kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Công thức chia ra nhiều run có định dạng khác nhau",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/K15.docx",
+      "ten_tai_lieu": "K15",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "K15-1",
+            "ten": "Công thức chia ra nhiều run có định dạng khác nhau",
+            "latex": "E = m·c^{2}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "E=m·c^{2}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "R16",
+      "muc": "rat_kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Công thức gõ bằng chữ thường (không phải OMML): KHÔNG được nhận",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/R16.docx",
+      "ten_tai_lieu": "R16",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 0,
+        "so_ban_nhap_mong_doi": 0,
+        "cong_thuc": []
+      },
+      "ghi_chu": "Đáp án 0 công thức (chống nhận nhầm).",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 0,
+        "cong_thuc": [],
+        "thong_bao": "Công thức (0)\nChờ duyệt (0)\nĐã duyệt (0)\nĐã từ chối (0)\nNguồn hết hiệu lực (0)\nTất cả (0)\n⋯\n\nChưa có bản nháp công thức. Tài liệu DOCX mới được tạo bản nháp khi xử lý; với tài liệu đã có, chọn ⋯ → Tạo bản nháp từ DOCX.",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "0/0"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-02",
+        "ND-05"
+      ]
+    },
+    {
+      "id": "R17",
+      "muc": "rat_kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Hệ phương trình (eqArr) là một công thức",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/R17.docx",
+      "ten_tai_lieu": "R17",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "R17-1",
+            "ten": "Hệ phương trình (eqArr) là một công thức",
+            "latex": "\\left\\{ \\begin{matrix} y = a + b·x \\\\ a = y_{tb} − b·x_{tb} \\end{matrix} \\right.",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "Chấp nhận mọi dạng giữ đủ hai dòng và dấu { (cases/matrix/array).",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "\\left\\{ y=a+b·xa=y_{tb}−b·x_{tb} \\right.",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "0/1"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 latex: thực tế \"\\left\\{ y=a+b·xa=y_{tb}−b·x_{tb} \\right.\" ≠ gold \"\\left\\{ \\begin{matrix} y = a + b·x \\\\ a = y_{tb} − b·x_{tb} \\end{matrix} \\right.\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "R18",
+      "muc": "rat_kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Công thức thuộc nhiều mục khác nhau: gắn đúng mục",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/R18.docx",
+      "ten_tai_lieu": "R18",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 2,
+        "so_ban_nhap_mong_doi": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "R18-1",
+            "ten": "Công thức 1",
+            "latex": "Δp = p_{1} − p_{2}",
+            "muc": "2. Tính toán",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "R18-2",
+            "ten": "Công thức 2",
+            "latex": "p_{c} = p + Δp",
+            "muc": "2.1 Hiệu chính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "Δp=p_{1}−p_{2}",
+            "muc": "2. Tính toán",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "p_{c}=p+Δp",
+            "muc": "2. Tính toán > 2.1 Hiệu chính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "2/2"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "R19",
+      "muc": "rat_kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Căn bậc n và phân số lồng nhiều tầng",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/R19.docx",
+      "ten_tai_lieu": "R19",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "R19-1",
+            "ten": "Căn bậc n và phân số lồng nhiều tầng",
+            "latex": "s_{p} = \\sqrt{\\frac{\\sum_{i=1}^{k} (n_{i} − 1) s_{i}^{2}}{\\sum_{i=1}^{k} (n_{i} − 1)}}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "s_{p}=\\sqrt{\\frac{\\sum_{i=1}^{k}{\\left( n_{i}−1 \\right)s_{i}^{2}}}{\\sum_{i=1}^{k}{\\left( n_{i}−1 \\right)}}}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "0/1"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 latex: thực tế \"s_{p}=\\sqrt{\\frac{\\sum_{i=1}^{k}{\\left( n_{i}−1 \\right)s_{i}^{2}}}{\\sum_{i=1}^{k}{\\left( n_{i}−1 \\right)}}}\" ≠ gold \"s_{p} = \\sqrt{\\frac{\\sum_{i=1}^{k} (n_{i} − 1) s_{i}^{2}}{\\sum_{i=1}^{k} (n_{i} − 1)}}\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "R20",
+      "muc": "rat_kho",
+      "nhom": "mau_tong_hop",
+      "mo_ta": "Công thức Callendar–Van Dusen nghịch (dài, lồng căn, phân số, chỉ số)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/bo_20_mau/01_nhan_dien/data/R20.docx",
+      "ten_tai_lieu": "R20",
+      "tieu_de_tai_lieu": null,
+      "gold": {
+        "so_cong_thuc": 1,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "R20-1",
+            "ten": "Công thức Callendar–Van Dusen nghịch (dài, lồng căn, phân số, chỉ số)",
+            "latex": "t = \\frac{−A + \\sqrt{A^{2} − 4B(1 − \\frac{R_{t}}{R_{0}})}}{2B}",
+            "muc": "1. Công thức tính",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "t=\\frac{−A+\\sqrt{A^{2}−4B\\left( 1−\\frac{R_{t}}{R_{0}} \\right)}}{2B}",
+            "muc": "1. Công thức tính",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 5,
+        "co_dau_bang_dung": "1/1"
+      },
+      "dat": true,
+      "ly_do_khong_dat": "",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "TL01",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 2 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T01_Khoang_tin_cay_trung_binh.docx",
+      "ten_tai_lieu": "T01_Khoang_tin_cay_trung_binh",
+      "tieu_de_tai_lieu": "KHOẢNG TIN CẬY CỦA GIÁ TRỊ TRUNG BÌNH",
+      "gold": {
+        "so_cong_thuc": 2,
+        "so_ban_nhap_mong_doi": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T01-1",
+            "ten": "Bậc tự do",
+            "latex": "\\nu = n - 1",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T01-2",
+            "ten": "Khoảng tin cậy",
+            "latex": "x_{tb} \\pm t_{\\alpha/2,\\nu}\\cdot\\frac{s}{\\sqrt{n}}",
+            "muc": "2. Công thức",
+            "co_dau_bang": false
+          }
+        ]
+      },
+      "ghi_chu": "Có công thức không có dấu \"=\": giao diện chưa liệt kê (ND-08), nên mẫu này hiện KHÔNG ĐẠT là đúng hiện trạng.",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 1,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "ν = n − 1",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 9,
+        "co_dau_bang_dung": "0/1"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "số công thức 1 ≠ 2 (có '=': 1); F001 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02",
+        "ND-08"
+      ]
+    },
+    {
+      "id": "TL02",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 2 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T02_He_so_bien_thien_va_do_lech_chuan_gop.docx",
+      "ten_tai_lieu": "T02_He_so_bien_thien_va_do_lech_chuan_gop",
+      "tieu_de_tai_lieu": "HỆ SỐ BIẾN THIÊN VÀ ĐỘ LỆCH CHUẨN GỘP",
+      "gold": {
+        "so_cong_thuc": 2,
+        "so_ban_nhap_mong_doi": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T02-1",
+            "ten": "Hệ số biến thiên",
+            "latex": "CV = \\frac{s}{x_{tb}}\\times 100\\%",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T02-2",
+            "ten": "Độ lệch chuẩn gộp",
+            "latex": "s_p = \\sqrt{\\frac{\\sum_{i=1}^{k}(n_i-1)s_i^2}{\\sum_{i=1}^{k}(n_i-1)}}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "CV = \\frac{s}{x_{tb}} × 100 %",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "s_{p} = \\sqrt{\\frac{\\sum_{i=1}^{k}{(n_{i} − 1)s_{i}^{2}}}{\\sum_{i=1}^{k}{(n_{i} − 1)}}}",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 13,
+        "co_dau_bang_dung": "0/2"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 latex: thực tế \"CV = \\frac{s}{x_{tb}} × 100 %\" ≠ gold \"CV = \\frac{s}{x_{tb}}\\times 100\\%\"; F001 mục: \"(root)\" ≠ \"2. Công thức\"; F002 latex: thực tế \"s_{p} = \\sqrt{\\frac{\\sum_{i=1}^{k}{(n_{i} − 1)s_{i}^{2}}}{\\sum_{i=1}^{k}{(n_{i} − 1)}}}\" ≠ gold \"s_p = \\sqrt{\\frac{\\sum_{i=1}^{k}(n_i-1)s_i^2}{\\sum_{i=1}^{k}(n_i-1)}}\"; F002 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "TL03",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 3 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T03_Phan_tich_he_thong_do_Gage_RR.docx",
+      "ten_tai_lieu": "T03_Phan_tich_he_thong_do_Gage_RR",
+      "tieu_de_tai_lieu": "PHÂN TÍCH HỆ THỐNG ĐO (GAGE R&R)",
+      "gold": {
+        "so_cong_thuc": 3,
+        "so_ban_nhap_mong_doi": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T03-1",
+            "ten": "Độ lặp lại và tái lập",
+            "latex": "GRR = \\sqrt{EV^2 + AV^2}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T03-2",
+            "ten": "Tổng biến thiên",
+            "latex": "TV = \\sqrt{GRR^2 + PV^2}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F003",
+            "ma": "T03-3",
+            "ten": "Phần trăm GRR",
+            "latex": "\\%GRR = \\frac{GRR}{TV}\\times 100\\%",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "GRR = \\sqrt{EV^{2} + AV^{2}}",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "TV = \\sqrt{GRR^{2} + PV^{2}}",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F003",
+            "latex": "%GRR = \\frac{GRR}{TV} × 100 %",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 13,
+        "co_dau_bang_dung": "0/3"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 mục: \"(root)\" ≠ \"2. Công thức\"; F002 mục: \"(root)\" ≠ \"2. Công thức\"; F003 latex: thực tế \"%GRR = \\frac{GRR}{TV} × 100 %\" ≠ gold \"\\%GRR = \\frac{GRR}{TV}\\times 100\\%\"; F003 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "TL04",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 3 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T04_Bieu_do_kiem_soat_X_R.docx",
+      "ten_tai_lieu": "T04_Bieu_do_kiem_soat_X_R",
+      "tieu_de_tai_lieu": "BIỂU ĐỒ KIỂM SOÁT X-R",
+      "gold": {
+        "so_cong_thuc": 3,
+        "so_ban_nhap_mong_doi": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T04-1",
+            "ten": "Giới hạn trên biểu đồ X",
+            "latex": "UCL_X = X_{tb} + A_2 R_{tb}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T04-2",
+            "ten": "Giới hạn dưới biểu đồ X",
+            "latex": "LCL_X = X_{tb} - A_2 R_{tb}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F003",
+            "ma": "T04-3",
+            "ten": "Giới hạn trên biểu đồ R",
+            "latex": "UCL_R = D_4 R_{tb}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "UCL_{X} = X_{tb} + A_{2}R_{tb}",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "LCL_{X} = X_{tb} − A_{2}R_{tb}",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F003",
+            "latex": "UCL_{R} = D_{4}R_{tb}",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 13,
+        "co_dau_bang_dung": "0/3"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 mục: \"(root)\" ≠ \"2. Công thức\"; F002 mục: \"(root)\" ≠ \"2. Công thức\"; F003 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "TL05",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 3 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T05_Hoi_quy_tuyen_tinh_duong_chuan.docx",
+      "ten_tai_lieu": "T05_Hoi_quy_tuyen_tinh_duong_chuan",
+      "tieu_de_tai_lieu": "HỒI QUY TUYẾN TÍNH ĐƯỜNG CHUẨN",
+      "gold": {
+        "so_cong_thuc": 3,
+        "so_ban_nhap_mong_doi": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T05-1",
+            "ten": "Phương trình đường chuẩn",
+            "latex": "y = a + b\\,x",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T05-2",
+            "ten": "Độ dốc",
+            "latex": "b = \\frac{\\sum (x_i-x_{tb})(y_i-y_{tb})}{\\sum (x_i-x_{tb})^2}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F003",
+            "ma": "T05-3",
+            "ten": "Hệ số chặn",
+            "latex": "a = y_{tb} - b\\,x_{tb}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "y = a + b·x",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "b = \\frac{\\sum{(x_{i} − x_{tb})(y_{i} − y_{tb})}}{\\sum{(x_{i} − x_{tb})^{2}}}",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F003",
+            "latex": "a = y_{tb} − b·x_{tb}",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 13,
+        "co_dau_bang_dung": "0/3"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 latex: thực tế \"y = a + b·x\" ≠ gold \"y = a + b\\,x\"; F001 mục: \"(root)\" ≠ \"2. Công thức\"; F002 latex: thực tế \"b = \\frac{\\sum{(x_{i} − x_{tb})(y_{i} − y_{tb})}}{\\sum{(x_{i} − x_{tb})^{2}}}\" ≠ gold \"b = \\frac{\\sum (x_i-x_{tb})(y_i-y_{tb})}{\\sum (x_i-x_{tb})^2}\"; F002 mục: \"(root)\" ≠ \"2. Công thức\"; F003 latex: thực tế \"a = y_{tb} − b·x_{tb}\" ≠ gold \"a = y_{tb} - b\\,x_{tb}\"; F003 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "TL06",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 2 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T06_Gioi_han_phat_hien_LOD_LOQ.docx",
+      "ten_tai_lieu": "T06_Gioi_han_phat_hien_LOD_LOQ",
+      "tieu_de_tai_lieu": "GIỚI HẠN PHÁT HIỆN VÀ GIỚI HẠN ĐỊNH LƯỢNG",
+      "gold": {
+        "so_cong_thuc": 2,
+        "so_ban_nhap_mong_doi": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T06-1",
+            "ten": "Giới hạn phát hiện",
+            "latex": "LOD = \\frac{3.3\\,\\sigma}{S}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T06-2",
+            "ten": "Giới hạn định lượng",
+            "latex": "LOQ = \\frac{10\\,\\sigma}{S}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "LOD = \\frac{3.3·σ}{S}",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "LOQ = \\frac{10·σ}{S}",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 13,
+        "co_dau_bang_dung": "0/2"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 latex: thực tế \"LOD = \\frac{3.3·σ}{S}\" ≠ gold \"LOD = \\frac{3.3\\,\\sigma}{S}\"; F001 mục: \"(root)\" ≠ \"2. Công thức\"; F002 latex: thực tế \"LOQ = \\frac{10·σ}{S}\" ≠ gold \"LOQ = \\frac{10\\,\\sigma}{S}\"; F002 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "TL07",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 2 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T07_Do_khong_dam_bao_tuong_doi_ham_tich.docx",
+      "ten_tai_lieu": "T07_Do_khong_dam_bao_tuong_doi_ham_tich",
+      "tieu_de_tai_lieu": "ĐỘ KHÔNG ĐẢM BẢO TƯƠNG ĐỐI CHO HÀM TÍCH",
+      "gold": {
+        "so_cong_thuc": 2,
+        "so_ban_nhap_mong_doi": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T07-1",
+            "ten": "Độ không đảm bảo tương đối",
+            "latex": "u_r(x) = \\frac{u(x)}{|x|}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T07-2",
+            "ten": "Tổng hợp cho hàm tích",
+            "latex": "\\frac{u_c(y)}{|y|} = \\sqrt{\\sum_{i}\\left(\\frac{p_i\\,u(x_i)}{x_i}\\right)^2}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "u_{r}(x) = \\frac{u(x)}{|x|}",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "\\frac{u_{c}(y)}{|y|} = \\sqrt{\\sum_{i}{\\left( \\frac{p_{i}·u(x_{i})}{x_{i}} \\right)^{2}}}",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 17,
+        "co_dau_bang_dung": "0/2"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 mục: \"(root)\" ≠ \"2. Công thức\"; F002 latex: thực tế \"\\frac{u_{c}(y)}{|y|} = \\sqrt{\\sum_{i}{\\left( \\frac{p_{i}·u(x_{i})}{x_{i}} \\right)^{2}}}\" ≠ gold \"\\frac{u_c(y)}{|y|} = \\sqrt{\\sum_{i}\\left(\\frac{p_i\\,u(x_i)}{x_i}\\right)^2}\"; F002 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "TL08",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 3 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T08_Do_lech_va_do_thu_hoi.docx",
+      "ten_tai_lieu": "T08_Do_lech_va_do_thu_hoi",
+      "tieu_de_tai_lieu": "ĐỘ LỆCH, ĐỘ THU HỒI VÀ KIỂM ĐỊNH t",
+      "gold": {
+        "so_cong_thuc": 3,
+        "so_ban_nhap_mong_doi": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T08-1",
+            "ten": "Độ lệch",
+            "latex": "b = x_{tb} - x_{ref}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T08-2",
+            "ten": "Độ thu hồi",
+            "latex": "R = \\frac{x_{tb}}{x_{ref}}\\times 100\\%",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F003",
+            "ma": "T08-3",
+            "ten": "Thống kê kiểm định t",
+            "latex": "t = \\frac{|b|\\sqrt{n}}{s}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "b = x_{tb} − x_{ref}",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "R = \\frac{x_{tb}}{x_{ref}} × 100 %",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F003",
+            "latex": "t = \\frac{|b|·\\sqrt{n}}{s}",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 13,
+        "co_dau_bang_dung": "0/3"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 mục: \"(root)\" ≠ \"2. Công thức\"; F002 latex: thực tế \"R = \\frac{x_{tb}}{x_{ref}} × 100 %\" ≠ gold \"R = \\frac{x_{tb}}{x_{ref}}\\times 100\\%\"; F002 mục: \"(root)\" ≠ \"2. Công thức\"; F003 latex: thực tế \"t = \\frac{|b|·\\sqrt{n}}{s}\" ≠ gold \"t = \\frac{|b|\\sqrt{n}}{s}\"; F003 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "TL09",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 3 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T09_Ap_suat_thuy_tinh_va_ap_suat_tuyet_doi.docx",
+      "ten_tai_lieu": "T09_Ap_suat_thuy_tinh_va_ap_suat_tuyet_doi",
+      "tieu_de_tai_lieu": "ÁP SUẤT THỦY TĨNH VÀ ÁP SUẤT TUYỆT ĐỐI",
+      "gold": {
+        "so_cong_thuc": 3,
+        "so_ban_nhap_mong_doi": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T09-1",
+            "ten": "Áp suất thủy tĩnh",
+            "latex": "p = \\rho\\, g\\, h",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T09-2",
+            "ten": "Áp suất tuyệt đối",
+            "latex": "p_{abs} = p_g + p_{atm}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F003",
+            "ma": "T09-3",
+            "ten": "Lực do áp suất",
+            "latex": "F = p\\cdot A",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          }
+        ]
+      },
+      "ghi_chu": "",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 3,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "p = ρ·g·h",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "p_{abs} = p_{g} + p_{atm}",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F003",
+            "latex": "F = p·A",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 13,
+        "co_dau_bang_dung": "0/3"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "F001 latex: thực tế \"p = ρ·g·h\" ≠ gold \"p = \\rho\\, g\\, h\"; F001 mục: \"(root)\" ≠ \"2. Công thức\"; F002 mục: \"(root)\" ≠ \"2. Công thức\"; F003 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02"
+      ]
+    },
+    {
+      "id": "TL10",
+      "muc": "tai_lieu",
+      "nhom": "tai_lieu_mau",
+      "mo_ta": "Tài liệu mẫu có 3 công thức OMML (đáp án: data/omml/README_nguon.md)",
+      "file_tai_len": "test-case/chuc-nang-tinh-toan/data/omml/T10_Dien_tro_nhiet_Pt100.docx",
+      "ten_tai_lieu": "T10_Dien_tro_nhiet_Pt100",
+      "tieu_de_tai_lieu": "ĐIỆN TRỞ NHIỆT PT100",
+      "gold": {
+        "so_cong_thuc": 3,
+        "so_ban_nhap_mong_doi": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "ma": "T10-1",
+            "ten": "Điện trở theo nhiệt độ",
+            "latex": "R_t = R_0\\,(1 + A\\,t + B\\,t^2)",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F002",
+            "ma": "T10-2",
+            "ten": "Hệ số nhiệt điện trở",
+            "latex": "\\alpha = \\frac{R_{100} - R_0}{100\\cdot R_0}",
+            "muc": "2. Công thức",
+            "co_dau_bang": true
+          },
+          {
+            "fid": "F003",
+            "ma": "T10-3",
+            "ten": "Nhiệt độ xấp xỉ tuyến tính",
+            "latex": "t \\approx \\frac{R_t/R_0 - 1}{\\alpha}",
+            "muc": "2. Công thức",
+            "co_dau_bang": false
+          }
+        ]
+      },
+      "ghi_chu": "Có công thức không có dấu \"=\": giao diện chưa liệt kê (ND-08), nên mẫu này hiện KHÔNG ĐẠT là đúng hiện trạng.",
+      "ket_qua_thuc_te": {
+        "so_cong_thuc": 2,
+        "cong_thuc": [
+          {
+            "fid": "F001",
+            "latex": "R_{t} = R_{0}(1 + A·t + B·t^{2})",
+            "muc": "(root)",
+            "loi_katex": 0
+          },
+          {
+            "fid": "F002",
+            "latex": "α = \\frac{R_{100} − R_{0}}{100·R_{0}}",
+            "muc": "(root)",
+            "loi_katex": 0
+          }
+        ],
+        "thong_bao": "",
+        "thoi_gian_xu_ly_s": 17,
+        "co_dau_bang_dung": "0/2"
+      },
+      "dat": false,
+      "ly_do_khong_dat": "số công thức 2 ≠ 3 (có '=': 2); F001 latex: thực tế \"R_{t} = R_{0}(1 + A·t + B·t^{2})\" ≠ gold \"R_t = R_0\\,(1 + A\\,t + B\\,t^2)\"; F001 mục: \"(root)\" ≠ \"2. Công thức\"; F002 mục: \"(root)\" ≠ \"2. Công thức\"",
+      "tieu_chi": [
+        "ND-01",
+        "ND-03",
+        "ND-04",
+        "GD-02",
+        "ND-08"
+      ]
+    }
+  ],
+  "lan_chay": {
+    "thoi_diem": "2026-11-30T13:01:56+07:00",
+    "url": "http://100.96.132.63:3000",
+    "tai_khoan": "admin, test_technician, test_viewer",
+    "cong_cu": "chay_tu_dong.py",
+    "tong": {
+      "dat": 16,
+      "khong_dat": 14,
+      "khong_chay": 0
+    },
+    "theo_muc": {
+      "de": "5/5",
+      "trung_binh": "5/5",
+      "kho": "3/5",
+      "rat_kho": "3/5",
+      "tai_lieu": "0/10"
+    }
+  }
+}

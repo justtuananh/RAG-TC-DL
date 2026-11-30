@@ -14,6 +14,15 @@ export default function FormulaDecision({ draft, reviewer, onDecided }: { draft:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const blocked = draft.validation_errors.length > 0;
+  // Nút bị khóa thì nói rõ vì sao, thay vì chỉ làm mờ nút.
+  const hints = [
+    blocked
+      ? "Cần sửa hết các lỗi kiểm tra ở trên trước khi duyệt."
+      : !confirmed
+        ? "Cần tick xác nhận đã đối chiếu công thức với tài liệu gốc trước khi duyệt."
+        : "",
+    note.trim() ? "" : "Cần nêu lý do từ chối trong ô nhận xét trước khi từ chối.",
+  ].filter(Boolean);
 
   async function decide(decision: "approve" | "reject") {
     setBusy(true);
@@ -53,6 +62,13 @@ export default function FormulaDecision({ draft, reviewer, onDecided }: { draft:
         </button>
         <span className="text-xs text-secondary">Ghi nhận với tài khoản: {reviewer || "đang đăng nhập"}</span>
       </div>
+      {hints.length > 0 && (
+        <ul aria-label="Điều kiện để quyết định" className="text-xs text-secondary list-disc pl-5">
+          {hints.map((hint) => (
+            <li key={hint}>{hint}</li>
+          ))}
+        </ul>
+      )}
       {error && <ErrorNote>{error}</ErrorNote>}
     </fieldset>
   );

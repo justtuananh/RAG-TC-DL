@@ -100,3 +100,59 @@ def test_unrelated_formula_is_not_selected(monkeypatch):
     monkeypatch.setattr(generator, "chat_once", lambda *a, **k: called.append(1) or "{}")
     assert chat_calc.try_calc(Q, registry=FakeRegistry([other])) is None
     assert called == []
+
+
+# --- Test chức năng tính toán 2026-11-30 (KB4) ---
+
+
+def test_title_only_question_asks_for_all_inputs():
+    """"Tính <tên công thức>" chưa có số: hỏi lại đủ số liệu thay vì để model tự tính từ ví dụ trong tài liệu."""
+    out = chat_calc.try_calc("Tính sai số áp suất chỉnh đặt", registry=FakeRegistry([_formula()]))
+    assert out.kind == "ask" and out.text.startswith(chat_calc.ASK_PREFIX)
+    assert "(pm)" in out.text and "(pcd)" in out.text
+
+
+def test_explain_question_is_left_to_rag():
+    reg = FakeRegistry([_formula()])
+    assert chat_calc.try_calc("Cách tính sai số áp suất chỉnh đặt như thế nào?", registry=reg) is None
+
+
+def test_follow_up_with_values_completes_the_previous_question(monkeypatch):
+    reg = FakeRegistry([_formula()])
+    ask = chat_calc.try_calc("Tính sai số áp suất chỉnh đặt", registry=reg)
+    _llm(monkeypatch, {"F1": {"pm": {"value": "42", "unit": "bar"}, "pcd": {"value": "40", "unit": "bar"}}})
+    out = chat_calc.try_calc(
+        "áp suất mở van 42 bar, áp suất chỉnh đặt 40 bar", prior=("Tính sai số áp suất chỉnh đặt", ask.text), registry=reg
+    )
+    assert out.kind == "answer" and "200000 Pa" in out.block
+
+
+def test_values_compare_by_number_and_keep_sign(monkeypatch):
+    """"0.30" khớp model trả "0.3"; model bỏ dấu âm thì vẫn lấy số âm có trong câu hỏi."""
+    reg = FakeRegistry([_formula()])
+    _llm(monkeypatch, {"F1": {"pm": {"value": "0.3", "unit": "bar"}, "pcd": {"value": "0.5", "unit": "bar"}}})
+    chat_calc.try_calc("Tính sai số áp suất chỉnh đặt khi áp suất mở van 0.30 bar, áp suất chỉnh đặt -0.5 bar", registry=reg)
+    inputs = reg.calls[0][2]
+    assert inputs["pm"] == {"value": "0.3", "unit": "bar"}
+    assert inputs["pcd"] == {"value": "-0.5", "unit": "bar"}
+
+
+def test_value_converted_by_the_model_is_mapped_back_to_the_question(monkeypatch):
+    """Model tự đổi 4.2 bar -> 420000 Pa: lấy lại số và đơn vị nguyên văn trong câu hỏi, bộ tính tự quy đổi."""
+    reg = FakeRegistry([_formula()])
+    _llm(monkeypatch, {"F1": {"pm": {"value": "420000", "unit": "Pa"}, "pcd": {"value": "400000", "unit": "Pa"}}})
+    chat_calc.try_calc("Tính sai số áp suất chỉnh đặt khi áp suất mở van 4.2 bar, áp suất chỉnh đặt 4 bar", registry=reg)
+    assert reg.calls[0][2] == {"pm": {"value": "4.2", "unit": "bar"}, "pcd": {"value": "4", "unit": "bar"}}
+
+
+def test_dimensionless_values_are_extracted(monkeypatch):
+    f = _formula(title="Độ lệch", expression="x_tb - x_ref", unit="1")
+    f["proposal"]["variables"] = [
+        {"key": "x_tb", "label": "Giá trị trung bình", "unit": "1"},
+        {"key": "x_ref", "label": "Giá trị quy chiếu", "unit": "1"},
+    ]
+    reg = FakeRegistry([f])
+    reg.compute = lambda *a: {"status": "ok", "value": "-0.8", "unit": "1"}
+    _llm(monkeypatch, {"F1": {"x_tb": {"value": "99.2", "unit": None}, "x_ref": {"value": "100.0", "unit": None}}})
+    out = chat_calc.try_calc("Tính độ lệch khi giá trị trung bình 99.2 và giá trị quy chiếu 100.0", registry=reg)
+    assert out.kind == "answer" and "-0,8" in out.block

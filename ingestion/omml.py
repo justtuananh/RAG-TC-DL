@@ -50,6 +50,9 @@ _FUNC = {name: "\\" + name for name in (
 # sai font. Các ký hiệu khác (Greek, ×, ±...) KaTeX render được nên giữ NGUYÊN VĂN:
 # đổi sang lệnh LaTeX làm nhiễu văn bản mà cross-encoder chấm (đo 2026-10-05).
 _RUN_FIXES = {"∆": r"\Delta"}
+# Ký tự đặc biệt của LaTeX gõ trong run phải escape: ``%`` mở chú thích làm KaTeX bỏ phần sau nó
+# ("%GRR = GRR/TV × 100 %" hiển thị trống), ``$`` cắt khối ``$...$`` của Markdown.
+_RUN_ESCAPES = {"%": r"\%", "#": r"\#", "&": r"\&", "$": r"\$"}
 
 
 def _run_text(s: str) -> str:
@@ -60,6 +63,8 @@ def _run_text(s: str) -> str:
     for ch in s:
         if ch in _RUN_FIXES:
             out.append(_RUN_FIXES[ch])
+        elif ch in _RUN_ESCAPES:
+            out.append(_RUN_ESCAPES[ch])
         elif ch.isalpha() and not ch.isascii() and not unicodedata.name(ch, "").startswith("GREEK"):
             out.append(r"\text{" + ch + "}")
         else:
@@ -145,6 +150,9 @@ def _node(el) -> str:  # noqa: C901 - a flat dispatch is clearest here
                 rows.append(" & ".join(_grp(c, "e") for c in mr if _ln(c) == "e"))
         body = r" \\ ".join(rows)
         return rf"\begin{{matrix}} {body} \end{{matrix}}"
+    if tag == "eqArr":          # hệ phương trình: mỗi m:e một dòng
+        rows = [_seq(c) for c in el if _ln(c) == "e"]
+        return r"\begin{matrix} " + r" \\ ".join(rows) + r" \end{matrix}"
     if tag in ("oMath", "oMathPara", "box", "borderBox"):
         return _seq(el)
     # Containers we descend through silently; leaf props we ignore.

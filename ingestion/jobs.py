@@ -16,9 +16,11 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
 import shutil
 import tempfile
 import threading
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -369,6 +371,25 @@ def _restore_job(file_stem: str) -> None:
     _run_guarded(file_stem, lambda: _index_markdown(file_stem, _out_dir() / f"{file_stem}.md"))
 
 
+_SERVER_PATH = re.compile(r"(?:/[\w.\-]+){2,}")
+
+
+def user_error_message(error: Exception) -> str:
+    """Lỗi xử lý tài liệu hiển thị cho người dùng: tiếng Việt, không lộ đường dẫn trên máy chủ.
+
+    Thư viện bên dưới báo lỗi tiếng Anh ("File is not a zip file", "Failed to open file '/app/TC_DL/x.pdf'
+    as type pdf"); chi tiết kỹ thuật chỉ ghi vào nhật ký máy chủ."""
+    text = str(error)
+    lowered = text.lower()
+    if isinstance(error, zipfile.BadZipFile) or "not a zip file" in lowered:
+        return "Tệp bị hỏng hoặc không đúng định dạng Word (.docx), không mở được để trích nội dung."
+    if "pdf" in lowered and ("failed to open" in lowered or "pdfium" in lowered or "eof" in lowered):
+        return "Tệp PDF bị hỏng hoặc không phải tệp PDF thật, không mở được để trích nội dung."
+    if text and any(not ch.isascii() and ch.isalpha() for ch in text):  # thông báo tiếng Việt của chính hệ thống
+        return _SERVER_PATH.sub(lambda m: Path(m.group(0)).name, text)
+    return "Xử lý tài liệu thất bại do lỗi kỹ thuật. Quản trị viên xem nhật ký máy chủ để biết chi tiết."
+
+
 def _run_guarded(file_stem: str, work) -> None:
     """Chạy một job trên luồng worker: mọi lỗi thành trạng thái lỗi, không làm sập worker."""
     try:
@@ -378,8 +399,10 @@ def _run_guarded(file_stem: str, work) -> None:
         _set_job(file_stem, "error", f"Không kết nối được dịch vụ embedding/Qdrant - kiểm tra Docker đã chạy chưa ({e}).")
         _set_db_status(file_stem, IngestStatus.ERROR, str(e))
     except Exception as e:  # noqa: BLE001 - surface any failure as a job error, never crash the worker thread
-        _set_job(file_stem, "error", str(e))
-        _set_db_status(file_stem, IngestStatus.ERROR, str(e))
+        logger.exception("Xử lý tài liệu %s thất bại", file_stem)
+        message = user_error_message(e)
+        _set_job(file_stem, "error", message)
+        _set_db_status(file_stem, IngestStatus.ERROR, message)
 
 
 def _extract_and_index(file_stem: str, source_path: Path) -> None:

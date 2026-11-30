@@ -285,6 +285,10 @@ class CalcSettings(_Section):
     intent_pattern: str = r"\b(tính|quy đổi|đổi sang|xác định|hiệu chỉnh|chuyển đổi)\b"
     max_formulas: Positive = 3
     min_variable_coverage: Annotated[float, Field(ge=0, le=1)] = 0.6
+    # chỉ nêu tên công thức ("Tính hệ số biến thiên"): tỷ lệ từ của tên phải có trong câu hỏi để hỏi lại số liệu
+    min_title_coverage: Annotated[float, Field(ge=0, le=1)] = 0.75
+    # hỏi cách tính / công thức là gì: để RAG trích tài liệu, không hỏi lại số liệu
+    explain_pattern: str = r"cách tính|công thức|như thế nào|thế nào|là gì|ý nghĩa|tại sao|vì sao"
     num_predict: Positive = 300
     timeout_s: PositiveFloat = 60
     convert_enabled: bool = (

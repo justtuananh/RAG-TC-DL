@@ -46,3 +46,15 @@ def test_non_ascii_letter_is_text():
 def test_named_function_becomes_a_command():
     func = "<m:func><m:fName>" + _r("max") + "</m:fName><m:e>" + _r("x") + "</m:e></m:func>"
     assert _o(func) == r"\max x"
+
+
+def test_latex_special_characters_in_runs_are_escaped():
+    """``%`` mở chú thích KaTeX: "%GRR = GRR/TV × 100 %" từng hiển thị trống (test chức năng tính toán, T03)."""
+    assert _o(_r("%GRR = 100 %")) == r"\%GRR = 100 \%"
+    assert _o(_r("#&amp;$")) == r"\#\&\$"
+
+
+def test_equation_array_keeps_one_row_per_equation():
+    """Hệ phương trình (m:eqArr) từng bị nối thành một dòng "y=a+b·xa=..." (R17)."""
+    arr = "<m:eqArr><m:e>" + _r("y=a+b·x") + "</m:e><m:e>" + _r("a=y−b·x") + "</m:e></m:eqArr>"
+    assert _o(arr) == r"\begin{matrix} y=a+b·x \\ a=y−b·x \end{matrix}"

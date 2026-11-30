@@ -247,6 +247,15 @@ def test_registry_digest_detects_unapproved_storage_mutation(env):
         (r'z=\sum{x}', ''),
         ('x=x=y', ''),
         ('z=__import__("os")', ''),
+        # tích viết liền: A_{2}R_{tb} là A_2·R_tb, không phải một biến (test chức năng tính toán, T04)
+        (r'UCL_{X} = X_{tb} + A_{2}R_{tb}', 'x_tb+a_2*r_tb'),
+        (r'R_{t} = R_{0}(1 + A·t + B·t^{2})', 'r_0*(1+a*t+b*t**(2))'),
+        (r'A=\frac{πd^{2}}{4}', '((3.141592653589793*d**(2))/(4))'),
+        (r't=\frac{\left| b \right|\sqrt{n}}{s}', '((abs(b)*sqrt(n))/(s))'),
+        (r'LOD = \frac{3.3·σ}{S}', '((3.3*sigma)/(s))'),
+        # u(x) là ký hiệu hàm, không đoán thành tích u·x
+        (r'u_{r}(x) = \frac{u(x)}{|x|}', ''),
+        (r'CV = \frac{s}{x_{tb}} × 100 \%', ''),
     ],
 )
 def test_conservative_suggestions(latex, expected):
@@ -326,6 +335,23 @@ def test_missing_equation_extraction_still_creates_incomplete_draft(env):
     assert count['created'] == 1
     draft = registry.list('unreadable')[0]
     assert not draft['proposal']['expression'] and draft['validation_errors']
+
+
+def test_expression_without_equals_gets_a_non_computable_draft(env):
+    """"x ± U", "t ≈ ..." vẫn có bản nháp (ND-08) nhưng không có biểu thức tính nên không duyệt được."""
+    source, registry, _ = env
+    count = register_extraction(
+        source,
+        'no-equation',
+        hashlib.sha256(source.read_bytes()).hexdigest(),
+        {'formula_detail': [{'fid': 'F001', 'kind': 'omml', 'latex': 'x_{tb} ± U', 'section': '1. Công thức'}]},
+        '',
+        registry,
+    )
+    assert count['created'] == 1
+    draft = registry.list('no-equation')[0]
+    assert draft['proposal']['expression'] == '' and draft['validation_errors']
+    assert any('không tính được' in w for w in draft['warnings'])
 
 
 def test_source_paths_survive_repository_relocation(env, tmp_path, monkeypatch):

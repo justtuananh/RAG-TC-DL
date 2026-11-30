@@ -1,0 +1,20 @@
+{
+  "mo_ta": "Kịch bản phê duyệt. Tiền điều kiện chung: bản nháp T09-1 đã rà soát đầy đủ theo 04_tinh_toan/bo_tinh_toan.json (0 lỗi kiểm tra), trừ khi kịch bản nói khác. Tài khoản test: tech (technician), duyet (approver), admin (admin), xem (viewer).",
+  "kich_ban": [
+    {"id": "P01", "vai_tro": "approver", "buoc": "Tick 'Tôi đã đối chiếu công thức với tài liệu gốc', nhấn Duyệt, không ghi chú", "ky_vong": "Trạng thái approved; người duyệt = tài khoản đang đăng nhập (không nhập tay); có thời điểm duyệt"},
+    {"id": "P02", "vai_tro": "approver", "buoc": "Nhấn Duyệt khi chưa tick xác nhận", "ky_vong": "Bị chặn, trạng thái vẫn pending_review"},
+    {"id": "P03", "vai_tro": "approver", "buoc": "Duyệt bản nháp còn lỗi kiểm tra (thiếu ca đối chứng)", "ky_vong": "Bị chặn, hiển thị danh sách lỗi"},
+    {"id": "P04", "vai_tro": "approver", "buoc": "Từ chối không ghi lý do", "ky_vong": "Lỗi 'Cần nêu lý do từ chối.'"},
+    {"id": "P05", "vai_tro": "approver", "buoc": "Từ chối có lý do", "ky_vong": "Trạng thái rejected; lý do hiển thị trên bản nháp"},
+    {"id": "P06", "vai_tro": "technician", "buoc": "Gọi API duyệt", "ky_vong": "403"},
+    {"id": "P07", "vai_tro": "viewer", "buoc": "Gọi API duyệt / từ chối", "ky_vong": "403; giao diện không hiện khung quyết định"},
+    {"id": "P08", "vai_tro": "admin", "buoc": "Duyệt bản nháp hợp lệ", "ky_vong": "approved"},
+    {"id": "P09", "vai_tro": "technician", "buoc": "Sửa biểu thức của công thức đã approved", "ky_vong": "Trở về pending_review; không tính được cho tới khi duyệt lại"},
+    {"id": "P10", "vai_tro": "approver", "buoc": "Duyệt bằng revision cũ (sau khi người khác vừa sửa)", "ky_vong": "409, không duyệt nhầm phiên bản chưa xem"},
+    {"id": "P11", "vai_tro": "admin", "buoc": "Thay file nguồn T09 bằng phiên bản khác nội dung, hoặc xoá tài liệu", "ky_vong": "Mọi công thức của T09 thành stale; không sửa, không duyệt, không tính được"},
+    {"id": "P12", "vai_tro": "hệ thống", "buoc": "Tải lên 10 file OMML", "ky_vong": "Không có công thức nào ở trạng thái approved sau khi xử lý (không tự duyệt)"},
+    {"id": "P13", "vai_tro": "approver", "buoc": "Từ chối rồi technician sửa lại", "ky_vong": "Bản nháp quay về pending_review, có thể duyệt lại"},
+    {"id": "P14", "vai_tro": "approver", "buoc": "Xem 'Chi tiết nguồn và lịch sử' sau P01, P09, P05", "ky_vong": "Có đủ các lần tạo / sửa / duyệt / từ chối, kèm người và thời điểm"},
+    {"id": "P15", "vai_tro": "technician (cũng là người tạo)", "buoc": "Người soạn tự duyệt bản nháp của mình (tài khoản admin vừa sửa vừa duyệt)", "ky_vong": "CẦN QUYẾT ĐỊNH: hiện hệ thống cho phép admin tự duyệt. Nếu yêu cầu 'hai người khác nhau' thì phải bị chặn."}
+  ]
+}

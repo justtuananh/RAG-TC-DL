@@ -20,7 +20,7 @@ import logging
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 from core.settings_loader import get_settings
 from formula_lab.engine import UNITS, Invalid
@@ -32,8 +32,10 @@ logger = logging.getLogger(__name__)
 _UNIT_ALIASES = {"phút": "min", "giây": "s", "giờ": "h"}
 _UNITS_BY_LOWER = {k.lower(): k for k in UNITS} | {k: v for k, v in _UNIT_ALIASES.items() if v in UNITS}
 _UNIT_ALT = "|".join(re.escape(u) for u in sorted(_UNITS_BY_LOWER, key=len, reverse=True))
-_QTY = re.compile(rf"(?<![\w.,])(\d+(?:[.,]\d+)?)\s*({_UNIT_ALT})(?![A-Za-zÀ-ỹ/])", re.IGNORECASE)
-_NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+_QTY = re.compile(rf"(?<![\w.,])(-?\d+(?:[.,]\d+)?)\s*({_UNIT_ALT})(?![A-Za-zÀ-ỹ/])", re.IGNORECASE)
+_NUMBER = re.compile(r"(?<![\w.,])-?\d+(?:[.,]\d+)?")
+# Câu trả lời "hỏi lại số liệu" của chính module này: lượt sau chỉ gửi số liệu thì ghép với câu hỏi trước.
+ASK_PREFIX = "Chưa đủ số liệu để tính theo công thức"
 # Từ chức năng tiếng Việt: không dùng để khớp tên đại lượng.
 _STOP = frozenset(
     "la cua va hay hoac co khong duoc bi bao nhieu gi nao the nhu sao nhung cac mot nay do khi thi "
@@ -55,8 +57,51 @@ def _fold(text: str) -> str:
     return "".join(c for c in t if unicodedata.category(c) != "Mn")
 
 
-def _tokens(text: str) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9]+", _fold(text)) if len(t) >= 2 and t not in _STOP}
+def _tokens(text: str, min_len: int = 2) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9]+", _fold(text)) if len(t) >= min_len and t not in _STOP}
+
+
+def _decimal(raw: object) -> Decimal | None:
+    try:
+        d = Decimal(str(raw).strip().replace(",", "."))
+    except (InvalidOperation, ValueError):
+        return None
+    return d if d.is_finite() else None
+
+
+def _message_numbers(message: str) -> set[Decimal]:
+    """Các số NGUYÊN VĂN trong câu hỏi, so theo giá trị ("0.3" khớp "0,30"), giữ dấu âm."""
+    return {d for d in (_decimal(n) for n in _NUMBER.findall(message)) if d is not None}
+
+
+def _same_quantity(value: Decimal, unit: str, message: str) -> tuple[str, str] | None:
+    """Model đã tự đổi đơn vị ("4.903325 kPa" -> 4903.325 Pa): tìm lại đúng một đại lượng trong câu hỏi có cùng
+    giá trị sau quy đổi và trả về số + đơn vị NGUYÊN VĂN của nó (bộ tính tự quy đổi)."""
+    target = UNITS.get(unit)
+    if target is None:
+        return None
+    found = []
+    for raw, raw_unit in _QTY.findall(message):
+        u = _norm_unit(raw_unit)
+        d = _decimal(raw)
+        if u is None or d is None or UNITS[u][0] != target[0]:
+            continue
+        if abs(d * Decimal(UNITS[u][1]) - value * Decimal(target[1])) <= abs(value * Decimal(target[1])) * Decimal("1e-9"):
+            found.append((format(d, "f"), u))
+    return found[0] if len(set(found)) == 1 else None
+
+
+def _verbatim(raw: object, numbers: set[Decimal]) -> str | None:
+    """Số model trích ra nếu nó có trong câu hỏi. Model hay bỏ dấu âm ("chiều cao -0.5 m" -> 0.5): khi chỉ
+    số âm có trong câu hỏi thì lấy số âm, để bộ tính báo ngoài miền thay vì tính trên số đã đổi dấu."""
+    d = _decimal(raw)
+    if d is None:
+        return None
+    if d in numbers:
+        return format(d, "f")
+    if -d in numbers:
+        return format(-d, "f")
+    return None
 
 
 def _norm_unit(raw: object) -> str | None:
@@ -77,6 +122,7 @@ def _fmt(d: Decimal) -> str:
 def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
     """Công thức đã duyệt mà câu hỏi nhắc tới các biến của nó (nhãn hoặc ký hiệu)."""
     msg = _tokens(message)
+    msg_single = _tokens(message, min_len=1)
     scored = []
     for f in formulas:
         p = f["proposal"]
@@ -92,11 +138,13 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
                 hit = 1.0
             per_var.append(hit)
         coverage = sum(per_var) / len(per_var)
-        title = _tokens(p.get("title", ""))
-        title_hit = len(title & msg) / len(title) if title else 0.0
-        if coverage >= cfg.min_variable_coverage:
-            scored.append((coverage, title_hit, len(variables), f))
-    scored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+        # tên công thức so cả chữ đơn ("UCL biểu đồ X" khác "UCL biểu đồ R")
+        title = _tokens(p.get("title", ""), min_len=1)
+        title_hit = len(title & msg_single) / len(title) if title else 0.0
+        by_title = title_hit >= cfg.min_title_coverage
+        if coverage >= cfg.min_variable_coverage or by_title:
+            scored.append((by_title, coverage, title_hit, len(variables), f))
+    scored.sort(key=lambda x: x[:4], reverse=True)
     return [f for *_, f in scored[: cfg.max_formulas]]
 
 
@@ -105,12 +153,18 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
     lines = []
     for n, f in enumerate(cands, 1):
         p = f["proposal"]
-        vs = "; ".join(f'{v["key"]} = "{v.get("label", "")}" (đơn vị {v["unit"]})' for v in p["variables"])
+        vs = "; ".join(
+            f'{v["key"]} = "{v.get("label", "")}" (đơn vị {v["unit"]}'
+            + (", danh sách số" if v.get("kind") == "series" else "")
+            + ")"
+            for v in p["variables"]
+        )
         lines.append(f'F{n} — {p["title"]}: {vs}')
     prompt = (
         f"Câu hỏi: {message}\n\nCông thức:\n" + "\n".join(lines) + "\n\n"
         'Trả về JSON dạng {"F1": {"<biến>": {"value": "<số>", "unit": "<đơn vị>"}}}. Mỗi biến: lấy số và đơn vị '
-        "NGUYÊN VĂN trong câu hỏi cho đúng đại lượng đó; không suy đoán, không tính; không có thì null."
+        "NGUYÊN VĂN trong câu hỏi cho đúng đại lượng đó, giữ cả dấu âm; KHÔNG đổi đơn vị (500 mm thì ghi 500 và mm); "
+        'biến danh sách số thì "value" là mảng các số; không suy đoán, không tính; không có thì null.'
     )
     raw = generator.chat_once(
         [
@@ -125,20 +179,32 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
         data = json.loads(raw)
     except json.JSONDecodeError:
         return {}
-    msg_numbers = {n.replace(",", ".") for n in _NUMBER.findall(message)}
+    msg_numbers = _message_numbers(message)
     out: dict[str, dict[str, tuple[str, str]]] = {}
     for n, f in enumerate(cands, 1):
         got = data.get(f"F{n}") if isinstance(data, dict) else None
         if not isinstance(got, dict):
             continue
+        variables = f["proposal"]["variables"]
+        if len(variables) == 1 and "value" in got:  # model bỏ tầng tên biến khi công thức chỉ có một biến
+            got = {variables[0]["key"]: got}
         keep: dict[str, tuple[str, str]] = {}
         for v in f["proposal"]["variables"]:
             e = got.get(v["key"])
             if not isinstance(e, dict):
                 continue
-            value = str(e.get("value", "")).strip().replace(",", ".")
             unit = _norm_unit(e.get("unit")) or (v["unit"] if v["unit"] == "1" else None)
-            if value in msg_numbers and unit:
+            raw = e.get("value")
+            if v.get("kind") == "series":
+                items = raw if isinstance(raw, list) else re.split(r"[;\s]+", str(raw or "").strip())
+                values = [_verbatim(x, msg_numbers) for x in items if str(x).strip()]
+                value = values if values and None not in values else None
+            else:
+                value = _verbatim(raw, msg_numbers)
+                d = _decimal(raw)
+                if value is None and unit and d is not None:
+                    value, unit = _same_quantity(d, unit, message) or (None, unit)
+            if value is not None and unit:
                 keep[v["key"]] = (value, unit)
         out[f["id"]] = keep
     return out
@@ -151,7 +217,7 @@ def _constraint(v: dict) -> str:
         parts.append(("> " if v.get("exclusive_min") else "≥ ") + str(lo))
     if hi is not None:
         parts.append(("< " if v.get("exclusive_max") else "≤ ") + str(hi))
-    return f" (miền cho phép: {', '.join(parts)} {v['unit']})" if parts else ""
+    return f" (miền cho phép: {_with_unit(', '.join(parts), v['unit'])})" if parts else ""
 
 
 def _explain(err: Invalid, f: dict, inputs: dict) -> str:
@@ -160,6 +226,12 @@ def _explain(err: Invalid, f: dict, inputs: dict) -> str:
         if msg.endswith(": " + v["key"]):
             return f"{msg.split(':')[0]} đối với «{v.get('label', v['key'])}»{_constraint(v)}"
     return msg
+
+
+def _with_unit(text: str, unit: str) -> str:
+    """Số kèm đơn vị; đại lượng không thứ nguyên (đơn vị "1") không ghi đơn vị: "−0,8 1" hiển thị thành
+    "−0,81" khi công thức được render."""
+    return text if unit in ("1", "") else f"{text} {unit}"
 
 
 def _alt_units(value: Decimal, unit: str) -> str:
@@ -171,11 +243,34 @@ def _alt_units(value: Decimal, unit: str) -> str:
     return " (= " + " = ".join(alts) + ")"
 
 
-def try_calc(message: str, *, registry: Registry | None = None) -> CalcOutcome | None:
+def _ask(f: dict, missing: list[dict]) -> CalcOutcome:
+    items = "\n".join(
+        f"- {v.get('label', v['key'])} ({v['key']})" + ("" if v["unit"] in ("1", "") else f", đơn vị {v['unit']}")
+        for v in missing
+    )
+    return CalcOutcome(
+        "ask",
+        text=(
+            f"{ASK_PREFIX} «{f['proposal']['title']}» "
+            f"({f['source']['file']}). Còn thiếu:\n{items}\n"
+            "Vui lòng cho biết các giá trị này (kèm đơn vị) rồi hỏi lại."
+        ),
+    )
+
+
+def try_calc(
+    message: str, *, prior: tuple[str, str] | None = None, registry: Registry | None = None
+) -> CalcOutcome | None:
+    """``prior``: (câu hỏi, câu trả lời) lượt trước. Lượt trước hỏi lại số liệu thì câu này là phần số liệu
+    bổ sung: ghép với câu hỏi trước rồi tính."""
     cfg = get_settings().calc
-    if not cfg.enabled or not re.search(cfg.intent_pattern, message, re.IGNORECASE):
+    if not cfg.enabled:
         return None
-    if not _QTY.search(message):
+    if prior and prior[1].startswith(ASK_PREFIX) and not re.search(cfg.intent_pattern, message, re.IGNORECASE):
+        message = f"{prior[0]}\n{message}"
+    if not re.search(cfg.intent_pattern, message, re.IGNORECASE):
+        return None
+    if re.search(cfg.explain_pattern, message, re.IGNORECASE):
         return None
     try:
         formulas = (registry or Registry()).approved()
@@ -185,6 +280,8 @@ def try_calc(message: str, *, registry: Registry | None = None) -> CalcOutcome |
     cands = _rank(message, formulas, cfg) if formulas else []
     if not cands:
         return None
+    if not _NUMBER.search(message):  # chỉ nêu tên công thức: hỏi đủ số liệu của công thức khớp nhất
+        return _ask(cands[0], cands[0]["proposal"]["variables"])
     try:
         extracted = _extract(message, cands, cfg)
     except Exception as exc:  # noqa: BLE001
@@ -221,11 +318,14 @@ def try_calc(message: str, *, registry: Registry | None = None) -> CalcOutcome |
         for d in done:
             f, res = d["formula"], d["result"]
             val = Decimal(res["value"])
-            ins = "; ".join(f"{k} = {_fmt(Decimal(v))} {u}" for k, (v, u) in d["inputs"].items())
+            ins = "; ".join(
+                f"{k} = " + _with_unit("; ".join(_fmt(Decimal(x)) for x in v) if isinstance(v, list) else _fmt(Decimal(v)), u)
+                for k, (v, u) in d["inputs"].items()
+            )
             conds = "; ".join(c["label"] for c in f["proposal"]["conditions"] if c.get("label"))
             lines.append(
                 f"• {f['proposal']['title']} — {f['source']['file']} ({f['source'].get('section', '')}): "
-                f"{f['proposal']['expression']} với {ins} → kết quả = {_fmt(val)} {res['unit']}"
+                f"{f['proposal']['expression']} với {ins} → kết quả = {_with_unit(_fmt(val), res['unit'])}"
                 f"{_alt_units(val, res['unit'])}."
                 + (f" Điều kiện áp dụng (người dùng tự đối chiếu): {conds}" if conds else "")
             )
@@ -236,13 +336,5 @@ def try_calc(message: str, *, registry: Registry | None = None) -> CalcOutcome |
         return CalcOutcome("invalid", text="Không tính được vì số liệu không hợp lệ: " + " | ".join(errors) + ". Vui lòng kiểm tra lại số liệu.")
     if partial is not None:
         _, f, missing = partial
-        items = "\n".join(f"- {v.get('label', v['key'])} ({v['key']}), đơn vị {v['unit']}" for v in missing)
-        return CalcOutcome(
-            "ask",
-            text=(
-                f"Chưa đủ số liệu để tính theo công thức «{f['proposal']['title']}» "
-                f"({f['source']['file']}). Còn thiếu:\n{items}\n"
-                "Vui lòng cho biết các giá trị này (kèm đơn vị) rồi hỏi lại."
-            ),
-        )
+        return _ask(f, missing)
     return None

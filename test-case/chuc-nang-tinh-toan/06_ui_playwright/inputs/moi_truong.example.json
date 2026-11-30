@@ -1,0 +1,9 @@
+{
+  "url": "http://localhost:3000/",
+  "tai_khoan": {
+    "admin": {"ten": "<tên>", "mat_khau": "<mật khẩu>"},
+    "approver": {"ten": "<tên>", "mat_khau": "<mật khẩu>"},
+    "technician": {"ten": "<tên>", "mat_khau": "<mật khẩu>"},
+    "viewer": {"ten": "<tên>", "mat_khau": "<mật khẩu>"}
+  }
+}

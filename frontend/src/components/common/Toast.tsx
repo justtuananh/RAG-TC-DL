@@ -6,7 +6,9 @@ export default function Toast({ toast }: { toast: ToastState | null }) {
   if (!toast) return null;
   const isError = toast.kind === "error";
   return (
+    // role để trình đọc màn hình (và kiểm thử tự động) đọc được thông báo: lỗi đọc ngay, còn lại đọc khi rảnh.
     <div
+      role={isError ? "alert" : "status"}
       style={{
         position: "fixed",
         right: 20,

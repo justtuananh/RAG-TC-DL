@@ -281,3 +281,33 @@ def test_omml_braces_are_valid_latex_delimiters():
 )
 def test_plain_o_after_number_before_c_or_f_becomes_degree_sign(text, expected):
     assert _fix_degree_text(text) == expected
+
+
+def _docx_with_paragraphs(tmp_path, paragraphs):
+    """.docx tối thiểu: đoạn thường (không style heading); "$x$" là một công thức OMML ``x``."""
+    import zipfile
+
+    m = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+    body = []
+    for text in paragraphs:
+        if text.startswith("$"):
+            run = f'<m:oMath><m:r><m:t>{text.strip("$")}</m:t></m:r></m:oMath>'
+        else:
+            run = f"<w:r><w:t>{text}</w:t></w:r>"
+        body.append(f"<w:p>{run}</w:p>")
+    xml = f'<w:document xmlns:w="{W}" xmlns:m="{m}"><w:body>{"".join(body)}</w:body></w:document>'
+    path = tmp_path / "t.docx"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("word/document.xml", xml)
+    return str(path)
+
+
+def test_formula_section_from_numbered_paragraphs_without_heading_styles(tmp_path):
+    """Tài liệu đánh số mục bằng đoạn thường (T01–T10): công thức thuộc "2. Công thức", không phải "(root)"."""
+    from ingestion.extract_docx import extract_docx
+
+    path = _docx_with_paragraphs(
+        tmp_path, ["TIÊU ĐỀ", "$a=b$", "1. Khái niệm", "Nội dung", "2. Công thức", "$y=a+b$", "3. Tham số"]
+    )
+    sections = [f.section for f in extract_docx(path).formulas]
+    assert sections == ["(root)", "2. Công thức"]
