@@ -165,9 +165,9 @@ export default function FormulaView({
           <p>
             {source.file} · {source.section} · phiên bản {draft.revision}
           </p>
-          {status === "approved" && draft.review && (
+          {(status === "approved" || status === "rejected") && draft.review && (
             <p>
-              Duyệt bởi {draft.review.reviewer} lúc {when(draft.review.at)}
+              {status === "approved" ? "Duyệt" : "Từ chối"} bởi {draft.review.reviewer} lúc {when(draft.review.at)}
               {draft.review.note && ` - ${draft.review.note}`}
             </p>
           )}
