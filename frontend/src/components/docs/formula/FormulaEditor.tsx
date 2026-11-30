@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
-import { saveFormulaDraft } from "../../../services/formulaApi";
-import type { FormulaCase, FormulaDraft, FormulaProposal, FormulaVariable } from "../../../services/formulaApi";
+import { useEffect, useRef, useState } from "react";
+import { analyzeFormula, saveFormulaDraft } from "../../../services/formulaApi";
+import type { FormulaCase, FormulaDraft, FormulaProposal, FormulaSuggestion, FormulaVariable } from "../../../services/formulaApi";
 import { COLOR } from "../../../theme";
 import ErrorNote from "./ErrorNote";
+import MathInput from "./MathInput";
+import { applySuggestion, missingFields } from "./suggest";
 import { button, clone, field, notice, primaryButton, tone } from "./shared";
 
 const caseValue = (c: FormulaCase, key: string) => {
@@ -10,7 +12,10 @@ const caseValue = (c: FormulaCase, key: string) => {
   return Array.isArray(value) ? value.join(";") : (value ?? "");
 };
 
-/** Form sửa: phần chính (tên, biểu thức, đơn vị, biến) và mục "Nâng cao" đóng sẵn. */
+/** Ô còn trống cần người dùng nhập: viền vàng để thấy ngay. */
+const need = (empty: boolean) => (empty ? { borderColor: COLOR.warningBorder, background: COLOR.warningBg } : undefined);
+
+/** Form sửa: công thức (soạn trực quan), tên, biểu thức, đơn vị, biến và mục "Nâng cao" đóng sẵn. */
 export default function FormulaEditor({
   draft,
   units,
@@ -33,6 +38,55 @@ export default function FormulaEditor({
   const [error, setError] = useState("");
   // Thiếu ca đối chứng là lý do hay gặp nhất khiến không duyệt được: mở sẵn để người sửa thấy ngay.
   const [advanced, setAdvanced] = useState(() => draft.proposal.test_cases.length === 0);
+  const sourceLatex = draft.source.latex;
+  const latex = proposal.latex ?? sourceLatex;
+  const fid = draft.source.fid;
+  // Người dùng tự sửa biểu thức thì nhận diện không ghi đè (trừ khi bấm "Nhận diện lại").
+  const expressionTouched = useRef(false);
+  const [analysis, setAnalysis] = useState<{ state: "idle" | "busy" | "done" | "error"; result?: FormulaSuggestion; message?: string }>({ state: "idle" });
+  const sequence = useRef(0);
+  const proposalRef = useRef(proposal);
+  proposalRef.current = proposal;
+
+  async function detect(value: string, force = false) {
+    const id = ++sequence.current;
+    if (!value.trim()) return setAnalysis({ state: "idle" });
+    setAnalysis({ state: "busy" });
+    try {
+      const result = await analyzeFormula(draft, value);
+      if (id !== sequence.current) return;
+      if (!result) return setAnalysis({ state: "idle" });
+      if (force) expressionTouched.current = false;
+      const current = proposalRef.current;
+      const autoTitle = !current.title.trim() || (current.title === draft.proposal.title && current.title.startsWith(`${fid} — `));
+      setProposal(applySuggestion(current, result, { keepExpression: expressionTouched.current, autoTitle, fid }));
+      setAnalysis({ state: "done", result });
+    } catch (e) {
+      if (id === sequence.current) setAnalysis({ state: "error", message: e instanceof Error ? e.message : "Không nhận diện được." });
+    }
+  }
+  // Mở form khi chưa có biểu thức: nhận diện ngay để người dùng chỉ phải bổ sung phần thiếu.
+  useEffect(() => {
+    if (!draft.proposal.expression.trim() && latex.trim()) void detect(latex);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Sửa công thức: nhận diện lại sau khi ngừng gõ.
+  const firstLatex = useRef(latex);
+  useEffect(() => {
+    if (latex === firstLatex.current) return;
+    firstLatex.current = "\u0000";
+    const timer = window.setTimeout(() => void detect(latex), 700);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [latex]);
+
+  function changeLatex(value: string) {
+    setProposal((old) => {
+      const { latex: _previous, ...rest } = old;
+      return value === sourceLatex ? rest : { ...rest, latex: value };
+    });
+  }
+  const missing = missingFields(proposal);
   const dirty = JSON.stringify(proposal) !== JSON.stringify(draft.proposal);
   useEffect(() => onDirtyChange(dirty), [dirty, onDirtyChange]);
   useEffect(() => {
@@ -95,9 +149,9 @@ export default function FormulaEditor({
     }
   }
 
-  const unitSelect = (value: string, onChange: (unit: string) => void, name: string) => (
-    <select aria-label={name} className={field} value={value} onChange={(e) => onChange(e.target.value)}>
-      <option value="">Chọn đơn vị</option>
+  const unitSelect = (value: string, onChange: (unit: string) => void, name: string, empty = false) => (
+    <select aria-label={name} className={field} style={need(empty)} value={value} onChange={(e) => onChange(e.target.value)}>
+      <option value="">{empty ? "Cần chọn đơn vị" : "Chọn đơn vị"}</option>
       {units.map((u) => (
         <option key={u}>{u}</option>
       ))}
@@ -107,6 +161,45 @@ export default function FormulaEditor({
   return (
     <fieldset disabled={busy || locked} className="space-y-3 border-t border-line pt-3">
       <legend className="sr-only">Chỉnh sửa công thức</legend>
+      <section className="space-y-2">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <h4 className="font-semibold">Công thức</h4>
+          {proposal.latex !== undefined ? (
+            <span className="text-[14px]" style={{ color: COLOR.warning }}>
+              Đã sửa so với tài liệu ·{" "}
+              <button type="button" className="underline" onClick={() => changeLatex(sourceLatex)}>
+                khôi phục bản trong tài liệu
+              </button>
+            </span>
+          ) : (
+            <span className="text-[14px] text-secondary">Đúng như trong tài liệu; nếu đọc sai, sửa trực tiếp bên dưới.</span>
+          )}
+        </div>
+        <MathInput value={latex} onChange={changeLatex} label="Công thức" />
+        <div className="flex flex-wrap items-center gap-2 text-[14px]" role="status">
+          {analysis.state === "busy" && <span className="text-secondary">Đang nhận diện biến và đơn vị…</span>}
+          {analysis.state === "done" && analysis.result && (
+            <span className="text-secondary">
+              {analysis.result.expression
+                ? `Đã nhận diện ${analysis.result.variables.length} biến từ công thức và phần "trong đó" của tài liệu.`
+                : analysis.result.notes[0] || "Chưa nhận diện được biểu thức; hãy nhập tay."}
+            </span>
+          )}
+          {analysis.state === "error" && <span style={{ color: COLOR.danger }}>{analysis.message}</span>}
+          <button type="button" className={`${button} px-2 py-1`} disabled={analysis.state === "busy"} onClick={() => void detect(latex, true)}>
+            ↻ Nhận diện lại
+          </button>
+        </div>
+        {missing.length > 0 ? (
+          <p className={notice} style={tone.pending_review}>
+            Cần nhập: {missing.join(", ")}.
+          </p>
+        ) : (
+          <p className={notice} style={tone.approved}>
+            Đã đủ biểu thức, biến, ý nghĩa và đơn vị. Kiểm tra lại rồi thêm ca đối chứng trong "Nâng cao".
+          </p>
+        )}
+      </section>
       <label className="block">
         Tên công thức
         <input aria-label="Tên công thức" className={field} value={proposal.title} onChange={(e) => change("title", e.target.value)} />
@@ -118,12 +211,16 @@ export default function FormulaEditor({
             aria-label="Biểu thức tính"
             className={`${field} font-mono`}
             value={proposal.expression}
-            onChange={(e) => change("expression", e.target.value)}
+            style={need(!proposal.expression.trim())}
+            onChange={(e) => {
+              expressionTouched.current = true;
+              change("expression", e.target.value);
+            }}
             placeholder="Ví dụ: rho*g*h hoặc abs(p-pc)"
             title="Phép tính + - * / **; hàm sqrt, abs, mean, rss, slope, max; số thập phân dùng dấu chấm."
           />
         </label>
-        <label className="block">Đơn vị kết quả{unitSelect(proposal.unit, (u) => change("unit", u), "Đơn vị kết quả")}</label>
+        <label className="block">Đơn vị kết quả{unitSelect(proposal.unit, (u) => change("unit", u), "Đơn vị kết quả", !proposal.unit)}</label>
       </div>
 
       <div>
@@ -145,9 +242,11 @@ export default function FormulaEditor({
               aria-label={`Ý nghĩa biến ${index + 1}`}
               className={field}
               value={v.label}
+              style={need(!v.label.trim())}
+              placeholder="Cần nhập ý nghĩa"
               onChange={(e) => editVariable(index, { label: e.target.value })}
             />
-            {unitSelect(v.unit, (u) => editVariable(index, { unit: u }), `Đơn vị biến ${index + 1}`)}
+            {unitSelect(v.unit, (u) => editVariable(index, { unit: u }), `Đơn vị biến ${index + 1}`, !v.unit)}
             <button aria-label={`Xóa biến ${index + 1}`} title="Xóa biến" className={`${button} mt-1 w-8 px-0`} onClick={() => removeVariable(index)}>
               ×
             </button>

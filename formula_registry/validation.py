@@ -30,6 +30,11 @@ def validate_shape(proposal):
             require(isinstance(value.get(field), str), f'{path}.{field}')
 
     strings(proposal, ('title', 'expression', 'unit'), 'proposal')
+    require(
+        'latex' not in proposal
+        or (isinstance(proposal['latex'], str) and len(proposal['latex']) <= 2000),
+        'proposal.latex',
+    )
     for field in ('variables', 'conditions', 'test_cases'):
         require(isinstance(proposal.get(field), list), field)
     for index, variable in enumerate(proposal['variables']):

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FormulaDraft } from "../../../services/formulaApi";
+import { COLOR } from "../../../theme";
 import Markdown from "../../common/Markdown";
 import FormulaCalculator from "./FormulaCalculator";
 import FormulaDecision from "./FormulaDecision";
@@ -60,13 +61,23 @@ export default function FormulaView({
 
   return (
     <div className="space-y-3 px-3 pb-3 pt-1">
-      {source.latex ? (
-        <Markdown className="overflow-x-auto rounded-lg bg-surface-container-low px-3 py-1">{`$$\n${source.latex}\n$$`}</Markdown>
-      ) : (
-        <p className={notice} style={tone.pending_review}>
-          Chưa đọc được công thức từ tài liệu. Xem tài liệu gốc.
-        </p>
-      )}
+      {/* Khi sửa, trình soạn công thức hiện công thức; không lặp lại ở đây. */}
+      {mode !== "edit" &&
+        (proposal.latex || source.latex ? (
+          <>
+            <Markdown className="overflow-x-auto rounded-lg bg-surface-container-low px-3 py-1">{`$$\n${proposal.latex ?? source.latex}\n$$`}</Markdown>
+            {proposal.latex !== undefined && (
+              <div className="text-[14px] text-secondary">
+                <span style={{ color: COLOR.warning }}>Công thức đã được sửa so với tài liệu.</span> Bản trích từ tài liệu:
+                {source.latex ? <Markdown className="overflow-x-auto">{`$$\n${source.latex}\n$$`}</Markdown> : " (không đọc được)"}
+              </div>
+            )}
+          </>
+        ) : (
+          <p className={notice} style={tone.pending_review}>
+            Chưa đọc được công thức từ tài liệu. Bấm "Chỉnh sửa" để nhập công thức, hoặc xem tài liệu gốc.
+          </p>
+        ))}
 
       {/* Khi sửa, form đã có các trường này; ẩn bản xem để không lặp. */}
       {mode !== "edit" && (

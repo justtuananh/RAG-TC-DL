@@ -194,9 +194,10 @@ class Registry:
             raise ValueError('Bản nháp không hợp lệ hoặc vượt quá 100.000 ký tự.')
         # Restrict editable fields; provenance/status/review can never be client-written.
         allowed = {'title', 'expression', 'unit', 'variables', 'conditions', 'test_cases'}
-        if set(proposal) != allowed:
+        # latex: công thức người rà soát sửa lại (không có = dùng đúng công thức trích từ tài liệu).
+        if not allowed <= set(proposal) or set(proposal) - allowed - {'latex'}:
             raise ValueError(
-                'Định nghĩa cần đúng các trường title, expression, unit, variables, conditions, test_cases.'
+                'Định nghĩa cần đúng các trường title, expression, unit, variables, conditions, test_cases (và latex nếu sửa công thức).'
             )
         validate_shape(proposal)
         with self.connection() as db:

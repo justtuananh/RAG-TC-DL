@@ -1,0 +1,512 @@
+"""Nhận diện bản nháp từ LaTeX của công thức và phần "trong đó" của tài liệu.
+
+Từ ``\\overline{t}_{k} = \\frac{\\sum_{i=1}^{5} t_{i}}{5}`` và đoạn
+"trong đó: t̄k - giá trị trung bình ..., °C / ti - số đọc lần đo thứ i, °C" ra:
+biểu thức ``mean(t)``, biến ``t`` (danh sách số, "số đọc lần đo thứ i", °C), đơn vị kết quả °C và tên công thức.
+
+Chỉ là gợi ý cho người rà soát: không đoán được thì để trống để người dùng nhập, không bao giờ tự duyệt.
+"""
+
+from __future__ import annotations
+
+import ast
+import re
+
+from formula_lab.engine import UNITS
+
+from .validation import FUNCTIONS
+
+# Chữ Hy Lạp (lệnh LaTeX hoặc ký tự Unicode) -> tên biến ASCII.
+_GREEK = {
+    'alpha': 'α',
+    'beta': 'β',
+    'gamma': 'γ',
+    'delta': 'δ',
+    'epsilon': 'ε',
+    'varepsilon': 'ε',
+    'zeta': 'ζ',
+    'eta': 'η',
+    'theta': 'θ',
+    'vartheta': 'θ',
+    'kappa': 'κ',
+    'lambda': 'λ',
+    'mu': 'μ',
+    'nu': 'ν',
+    'xi': 'ξ',
+    'rho': 'ρ',
+    'varrho': 'ρ',
+    'sigma': 'σ',
+    'tau': 'τ',
+    'phi': 'φ',
+    'varphi': 'φ',
+    'chi': 'χ',
+    'psi': 'ψ',
+    'omega': 'ω',
+    'Gamma': 'Γ',
+    'Delta': 'Δ',
+    'Theta': 'Θ',
+    'Lambda': 'Λ',
+    'Sigma': 'Σ',
+    'Phi': 'Φ',
+    'Psi': 'Ψ',
+    'Omega': 'Ω',
+}
+_GREEK_NAME = {v: k.lower().removeprefix('var') for k, v in _GREEK.items()}
+_GREEK_NAME.update({'∆': 'delta', 'µ': 'mu'})
+_TIMES = {'\\times', '\\cdot', '×', '·', '∙', '*'}
+_MINUS = {'-', '−', '–'}
+_SKIP = {
+    '\\left',
+    '\\right',
+    '\\,',
+    '\\;',
+    '\\!',
+    '\\ ',
+    '\\quad',
+    '\\displaystyle',
+    '\\limits',
+    '\\big',
+    '\\Big',
+}
+_BAR = {'\\overline', '\\bar'}
+
+# Đơn vị viết trong tài liệu -> khoá đơn vị của engine.
+_UNIT_ALIASES = {
+    '°c': '°C',
+    'oc': '°C',
+    '℃': '°C',
+    '0c': '°C',
+    'độ c': '°C',
+    '%rh': '%RH',
+    '% rh': '%RH',
+    'm/s²': 'm/s2',
+    'm/s^2': 'm/s2',
+    'kg/m³': 'kg/m3',
+    'kg/m^3': 'kg/m3',
+    'm²': 'm2',
+    'mm²': 'mm2',
+    'ml': 'mL',
+    'l': 'L',
+    'lít': 'L',
+    'giây': 's',
+    'phút': 'min',
+    'pa·s': 'Pa.s',
+    'mpa·s': 'mPa.s',
+}
+
+_TOKEN = re.compile(r'\\[A-Za-z]+|\\.|\d+(?:[.,]\d+)?|[A-Za-z]{3,}|[A-Za-z]|[^\sA-Za-z\d]|\s+')
+
+
+class _Unsupported(ValueError):
+    """LaTeX ngoài phần biểu thức tính được (tích phân, hàm lạ, ...)."""
+
+
+def _tokens(latex):
+    return [t for t in _TOKEN.findall(latex) if not t.isspace() and t not in _SKIP]
+
+
+def _text(tokens):
+    """Chữ thuần của một nhóm chỉ số: ``{ref}`` -> "ref", ``{ch1}`` -> "ch1", ``\\text{max}`` -> "max"."""
+    out = []
+    for t in tokens:
+        if t in ('{', '}') or t in ('\\text', '\\mathrm', '\\rm', '\\mathit'):
+            continue
+        if t.startswith('\\') and t[1:] in _GREEK:
+            out.append(_GREEK_NAME[_GREEK[t[1:]]])
+        elif t in _GREEK_NAME:
+            out.append(_GREEK_NAME[t])
+        elif re.fullmatch(r'[A-Za-z0-9]+', t):
+            out.append(t)
+        elif t in (',', '.'):
+            continue
+        else:
+            raise _Unsupported(t)
+    return ''.join(out)
+
+
+class _Symbol:
+    """Một ký hiệu: gốc (t, Δt, ρ), các chỉ số dưới, có gạch trên (trung bình) hay không."""
+
+    def __init__(self, base, subs=(), bar=False):
+        self.base, self.subs, self.bar = base, list(subs), bar
+
+    def key(self, drop=None):
+        subs = [s for s in self.subs if s != drop]
+        parts = [self.base] + subs + (['tb'] if self.bar else [])
+        return '_'.join(p.lower() for p in parts if p)
+
+    def match(self):
+        """Dạng so khớp với ký hiệu viết thường trong "trong đó" ("tref", "ti", "Δt"): bỏ _ { } và gạch trên."""
+        return (self.base + ''.join(self.subs)).replace('_', '').lower()
+
+
+class _Parser:
+    """Phân tích LaTeX vế phải thành biểu thức của engine (+ - * / **, sqrt, abs, mean)."""
+
+    def __init__(self, tokens):
+        self.t, self.i = tokens, 0
+        self.symbols = {}  # key -> (_Symbol, kind)
+        self.series_n = {}  # key -> số phần tử khi tổng có cận trên là số
+
+    def peek(self, k=0):
+        return self.t[self.i + k] if self.i + k < len(self.t) else None
+
+    def take(self, expect=None):
+        tok = self.peek()
+        if tok is None or (expect is not None and tok != expect):
+            raise _Unsupported(f'cần {expect}, gặp {tok}')
+        self.i += 1
+        return tok
+
+    def group_tokens(self):
+        """Nội dung một nhóm ``{...}`` hoặc một token đơn (``_i``)."""
+        if self.peek() != '{':
+            return [self.take()]
+        self.take('{')
+        start, level = self.i, 1
+        while level:
+            tok = self.take()
+            level += (tok == '{') - (tok == '}')
+        return self.t[start : self.i - 1]
+
+    def sub_parser(self, tokens):
+        p = _Parser(tokens)
+        p.symbols, p.series_n = self.symbols, self.series_n
+        return p
+
+    def parse_group(self):
+        p = self.sub_parser(self.group_tokens())
+        out = p.expr()
+        if p.peek() is not None:
+            raise _Unsupported(p.peek())
+        return out
+
+    # expr := term (('+'|'-') term)*
+    def expr(self):
+        out = self.term()
+        while self.peek() == '+' or self.peek() in _MINUS:
+            op = '+' if self.take() == '+' else '-'
+            out = f'{out}{op}{self.term()}'
+        return out
+
+    # term := power ((×|/|ngầm) power)*
+    def term(self):
+        out = self.power()
+        while True:
+            tok = self.peek()
+            if tok in _TIMES:
+                self.take()
+                out = f'{out}*{self.power()}'
+            elif tok in ('/', '\\div', ':'):
+                self.take()
+                out = f'{out}/{self.power()}'
+            elif tok is not None and self._starts_atom(tok):
+                out = f'{out}*{self.power()}'
+            else:
+                return out
+
+    def _starts_atom(self, tok):
+        return (
+            tok in ('(', '[', '{', '\\frac', '\\dfrac', '\\tfrac', '\\sqrt', '\\pi', 'π', '\\sum')
+            or tok in _BAR
+            or bool(re.fullmatch(r'[A-Za-z]+|\d+(?:[.,]\d+)?', tok))
+            or (tok.startswith('\\') and tok[1:] in _GREEK)
+            or tok in _GREEK_NAME
+        )
+
+    def power(self):
+        if self.peek() in _MINUS:
+            self.take()
+            return f'-{self.power()}'
+        if self.peek() == '+':
+            self.take()
+        out = self.atom()
+        if self.peek() == '^':
+            self.take()
+            out = f'{out}**({self.parse_group()})'
+        return out
+
+    def atom(self):  # noqa: C901 - một nhánh cho mỗi dạng LaTeX
+        tok = self.peek()
+        if tok is None:
+            raise _Unsupported('thiếu toán hạng')
+        if re.fullmatch(r'\d+(?:[.,]\d+)?', tok):
+            self.take()
+            return tok.replace(',', '.')
+        if tok in ('(', '['):
+            close = ')' if tok == '(' else ']'
+            self.take()
+            out = self.expr()
+            self.take(close)
+            return f'({out})'
+        if tok == '{':
+            return f'({self.parse_group()})'
+        if tok == '|':
+            self.take()
+            out = self.expr()
+            self.take('|')
+            return f'abs({out})'
+        if tok in ('\\frac', '\\dfrac', '\\tfrac'):
+            self.take()
+            num_tokens = self.group_tokens()
+            den_tokens = self.group_tokens()
+            mean = self._mean(num_tokens, den_tokens)
+            if mean:
+                return mean
+            num = self.sub_parser(num_tokens).full()
+            den = self.sub_parser(den_tokens).full()
+            return f'({num})/({den})'
+        if tok == '\\sqrt':
+            self.take()
+            if self.peek() == '[':
+                raise _Unsupported('căn bậc n')
+            return f'sqrt({self.parse_group()})'
+        if tok in ('\\pi', 'π'):
+            self.take()
+            return '3.141592653589793'
+        if tok == '\\sum':
+            raise _Unsupported('tổng không ở dạng trung bình')
+        return self.symbol_atom()
+
+    def full(self):
+        out = self.expr()
+        if self.peek() is not None:
+            raise _Unsupported(self.peek())
+        return out
+
+    def read_symbol(self):
+        """Ký hiệu + chỉ số dưới: ``t_{ci}``, ``\\overline{t}_{k}``, ``\\overline{t_{k}}``, ``\\Delta t_{k}``, ``Δ_{H}``."""
+        tok = self.take()
+        if tok in _BAR:
+            inner = self.sub_parser(self.group_tokens())
+            sym = inner.read_symbol()
+            if inner.peek() is not None:
+                raise _Unsupported('gạch trên trên cả biểu thức')
+            sym.bar = True
+        elif tok.startswith('\\') and tok[1:] in _GREEK:
+            sym = _Symbol(_GREEK_NAME[_GREEK[tok[1:]]])
+        elif tok in _GREEK_NAME:
+            sym = _Symbol(_GREEK_NAME[tok])
+        elif re.fullmatch(r'[A-Za-z]+', tok):  # một chữ, hoặc một từ viết liền ("driftvalue")
+            sym = _Symbol(tok)
+        else:
+            raise _Unsupported(tok)
+        # Δ/δ đứng sát một ký hiệu (Δt, δt_1) là một đại lượng, không phải tích.
+        if sym.base in ('delta',) and not sym.bar and self.peek() and self.peek() != '_':
+            nxt = self.peek()
+            if re.fullmatch(r'[A-Za-z]+', nxt) or nxt in _BAR:
+                inner = self.read_symbol()
+                inner.base = f'delta_{inner.base}'
+                sym = inner
+        while self.peek() == '_':
+            self.take()
+            sym.subs.append(_text(self.group_tokens()))
+        return sym
+
+    def symbol_atom(self):
+        sym = self.read_symbol()
+        key = sym.key()
+        self.symbols.setdefault(key, (sym, 'scalar'))
+        return key
+
+    def _mean(self, num_tokens, den_tokens):
+        """``\\frac{\\sum_{i=1}^{N} x_{i}}{N}`` -> ``mean(x)`` với x là danh sách số."""
+        p = self.sub_parser(num_tokens)
+        if p.peek() != '\\sum':
+            return None
+        p.take()
+        index = upper = None
+        for _ in range(2):
+            if p.peek() == '_':
+                p.take()
+                lower = p.group_tokens()
+                if len(lower) >= 1 and re.fullmatch(r'[a-z]', lower[0]):
+                    index = lower[0]
+            elif p.peek() == '^':
+                p.take()
+                upper = _text(p.group_tokens())
+        den = (
+            _text(den_tokens)
+            if all(re.fullmatch(r'[A-Za-z0-9]+|[{}]', t) for t in den_tokens)
+            else None
+        )
+        if not index or not upper or den != upper:
+            return None
+        body = p.sub_parser(p.t[p.i :])
+        if body.peek() == '{':
+            body = body.sub_parser(body.group_tokens())
+        sym = body.read_symbol()
+        if body.peek() is not None or index not in sym.subs:
+            return None
+        key = sym.key(drop=index)
+        self.symbols[key] = (sym, 'series')
+        if upper.isdigit():
+            self.series_n[key] = int(upper)
+        return f'mean({key})'
+
+
+def _split_equation(latex):
+    """Tách vế trái / vế phải theo dấu "=" ở mức ngoài cùng (đúng một dấu)."""
+    level, at = 0, []
+    for i, ch in enumerate(latex):
+        level += (ch == '{') - (ch == '}')
+        if ch == '=' and level == 0:
+            at.append(i)
+    if len(at) != 1:
+        return None, latex
+    return latex[: at[0]].strip(), latex[at[0] + 1 :].strip()
+
+
+# ── phần "trong đó" ─────────────────────────────────────────────────────────
+
+_PLACEHOLDER = re.compile(r'⟦(F\d+)⟧(?:\s*\$[^$]*\$)?')
+_DEF_LINE = re.compile(
+    r'^\s*[-–•+]?\s*(?P<sym>\$[^$]+\$|[^\s:–—-]{1,16}(?:\s*[^\s:–—-]{1,4})?)\s*(?:[-–—:]|là)\s+(?P<rest>.+?)\s*[.;]?\s*$'
+)
+_UNIT_TAIL = re.compile(r'[,;]\s*(?:đơn vị(?: tính)?(?: là)?\s*)?\(?([^,;()]{1,12})\)?\s*[.;]?\s*$')
+_UNIT_PAREN = re.compile(r'\(([^()]{1,12})\)\s*[.;]?\s*$')
+
+
+def unit_key(text):
+    """Đơn vị trong tài liệu ("°C", "kg/m³", "(Pa)") -> khoá engine, hoặc '' nếu không hỗ trợ."""
+    raw = (text or '').strip().strip('()[].').strip()
+    if not raw:
+        return ''
+    if raw in UNITS:
+        return raw
+    alias = _UNIT_ALIASES.get(raw.lower())
+    if alias and alias in UNITS:
+        return alias
+    for key in UNITS:
+        if key.lower() == raw.lower():
+            return key
+    return ''
+
+
+def _symbol_match(latex):
+    """Dạng so khớp của một ký hiệu LaTeX trong dòng định nghĩa, hoặc None nếu không phải một ký hiệu."""
+    try:
+        p = _Parser(_tokens(latex))
+        sym = p.read_symbol()
+        return sym.match() if p.peek() is None else None
+    except _Unsupported:
+        return None
+
+
+def definitions(context, siblings=None):
+    """Các dòng định nghĩa sau "trong đó" -> {dạng so khớp: (ý nghĩa, đơn vị gốc, khoá đơn vị)}."""
+    found = {}
+    siblings = siblings or {}
+    lines = (context or '').splitlines()
+    active = False
+    for line in lines:
+        text = line.strip()
+        if not text:
+            continue
+        if re.match(r'^(trong đó|ở đây|với)\b', text, re.IGNORECASE):
+            active = True
+            text = re.sub(r'^(trong đó|ở đây|với)\s*[:,]?\s*', '', text, flags=re.IGNORECASE)
+            if not text:
+                continue
+        if not active:
+            continue
+        text = _PLACEHOLDER.sub(
+            lambda m: f'${siblings[m[1]]}$' if siblings.get(m[1]) else m[0], text
+        )
+        m = _DEF_LINE.match(text)
+        if not m:
+            active = False
+            continue
+        sym_text = m['sym'].strip()
+        if sym_text.startswith('$'):
+            match = _symbol_match(sym_text.strip('$'))
+        else:
+            match = re.sub(r'[\s_{}]', '', sym_text).lower()
+            for g, name in _GREEK_NAME.items():
+                match = match.replace(g.lower(), name)
+        if not match:
+            active = False
+            continue
+        rest = m['rest']
+        unit_raw = ''
+        um = _UNIT_TAIL.search(rest) or _UNIT_PAREN.search(rest)
+        if um and unit_key(um[1]):
+            unit_raw = um[1].strip()
+            rest = rest[: um.start()].rstrip(' ,;')
+        meaning = rest.strip().rstrip('.;,')
+        if meaning:
+            meaning = meaning[0].upper() + meaning[1:]
+        found.setdefault(match, (meaning, unit_raw, unit_key(unit_raw)))
+    return found
+
+
+def _variables_from_expression(expression):
+    tree = ast.parse(expression, mode='eval')
+    return sorted(
+        {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and n.id not in FUNCTIONS}
+    )
+
+
+def analyze(latex, context='', siblings=None):
+    """LaTeX + đoạn ngữ cảnh -> gợi ý {title, expression, unit, variables, missing, notes}."""
+    result = dict(title='', expression='', unit='', variables=[], missing=[], notes=[])
+    latex = (latex or '').strip()
+    if not latex or len(latex) > 2000:
+        result['missing'].append('Chưa có công thức.')
+        return result
+    lhs, rhs = _split_equation(latex)
+    if lhs is None:
+        result['notes'].append(
+            'Công thức không có đúng một dấu "=" nên không tạo được biểu thức tính.'
+        )
+        return result
+    defs = definitions(context, siblings)
+
+    lhs_match = _symbol_match(lhs) if lhs else None
+    if lhs_match and lhs_match in defs:
+        meaning, _raw, unit = defs[lhs_match]
+        result['title'] = meaning
+        result['unit'] = unit
+    parser = _Parser(_tokens(rhs))
+    try:
+        expression = parser.full()
+        keys = _variables_from_expression(expression)
+        if (
+            not keys
+            or len(keys) > 12
+            or any(not re.fullmatch(r'[a-z][a-z0-9_]{0,39}', k) for k in keys)
+        ):
+            raise _Unsupported('tên biến')
+    except (_Unsupported, SyntaxError, RecursionError):
+        result['notes'].append(
+            'Chưa chuyển được vế phải thành biểu thức tính; người rà soát cần nhập.'
+        )
+        return result
+    result['expression'] = expression
+    for key in keys:
+        sym, kind = parser.symbols.get(key, (None, 'scalar'))
+        meaning, _raw, unit = ('', '', '')
+        if sym is not None:
+            meaning, _raw, unit = defs.get(sym.match(), ('', '', ''))
+        variable = dict(key=key, label=meaning, unit=unit)
+        if kind == 'series':
+            variable.update(kind='series', min_items=parser.series_n.get(key, 1), max_items=100)
+        result['variables'].append(variable)
+    # Kết quả không có đơn vị trong tài liệu nhưng mọi biến cùng một đơn vị và phép tính là trung bình / cộng trừ.
+    units = {v['unit'] for v in result['variables']}
+    if (
+        not result['unit']
+        and len(units) == 1
+        and '' not in units
+        and re.fullmatch(r'[a-z0-9_+\-().]*|mean\([a-z0-9_]+\)', expression)
+    ):
+        result['unit'] = units.pop()
+        result['notes'].append('Đơn vị kết quả lấy theo đơn vị chung của các biến.')
+    if not result['unit']:
+        result['missing'].append('Đơn vị kết quả')
+    for v in result['variables']:
+        if not v['label']:
+            result['missing'].append(f'Ý nghĩa của {v["key"]}')
+        if not v['unit']:
+            result['missing'].append(f'Đơn vị của {v["key"]}')
+    return result

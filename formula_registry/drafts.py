@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 
+from .analyze import analyze
 from .store import ROOT, Registry
 
 _FUNCTIONS = ('sqrt', 'abs')
@@ -229,6 +230,7 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
             formulas.append(
                 dict(card['formulas'][0], section=card['section'], context=card['context'])
             )
+    siblings = {f['fid']: f.get('latex') or '' for f in formulas}
     for formula in formulas:
         latex = formula.get('latex') or ''
         # Biểu thức không có "=" (x ± U, t ≈ ...) vẫn có bản nháp để người rà soát thấy đủ công thức của tài liệu,
@@ -270,16 +272,21 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
                 'Giữ để đối chiếu với tài liệu; nếu không cần tính thì từ chối.'
             )
         else:
-            expression, variables = simple_expression(latex)
+            # Biểu thức, biến, ý nghĩa và đơn vị nhận diện từ công thức + phần "trong đó" của tài liệu.
+            found = analyze(latex, formula.get('context', ''), siblings)
+            expression, variables = found['expression'], found['variables']
+            if not expression:
+                expression, variables = simple_expression(latex)
+            title = f'{fid} — {found["title"] or formula.get("section") or Path(source_path).stem}'
             proposal = dict(
-                title=f'{fid} — {formula.get("section") or Path(source_path).stem}',
+                title=title[:200],
                 expression=expression,
-                unit='',
+                unit=found['unit'] if found['expression'] else '',
                 variables=variables,
                 conditions=[dict(key='applicability', label='')],
             )
             warnings.append(
-                'Gợi ý cú pháp chưa xác định ý nghĩa biến, đơn vị hay điều kiện áp dụng.'
+                'Biến, ý nghĩa và đơn vị gợi ý từ phần "trong đó" của tài liệu; cần đối chiếu trước khi duyệt.'
             )
             if not expression:
                 warnings.append(

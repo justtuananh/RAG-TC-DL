@@ -530,3 +530,15 @@ def test_reviewer_is_the_signed_in_user_not_the_request_body(env):
         )
     assert response.status_code == 200
     assert registry.get(draft['id'])['review']['reviewer'] == 'Người Duyệt (duyet)'
+
+
+def test_proposal_may_carry_an_edited_latex(tmp_path):
+    """Công thức sửa lại (proposal.latex) lưu cùng bản nháp; source.latex giữ nguyên bản trích từ tài liệu."""
+    import pytest
+
+    from formula_registry.validation import validate_shape
+
+    base = dict(title='', expression='', unit='', variables=[], conditions=[], test_cases=[])
+    validate_shape(dict(base, latex=r'\overline{t_{k}}'))
+    with pytest.raises(ValueError):
+        validate_shape(dict(base, latex=1))
