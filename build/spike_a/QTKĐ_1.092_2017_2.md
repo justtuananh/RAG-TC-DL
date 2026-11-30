@@ -49,7 +49,7 @@ Quy trình kiểm định
 # 1 Phạm vi áp dụng
 
 
-Quy trình này quy định quy trình kiểm định ban đầu, kiểm định định kỳ bình ổn nhiệt điểm không kiểu ТН-12 (viết tắt là bình ổn nhiệt ТН-12) có nhiệt độ làm việc 0 oC, sai lệch bình phương trung bình nhiệt độ tái lập 0,03 oC và thiết bị tương đương.
+Quy trình này quy định quy trình kiểm định ban đầu, kiểm định định kỳ bình ổn nhiệt điểm không kiểu ТН-12 (viết tắt là bình ổn nhiệt ТН-12) có nhiệt độ làm việc 0 °C, sai lệch bình phương trung bình nhiệt độ tái lập 0,03 °C và thiết bị tương đương.
 
 
 # 2 Các phép kiểm định
@@ -82,7 +82,7 @@ Bảng 2 - Phương tiện kiểm định
 | TT | Tên phương tiện kiểm định | Đặc trưng kỹ thuật |  |
 | --- | --- | --- | --- |
 |  |  | Phạm vi đo | Cấp chính xác hoặc / sai số cơ bản cho phép |
-| 1 | Nhiệt kế chuẩn | Từ 0 oC đến 10 oC / Độ phân giải: 0,001 oC | U = 0,01 oC |
+| 1 | Nhiệt kế chuẩn | Từ 0 °C đến 10 °C / Độ phân giải: 0,001 °C | U = 0,01 °C |
 | 2 | Thước vạch kim loại | Từ 0 mm đến 500 mm / Giá trị độ chia: 1mm | CCX: 2 |
 | 3 | Dụng cụ đo điện vạn năng | Từ 0 Ω đến 10 Ω | CCX: 2,5 |
 
@@ -101,7 +101,7 @@ Các phương tiện kiểm định phải được kiểm định hoặc hiệu
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-- Nhiệt độ môi trường: (20 ± 5) oC
+- Nhiệt độ môi trường: (20 ± 5) °C
 
 - Độ ẩm tương đối: (65 ± 15) %
 
@@ -155,7 +155,7 @@ Bình ổn nhiệt ТН-12 được kiểm tra đo lường theo trình tự n�
 
 - Kiểm tra đo lường bình ổn nhiệt ТН-12 được thực hiện bằng phương pháp so sánh. Nhiệt độ làm việc của bình ổn nhiệt ТН-12 cần kiểm định được so sánh với giá trị nhiệt độ “thực” được thể hiện bằng nhiệt kế chuẩn quy định tại Bảng 2;
 
-- Điểm nhiệt độ kiểm tra là 0 oC;
+- Điểm nhiệt độ kiểm tra là 0 °C;
 
 - Số lượt đọc tại mỗi điểm kiểm tra không nhỏ hơn 3;
 
@@ -173,17 +173,17 @@ Các bước tiến hành như sau:
 
 - Bình ổn nhiệt sẵn sàng làm việc sau thời gian 10 min đến 20 min;
 
-- Nhúng nhiệt kế chuẩn vào bình ổn nhiệt điểm 0 oC;
+- Nhúng nhiệt kế chuẩn vào bình ổn nhiệt điểm 0 °C;
 
 - Khi nhiệt độ hiển thị trên nhiệt kế chuẩn đã ổn định, đọc và ghi số chỉ của nhiệt kế chuẩn vào biên bản theo mẫu phụ lục A.
 
 Giá trị trung bình số đọc nhiệt độ của nhiệt kế chuẩn được tính theo công thức sau:
 
-[công thức không đọc được] (1) $ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $
+$\overline{t}_{c} = \frac{\sum_{i = 1}^{n}t_{ci}}{n}$ (1) $ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $
 
 trong đó:
 
-[công thức không đọc được] - số đọc của lần đo thứ i của nhiệt kế chuẩn (i= [công thức không đọc được] ), oC;
+$t_{ci}$ - số đọc của lần đo thứ i của nhiệt kế chuẩn (i= $\overline{1,n}$ ), °C;
 
 n - số lần đọc.
 
@@ -197,7 +197,7 @@ $ \Delta_{i} $ - sai lệch giữa giá trị nhiệt độ đo lần thứ i v�
 
 $ \Delta = \left( t_{ci}- \overline{t_{c}} \right) $ (3)
 
-Bình ổn nhiệt ТН-12 đạt yêu cầu khi sai lệch bình phương trung bình nhiệt độ tái lập không vượt quá 0,03 oC.
+Bình ổn nhiệt ТН-12 đạt yêu cầu khi sai lệch bình phương trung bình nhiệt độ tái lập không vượt quá 0,03 °C.
 
 5.3.2 Kiểm tra độ đồng đều của trường nhiệt độ
 
@@ -207,7 +207,7 @@ Bình ổn nhiệt ТН-12 đạt yêu cầu khi sai lệch bình phương trung
 
 - Tiếp tục dịch chuyển nhiệt kế lên phía trên dọc theo trục của bình ổn nhiệt với khoảng dịch 10 mm và tiến hành đo như trên đến hết vùng làm việc của bình ổn nhiệt;
 
-- Độ đồng đều của trường nhiệt được thể hiện bởi sự thay đổi nhiệt độ giữa các điểm đo. Yêu cầu sự thay đổi nhiệt độ không vượt quá ± 0,006 oC/cm trong vùng làm việc 100 mm.
+- Độ đồng đều của trường nhiệt được thể hiện bởi sự thay đổi nhiệt độ giữa các điểm đo. Yêu cầu sự thay đổi nhiệt độ không vượt quá ± 0,006 °C/cm trong vùng làm việc 100 mm.
 
 
 # 6 Xử lý chung
@@ -242,15 +242,15 @@ Cơ sở sản xuất: Năm sản xuất:
 
 Đơn vị sử dụng:
 
-Đặc tính đo lường: Giá trị nhiệt độ tái lập: 0 oC
+Đặc tính đo lường: Giá trị nhiệt độ tái lập: 0 °C
 
-Sai lệch bình phương trung bình nhiệt độ tái lập: 0,03 oC
+Sai lệch bình phương trung bình nhiệt độ tái lập: 0,03 °C
 
-Độ đồng đều của trường nhiệt độ: ≤ 0,006 oC/cm
+Độ đồng đều của trường nhiệt độ: ≤ 0,006 °C/cm
 
 Điều kiện môi trường:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 
@@ -273,7 +273,7 @@ A.3.1 Xác định sai lệch bình phương trung bình nhiệt độ tái lậ
 Bảng A.1 - sai lệch bình phương trung bình nhiệt độ tái lập
 
 
-| Thứ tự điểm đo | Giá trị nhiệt độ $ t_{i} $ , oC |  |  | $ \overline{t_{c}} $ , oC | $ S\left( \Delta \right) $ , oC | Giá trị cho phép, oC |
+| Thứ tự điểm đo | Giá trị nhiệt độ $ t_{i} $ , °C |  |  | $ \overline{t_{c}} $ , °C | $ S\left( \Delta \right) $ , °C | Giá trị cho phép, °C |
 | --- | --- | --- | --- | --- | --- | --- |
 |  | Lần đọc 1 | Lần đọc 2 | Lần đọc 3 |  |  |  |
 | 1 |  |  |  |  |  | 0,03 |
@@ -288,7 +288,7 @@ A.3.2 Độ không đồng đều của trường nhiệt độ:
 Bảng A.2 - Độ không đồng đều của trường nhiệt độ
 
 
-| Thứ tự điểm đo | Giá trị nhiệt độ $ t_{i} $ , oC |  |  | $ \overline{t_{c}} $ , oC | Chênh lệch nhiệt độ giữa 2 điểm đo liên tiếp, oC | Giá trị cho phép, oC/cm |
+| Thứ tự điểm đo | Giá trị nhiệt độ $ t_{i} $ , °C |  |  | $ \overline{t_{c}} $ , °C | Chênh lệch nhiệt độ giữa 2 điểm đo liên tiếp, °C | Giá trị cho phép, °C/cm |
 | --- | --- | --- | --- | --- | --- | --- |
 |  | Lần đọc 1 | Lần đọc 2 | Lần đọc 3 |  |  |  |
 | 1 |  |  |  |  |  | 0,006 |
@@ -316,11 +316,11 @@ Mẫu giấy chứng nhận kiểm định
 B.1 Trang thứ nhất ghi như sau:
 
 
-| ĐƠN VỊ (2 cấp)CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAMĐộc lập - Tự do - Hạnh phúcĐịa danh, ngày …. tháng ….. năm … / GIẤY CHỨNG NHẬN KIỂM ĐỊNH / Số: ……… / Tên phương tiện ĐL - TN: Bình ổn nhiệt điểm không / Ký hiệu: ТН-12 Số hiệu: / Nước (hãng) sản xuất: Nga Năm sản xuất: / Đơn vị sử dụng: / Đặc tính đo lường: / Giá trị nhiệt độ tái lập: 0 oC / Sai lệch bình phương trung bình nhiệt độ tái lập: ≤ 0,03 oC / Độ đồng đều của trường nhiệt độ: ≤ 0,006 oC/cm / KẾT QUẢ KIỂM ĐỊNH / THAM SỐ KIỂM ĐỊNH GIÁ TRỊ XÁC ĐỊNH GIÁ TRỊ CHO PHÉP / Sai lệch bình phương 0,03 / trung bình nhiệt độ tái lập, oC / Độ đồng đều của trường nhiệt độ, oC/cm ± 0,006 / Phương pháp kiểm định: QTKĐ 1.092 : 2017 / Kết luận: Đạt yêu cầu kỹ thuật đo lường. / Hiệu lực đến: / * / Người kiểm soát Kiểm định viên THỦ TRƯỞNG ĐƠN VỊ / (Chữ ký, họ tên) (Chữ ký, họ tên) (Ký tên, đóng dấu) |
+| ĐƠN VỊ (2 cấp)CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAMĐộc lập - Tự do - Hạnh phúcĐịa danh, ngày …. tháng ….. năm … / GIẤY CHỨNG NHẬN KIỂM ĐỊNH / Số: ……… / Tên phương tiện ĐL - TN: Bình ổn nhiệt điểm không / Ký hiệu: ТН-12 Số hiệu: / Nước (hãng) sản xuất: Nga Năm sản xuất: / Đơn vị sử dụng: / Đặc tính đo lường: / Giá trị nhiệt độ tái lập: 0 °C / Sai lệch bình phương trung bình nhiệt độ tái lập: ≤ 0,03 °C / Độ đồng đều của trường nhiệt độ: ≤ 0,006 °C/cm / KẾT QUẢ KIỂM ĐỊNH / THAM SỐ KIỂM ĐỊNH GIÁ TRỊ XÁC ĐỊNH GIÁ TRỊ CHO PHÉP / Sai lệch bình phương 0,03 / trung bình nhiệt độ tái lập, °C / Độ đồng đều của trường nhiệt độ, °C/cm ± 0,006 / Phương pháp kiểm định: QTKĐ 1.092 : 2017 / Kết luận: Đạt yêu cầu kỹ thuật đo lường. / Hiệu lực đến: / * / Người kiểm soát Kiểm định viên THỦ TRƯỞNG ĐƠN VỊ / (Chữ ký, họ tên) (Chữ ký, họ tên) (Ký tên, đóng dấu) |
 | --- |
 | (*)Với điều kiện tôn trọng các nguyên tắc sử dụng và bảo quản. Tổng số trang…… |
 
 
 B.2 Trang thứ hai ghi như sau:
 
-KẾT QUẢ KIỂM ĐỊNHTHAM SỐ KIỂM ĐỊNH GIÁ TRỊ XÁC ĐỊNH GIÁ TRỊ CHO PHÉPSai lệch bình phương trung bình nhiệt độ tái lập, oC Độ đồng đều của trường nhiệt độ, oC/cm KẾT QUẢ KIỂM ĐỊNHTHAM SỐ KIỂM ĐỊNH GIÁ TRỊ XÁC ĐỊNH GIÁ TRỊ CHO PHÉPSai lệch bình phương trung bình nhiệt độ tái lập, oC Độ đồng đều của trường nhiệt độ, oC/cm
+KẾT QUẢ KIỂM ĐỊNHTHAM SỐ KIỂM ĐỊNH GIÁ TRỊ XÁC ĐỊNH GIÁ TRỊ CHO PHÉPSai lệch bình phương trung bình nhiệt độ tái lập, °C Độ đồng đều của trường nhiệt độ, °C/cm KẾT QUẢ KIỂM ĐỊNHTHAM SỐ KIỂM ĐỊNH GIÁ TRỊ XÁC ĐỊNH GIÁ TRỊ CHO PHÉPSai lệch bình phương trung bình nhiệt độ tái lập, °C Độ đồng đều của trường nhiệt độ, °C/cm

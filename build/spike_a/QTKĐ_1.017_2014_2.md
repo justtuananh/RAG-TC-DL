@@ -4,7 +4,7 @@ QTKĐ 1.017: 2014
 
 CHỈ THỊ NHIỆT ĐỘ HIỆN SỐ VÀ TƯƠNG TỰ
 
-CÓ PHẠM VI CHỈ THỊ ĐẾN 2 000 oC
+CÓ PHẠM VI CHỈ THỊ ĐẾN 2 000 °C
 
 QUY TRÌNH KIỂM ĐỊNH
 
@@ -59,7 +59,7 @@ Cơ quan trình duyệt: Phòng Quản lý Tiêu chuẩn/ Cục Tiêu chuẩn-Đ
 Cơ quan xét duyệt, ban hành: Cục Tiêu chuẩn-Đo lường-Chất lượng / Bộ Quốc phòng.
 
 
-# Chỉ thị nhiệt độ hiện số và tương tự có phạm vi đo đến 2 000 oC
+# Chỉ thị nhiệt độ hiện số và tương tự có phạm vi đo đến 2 000 °C
 
 
 
@@ -70,7 +70,7 @@ Cơ quan xét duyệt, ban hành: Cục Tiêu chuẩn-Đo lường-Chất lượ
 # 1 Phạm vi áp dụng
 
 
-Quy trình này quy định quy trình kiểm định Chỉ thị nhiệt độ hiện số và tương tự có phạm vi đo đến 2 000 oC, có sai số không nhỏ hơn 1oC, dùng để kiểm định ban đầu và định kỳ.
+Quy trình này quy định quy trình kiểm định Chỉ thị nhiệt độ hiện số và tương tự có phạm vi đo đến 2 000 °C, có sai số không nhỏ hơn 1°C, dùng để kiểm định ban đầu và định kỳ.
 
 
 # 2 Các phép kiểm định
@@ -118,7 +118,7 @@ Phương tiện kiểm định phải là các phương tiện đã được ki�
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-Nhiệt độ môi trường: (23 ± 5) oC
+Nhiệt độ môi trường: (23 ± 5) °C
 
 Độ ẩm tương đối: (60 ± 10) %
 
@@ -178,19 +178,19 @@ Xác định sai số đo nhiệt độ
 
 Sai số đo nhiệt độ tại mỗi điểm kiểm tra được xác định như sau:
 
-$ \Delta t_{tg}=t_{ktg}-t_{c} $ , oC
+$ \Delta t_{tg}=t_{ktg}-t_{c} $ , °C
 
-$ \Delta t_{g}=t_{kg}-t_{c} $ , oC
+$ \Delta t_{g}=t_{kg}-t_{c} $ , °C
 
-$ \Delta t_{hs}=t_{kg}-t_{ktg} $ , oC
+$ \Delta t_{hs}=t_{kg}-t_{ktg} $ , °C
 
 trong đó:
 
-tc - giá trị nhiệt độ thiết lập trên chuẩn, oC;
+tc - giá trị nhiệt độ thiết lập trên chuẩn, °C;
 
-tktg, tkg - giá trị số đọc trên thiết bị cần kiểm theo chiều tăng và giảm, oC;
+tktg, tkg - giá trị số đọc trên thiết bị cần kiểm theo chiều tăng và giảm, °C;
 
-ttg, tg, ths - sai số theo chiều tăng, giảm và sai số hồi sai tại điểm kiểm tra. oC.
+ttg, tg, ths - sai số theo chiều tăng, giảm và sai số hồi sai tại điểm kiểm tra. °C.
 
 - Sau khi xác định các sai số đo nhiệt độ tại mỗi điểm kiểm tra, tiến hành so sánh giá trị tuyệt đối của ttg, tg, ths kết quả lớn nhất (tmax) ghi vào biên bản kiểm định theo mẫu phụ lục A.
 
@@ -241,7 +241,7 @@ Chuẩn sử dụng:
 
 Điều kiện kiểm tra:
 
-Nhiệt độ không khí: oC
+Nhiệt độ không khí: °C
 
 Độ ẩm tương đối: %
 
@@ -260,7 +260,7 @@ KẾT QUẢ KIỂM ĐỊNH
 A.3 – Kết quả kiểm tra đo lường
 
 
-| Giá trị chuẩn, oC | Giá trị đo, oC |  | ttg, oC | tg, oC | ths, oC | tmax, C | cp, oC |
+| Giá trị chuẩn, °C | Giá trị đo, °C |  | ttg, °C | tg, °C | ths, °C | tmax, C | cp, °C |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | tktg | tkg |  |  |  |  |  |
 | 0 |  |  |  |  |  |  |  |
@@ -336,7 +336,7 @@ Người soát lại Kiểm định viên THỦ TRƯỞNG ĐƠN VỊ
 1. CẶP NHIỆT ĐIỆN
 
 
-| Loại cặp nhiệt | Phạm vi đo, oC | Độ chính xác, oC |
+| Loại cặp nhiệt | Phạm vi đo, °C | Độ chính xác, °C |
 | --- | --- | --- |
 | B | 600 đến 800 / 800 đến 1000 / 1000 đến 1820 | 1,0 / 0,8 / 0,8 |
 | R | -20 đến 0 / 0 đến 100 / 100 đến 1767 | 1,2 / 1,1 / 0,9 |
@@ -344,13 +344,13 @@ Người soát lại Kiểm định viên THỦ TRƯỞNG ĐƠN VỊ
 | C | 0 đến 800 / 800 đến 1200 / 1200 đến 1800 / 1800 đến 2316 | 0,6 / 0,7 / 0,9 / 1,3 |
 | L | -200 đến -100 / -100 đến 800 / 800 đến 900 | 0,3 / 0,2 / 0,2 |
 | U | -200 đến 0 / 0 đến 600 | 0,4 / 0,3 |
-| Độ chính xác áp dụng cho nhiệt độ đầu tự do ngoài; Đối với nhiệt độ đầu tự do bên trong cộng thêm 0,2 oC. / Độ phân giải: 0,1 oC / Hệ số nhậy nhiệt: Có thể lựa chọn 0,05 oC/oC trong dải (-10 đến 18) oC và (28 đến 50) oC |  |  |
+| Độ chính xác áp dụng cho nhiệt độ đầu tự do ngoài; Đối với nhiệt độ đầu tự do bên trong cộng thêm 0,2 °C. / Độ phân giải: 0,1 °C / Hệ số nhậy nhiệt: Có thể lựa chọn 0,05 °C/°C trong dải (-10 đến 18) °C và (28 đến 50) °C |  |  |
 
 
 2. NHIỆT KẾ ĐIỆN TRỞ
 
 
-| Loại nhiệt kế | Phạm vi đo, oC | Độ chính xác, oC |
+| Loại nhiệt kế | Phạm vi đo, °C | Độ chính xác, °C |
 | --- | --- | --- |
 | 100 Pt(3926) | -200 đến 0 / 0 đến 630 | 0,1 / 0,2 |
 | 100 Pt(385) | -200 đến 0 / 0 đến 400 / 400 đến 800 | 0,1 / 0,2 / 0,4 |

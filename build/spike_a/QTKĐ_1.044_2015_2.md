@@ -69,7 +69,7 @@ Các phương tiện kiểm định phải là các phương tiện còn nằm t
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-- Nhiệt độ môi trường: (23 ± 5) oC
+- Nhiệt độ môi trường: (23 ± 5) °C
 
 - Độ ẩm tương đối: (65 ± 15) %
 
@@ -220,7 +220,7 @@ Chuẩn sử dụng:
 
 Điều kiện kiểm tra:
 
-Nhiệt độ không khí: oC
+Nhiệt độ không khí: °C
 
 Độ ẩm tương đối: %
 

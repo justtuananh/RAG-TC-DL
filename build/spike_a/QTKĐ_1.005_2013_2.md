@@ -52,7 +52,7 @@ Quy trình kiểm định
 # 1 Phạm vi áp dụng
 
 
-Quy trình này quy định quy trình kiểm định Thiết bị đo nhiệt độ - Độ ẩm không khí (gọi tắt là nhiệt ẩm kế) có phạm vi đo từ 10 oC đến 60 oC với độ chính xác đến ± 0,2 oC và phạm vi đo độ ẩm từ 10 %RH đến 95 %RH với độ chính xác đến ± 1,5 %RH, dùng để kiểm định ban đầu và định kỳ.
+Quy trình này quy định quy trình kiểm định Thiết bị đo nhiệt độ - Độ ẩm không khí (gọi tắt là nhiệt ẩm kế) có phạm vi đo từ 10 °C đến 60 °C với độ chính xác đến ± 0,2 °C và phạm vi đo độ ẩm từ 10 %RH đến 95 %RH với độ chính xác đến ± 1,5 %RH, dùng để kiểm định ban đầu và định kỳ.
 
 
 # 2 Các phép kiểm định
@@ -83,7 +83,7 @@ Bảng 2 – Các phương tiện kiểm định
 | TT | Tên phương tiện kiểm định | Đặc trưng kỹ thuật |  |
 | --- | --- | --- | --- |
 |  |  | Phạm vi đo | Cấp chính xác hoặc / sai số |
-| 1 | Thiết bị chuẩn nhiệt độ - độ ẩm | từ 10 oC đến 60 oC / từ 10 % RH đến 95 %RH | ± 0,02 oC / ± 0,5 %RH |
+| 1 | Thiết bị chuẩn nhiệt độ - độ ẩm | từ 10 °C đến 60 °C / từ 10 % RH đến 95 %RH | ± 0,02 °C / ± 0,5 %RH |
 
 
 Chú thích:
@@ -100,7 +100,7 @@ Phương tiện kiểm định phải là các phương tiện đã được ki�
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-- Nhiệt độ môi trường: (23 ± 5) oC
+- Nhiệt độ môi trường: (23 ± 5) °C
 
 - Độ ẩm tương đối: (65 ± 15) %
 
@@ -150,27 +150,27 @@ Thiết bị cần được kiểm tra tại ít nhất 3 điểm phân bố đ�
 
 5.3.1 Xác định sai số đo nhiệt độ
 
-- Thiết lập nhiệt độ 10 oC trên thiết bị chuẩn nhiệt độ - độ ẩm. Chờ ổn định và tiến hành đọc số chỉ nhiệt độ trên nhiệt ẩm kế cần kiểm 5 lần và ghi vào bảng A.3.1 của biên bản kiểm định theo mẫu phụ lục A.
+- Thiết lập nhiệt độ 10 °C trên thiết bị chuẩn nhiệt độ - độ ẩm. Chờ ổn định và tiến hành đọc số chỉ nhiệt độ trên nhiệt ẩm kế cần kiểm 5 lần và ghi vào bảng A.3.1 của biên bản kiểm định theo mẫu phụ lục A.
 
 - Xác định giá trị trung bình số đọc nhiệt độ trên nhiệt ẩm kế cần kiểm định:
 
-[công thức không đọc được] $ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $ (1)
+$\overline{t}_{k} = \frac{\sum_{i = 1}^{5}t_{i}}{5}$ $ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $ (1)
 
 trong đó:
 
-[công thức không đọc được] - giá trị trung bình số đọc nhiệt độ trên nhiệt ẩm kế cần kiểm, oC
+$\overline{t_{k}}$ - giá trị trung bình số đọc nhiệt độ trên nhiệt ẩm kế cần kiểm, °C
 
-ti - số đọc của lần đo thứ i (i = 1 ÷ 5), oC
+ti - số đọc của lần đo thứ i (i = 1 ÷ 5), °C
 
 - Sai số nhiệt độ tại mỗi điểm kiểm tra sẽ được xác định như sau:
 
-t = [công thức không đọc được] $ \overline{x_{c}}- x_{k} $ (2)
+t = $\overline{t_{k}} - t_{ref}$ $ \overline{x_{c}}- x_{k} $ (2)
 
 trong đó:
 
-t - sai số nhiệt độ tại mỗi điểm kiểm tra, oC
+t - sai số nhiệt độ tại mỗi điểm kiểm tra, °C
 
-tref – giá trị nhiệt độ thiết lập trên chuẩn nhiệt độ - độ ẩm, oC
+tref – giá trị nhiệt độ thiết lập trên chuẩn nhiệt độ - độ ẩm, °C
 
 - Lần lượt thực hiện kiểm định tại các điểm nhiệt độ kiểm tra kế tiếp theo trình tự như trên.
 
@@ -182,21 +182,21 @@ tref – giá trị nhiệt độ thiết lập trên chuẩn nhiệt độ - đ
 
 - Xác định giá trị trung bình số đọc độ ẩm trên nhiệt ẩm kế cần kiểm định:
 
-[công thức không đọc được] $ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $ (3)
+$\overline{H}_{k} = \frac{\sum_{i = 1}^{5}H_{i}}{5}$ $ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $ (3)
 
 trong đó:
 
-[công thức không đọc được] - giá trị trung bình số đọc độ ẩm trên nhiệt ẩm kế cần kiểm, %RH
+$\overline{H}_{k}$ - giá trị trung bình số đọc độ ẩm trên nhiệt ẩm kế cần kiểm, %RH
 
 Hi - số đọc của lần đo thứ i (i = 1 ÷ 5), %RH
 
 - Sai số đo độ ẩm tại mỗi điểm kiểm tra được xác định như sau:
 
-[công thức không đọc được] (4)
+$\Delta_{H} = \overline{H_{k}} - H_{ref}$ (4)
 
 trong đó:
 
-[công thức không đọc được] - sai số độ ẩm tại mỗi điểm kiểm tra, %RH
+$\Delta_{H}$ - sai số độ ẩm tại mỗi điểm kiểm tra, %RH
 
 Href - giá trị độ ẩm thiết lập trên chuẩn nhiệt độ - độ ẩm, %RH
 
@@ -237,9 +237,9 @@ Nơi sản xuất: Năm sản xuất:
 
 Đặc trưng kỹ thuật:
 
-Phạm vi đo: (10 đến 60) oC; (10 đến 95) %RH
+Phạm vi đo: (10 đến 60) °C; (10 đến 95) %RH
 
-Sai số cho phép: ± 0,4 oC; ± 2 %RH
+Sai số cho phép: ± 0,4 °C; ± 2 %RH
 
 Nơi sử dụng:
 
@@ -249,7 +249,7 @@ Chuẩn sử dụng: Thiết bị chuẩn nhiệt độ - độ ẩm Thunder Sci
 
 Điều kiện kiểm tra:
 
-Nhiệt độ không khí: oC
+Nhiệt độ không khí: °C
 
 Độ ẩm tương đối: %
 
@@ -266,7 +266,7 @@ A.3 Kiểm tra đo lường: Xem trang 2
 Bảng A.3.1 - Kết quả đo nhiệt độ
 
 
-| Điểm kiểm tra, oC | Gía trị chỉ thị, oC |  |  |  |  | [công thức không đọc được] $ \overline{x_{c}} $ , oC | t, oC | cp, oC |
+| Điểm kiểm tra, °C | Gía trị chỉ thị, °C |  |  |  |  | $\overline{t_{k}}$ $ \overline{x_{c}} $ , °C | t, °C | cp, °C |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | Lần 1 | Lần 2 | Lần 3 | Lần 4 | Lần 5 |  |  |  |
 |  |  |  |  |  |  |  |  |  |
@@ -280,7 +280,7 @@ Bảng A.3.1 - Kết quả đo nhiệt độ
 Bảng A.3.2 - Kết quả đo độ ẩm
 
 
-| Điểm kiểm tra, %RH | Gía trị chỉ thị, %RH |  |  |  |  | [công thức không đọc được] $ \overline{x_{c}} $ , %RH | h, %RH | cp, %RH |
+| Điểm kiểm tra, %RH | Gía trị chỉ thị, %RH |  |  |  |  | $\overline{H_{k}}$ $ \overline{x_{c}} $ , %RH | h, %RH | cp, %RH |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | Lần 1 | Lần 2 | Lần 3 | Lần 4 | Lần 5 |  |  |  |
 |  |  |  |  |  |  |  |  |  |
@@ -304,5 +304,5 @@ Mẫu giấy chứng nhận kiểm định
 
 | CỤC TIÊU CHUẨN / ĐO LƯỜNG - CHẤT LƯỢNG / TRUNG TÂM ĐO LƯỜNG | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập - Tự do - Hạnh phúc / Hà Nội, ngày ……tháng……năm……. |
 | --- | --- |
-| GIẤY CHỨNG NHẬN KIỂM ĐỊNH / Số: ……… / Tên phương tiện ĐL-TN: Thiết bị đo nhiệt độ - độ ẩm / Ký hiệu: Số hiệu: / Nước (hãng) sản xuất: Năm sản xuất: / Đơn vị sử dụng: / Đặc tính đo lường: / Phạm vi đo: (10 đến 60) oC; (10 đến 95) %RH / Sai số cho phép: ± 0,4 oC; ± 2 %RH / KẾT QUẢ KIỂM ĐỊNH / THAM SỐ KIỂM ĐỊNH GIÁ TRỊ XÁC ĐỊNH GIÁ TRỊ CHO PHÉP / Sai số đo nhiệt độ lớn nhất / Sai số đo độ ẩm lớn nhất / Phương pháp kiểm định: QTKĐ 1.005: 2013 / Kết luận: Đạt yêu cầu kỹ thuật đo lường. / Hiệu lực đến:……………….. * / Người kiểm soát Kiểm định viên THỦ TRƯỞNG ĐƠN VỊ / (Chữ ký, họ tên) (Chữ ký, họ tên) (Ký tên, đóng dấu) |  |
+| GIẤY CHỨNG NHẬN KIỂM ĐỊNH / Số: ……… / Tên phương tiện ĐL-TN: Thiết bị đo nhiệt độ - độ ẩm / Ký hiệu: Số hiệu: / Nước (hãng) sản xuất: Năm sản xuất: / Đơn vị sử dụng: / Đặc tính đo lường: / Phạm vi đo: (10 đến 60) °C; (10 đến 95) %RH / Sai số cho phép: ± 0,4 °C; ± 2 %RH / KẾT QUẢ KIỂM ĐỊNH / THAM SỐ KIỂM ĐỊNH GIÁ TRỊ XÁC ĐỊNH GIÁ TRỊ CHO PHÉP / Sai số đo nhiệt độ lớn nhất / Sai số đo độ ẩm lớn nhất / Phương pháp kiểm định: QTKĐ 1.005: 2013 / Kết luận: Đạt yêu cầu kỹ thuật đo lường. / Hiệu lực đến:……………….. * / Người kiểm soát Kiểm định viên THỦ TRƯỞNG ĐƠN VỊ / (Chữ ký, họ tên) (Chữ ký, họ tên) (Ký tên, đóng dấu) |  |
 | (*)Với điều kiện tôn trọng các nguyên tắc sử dụng và bảo quản. Tổng số trang:…… |  |

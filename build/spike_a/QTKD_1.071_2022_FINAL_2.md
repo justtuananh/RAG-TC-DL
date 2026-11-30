@@ -142,7 +142,7 @@ CHÚ THÍCH:
 
 Khi tiến hành kiểm định phải đảm bảo các điều kiện sau:
 
-Nhiệt độ môi trường: (23 ± 2) oC, nhiệt độ không được thay đổi quá 2 oC/h;
+Nhiệt độ môi trường: (23 ± 2) °C, nhiệt độ không được thay đổi quá 2 °C/h;
 
 Độ ẩm tương đối: ≤ 80 %;
 
@@ -256,7 +256,7 @@ Thời gian quay tự do của pít tông được xác định trong các đi�
 
 - Xác định thời gian quay tự do khi pít tông quay cùng chiều và ngược chiều kim đồng hồ.
 
-Trong trường hợp chênh lệch nhiệt độ pít tông/xi lanh lớn hơn 3 oC so với nhiệt độ tiêu chuẩn do nhà sản xuất quy định, thời gian quay tự do được tính như sau:
+Trong trường hợp chênh lệch nhiệt độ pít tông/xi lanh lớn hơn 3 °C so với nhiệt độ tiêu chuẩn do nhà sản xuất quy định, thời gian quay tự do được tính như sau:
 
 $ τ=τ_{t}\frac{η_{t}}{η} $ $\tau = \tau_{t} \times \frac{\eta_{t}}{\eta}$
 
@@ -274,7 +274,7 @@ Sai số cho phép của các phép đo đối với:
 
 - Thời gian quay tự do là: ± 10 s;
 
-- Nhiệt độ môi trường truyền áp suất là: ± 0,5 oC;
+- Nhiệt độ môi trường truyền áp suất là: ± 0,5 °C;
 
 - Vận tốc góc ban đầu là: ± 1,5 r/min.
 
@@ -294,7 +294,7 @@ Tốc độ hạ của pít tông được xác định trong các điều kiệ
 
 - Pít tông đo được khoá kín và tách biệt khi hệ thống tạo áp.
 
-Trường hợp chênh lệch nhiệt độ pít tông so với nhiệt độ tiêu chuẩn lớn hơn 2 oC thì tốc độ hạ của pít tông tính như sau:
+Trường hợp chênh lệch nhiệt độ pít tông so với nhiệt độ tiêu chuẩn lớn hơn 2 °C thì tốc độ hạ của pít tông tính như sau:
 
 $ V=V_{t}\frac{η_{t}}{η} $ $V = V_{t} \times \frac{\eta_{t}}{\eta}$
 
@@ -441,7 +441,7 @@ Phương tiện kiểm định:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 
@@ -581,7 +581,7 @@ Phương tiện kiểm định:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 

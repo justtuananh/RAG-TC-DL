@@ -99,7 +99,7 @@ Bảng 2 - Danh mục phương tiện kiểm định
 |  |  | Phạm vi đo | Cấp chính xác hoặc độ chính xác hoặc sai số hoặc độ không đảm bảo đo |
 | 1 | Áp kế chuẩn | Phù hợp với bàn tạo áp cần kiểm định | Sai số ≤ ± 1% |
 | 2 | Đồng hồ bấm giây | (0 đến 24) h | Sai số ≤ 4,8 s/d |
-| 3 | Nhiệt kế thủy tinh thủy ngân | (0 đến 35) oC | Sai số ≤ 0,4 oC |
+| 3 | Nhiệt kế thủy tinh thủy ngân | (0 đến 35) °C | Sai số ≤ 0,4 °C |
 
 
 CHÚ THÍCH: Các phương tiện đo trên phải được kiểm định hoặc hiệu chuẩn và còn trong thời hạn hiệu lực.
@@ -114,7 +114,7 @@ CHÚ THÍCH: Các phương tiện đo trên phải được kiểm định hoặ
 
 Khi tiến hành kiểm định phải đảm bảo các điều kiện sau:
 
-- Nhiệt độ môi trường: (23 ± 5) oC;
+- Nhiệt độ môi trường: (23 ± 5) °C;
 
 - Độ ẩm tương đối: không lớn hơn 80 %;
 
@@ -251,7 +251,7 @@ Môi trường truyền áp suất:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 

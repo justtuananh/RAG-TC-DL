@@ -4,7 +4,7 @@ QTKĐ 1.021: 2014
 
 CẶP NHIỆT ĐIỆN KỸ THUẬT
 
-PHẠM VI ĐO (-40 ĐẾN 1 100) oC
+PHẠM VI ĐO (-40 ĐẾN 1 100) °C
 
 QUY TRÌNH KIỂM ĐỊNH
 
@@ -60,7 +60,7 @@ Cơ quan xét duyệt, ban hành: Cục Tiêu chuẩn-Đo lường-Chất lượ
 
 QUY TRÌNH KIỂM ĐỊNH QTKĐ 1.021: 2014
 
-Cặp nhiệt điện kỹ thuật có phạm vi đo (-40 đến 1 100) oC
+Cặp nhiệt điện kỹ thuật có phạm vi đo (-40 đến 1 100) °C
 
 
 # Quy trình kiểm định
@@ -70,7 +70,7 @@ Cặp nhiệt điện kỹ thuật có phạm vi đo (-40 đến 1 100) oC
 # 1 Phạm vi áp dụng
 
 
-Quy trình này quy định quy trình kiểm định các loại Cặp nhiệt điện kỹ thuật có phạm vi đo (-40 đến 1 100) oC; có độ chính xác phù hợp với IEC584-2. Dùng để kiểm định ban dầu và định kỳ.
+Quy trình này quy định quy trình kiểm định các loại Cặp nhiệt điện kỹ thuật có phạm vi đo (-40 đến 1 100) °C; có độ chính xác phù hợp với IEC584-2. Dùng để kiểm định ban dầu và định kỳ.
 
 
 # 2 Các phép kiểm định
@@ -105,7 +105,7 @@ Bảng 2 – Các phương tiện kiểm định
 | TT | Tên phương tiện kiểm định | Đặc tính đo lường |  |
 | --- | --- | --- | --- |
 |  |  | Phạm vi đo | Cấp chính xác hoặc / sai số cơ bản cho phép |
-| 1 | Tổ hợp chuẩn nhiệt độ: / - Các nhiệt kế chuẩn (cặp nhiệt điện, nhiệt kế điện trở, nhiệt kế thuỷ tinh thuỷ ngân); / - Chỉ thị nhiệt độ hoặc vôn met điện tử chuẩn dùng với cặp nhiệt; / - Thiết bị tạo môi trường chuẩn (bình điều nhiệt, lò nhiệt, bình chuẩn điểm 0 oC). | (-40 đến 1 100) oC | Nhỏ hơn hoặc bằng 1/3 sai số cho phép của cặp nhiệt điện kỹ thuật cần kiểm định (Theo phụ lục C) |
+| 1 | Tổ hợp chuẩn nhiệt độ: / - Các nhiệt kế chuẩn (cặp nhiệt điện, nhiệt kế điện trở, nhiệt kế thuỷ tinh thuỷ ngân); / - Chỉ thị nhiệt độ hoặc vôn met điện tử chuẩn dùng với cặp nhiệt; / - Thiết bị tạo môi trường chuẩn (bình điều nhiệt, lò nhiệt, bình chuẩn điểm 0 °C). | (-40 đến 1 100) °C | Nhỏ hơn hoặc bằng 1/3 sai số cho phép của cặp nhiệt điện kỹ thuật cần kiểm định (Theo phụ lục C) |
 
 
 Chú thích:
@@ -132,7 +132,7 @@ Mega ôm mét 500 V/500 M.
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-Nhiệt độ môi trường: (23 ± 5) oC
+Nhiệt độ môi trường: (23 ± 5) °C
 
 Độ ẩm tương đối: (65 ± 15) %
 
@@ -192,25 +192,25 @@ Trong quá trình thực hiện phép đo, lưu ý cắm nhiệt kế cần ki�
 
 Trong trường hợp sử dụng Thiết bị chỉ thị nhiệt độ hiện số có khắc độ các loại cặp nhiệt theo ITS-90 và cơ cấu bù nhiệt độ đầu tự do tự động có thể đọc trực tiếp giá trị đo nhiệt độ của cặp nhiệt theo đơn vị nhiệt độ.
 
-Trong trường hợp dùng vôn mét chuẩn, sử dụng bình điểm không để giữ đầu tự do của cặp nhiệt không đổi ở 0 oC tiến hành đo sức nhiệt điện động của cặp nhiệt điện cần kiểm. Nếu đầu tự do được giữ ở nhiệt độ khác 0 oC thì phải hiệu chính giá trị sức nhiệt điện động (e.m.f) theo công thức:
+Trong trường hợp dùng vôn mét chuẩn, sử dụng bình điểm không để giữ đầu tự do của cặp nhiệt không đổi ở 0 °C tiến hành đo sức nhiệt điện động của cặp nhiệt điện cần kiểm. Nếu đầu tự do được giữ ở nhiệt độ khác 0 °C thì phải hiệu chính giá trị sức nhiệt điện động (e.m.f) theo công thức:
 
 $ E_{bk}\left( t,0 ℃ \right)= E_{bk}\left( t,t_{0} \right)+E_{bk}(t_{0},0 ℃) $ (1)
 
 trong đó:
 
-Ebk(t, 0 oC) - Sức nhiệt điện động của cặp nhiệt ở t oC khi giữ nhiệt độ đầu tự do
+Ebk(t, 0 °C) - Sức nhiệt điện động của cặp nhiệt ở t °C khi giữ nhiệt độ đầu tự do
 
-tại 0 oC;
+tại 0 °C;
 
-Ebk (t, t0) - Sức nhiệt điện động của cặp nhiệt ở t oC khi giữ nhiệt độ đầu tự do tại
+Ebk (t, t0) - Sức nhiệt điện động của cặp nhiệt ở t °C khi giữ nhiệt độ đầu tự do tại
 
-nhiệt độ t0 khác 0 oC;
+nhiệt độ t0 khác 0 °C;
 
-Ebk (t0, 0 oC) - Sức nhiệt điện động của cặp nhiệt ở t0 oC khi giữ nhiệt độ đầu tự do tại
+Ebk (t0, 0 °C) - Sức nhiệt điện động của cặp nhiệt ở t0 °C khi giữ nhiệt độ đầu tự do tại
 
-nhiệt độ 0 oC.
+nhiệt độ 0 °C.
 
-Dùng Bình ổn nhiệt điểm không hoặc Bình ổn nhiệt kiểm tra giá trị nhiệt độ của nhiệt kế cần kiểm tại điểm 0 oC. Chờ đến khi giá trị nhiệt độ trên chuẩn ổn định tiến hành đọc và ghi lại ít nhất 5 lần (mỗi lần cách nhau 2 min) giá trị nhiệt độ chuẩn, giá trị nhiệt độ hoặc sức nhiệt điện động của nhiệt kế cần kiểm theo trình tự:
+Dùng Bình ổn nhiệt điểm không hoặc Bình ổn nhiệt kiểm tra giá trị nhiệt độ của nhiệt kế cần kiểm tại điểm 0 °C. Chờ đến khi giá trị nhiệt độ trên chuẩn ổn định tiến hành đọc và ghi lại ít nhất 5 lần (mỗi lần cách nhau 2 min) giá trị nhiệt độ chuẩn, giá trị nhiệt độ hoặc sức nhiệt điện động của nhiệt kế cần kiểm theo trình tự:
 
 Chuần kiểm chuẩn kiểm chuẩn kiểm chuẩn kiểm chuẩn kiểm.
 
@@ -220,21 +220,21 @@ Tiếp tục thực hiện với các điểm nhiệt độ kiểm tra khác the
 
 Xác định giá trị trung bình số đọc nhiệt độ chuẩn theo biểu thức sau:
 
-$ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $ $ \overline{t_{c}}= \frac{\sum_{i=5}^{n}{t_{ci}}}{n} $ oC (2)
+$ \overline{x_{c}}= \frac{\sum_{i=1}^{n}{x_{i}}}{n} $ $ \overline{t_{c}}= \frac{\sum_{i=5}^{n}{t_{ci}}}{n} $ °C (2)
 
 trong đó:
 
-tci - số đọc nhiệt độ của chuẩn tại lần đo thứ i (i = ), oC
+tci - số đọc nhiệt độ của chuẩn tại lần đo thứ i (i = ), °C
 
 n - số lần đọc
 
 Xác định giá trị trung bình số đọc nhiệt độ (trường hợp dùng bộ chỉ thị nhiệt độ hiện số chuẩn) hoặc sức nhiệt điện động của nhiệt kế cần kiểm theo biểu thức sau:
 
-$ \overline{t_{k}}= \frac{\sum_{i=5}^{n}{t_{ki}}}{n} $ , oC hoặc $ \overline{E_{bk}}= \frac{\sum_{i=5}^{n}{E_{bki}}}{n} $ , (3)
+$ \overline{t_{k}}= \frac{\sum_{i=5}^{n}{t_{ki}}}{n} $ , °C hoặc $ \overline{E_{bk}}= \frac{\sum_{i=5}^{n}{E_{bki}}}{n} $ , (3)
 
 trong đó:
 
-tki - số đọc nhiệt độ của nhiệt kế cần kiểm tại lần đo thứ i (i = ), oC
+tki - số đọc nhiệt độ của nhiệt kế cần kiểm tại lần đo thứ i (i = ), °C
 
 Ebki - số đọc sức nhiệt điện động của nhiệt kế cần kiểm tại lần đo thứ i (i = ),
 
@@ -242,7 +242,7 @@ n - số lần đọc
 
 Sai số đo nhiệt độ tại mỗi điểm kiểm tra được xác định như sau:
 
-$ \Delta t=\overline{t_{k}}-\overline{t_{c}} $ , oC (4)
+$ \Delta t=\overline{t_{k}}-\overline{t_{c}} $ , °C (4)
 
 Trong trường hợp xác định sức nhiệt điện động dùng vôn mét chuẩn, cần tra bảng hoặc sử dụng công thức nội suy cho từng loại cặp nhiệt tương ứng theo IEC854-2 để xác định nhiệt độ tương ứng với giá trị sức nhiệt điện động đo được.
 
@@ -279,7 +279,7 @@ Nơi sản xuất: Năm sản xuất:
 
 Đặc trưng kỹ thuật:
 
-Phạm vi đo: (-40 đến 1 100) oC
+Phạm vi đo: (-40 đến 1 100) °C
 
 Cấp chính xác: 1
 
@@ -289,13 +289,13 @@ Phương pháp thực hiện: QTKĐ 1.021: 2014
 
 Chuẩn sử dụng:
 
-Cặp nhiệt chuẩn Type S; U = 1 oC
+Cặp nhiệt chuẩn Type S; U = 1 °C
 
 Thiết bị hiệu chuẩn vạn năng Fluke 741
 
 Điều kiện kiểm tra:
 
-Nhiệt độ không khí: oC
+Nhiệt độ không khí: °C
 
 Độ ẩm tương đối: %
 
@@ -314,7 +314,7 @@ KẾT QUẢ KIỂM ĐỊNH
 A.3 - Kết quả đo nhiệt độ/ sức nhiệt điện động
 
 
-| TT | Điểm kiểm tra, oC |  |  |  |  |  |
+| TT | Điểm kiểm tra, °C |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- |
 |  | -40 |  | 0 |  | 1 100 |  |
 |  | tc | tk (Ebk, mV ) | tc | tk (Ebk, mV) | tc | tk (Ebk, mV) |
@@ -323,9 +323,9 @@ A.3 - Kết quả đo nhiệt độ/ sức nhiệt điện động
 | 3 |  |  |  |  |  |  |
 | 4 |  |  |  |  |  |  |
 | 5 |  |  |  |  |  |  |
-| Trung bình, oC (mV) |  |  |  |  |  |  |
-| Sai số, oC (mV) |  |  |  |  |  |  |
-| Sai số / cho phép, oC (mV) |  |  |  |  |  |  |
+| Trung bình, °C (mV) |  |  |  |  |  |  |
+| Sai số, °C (mV) |  |  |  |  |  |  |
+| Sai số / cho phép, °C (mV) |  |  |  |  |  |  |
 
 
 Kết luận: Đạt (không đạt) yêu cầu kỹ thuật đo lường.
@@ -361,7 +361,7 @@ Nước (hãng) sản xuất: Năm sản xuất:
 
 Đặc tính đo lường:
 
-Phạm vi đo: (-40 đến 1 100) oC
+Phạm vi đo: (-40 đến 1 100) °C
 
 Cấp chính xác: 1
 

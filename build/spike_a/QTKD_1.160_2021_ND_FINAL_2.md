@@ -111,7 +111,7 @@ Bảng 2 - Danh mục phương tiện kiểm định
 | 1 | Áp kế chuẩn, chân không kế chuẩn | Phù hợp với AKKĐ | - Trường hợp AKKĐ có độ chính xác 0,02 % thì độ không đảm bảo đo (sau đây viết tắt là ĐKĐBĐ) của giá trị áp suất chuẩn ≤ 1/3 sai số cho phép của AKKĐ; / - Trường hợp AKKĐ có độ chính xác > 0,02 % thì ĐKĐBĐ của giá trị áp suất chuẩn ≤ 1/4 sai số cho phép của AKKĐ. |
 |  |  |  | ĐKĐBĐ của giá trị áp suất chuẩn ≤ 1/4 sai số cho phép của AKKĐ |
 | 2 | Áp kế đo áp suất tuyệt đối | < 30 Pa abs. | Độ chính xác: 5 % |
-| 3 | Nhiệt kế | (18 đến 28) oC | Sai số cho phép: ± 0,2 oC |
+| 3 | Nhiệt kế | (18 đến 28) °C | Sai số cho phép: ± 0,2 °C |
 | 4 | Ẩm kế | (20 đến 90) % RH | Sai số cho phép: ± 10 %RH |
 | 5 | Phương tiện đo áp suất khí quyển | (950 đến 1 050) hPa abs | Sai số cho phép: ± 0,3 hPa |
 | 6 | Thước đo | (0 đến 350) mm | Sai số cho phép: ± 1 mm |
@@ -125,7 +125,7 @@ Bảng 2 (kết thúc)
 | TT | Tên phương tiện kiểm định | Đặc trưng kỹ thuật đo lường |  |
 | --- | --- | --- | --- |
 |  |  | Phạm vi đo | Cấp chính xác hoặc độ chính xác hoặc sai số hoặc độ không đảm bảo đo |
-| 9 | Nhiệt kế đo nhiệt độ của píttông/xylanh của áp kế píttông chuẩn | Giới hạn đo trên đến 35 oC | Sai số cho phép: ± 0,2 oC |
+| 9 | Nhiệt kế đo nhiệt độ của píttông/xylanh của áp kế píttông chuẩn | Giới hạn đo trên đến 35 °C | Sai số cho phép: ± 0,2 °C |
 | 10 | Hệ thống tạo áp suất | Tạo được áp suất lớn hơn giá trị đo trên của AKKĐ | Phải kín, tăng hoặc giảm áp suất đều đặn. Sau khi chịu tải ở giới hạn đo trên trong 10 min thì độ tụt áp ở giới hạn đo trên không vượt quá 5 % trong vòng 5 min |
 
 
@@ -141,7 +141,7 @@ CHÚ THÍCH: Các phương tiện kiểm định phải được kiểm định 
 
 Khi tiến hành kiểm định phải đảm bảo các điều kiện sau
 
-Nhiệt độ môi trường: (20 ± 2) oC, nhiệt độ không được thay đổi quá 2 oC/h;
+Nhiệt độ môi trường: (20 ± 2) °C, nhiệt độ không được thay đổi quá 2 °C/h;
 
 Độ ẩm tương đối: Không lớn hơn 80 %;
 
@@ -350,13 +350,13 @@ Ao,c là diện tích hiệu dụng của píttông của áp kế píttông chu
 
 c là hệ số dãn nở do áp suất của píttông/xylanh chuẩn, 1/Pa;
 
-p,c là hệ số dãn nở nhiệt của píttông chuẩn, 1/oC;
+p,c là hệ số dãn nở nhiệt của píttông chuẩn, 1/°C;
 
-x,c là hệ số dãn nở nhiệt của xy lanh chuẩn, 1/oC;
+x,c là hệ số dãn nở nhiệt của xy lanh chuẩn, 1/°C;
 
-tc là nhiệt độ của píttông/xylanh chuẩn, oC;
+tc là nhiệt độ của píttông/xylanh chuẩn, °C;
 
-tref là nhiệt độ quy chuẩn: 23 oC;
+tref là nhiệt độ quy chuẩn: 23 °C;
 
 là sức căng bề mặt của chất lỏng, N/m;
 
@@ -380,7 +380,7 @@ Pat là áp suất khí quyển, Pa;
 
 H là độ ẩm tương đối của môi trường không khí, %;
 
-t là nhiệt độ môi trường không khí, oC.
+t là nhiệt độ môi trường không khí, °C.
 
 - Sai số của áp kế ΔP được xác định theo công thức sau:
 
@@ -449,7 +449,7 @@ Phương tiện kiểm định:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 
@@ -576,7 +576,7 @@ Phương tiện kiểm định:
 
 Điều kiện kiểm định:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 
@@ -842,7 +842,7 @@ Thành phần này được lấy trong giấy chứng nhận hiệu chuẩn, t�
 
 - Độ không đảm bảo đo của nhiệt độ píttông/xylanh chuẩn: u5
 
-Nhiệt độ píttông/xylanh được đo trực tiếp với điều kiện nhiệt độ duy trì trong khoảng 1 oC và độ không đảm bảo đo có thể được lấy bằng Ut = 2 oC, tính theo công thức:
+Nhiệt độ píttông/xylanh được đo trực tiếp với điều kiện nhiệt độ duy trì trong khoảng 1 °C và độ không đảm bảo đo có thể được lấy bằng Ut = 2 °C, tính theo công thức:
 
 
 | $ u_{5}=p×\left( α_{p,c}+α_{c,c} \right)×\frac{U_{t}}{\sqrt{2}} $ |  |
@@ -851,7 +851,7 @@ Nhiệt độ píttông/xylanh được đo trực tiếp với điều kiện n
 
 - Độ không đảm bảo đo của hệ số dãn nở nhiệt: u6
 
-Độ không đảm bảo đo của hệ số dãn nở nhiệt của píttông/xylanh có thể lấy bằng 10 % và độ lệch so với nhiệt độ chuẩn là 2 oC, tính theo công thức:
+Độ không đảm bảo đo của hệ số dãn nở nhiệt của píttông/xylanh có thể lấy bằng 10 % và độ lệch so với nhiệt độ chuẩn là 2 °C, tính theo công thức:
 
 
 | $ u_{6}=p_{c}×\left( α_{p,c}+α_{c,c} \right)×\frac{\Delta}{2} $ |  |

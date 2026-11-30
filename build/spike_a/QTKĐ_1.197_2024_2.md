@@ -70,7 +70,7 @@ Quy trình kiểm định
 # 1 Phạm vi áp dụng
 
 
-Quy trình này quy định quy trình kiểm định ban đầu, kiểm định định kỳ, kiểm định sau sửa chữa đối với lò nhiệt độ chuẩn kiểu TCH-1200 có dải thiết lập nhiệt độ từ 300 oC đến 1 200 oC, sai số cho phép đến ± 2 oC (gọi tắt là Lò nhiệt độ TCH-1200) và lò nhiệt độ chuẩn có đặc trưng kỹ thuật đo lường tương đương.
+Quy trình này quy định quy trình kiểm định ban đầu, kiểm định định kỳ, kiểm định sau sửa chữa đối với lò nhiệt độ chuẩn kiểu TCH-1200 có dải thiết lập nhiệt độ từ 300 °C đến 1 200 °C, sai số cho phép đến ± 2 °C (gọi tắt là Lò nhiệt độ TCH-1200) và lò nhiệt độ chuẩn có đặc trưng kỹ thuật đo lường tương đương.
 
 
 # 2 Các phép kiểm định
@@ -103,7 +103,7 @@ Bảng 2 - Danh mục phương tiện kiểm định
 | TT | Tên phương tiện / kiểm định | Đặc trưng kỹ thuật đo lường |  |
 | --- | --- | --- | --- |
 |  |  | Phạm vi đo | Sai số cơ bản / cho phép |
-| 1 | Nhiệt kế chuẩn | (0 đến 1 200) oC | ± 0,7 oC |
+| 1 | Nhiệt kế chuẩn | (0 đến 1 200) °C | ± 0,7 °C |
 
 
 CHÚ THÍCH: Phương tiện kiểm định phải được kiểm định hoặc hiệu chuẩn và còn trong thời hạn hiệu lực.
@@ -118,7 +118,7 @@ CHÚ THÍCH: Phương tiện kiểm định phải được kiểm định hoặ
 
 Khi tiến hành kiểm định phải đảm bảo các điều kiện sau:
 
-- Nhiệt độ môi trường: (23 ± 5) oC;
+- Nhiệt độ môi trường: (23 ± 5) °C;
 
 - Độ ẩm tương đối: (65 ± 15) %;
 
@@ -199,9 +199,9 @@ Lò nhiệt độ TCH-1200 được kiểm tra đo lường theo trình tự, n�
 
 trong đó:
 
-$ \overline{T}_{c} $ là giá trị nhiệt độ trung bình đọc trên nhiệt kế chuẩn, oC;
+$ \overline{T}_{c} $ là giá trị nhiệt độ trung bình đọc trên nhiệt kế chuẩn, °C;
 
-$ T_{ci} $ là giá trị nhiệt độ đọc trên nhiệt kế chuẩn ở lần đọc thứ i, oC;
+$ T_{ci} $ là giá trị nhiệt độ đọc trên nhiệt kế chuẩn ở lần đọc thứ i, °C;
 
 i là số lần đọc tại mỗi điểm kiểm tra.
 
@@ -214,9 +214,9 @@ i là số lần đọc tại mỗi điểm kiểm tra.
 
 trong đó:
 
-$ \overline{T}_{k} $ là giá trị nhiệt độ trung bình đọc trên lò nhiệt độ THC-1200, oC;
+$ \overline{T}_{k} $ là giá trị nhiệt độ trung bình đọc trên lò nhiệt độ THC-1200, °C;
 
-$ T_{ki} $ là giá trị nhiệt độ đọc trên lò nhiệt độ TCH-1200 ở lần đọc thứ i, oC;
+$ T_{ki} $ là giá trị nhiệt độ đọc trên lò nhiệt độ TCH-1200 ở lần đọc thứ i, °C;
 
 i là số lần đọc tại mỗi điểm kiểm tra.
 
@@ -229,11 +229,11 @@ i là số lần đọc tại mỗi điểm kiểm tra.
 
 trong đó:
 
-ΔT là sai số tại điểm kiểm tra, oC.
+ΔT là sai số tại điểm kiểm tra, °C.
 
 - Ghi kết quả tính toán vào Bảng A.1 của Phụ lục A;
 
-Sai số thiết lập nhiệt độ đạt yêu cầu nếu sai số thiết lập không vượt quá ± 2 oC.
+Sai số thiết lập nhiệt độ đạt yêu cầu nếu sai số thiết lập không vượt quá ± 2 °C.
 
 
 ### 5.3.2 Xác định độ ổn định nhiệt độ
@@ -252,11 +252,11 @@ Sai số thiết lập nhiệt độ đạt yêu cầu nếu sai số thiết l�
 
 trong đó:
 
-$ S_{c} $ là độ lệch chuẩn của số đọc giá trị nhiệt độ trên nhiệt kế chuẩn tại điểm kiểm tra, oC;
+$ S_{c} $ là độ lệch chuẩn của số đọc giá trị nhiệt độ trên nhiệt kế chuẩn tại điểm kiểm tra, °C;
 
-$ T_{ci} $ là giá trị nhiệt độ đọc trên nhiệt kế chuẩn ở lần đọc thứ i, oC;
+$ T_{ci} $ là giá trị nhiệt độ đọc trên nhiệt kế chuẩn ở lần đọc thứ i, °C;
 
-$ \overline{T}_{c} $ là giá trị nhiệt độ trung bình đọc trên nhiệt kế chuẩn, oC.
+$ \overline{T}_{c} $ là giá trị nhiệt độ trung bình đọc trên nhiệt kế chuẩn, °C.
 
 - Độ ổn định nhiệt độ tại mỗi điểm kiểm tra được xác định theo công thức (5):
 
@@ -267,11 +267,11 @@ $ \overline{T}_{c} $ là giá trị nhiệt độ trung bình đọc trên nhi�
 
 trong đó:
 
-δ là độ ổn định nhiệt độ tại điểm kiểm tra, oC.
+δ là độ ổn định nhiệt độ tại điểm kiểm tra, °C.
 
 - Ghi kết quả tính toán vào Bảng A.1 của Phụ lục A;
 
-Độ ổn định nhiệt độ tại mỗi điểm kiểm tra đạt yêu cầu nếu không vượt quá ± 0,5 oC.
+Độ ổn định nhiệt độ tại mỗi điểm kiểm tra đạt yêu cầu nếu không vượt quá ± 0,5 °C.
 
 
 # 6 Xử lý chung
@@ -308,11 +308,11 @@ Nước (hãng) sản xuất:
 
 Đặc trưng kỹ thuật đo lường:
 
-- Phạm vi làm việc: (300 đến 1 200) oC
+- Phạm vi làm việc: (300 đến 1 200) °C
 
-- Sai số cho phép: ± 2 oC
+- Sai số cho phép: ± 2 °C
 
-- Độ ổn định: ± 0,5 oC
+- Độ ổn định: ± 0,5 °C
 
 Đơn vị sử dụng:
 
@@ -358,7 +358,7 @@ A.3 Kiểm tra đo lường
 Bảng A.1 – Xác định sai số thiết lập nhiệt độ và độ ổn định nhiệt độ
 
 
-| Điểm kiểm tra, oC | Lần đọc | Giá trị chuẩn, oC | Giá trị kiểm, oC | Sai số thiết lập, oC | Độ ổn định, oC |
+| Điểm kiểm tra, °C | Lần đọc | Giá trị chuẩn, °C | Giá trị kiểm, °C | Sai số thiết lập, °C | Độ ổn định, °C |
 | --- | --- | --- | --- | --- | --- |
 | 300 | lần 1 |  |  |  |  |
 |  | lần 2 |  |  |  |  |
@@ -380,8 +380,8 @@ Bảng A.1 – Xác định sai số thiết lập nhiệt độ và độ ổn 
 |  | … |  |  |  |  |
 |  | lần n |  |  |  |  |
 |  | Trung bình |  |  |  |  |
-| Sai số cho phép, oC |  |  |  | ± 2 |  |
-| Độ ổn định cho phép, oC |  |  |  | ± 0,5 |  |
+| Sai số cho phép, °C |  |  |  | ± 2 |  |
+| Độ ổn định cho phép, °C |  |  |  | ± 0,5 |  |
 
 
 A.4 Kết luận: Đạt yêu cầu kỹ thuật đo lường.
@@ -411,11 +411,11 @@ Nước (hãng) sản xuất:
 
 Đặc trưng kỹ thuật đo lường:
 
-- Phạm vi làm việc: (300 đến 1 200) oC
+- Phạm vi làm việc: (300 đến 1 200) °C
 
-- Sai số cho phép: ± 2 oC
+- Sai số cho phép: ± 2 °C
 
-- Độ ổn định: ± 0,5 oC
+- Độ ổn định: ± 0,5 °C
 
 Đơn vị sử dụng:
 
@@ -461,7 +461,7 @@ B.3 Kiểm tra đo lường
 Bảng B.1 – Xác định sai số thiết lập nhiệt độ và độ ổn định nhiệt độ
 
 
-| Điểm kiểm tra, oC | Lần đọc | Giá trị chuẩn, oC | Giá trị kiểm, oC | Sai số thiết lập, oC | Độ ổn định, oC |
+| Điểm kiểm tra, °C | Lần đọc | Giá trị chuẩn, °C | Giá trị kiểm, °C | Sai số thiết lập, °C | Độ ổn định, °C |
 | --- | --- | --- | --- | --- | --- |
 | 300 | lần 1 |  |  |  |  |
 |  | lần 2 |  |  |  |  |
@@ -483,8 +483,8 @@ Bảng B.1 – Xác định sai số thiết lập nhiệt độ và độ ổn 
 |  | … |  |  |  |  |
 |  | lần n |  |  |  |  |
 |  | Trung bình |  |  |  |  |
-| Sai số cho phép, oC |  |  |  | ± 2 |  |
-| Độ ổn định cho phép, oC |  |  |  | ± 0,5 |  |
+| Sai số cho phép, °C |  |  |  | ± 2 |  |
+| Độ ổn định cho phép, °C |  |  |  | ± 0,5 |  |
 
 
 B.4 Kết luận: Không đạt yêu cầu kỹ thuật đo lường.
@@ -500,7 +500,7 @@ Mẫu Giấy chứng nhận kiểm định
 
 | ĐƠN VỊ / (2 cấp) |  | CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM / Độc lập - Tự do - Hạnh phúc / Địa danh, ngày …. tháng ….. năm … |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- |
-| GIẤY CHỨNG NHẬN KIỂM ĐỊNH / Số: ……… / Tên phương tiện ĐL-TN: Lò nhiệt độ chuẩn / Ký hiệu: Số hiệu: / Nước (hãng) sản xuất: Năm sản xuất : / Đơn vị sử dụng: / Đặc tính đo lường: / - Phạm vi làm việc: (300 đến 1 200) oC / - Sai số cho phép: ± 2 oC / - Độ ổn định: ± 0,5 oC / KẾT QUẢ KIỂM ĐỊNH |  |  |  |  |  |  |
+| GIẤY CHỨNG NHẬN KIỂM ĐỊNH / Số: ……… / Tên phương tiện ĐL-TN: Lò nhiệt độ chuẩn / Ký hiệu: Số hiệu: / Nước (hãng) sản xuất: Năm sản xuất : / Đơn vị sử dụng: / Đặc tính đo lường: / - Phạm vi làm việc: (300 đến 1 200) °C / - Sai số cho phép: ± 2 °C / - Độ ổn định: ± 0,5 °C / KẾT QUẢ KIỂM ĐỊNH |  |  |  |  |  |  |
 | THAM SỐ KIỂM ĐỊNH / Sai số thiết lập nhiệt độ / Độ ổn định nhiệt độ |  |  | GIÁ TRỊ XÁC ĐỊNH |  | GIÁ TRỊ CHO PHÉP |  |
 | Phương pháp kiểm định: QTKĐ 1.197 : 2024 / Kết luận: Đạt yêu cầu kỹ thuật đo lường. / Hiệu lực đến:……………/…………… * |  |  |  |  |  |  |
 | Người kiểm soát / (Chữ ký, họ tên) | Kiểm định viên / (Chữ ký, họ tên) |  |  | THỦ TRƯỞNG ĐƠN VỊ / (Ký tên, đóng dấu) |  |  |
@@ -535,8 +535,8 @@ Phụ lục D (tiếp theo)
 | 3.1 | Kiểm tra bên ngoài | 5.1 | Kiểm tra trực tiếp, ghi chép các thông số | Không | Sổ ghi chép, bút bi | Kiểm định viên |  |
 | 3.2 | Kiểm tra kỹ thuật | 5.2 | Kiểm tra khả năng hoạt động của Lò nhiệt độ TCH-1200 | Không | Sổ ghi chép, bút bi | Kiểm định viên |  |
 | 3.3 | Kiểm tra đo lường |  |  |  |  |  |  |
-| 3.3.1 | Xác định sai số thiết lập nhiệt độ | Sai số thiết lập nhiệt độ không vượt quá ± 2 oC | 5.3.1 | Nhiệt kế chuẩn | Găng tay, bộ dụng cụ cơ công, kính bảo hộ, sổ ghi chép, bút bi | Kiểm định viên |  |
-| 3.3.2 | Các định độ ổn định nhiệt độ | Độ ổn định nhiệt độ không vượt quá ± 0,5 oC | 5.3.2 | Nhiệt kế chuẩn | Găng tay, bộ dụng cụ cơ công, kính bảo hộ, sổ ghi chép, bút bi | Kiểm định viên |  |
+| 3.3.1 | Xác định sai số thiết lập nhiệt độ | Sai số thiết lập nhiệt độ không vượt quá ± 2 °C | 5.3.1 | Nhiệt kế chuẩn | Găng tay, bộ dụng cụ cơ công, kính bảo hộ, sổ ghi chép, bút bi | Kiểm định viên |  |
+| 3.3.2 | Các định độ ổn định nhiệt độ | Độ ổn định nhiệt độ không vượt quá ± 0,5 °C | 5.3.2 | Nhiệt kế chuẩn | Găng tay, bộ dụng cụ cơ công, kính bảo hộ, sổ ghi chép, bút bi | Kiểm định viên |  |
 | 4 | Lập biên bản kiểm định | Kết quả phải thể hiện trung thực, khách quan | Lập biên bản kiểm định theo mẫu tại Phụ lục A hoặc Phụ lục B (nếu cần) | Không | Giấy A4, mực in, bút bi | Kiểm định viên |  |
 | 5 | Lập giấy chứng nhận kiểm định, dán tem kiểm định, ghi cập nhật lý lịch PTĐ | Phụ lục C | Lập biên bản kiểm định theo mẫu tại Phụ lục C, ghi chép kết quả vào lý lịch PTĐ | Không | Tem, giấy CNKĐ, mực in, mực in dấu nghiệp vụ, bút bi | Kiểm định viên |  |
 

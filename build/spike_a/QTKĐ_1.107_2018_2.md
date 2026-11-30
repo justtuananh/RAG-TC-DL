@@ -109,8 +109,8 @@ Bảng 2 – Các phương tiện kiểm định
 | --- | --- | --- | --- |
 |  |  | Phạm vi đo | Cấp chính xác hoặc sai số cơ bản cho phép |
 | 1 | Dung dịch chuẩn pH được chứng nhận | Giá trị danh định: 4 pH; 7 pH; 10 pH | Độ không đảm bảo đo không lớn hơn 1/3 sai số cho phép của thiết bị cần kiểm định |
-| 2 | Bể ổn nhiệt | 25 oC | Độ ổn định: ± 0,05 oC |
-| 3 | Nhiệt kế thủy tinh thủy ngân | (0 đến 50) oC | Sai số: ± 0,05 oC |
+| 2 | Bể ổn nhiệt | 25 °C | Độ ổn định: ± 0,05 °C |
+| 3 | Nhiệt kế thủy tinh thủy ngân | (0 đến 50) °C | Sai số: ± 0,05 °C |
 
 
 Chú thích:
@@ -127,7 +127,7 @@ Chú thích:
 
 Khi tiến hành kiểm định phải bảo đảm các điều kiện sau đây:
 
-- Nhiệt độ môi trường: (23 ± 5) oC
+- Nhiệt độ môi trường: (23 ± 5) °C
 
 - Độ ẩm không khí: (60 ± 15) %RH
 
@@ -141,7 +141,7 @@ Trước khi tiến hành kiểm định phải thực hiện các công việc 
 
 - Chuẩn bị đầy đủ các vật tư, phương tiện phụ sử dụng khi kiểm định: Nước cất, giấy thấm, bình tia;
 
-- Dung dịch chuẩn pH được chứng nhận được giữ ổn nhiệt tại (25 ± 0,05) oC bằng bể ổn nhiệt;
+- Dung dịch chuẩn pH được chứng nhận được giữ ổn nhiệt tại (25 ± 0,05) °C bằng bể ổn nhiệt;
 
 - Trước khi tiến hành kiểm định, đầu đo của phương tiện đo pH phải được làm sạch bằng dung môi thích hợp tuỳ thuộc vào vật liệu chế tạo đầu đo, theo hướng dẫn của nhà sản xuất ghi trong tài liệu kỹ thuật, sau đó rửa lại bằng nước cất.
 
@@ -177,7 +177,7 @@ Phương tiện đo pH được kiểm tra đo lường theo trình tự nội d
 ## 6.3.1 Xác định sai số
 
 
-So sánh kết quả đo trực tiếp giá trị pH bằng phương tiện đo và giá trị độ pH được chứng nhận của dung dịch đệm chuẩn đó tại nhiệt độ 25 oC.
+So sánh kết quả đo trực tiếp giá trị pH bằng phương tiện đo và giá trị độ pH được chứng nhận của dung dịch đệm chuẩn đó tại nhiệt độ 25 °C.
 
 - Tại mỗi điểm kiểm định, đầu đo của phương tiện đo pH phải được tráng tối thiểu 3 lần và ngâm 10 min trong dung dịch chuẩn tương ứng. Sau đó tiến hành đo giá trị pH 03 lần liên tiếp. Ghi kết quả đo được vào biên bản ở bảng A.3.1 của Phụ lục A.
 
@@ -288,7 +288,7 @@ Phương tiện kiểm định: Dung dịch chuẩn pH
 
 Điều kiện môi trường:
 
-Nhiệt độ: oC
+Nhiệt độ: °C
 
 Độ ẩm: %RH
 
