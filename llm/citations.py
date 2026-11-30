@@ -19,7 +19,9 @@ from llm.lang_guard import LANGUAGE_FALLBACK
 UNKNOWN_SOURCE = "chưa xác định được nguồn"
 
 _CITE = re.compile(r"\s*\[(\d+(?:\s*,\s*\d+)*)\]")
-_OWN_BLOCK = re.compile(r"\n\s*(?:\*\*|#+\s*)?(?:Nguồn|Trích dẫn|Tài liệu tham khảo)\s*(?:\*\*)?\s*:")
+_OWN_BLOCK = re.compile(
+    r"\n\s*(?:\[\d+(?:\s*,\s*\d+)*\]\s*)?(?:\*\*|#+\s*)?(?:Nguồn|Trích dẫn|Tài liệu tham khảo)\s*(?:\*\*)?\s*:"
+)
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 _WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
 

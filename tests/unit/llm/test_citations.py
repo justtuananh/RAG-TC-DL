@@ -90,3 +90,8 @@ def test_inline_written_source_keeps_inner_ref_and_unknown_file():
     assert inline_source_refs('Kết quả (Nguồn: T07 - 2. Công thức)', sources) == (
         'Kết quả (Nguồn: T07 - 2. Công thức)'
     )
+
+
+def test_own_block_led_by_ref_is_stripped():
+    body = 'p = 4903,325 Pa [1]\n\n[1] Nguồn: T09 — 4. Ví dụ tính'
+    assert citations.strip_own_block(body) == 'p = 4903,325 Pa [1]'
