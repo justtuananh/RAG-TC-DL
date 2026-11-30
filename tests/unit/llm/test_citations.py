@@ -65,3 +65,28 @@ def test_language_fallback_gets_no_sources_block():
     from llm.lang_guard import LANGUAGE_FALLBACK
 
     assert citations.add_citations(LANGUAGE_FALLBACK, [_src(1)]) == LANGUAGE_FALLBACK
+
+
+def _inline_sources():
+    return [
+        {'index': 1, 'file_stem': 'T09', 'section_path': 'T09 > 4. Ví dụ tính', 'rerank_score': 0.9},
+        {'index': 2, 'file_stem': 'T09', 'section_path': 'T09 > 2. Công thức', 'rerank_score': 0.5},
+        {'index': 3, 'file_stem': 'QTKD_1.160', 'section_path': '4.2.1 Yêu cầu', 'rerank_score': 0.4},
+    ]
+
+
+def test_inline_written_source_becomes_numbered_ref():
+    from llm.citations import inline_source_refs
+
+    body = 'p = ρ·g·h\n[Nguồn: T09 - 2. Công thức]'
+    assert inline_source_refs(body, _inline_sources()) == 'p = ρ·g·h\n [2]'
+
+
+def test_inline_written_source_keeps_inner_ref_and_unknown_file():
+    from llm.citations import inline_source_refs
+
+    sources = _inline_sources()
+    assert inline_source_refs('Kết quả (Nguồn: T09 - 4. Ví dụ tính [1])', sources) == 'Kết quả [1]'
+    assert inline_source_refs('Kết quả (Nguồn: T07 - 2. Công thức)', sources) == (
+        'Kết quả (Nguồn: T07 - 2. Công thức)'
+    )

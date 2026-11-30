@@ -35,6 +35,36 @@ def strip_own_block(body: str) -> str:
     return body[: m.start()].rstrip() if m else body
 
 
+# "[Nguồn: <tệp> - <mục>]" / "(Nguồn: <tệp> - <mục> [1])" mô hình viết thay cho [n] ngay trong câu.
+_INLINE_SOURCE = re.compile(
+    r"[ \t]*[\[(]\s*Nguồn\s*:\s*(?P<stem>[^\s\[\]()]+)(?P<rest>(?:[^\[\]()\n]|\[\d+(?:\s*,\s*\d+)*\])*)[\])]"
+)
+
+
+def inline_source_refs(body: str, sources: list[dict]) -> str:
+    """Đổi trích dẫn dạng chữ "[Nguồn: <tệp> - <mục>]" thành [n] khi <tệp> là một nguồn đã truy hồi.
+
+    Có sẵn [n] hợp lệ bên trong thì giữ số đó; không thì lấy nguồn cùng tệp có mục khớp phần còn lại,
+    rồi tới nguồn điểm cao nhất của tệp. Tệp không thuộc nguồn nào thì để nguyên.
+    """
+    by_idx = {s["index"]: s for s in sources}
+
+    def repl(m: re.Match) -> str:
+        stem = m.group("stem").rstrip(".,;:-")
+        same = [s for s in sources if s.get("file_stem") == stem]
+        if not same:
+            return m.group(0)
+        inner = [n for n in cited_indices(m.group("rest")) if n in by_idx]
+        if inner:
+            return " " + "".join(f"[{n}]" for n in inner)
+        rest = _fold(_CITE.sub("", m.group("rest")))
+        hit = [s for s in same if (sec := _fold((s.get("section_path") or "").split(">")[-1].strip())) and sec in rest]
+        best = (hit or sorted(same, key=lambda s: s.get("rerank_score", 0.0), reverse=True))[0]
+        return f" [{best['index']}]"
+
+    return _INLINE_SOURCE.sub(repl, body)
+
+
 def drop_invalid_refs(body: str, valid: set[int]) -> str:
     """Giữ trong mỗi [n] / [n, m] chỉ các số là nguồn có thật; nhóm rỗng thì bỏ cả ngoặc."""
 
@@ -101,7 +131,7 @@ def add_citations(body: str, sources: list[dict], title_for=None) -> str:
     cfg = get_settings().llm.citation
     if not cfg.enabled or not body.strip() or REFUSAL_SENTENCE in body or body.strip() == LANGUAGE_FALLBACK:
         return body
-    text = strip_own_block(body)
+    text = inline_source_refs(strip_own_block(body), sources)
     by_idx = {s["index"]: s for s in sources}
     text = drop_invalid_refs(text, set(by_idx))
     used = [n for n in cited_indices(text) if n in by_idx]
