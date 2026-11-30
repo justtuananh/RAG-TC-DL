@@ -578,3 +578,24 @@ def test_custom_unit_is_valid_but_never_converted(env):
     assert calculate(spec, {'n': {'value': '3', 'unit': 'vòng/phút'}}, {})['value'] == '6'
     with pytest.raises(Invalid):
         calculate(spec, {'n': {'value': '3', 'unit': 'Pa'}}, {})
+
+
+def test_extraction_fills_meaning_and_units_from_the_parameters_section(tmp_path, monkeypatch):
+    """Công thức OMML (không có ngữ cảnh trong báo cáo trích xuất): ý nghĩa/đơn vị vẫn lấy từ Markdown."""
+    monkeypatch.setenv('FORMULA_REGISTRY_DB', str(tmp_path / 'registry.sqlite3'))
+    source = tmp_path / 'demo.docx'
+    source.write_bytes(b'x')
+    markdown = 'Áp suất thủy tĩnh:\n\n$ p = ρ·g·h $\n\nρ: khối lượng riêng (kg/m³); g: gia tốc trọng trường (m/s²); h: chiều cao (m)\n'
+    entry = dict(formula_detail=[dict(fid='F001', kind='omml', latex='p = ρ·g·h', section='2')])
+    registry = Registry()
+    import hashlib
+
+    register_extraction(source, 'demo', hashlib.sha256(b'x').hexdigest(), entry, markdown, registry)
+    p = registry.list('demo')[0]['proposal']
+    assert p['title'] == 'F001 — Áp suất thủy tĩnh'
+    assert [(v['key'], v['unit']) for v in p['variables']] == [
+        ('g', 'm/s2'),
+        ('h', 'm'),
+        ('rho', 'kg/m3'),
+    ]
+    assert all(v['label'] for v in p['variables'])

@@ -237,6 +237,12 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
         # nhưng không gợi ý biểu thức tính: không tính được nên không duyệt được, chỉ từ chối hoặc để tra cứu.
         no_equation = bool(latex) and '=' not in latex
         fid = formula['fid']
+        # Ngữ cảnh quanh công thức (cũng là đầu vào nhận diện ý nghĩa/đơn vị): công thức OMML không có
+        # chỗ giữ ⟦Fxxx⟧ trong báo cáo trích xuất nên tìm theo LaTeX trong Markdown.
+        context = formula.get('context', '')
+        if not context:
+            at = markdown.find(latex) if latex else -1
+            context = markdown[max(0, at - 700) : at + len(latex) + 1200] if at >= 0 else ''
         template = known.get((source_hash, fid))
         warnings = [
             'Bản nháp chưa được người dùng phê duyệt. Cần đối chiếu nguồn và bổ sung ca tính đối chứng.'
@@ -273,7 +279,7 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
             )
         else:
             # Biểu thức, biến, ý nghĩa và đơn vị nhận diện từ công thức + phần "trong đó" của tài liệu.
-            found = analyze(latex, formula.get('context', ''), siblings)
+            found = analyze(latex, context, siblings)
             expression, variables = found['expression'], found['variables']
             if not expression:
                 expression, variables = simple_expression(latex)
@@ -295,10 +301,6 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
         if not proposal['conditions']:
             proposal['conditions'] = [dict(key='applicability', label='')]
         proposal['test_cases'] = []
-        context = formula.get('context', '')
-        if not context:
-            at = markdown.find(latex) if latex else -1
-            context = markdown[max(0, at - 700) : at + len(latex) + 1200] if at >= 0 else ''
         candidates.append(
             dict(
                 source=dict(
