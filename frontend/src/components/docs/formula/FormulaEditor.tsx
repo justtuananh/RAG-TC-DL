@@ -5,6 +5,8 @@ import { COLOR } from "../../../theme";
 import ErrorNote from "./ErrorNote";
 import MathInput from "./MathInput";
 import UnitField from "./UnitField";
+import FormulaMath from "./FormulaMath";
+import { exprToLatex } from "./expr";
 import Markdown from "../../common/Markdown";
 import { applySuggestion, keyToLatex, missingFields } from "./suggest";
 import { button, clone, field, notice, primaryButton, tone } from "./shared";
@@ -89,6 +91,11 @@ export default function FormulaEditor({
     });
   }
   const missing = missingFields(proposal);
+  const readable = exprToLatex(proposal.expression);
+  // Vế trái của công thức (t̄_k) là kết quả; không có "=" thì ghi "Kết quả".
+  const resultSymbol = latex.split("=").length === 2 ? latex.split("=")[0].trim() || "\\text{Kết quả}" : "\\text{Kết quả}";
+  // Hệ thống đã tự điền và đọc được thì đóng sẵn phần sửa dạng máy; còn trống hoặc không đọc được thì mở.
+  const [expressionOpen, setExpressionOpen] = useState(() => !exprToLatex(draft.proposal.expression) && !!draft.proposal.expression.trim());
   const dirty = JSON.stringify(proposal) !== JSON.stringify(draft.proposal);
   useEffect(() => onDirtyChange(dirty), [dirty, onDirtyChange]);
   useEffect(() => {
@@ -201,26 +208,52 @@ export default function FormulaEditor({
         Tên công thức
         <input aria-label="Tên công thức" className={field} value={proposal.title} onChange={(e) => change("title", e.target.value)} />
       </label>
-      <div className="grid sm:grid-cols-[minmax(0,1fr)_10rem] gap-3">
-        <label className="block">
-          Biểu thức tính
-          <input
-            aria-label="Biểu thức tính"
-            className={`${field} font-mono`}
-            value={proposal.expression}
+      <div className="grid sm:grid-cols-[minmax(0,1fr)_12rem] gap-3 items-start">
+        <div>
+          <span>Cách tính</span>
+          <div
+            className="mt-1 flex min-h-[2.9rem] items-center overflow-x-auto rounded-lg border border-line bg-surface px-3 py-2"
             style={need(!proposal.expression.trim())}
-            onChange={(e) => {
-              expressionTouched.current = true;
-              change("expression", e.target.value);
-            }}
-            placeholder="Ví dụ: rho*g*h hoặc abs(p-pc)"
-            title="Phép tính + - * / **; hàm sqrt, abs, mean, rss, slope, max; số thập phân dùng dấu chấm."
-          />
-        </label>
+            aria-label="Cách tính dễ đọc"
+          >
+            {readable ? (
+              <span className="text-[20px]">
+                <FormulaMath latex={`${resultSymbol} = ${readable}`} />
+              </span>
+            ) : proposal.expression.trim() ? (
+              <code className="font-mono">{proposal.expression}</code>
+            ) : (
+              <span className="text-secondary">Chưa có cách tính: nhập ở "Sửa cách tính" bên dưới.</span>
+            )}
+          </div>
+          <details open={expressionOpen} onToggle={(e) => setExpressionOpen(e.currentTarget.open)} className="mt-1">
+            <summary className="cursor-pointer text-[14px] text-secondary">Sửa cách tính (dạng cho bộ tính)</summary>
+            <div className="pt-1">
+              <input
+                aria-label="Biểu thức tính"
+                className={`${field} font-mono`}
+                value={proposal.expression}
+                style={need(!proposal.expression.trim())}
+                onChange={(e) => {
+                  expressionTouched.current = true;
+                  change("expression", e.target.value);
+                }}
+                placeholder="Ví dụ: rho*g*h hoặc abs(p-pc)"
+                title="Phép tính + - * / **; hàm sqrt, abs, mean, rss, slope, max; số thập phân dùng dấu chấm."
+              />
+              <p className="mt-1 text-[13px] text-secondary">
+                Phép tính + - * / ** (luỹ thừa); hàm mean (trung bình), sqrt (căn), abs (trị tuyệt đối), rss, slope, max. Số thập phân dùng dấu chấm. Tên biến
+                là cột "Ký hiệu" bên dưới.
+              </p>
+            </div>
+          </details>
+        </div>
         <label className="block">Đơn vị kết quả{unitSelect(proposal.unit, (u) => change("unit", u), "Đơn vị kết quả", !proposal.unit)}</label>
       </div>
 
       <div>
+        <h4 className="font-semibold">Đại lượng cần nhập khi tính</h4>
+        <p className="mb-1 text-[13px] text-secondary">Khi tính, người dùng thấy "Ý nghĩa" để biết cần nhập số gì, theo đơn vị bên phải.</p>
         <div className="grid grid-cols-[11rem_minmax(0,1fr)_8rem_auto] gap-2 text-[14px] text-secondary">
           <span>Ký hiệu</span>
           <span>Ý nghĩa</span>
@@ -254,6 +287,11 @@ export default function FormulaEditor({
             <button aria-label={`Xóa biến ${index + 1}`} title="Xóa biến" className={`${button} mt-1 w-8 px-0`} onClick={() => removeVariable(index)}>
               ×
             </button>
+            {v.kind === "series" && (
+              <p className="col-start-2 col-span-3 -mt-1 text-[13px] text-secondary">
+                Nhập nhiều số (ít nhất {v.min_items ?? 1}), ví dụ các lần đo; bộ tính dùng cả danh sách.
+              </p>
+            )}
           </div>
         ))}
         <button

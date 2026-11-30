@@ -3,6 +3,7 @@ import { dismissFormulaDraft, saveFormulaDraft } from "../../../services/formula
 import type { FormulaDraft } from "../../../services/formulaApi";
 import { COLOR } from "../../../theme";
 import FormulaMath from "./FormulaMath";
+import { exprToLatex } from "./expr";
 import FormulaCalculator from "./FormulaCalculator";
 import FormulaDecision from "./FormulaDecision";
 import FormulaEditor from "./FormulaEditor";
@@ -137,7 +138,14 @@ export default function FormulaView({
             {proposal.expression && (
               <>
                 {" "}
-                · tính theo <code className="font-mono text-on-surface">{proposal.expression}</code>
+                · cách tính{" "}
+                {exprToLatex(proposal.expression) ? (
+                  <span className="text-[18px] text-on-surface">
+                    <FormulaMath latex={exprToLatex(proposal.expression)} />
+                  </span>
+                ) : (
+                  <code className="font-mono text-on-surface">{proposal.expression}</code>
+                )}
               </>
             )}
           </p>
