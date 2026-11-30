@@ -201,9 +201,31 @@ class _Parser:
                 self.take()
                 out = f'{out}/{self.power()}'
             elif tok is not None and self._starts_atom(tok):
+                # u(x), f(t): một ký hiệu sát ngoặc chỉ chứa một ký hiệu là hàm ("độ không đảm bảo của x"),
+                # không phải tích u·x. Không đoán: để người rà soát nhập.
+                if tok == '(' and re.fullmatch(r'[a-z0-9_]+', out) and self._function_call():
+                    raise _Unsupported('ký hiệu hàm')
                 out = f'{out}*{self.power()}'
             else:
                 return out
+
+    def _function_call(self):
+        """Token hiện tại mở "(" và bên trong chỉ là một ký hiệu (có thể có chỉ số) rồi ")"."""
+        level, inner = 0, []
+        for tok in self.t[self.i :]:
+            level += (tok == '(') - (tok == ')')
+            inner.append(tok)
+            if level == 0:
+                break
+        body = inner[1:-1]
+        if not body or level != 0:
+            return False
+        try:
+            p = _Parser(body)
+            p.read_symbol()
+            return p.peek() is None
+        except _Unsupported:
+            return False
 
     def _starts_atom(self, tok):
         return (

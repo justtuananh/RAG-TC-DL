@@ -72,7 +72,13 @@ def test_common_forms():
 
 
 def test_unsupported_is_left_for_the_user():
-    for latex in (r'x = \int_0^1 f', r'a + b', r'y = \sqrt[3]{x}'):
+    for latex in (
+        r'x = \int_0^1 f',
+        r'a + b',
+        r'y = \sqrt[3]{x}',
+        r'u_r = \frac{u(x)}{|x|}',
+        r'y = f(t_{1})',
+    ):
         assert analyze(latex)['expression'] == ''
 
 
@@ -83,3 +89,8 @@ def test_definition_parsing_and_units():
     assert defs['rho'] == ('Khối lượng riêng của chất lỏng', 'kg/m³', 'kg/m3')
     assert defs['h'][2] == 'm'
     assert unit_key('oC') == '°C' and unit_key('%RH') == '%RH' and unit_key('furlong') == ''
+
+
+def test_product_with_parentheses_is_still_a_product():
+    assert analyze(r'p = \rho g (h + 1)')['expression'] == 'rho*g*(h+1)'
+    assert analyze(r'R = R_{0}(1 + \alpha t)')['expression'] == 'r_0*(1+alpha*t)'
