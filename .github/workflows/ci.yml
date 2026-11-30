@@ -54,6 +54,9 @@ jobs:
 
   container-build:
     runs-on: ubuntu-latest
+    env:
+      # compose bắt buộc khoá Qdrant (${QDRANT_API_KEY:?}); CI chỉ build image, không chạy Qdrant.
+      QDRANT_API_KEY: ci-build-only
     steps:
       - uses: actions/checkout@v4
       # Build only API/FE; no GPU models or real corpus are loaded here.
