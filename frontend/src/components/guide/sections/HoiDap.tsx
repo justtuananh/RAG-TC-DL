@@ -45,7 +45,7 @@ export default function HoiDap({ examples, actions }: { examples: string[]; acti
         <Note>Tên thiết bị dùng chung cho nhiều loại (ví dụ “áp kế pít tông”) sẽ được trả lời riêng cho từng loại. Muốn gọn, nêu rõ loại hoặc số QTKĐ.</Note>
       </Block>
 
-      <Block title="Câu hỏi mẫu, bấm để hỏi ngay">
+      <Block wide title="Câu hỏi mẫu, bấm để hỏi ngay">
         <div className="flex flex-wrap gap-2">
           {examples.map((q) => (
             <button
@@ -96,7 +96,7 @@ export default function HoiDap({ examples, actions }: { examples: string[]; acti
         </Bullets>
       </Block>
 
-      <Block title="Lịch sử và thao tác với câu trả lời">
+      <Block wide title="Lịch sử và thao tác với câu trả lời">
         <Bullets>
           {[
             <>

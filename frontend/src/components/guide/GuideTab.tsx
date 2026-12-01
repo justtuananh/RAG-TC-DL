@@ -79,7 +79,7 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
 
   return (
     <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto bg-background">
-      <div className="mx-auto max-w-[1120px] px-4 pb-14 pt-6 sm:px-6">
+      <div className="mx-auto max-w-[1680px] px-4 pb-14 pt-6 sm:px-6">
         <h1 className="mb-1 text-[26px] font-bold text-on-surface">Hướng dẫn sử dụng</h1>
         <p className="mb-5 text-[16px] text-secondary">Chọn phần cần xem. Mỗi phần ghi rõ dành cho vai trò nào.</p>
 
@@ -111,9 +111,9 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
             </ol>
           </nav>
 
-          <article aria-label={part.title} className="min-w-0 rounded-[16px] border border-line bg-surface px-5 py-6 shadow-sm sm:px-8">
-            {body}
-            <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+          <article aria-label={part.title} className="min-w-0">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-2">{body}</div>
+            <footer className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
               {prev ? (
                 <button onClick={() => open(prev.id)} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline">
                   <IcChevronLeft size={16} /> {prev.title}

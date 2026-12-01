@@ -8,7 +8,7 @@ export default function HoiDapThuongGap({ open, onToggle }: { open: number; onTo
       <SectionHead title="Câu hỏi thường gặp" audience={["all"]}>
         Các tình huống hay gặp và cách xử lý.
       </SectionHead>
-      <div className="grid gap-2">
+      <div className="grid items-start gap-3 xl:col-span-2 xl:grid-cols-2">
         {FAQS.map((f, i) => {
           const isOpen = open === i;
           return (

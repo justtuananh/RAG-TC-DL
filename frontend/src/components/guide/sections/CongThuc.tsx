@@ -96,15 +96,17 @@ export default function CongThuc() {
         </Bullets>
       </Block>
 
-      <Block title="Kỹ thuật viên: hoàn thiện bản nháp qua 5 bước">
+      <Block wide title="Kỹ thuật viên: hoàn thiện bản nháp qua 5 bước">
         <p>
           Mở công thức, bấm <Ui>Chỉnh sửa</Ui>. Hệ thống đã tự điền những gì đọc được từ công thức và phần “trong đó” của tài liệu (biến, ý nghĩa, đơn vị, tên).
           Danh sách 5 bước ở đầu form cho biết còn thiếu gì; bước xong chuyển xanh, bấm vào một bước để nhảy tới đó.
         </p>
-        <Mock caption="Danh sách kiểm tra: 3 bước đã xong (xanh), còn bước 4 và 5.">
-          <ChecklistMock />
-        </Mock>
-        <Table head={["Bước", "Cần làm"]} rows={STEPS.map((s, i) => [`${i + 1}. ${s.title}`, s.hint])} />
+        <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <Mock caption="Danh sách kiểm tra: 3 bước đã xong (xanh), còn bước 4 và 5.">
+            <ChecklistMock />
+          </Mock>
+          <Table head={["Bước", "Cần làm"]} rows={STEPS.map((s, i) => [`${i + 1}. ${s.title}`, s.hint])} />
+        </div>
         <Bullets>
           {[
             <>

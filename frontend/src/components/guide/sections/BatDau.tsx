@@ -31,7 +31,7 @@ export default function BatDau() {
         </Bullets>
       </Block>
 
-      <Block title="Vai trò và việc được làm">
+      <Block wide title="Vai trò và việc được làm">
         <Table
           head={["Vai trò", "Được làm"]}
           rows={[

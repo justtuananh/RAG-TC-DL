@@ -37,7 +37,7 @@ export default function TinhToan() {
         </Note>
       </Block>
 
-      <Block title="Tính thử trên trang Công thức">
+      <Block wide title="Tính thử trên trang Công thức">
         <Steps>
           {[
             <>

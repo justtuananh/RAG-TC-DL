@@ -93,7 +93,7 @@ export default function TaiLieu({ actions }: { actions: Actions }) {
         </p>
       </Block>
 
-      <Block title="Danh mục 877 (sổ đăng ký)">
+      <Block wide title="Danh mục 877 (sổ đăng ký)">
         <p>
           Nút <Ui>Danh mục 877</Ui> ở trang Tài liệu quản lý các danh mục quy trình, năng lực kiểm định, năng lực hiệu chuẩn và chuẩn mẫu. Chatbot chỉ dùng bản
           đã duyệt.

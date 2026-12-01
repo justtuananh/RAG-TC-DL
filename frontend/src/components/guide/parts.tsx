@@ -25,18 +25,19 @@ export function AudienceTags({ audience }: { audience: Audience[] }) {
 /** Tiêu đề phần: tên, đối tượng, một câu giới thiệu. */
 export function SectionHead({ title, audience, children }: { title: string; audience: Audience[]; children: ReactNode }) {
   return (
-    <header className="mb-5 grid gap-2">
+    <header className="mb-1 grid gap-2 xl:col-span-2">
       <h2 className="text-[24px] font-bold leading-tight text-on-surface">{title}</h2>
       <AudienceTags audience={audience} />
-      <p className="text-[16px] leading-relaxed text-secondary">{children}</p>
+      <p className="max-w-[900px] text-[16px] leading-relaxed text-secondary">{children}</p>
     </header>
   );
 }
 
 /** Khối con có tiêu đề nhỏ. */
-export function Block({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
+/** Khối nội dung dạng thẻ; màn hình rộng xếp 2 cột, `wide` chiếm cả hàng. */
+export function Block({ title, children, id, wide }: { title: string; children: ReactNode; id?: string; wide?: boolean }) {
   return (
-    <section id={id} className="mb-6">
+    <section id={id} className={`min-w-0 rounded-[14px] border border-line bg-surface p-5 shadow-sm ${wide ? "xl:col-span-2" : ""}`}>
       <h3 className="mb-2.5 text-[18px] font-bold text-on-surface">{title}</h3>
       <div className="grid gap-2.5 text-[15.5px] leading-relaxed text-secondary">{children}</div>
     </section>
