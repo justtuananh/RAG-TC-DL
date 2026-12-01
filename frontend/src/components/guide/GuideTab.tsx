@@ -35,7 +35,14 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
 
   // Màn hình hẹp: mục lục là thanh cuộn ngang, đưa phần đang chọn vào tầm nhìn.
   useEffect(() => {
-    navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    // Chỉ cuộn ngang chính thanh mục lục (scrollIntoView kéo cả các khung cha theo, làm trang bị xê dịch).
+    const list = navRef.current?.querySelector("ol");
+    const item = list?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!list || !item || list.scrollWidth <= list.clientWidth) return;
+    const left = item.offsetLeft - list.offsetLeft;
+    if (left < list.scrollLeft || left + item.offsetWidth > list.scrollLeft + list.clientWidth) {
+      list.scrollTo?.({ left: left - 16, behavior: "smooth" });
+    }
   }, [current]);
 
   useEffect(() => {
