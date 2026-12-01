@@ -61,10 +61,10 @@ export default function DocViewerModal({ viewingDoc, onClose, onDownload }: Prop
             <IcFile size={17} style={{ color: COLOR.accentDark }} />
           </span>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 700, fontSize: "15px", color: COLOR.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <div style={{ fontWeight: 700, fontSize: "17px", color: COLOR.textPrimary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               {viewingDoc.name}
             </div>
-            <div style={{ fontSize: "11.5px", color: COLOR.textMuted, display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
+            <div style={{ fontSize: "13px", color: COLOR.textMuted, display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
               <span style={{ flexShrink: 0 }}>Bản xem tài liệu</span>
               {viewingDoc.sectionPath && (
                 <>

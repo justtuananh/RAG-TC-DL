@@ -54,21 +54,27 @@ A lower layer never imports a higher one;
 - `extract_docx.py` — walks `word/document.xml` **in document order**, preserving heading
   hierarchy and tables (as Markdown). At each formula it inserts a placeholder token
   `⟦Fxxx⟧` and records the OLE `.bin` + image asset. Only depends on `lxml`.
+  Only OLE objects whose `ProgID` starts with `Equation` (Equation.3, Equation.DSMT4) are formulas;
+  Paintbrush images and other embedded OLE are skipped (QTKĐ 1.141 has 30 of them).
   Headings come from Word heading styles; a direct `w:outlineLvl` counts only when the text starts with a section number of that depth (QTKĐ 1.159 "6.3.2").
 - `mtef.py` — parses the MathType "Equation Native" (MTEF) stream from the OLE via `olefile`
-  to confirm a formula is recoverable.
+  to confirm a formula is recoverable (MTEF v3 = Equation Editor 3.0, v4/v5 = MathType).
 - `mtef_to_latex.py` — converts OLE `.bin` → LaTeX via **`mathtype_to_mathml` (a Ruby gem,
   invoked as a subprocess)** → MathML → LaTeX (pure-Python lxml tree walk with a Unicode→LaTeX
-  table). Returns `None` on any failure. **Requires Ruby + the gem installed**; `_GEM_PATHS`
-  is hardcoded for macOS system Ruby 2.6. `vendor/xsltml/mml2tex.xsl` is a vendored XSLT
-  fallback for MathML→LaTeX.
+  table). Returns `None` on any failure. **Requires Ruby + the gem installed** (`ingestion.ruby_bin`).
+  The gem reads MTEF v5 only: Equation Editor 3.0 objects (MTEF v3) and objects the gem fails on go
+  through **LibreOffice Math** (`soffice --convert-to mml`, needs `libreoffice-math`, in the image);
+  `mathml_to_latex` drops the StarMath `<annotation>` and keeps `<mmultiscripts>` prescripts
+  (an empty base attaches them to the previous symbol: t̄_k keeps its k). An empty equation object
+  returns `""` and `spike_a` does not count it as a formula.
+  `vendor/xsltml/mml2tex.xsl` is a vendored XSLT fallback for MathML→LaTeX.
   `vendor/mathtype_to_mathml/patch.rb` patches the gem at runtime (square roots it drops, nested parentheses, dangling prescripts, read-only OLE); regression fixtures are in `tests/fixtures/mtef/` (`make test-ruby`).
 - `omml.py` — converts native Word OMML to LaTeX (present for completeness; corpus has none).
 - `spike_a.py` — the runner. For each `.docx`: extracts, dumps every formula's `.bin`+`.wmf`
   to `build/spike_a/assets/<file>/`, converts to LaTeX, replaces `⟦Fxxx⟧` placeholders with
   `$LaTeX$`, writes `<file>.md`, and emits `extraction_report.json` (counts + per-formula
-  detail + conversion rate — the verification artifact). Legacy `.doc`/`.xls` are **reported
-  but skipped** (they need LibreOffice conversion first — "Spike B", not yet implemented).
+  detail + conversion rate — the verification artifact). Legacy `.doc`/`.xls` are converted by
+  LibreOffice first (`ingestion/convert_legacy.py`, cached in `build/converted/`).
 
 ### Stage 2 - `ingestion/` (chunker) + `embedding/` + `vectorstore/`
 - `ingestion/chunker.py` - **parent-document retrieval**. Each heading section becomes a PARENT
@@ -165,6 +171,9 @@ A lower layer never imports a higher one;
   (`ingestion/jobs.py` `get_preview_path`). The source-excerpt viewer renders through
   `components/common/SourceExcerpt.tsx`: Markdown section with the quote highlighted by
   source offset (no `rehype-raw`).
+  Formula review (`components/docs/FormulaReviewPanel.tsx`, `components/docs/formula/`): each row shows the formula (KaTeX), a "chỉ là ký hiệu" tag for formulas without "=", and ✕ to dismiss; the ⋯ menu dismisses all symbol-only formulas at once.
+  The editor is five numbered steps with a ✓/○ checklist (`suggest.ts` `readySteps`, same rules the server checks on approval): formula (MathLive `MathInput.tsx`, lazy-loaded, offline fonts from KaTeX), calculation (`expr.ts` renders the engine expression readably), quantities, conditions, one test case.
+  `UnitField.tsx` picks a unit from the list or takes a typed one.
   `frontend-legacy/` is the earlier plain-JS React prototype, kept for reference. Quick local
   run of the api + Vite together: `./run.sh`. See `frontend/README.md`.
 - `core/latex.py` - shared `fix_latex` normalizer (strip backticks around `$…$`; `\[…\]`/`\(…\)` →
@@ -178,6 +187,11 @@ A lower layer never imports a higher one;
   Calculation uses the bounded Decimal engine `formula_lab/engine.py`; changing or deleting the source document invalidates its formulas.
   The SQLite store is `paths.formula_registry_db` (`FORMULA_REGISTRY_DB`); back it up together with `TC_DL/`.
   Chat first attempts supported generic arithmetic in `query/basic_calc.py`, then approved registry formulas in `query/chat_calc.py`; unsupported calculations receive `llm.guards.CALCULATION_GUIDE`. Generic arithmetic never approves or executes registry drafts.
+  `formula_registry/analyze.py` suggests a draft from the formula's LaTeX and the document's "trong đó" lines: engine expression (overline → `_tb`, `Δt` → `delta_t`, `\frac{\sum_{i=1}^{N} x_i}{N}` → `mean(x)` with `x` a series), variables, meaning, units and title.
+  Drafts are created with it at ingestion, and `POST /api/formula-drafts/{id}/analyze` re-runs it while the reviewer edits; it only suggests, never approves.
+  `proposal.latex` holds a reviewer-corrected formula; `source.latex` always stays the verbatim extraction.
+  `POST /api/formula-drafts/{id}/dismiss` (technician, approver, admin) marks a formula that needs no calculation as rejected with `review.decision = "dismiss"`; saving the draft again brings it back to review.
+  Units: `formula_lab/engine.py` `unit_info()` accepts the `UNITS` table (incl. °C, %RH) and reviewer-typed custom units, which only match themselves (no conversion).
   `formula_lab/` holds the experiments and benchmarks that chose this approach (`TC_DL/TIEN_DO_NGHIEN_CUU_CONG_THUC.md`); only `engine.py` and `data/` are runtime code.
 - `retrieval/doc_profile.py` + `query/doc_overview.py` - document profile built from the Markdown: code (QTKĐ/TCVN), title, verbatim "Phạm vi áp dụng", section list and device-model keywords.
   The router pins a question to a document by TCVN/ISO code or model keyword through it.
@@ -292,8 +306,9 @@ python windows/build_bundle.py --out dist/QTKD-RAG --zip
 ```
 
 Verification gates: `extraction_report.json` (Stage 1 formula fidelity), `evaluation/run_eval.py`
-(Stage 3 retrieval), and **`make check`** — backend unit tests + the 351/351 formula-fidelity
-guard, no Docker needed. The `frontend/` has its own gate (ESLint + Prettier + Vitest were added
+(Stage 3 retrieval), and **`make check`** — lint, backend unit tests and the formula-fidelity
+guard (`scripts/check_fidelity.py`: every formula in `extraction_report.json` has LaTeX and every
+`.md` span matches the report, 1066/1066 as of 2026-11-30), no Docker needed. The `frontend/` has its own gate (ESLint + Prettier + Vitest were added
 as the refactor safety net):
 
 ```bash

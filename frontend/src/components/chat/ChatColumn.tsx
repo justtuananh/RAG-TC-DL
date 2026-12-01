@@ -49,7 +49,7 @@ export default function ChatColumn({ state, actions }: { state: AppState; action
       {/* header */}
       <div style={{ flexShrink: 0, height: 46, display: "flex", alignItems: "center", gap: 9, padding: "0 18px", borderBottom: `1px solid ${COLOR.border}` }}>
         <IcMessage size={15} style={{ color: COLOR.accent }} />
-        <span style={{ fontWeight: 600, fontSize: "13.5px", color: COLOR.textSecondary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <span style={{ fontWeight: 600, fontSize: "15.5px", color: COLOR.textSecondary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
           {chatTitle}
         </span>
         {canExport && <ExportMenu onExport={(f) => void actions.exportChat(f)} />}
@@ -80,13 +80,13 @@ export default function ChatColumn({ state, actions }: { state: AppState; action
             >
               <IcBrand size={28} style={{ color: COLOR.accent }} />
             </div>
-            <div style={{ fontSize: "17px", fontWeight: 700, color: COLOR.textPrimary, marginBottom: 18 }}>Xin chào! Mình có thể giúp gì cho bạn?</div>
+            <div style={{ fontSize: "19.5px", fontWeight: 700, color: COLOR.textPrimary, marginBottom: 18 }}>Xin chào! Mình có thể giúp gì cho bạn?</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {state.examples.map((q, i) => (
                 <button
                   key={i}
                   onClick={() => actions.askSample(q)}
-                  className="text-left px-[15px] py-3 border border-line bg-surface-container-low rounded-[11px] font-sans text-[13.5px] text-secondary cursor-pointer leading-[1.5] hover:border-brand hover:bg-row-hover hover:text-brand-dark"
+                  className="text-left px-[15px] py-3 border border-line bg-surface-container-low rounded-[11px] font-sans text-[15.5px] text-secondary cursor-pointer leading-[1.5] hover:border-brand hover:bg-row-hover hover:text-brand-dark"
                 >
                   {q}
                 </button>
@@ -128,7 +128,7 @@ export default function ChatColumn({ state, actions }: { state: AppState; action
             }}
             rows={1}
             placeholder="Nhập câu hỏi của bạn…"
-            className="flex-1 resize-none border border-line rounded-[11px] px-[15px] py-3 text-[14px] font-sans leading-[1.55] h-[46px] min-h-[46px] max-h-[130px] outline-none text-on-surface focus:border-brand focus:shadow-focus"
+            className="flex-1 resize-none border border-line rounded-[11px] px-[15px] py-3 text-[16px] font-sans leading-[1.55] h-[46px] min-h-[46px] max-h-[130px] outline-none text-on-surface focus:border-brand focus:shadow-focus"
           />
           <button
             onClick={() => actions.send()}
@@ -151,7 +151,7 @@ export default function ChatColumn({ state, actions }: { state: AppState; action
             <IcSend size={19} />
           </button>
         </div>
-        <p style={{ margin: "7px 0 0", textAlign: "center", fontSize: "11.5px", color: COLOR.textMuted }}>Nhấn Enter để gửi · Shift + Enter để xuống dòng</p>
+        <p style={{ margin: "7px 0 0", textAlign: "center", fontSize: "13px", color: COLOR.textMuted }}>Nhấn Enter để gửi · Shift + Enter để xuống dòng</p>
       </div>
     </section>
   );

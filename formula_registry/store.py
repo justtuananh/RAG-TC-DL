@@ -194,9 +194,10 @@ class Registry:
             raise ValueError('Bản nháp không hợp lệ hoặc vượt quá 100.000 ký tự.')
         # Restrict editable fields; provenance/status/review can never be client-written.
         allowed = {'title', 'expression', 'unit', 'variables', 'conditions', 'test_cases'}
-        if set(proposal) != allowed:
+        # latex: công thức người rà soát sửa lại (không có = dùng đúng công thức trích từ tài liệu).
+        if not allowed <= set(proposal) or set(proposal) - allowed - {'latex'}:
             raise ValueError(
-                'Định nghĩa cần đúng các trường title, expression, unit, variables, conditions, test_cases.'
+                'Định nghĩa cần đúng các trường title, expression, unit, variables, conditions, test_cases (và latex nếu sửa công thức).'
             )
         validate_shape(proposal)
         with self.connection() as db:
@@ -215,6 +216,37 @@ class Registry:
                     revision=record['revision'],
                     proposal_digest=digest(proposal),
                     previous_proposal=previous,
+                )
+            )
+            self._write(db, record)
+        return self._public(record)
+
+    def dismiss(self, id, revision, reviewer, note=''):
+        """Bỏ qua công thức không cần tính (ký hiệu nhắc lại, ví dụ minh hoạ): ghi như từ chối, có lý do mặc định.
+
+        Kỹ thuật viên cũng làm được; sửa và lưu lại thì bản nháp quay về chờ duyệt.
+        """
+        if not reviewer.strip():
+            raise ValueError('Cần tên người rà soát.')
+        note = note.strip() or 'Bỏ qua: không phải công thức cần tính.'
+        with self.connection() as db:
+            record = self._load(db, id)
+            self._editable(record, revision)
+            if record['status'] != 'pending_review':
+                raise Conflict('Chỉ bỏ qua được công thức đang chờ duyệt.')
+            record['status'] = 'rejected'
+            record['revision'] += 1
+            record['review'] = dict(
+                reviewer=reviewer.strip(), note=note, at=timestamp(), decision='dismiss'
+            )
+            record['_approved_digest'] = None
+            record['history'].append(
+                dict(
+                    record['review'],
+                    action='dismiss',
+                    revision=record['revision'],
+                    proposal_digest=digest(record['proposal']),
+                    source_sha256=record['source']['sha256'],
                 )
             )
             self._write(db, record)

@@ -4,7 +4,7 @@ import ast
 import re
 from decimal import Decimal
 
-from formula_lab.engine import UNITS, Invalid, calculate, number
+from formula_lab.engine import Invalid, calculate, number, unit_info
 
 FUNCTIONS = {
     'abs': (1, 1),
@@ -30,6 +30,11 @@ def validate_shape(proposal):
             require(isinstance(value.get(field), str), f'{path}.{field}')
 
     strings(proposal, ('title', 'expression', 'unit'), 'proposal')
+    require(
+        'latex' not in proposal
+        or (isinstance(proposal['latex'], str) and len(proposal['latex']) <= 2000),
+        'proposal.latex',
+    )
     for field in ('variables', 'conditions', 'test_cases'):
         require(isinstance(proposal.get(field), list), field)
     for index, variable in enumerate(proposal['variables']):
@@ -89,7 +94,7 @@ def validate(proposal):
     ]:
         if not isinstance(proposal.get(field), str) or not proposal[field].strip():
             errors.append(label + ' chưa được điền.')
-    if not isinstance(proposal.get('unit'), str) or proposal['unit'] not in UNITS:
+    if unit_info(proposal.get('unit')) is None:
         errors.append('Đơn vị kết quả chưa được hỗ trợ.')
     variables = proposal.get('variables')
     if not isinstance(variables, list) or not 1 <= len(variables) <= 12:
@@ -106,7 +111,7 @@ def validate(proposal):
             keys.add(key)
         if not isinstance(v.get('label'), str) or not v['label'].strip():
             errors.append('Cần giải thích ý nghĩa biến ' + str(key))
-        if not isinstance(v.get('unit'), str) or v['unit'] not in UNITS:
+        if unit_info(v.get('unit')) is None:
             errors.append('Cần chọn đơn vị hợp lệ cho ' + str(key))
         if v.get('kind', 'scalar') not in ('scalar', 'series'):
             errors.append('Loại biến không hợp lệ: ' + str(key))

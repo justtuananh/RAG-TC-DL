@@ -17,7 +17,7 @@ export default function Toast({ toast }: { toast: ToastState | null }) {
         color: COLOR.textOnDark,
         padding: "10px 16px",
         borderRadius: 10,
-        fontSize: "13px",
+        fontSize: "15px",
         fontWeight: 500,
         boxShadow: `0 10px 30px -8px ${COLOR.shadowToast}`,
         zIndex: 95,

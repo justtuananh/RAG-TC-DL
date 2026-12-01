@@ -59,7 +59,7 @@
 
 /* ── Markdown câu trả lời (bong bóng bot) ── */
 .md-answer {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.65;
   color: var(--c-text);
 }
@@ -118,7 +118,7 @@
   border-collapse: collapse;
   margin: 11px 0;
   font-family: "Be Vietnam Pro", sans-serif;
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.5;
 }
 .md-answer th,
@@ -169,7 +169,7 @@
   border: 1px solid var(--c-accent-soft-border);
   color: var(--c-accent-dark);
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -185,7 +185,7 @@
    dựng sẵn ("kế" hiện thành "kê´"). Times New Roman có đủ dấu tiếng Việt và chạy offline. */
 .md-doc {
   font-family: "Times New Roman", "Liberation Serif", Tinos, serif;
-  font-size: 13.5px;
+  font-size: 15.5px;
   line-height: 1.65;
   color: var(--c-text);
 }
@@ -212,7 +212,7 @@
   font-weight: 700;
   color: var(--c-text);
   margin: 14px 0 5px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /* ── Trình xem Word gốc (docx-preview): nền bàn làm việc theo token, trang giấy nổi nhẹ ── */
@@ -247,4 +247,29 @@
   .layout-resize-handle {
     display: none !important;
   }
+}
+
+/* Ô soạn công thức (MathLive) trong form sửa: chữ to như công thức hiển thị, dùng nút bàn phím của form. */
+.formula-mathfield math-field {
+  display: block;
+  width: 100%;
+  font-size: 26px;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+.formula-mathfield math-field::part(virtual-keyboard-toggle),
+.formula-mathfield math-field::part(menu-toggle) {
+  display: none;
+}
+
+/* Công thức trong khung xem chi tiết: to, rõ, căn giữa. */
+.formula-display .katex-display {
+  margin: 0;
+}
+.formula-display .katex {
+  font-size: 1.75em;
+}
+.formula-row .katex {
+  font-size: 1em;
 }

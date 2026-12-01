@@ -7,6 +7,7 @@ from auth import get_current_user, require_role
 from db.models import AppUser, UserRole
 from formula_lab.engine import UNITS, Invalid
 
+from .analyze import analyze
 from .drafts import generate_from_docx
 from .store import Conflict, Registry
 
@@ -16,6 +17,7 @@ router = APIRouter(prefix='/api', tags=['formula-review'], dependencies=[Depends
 # Xem và tính bằng công thức đã duyệt mở cho mọi người dùng đã đăng nhập.
 _editor = require_role(UserRole.TECHNICIAN, UserRole.ADMIN)
 _approver = require_role(UserRole.APPROVER, UserRole.ADMIN)
+_editor_or_approver = require_role(UserRole.TECHNICIAN, UserRole.APPROVER, UserRole.ADMIN)
 
 
 class Request(BaseModel):
@@ -32,6 +34,11 @@ class DecisionRequest(Request):
     reviewer: str | None = Field(default=None, max_length=200)
     note: str = Field(default='', max_length=4000)
     confirmed: StrictBool = False
+
+
+class AnalyzeRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    latex: str = Field(max_length=2000)
 
 
 class CalculationRequest(Request):
@@ -77,6 +84,28 @@ def detail(id: str):
 @router.put('/formula-drafts/{id}')
 def edit(id: str, req: EditRequest, _user: AppUser = Depends(_editor)):
     return call(Registry().update, id, req.revision, req.proposal)
+
+
+@router.post('/formula-drafts/{id}/analyze')
+def analyze_draft(id: str, req: AnalyzeRequest, _user: AppUser = Depends(_editor)):
+    """Gợi ý biểu thức, biến, ý nghĩa, đơn vị cho công thức (có thể đã sửa) theo phần "trong đó" của tài liệu."""
+    registry = Registry()
+    record = call(registry.get, id)
+    siblings = {
+        d['source']['fid']: d['source']['latex']
+        for d in registry.list(record['source']['document_id'])
+    }
+    return analyze(req.latex, record['source'].get('context', ''), siblings)
+
+
+class DismissRequest(Request):
+    note: str = Field(default='', max_length=4000)
+
+
+@router.post('/formula-drafts/{id}/dismiss')
+def dismiss(id: str, req: DismissRequest, user: AppUser = Depends(_editor_or_approver)):
+    """Bỏ qua công thức không cần tính (kỹ thuật viên, người duyệt hoặc quản trị)."""
+    return call(Registry().dismiss, id, req.revision, _reviewer(user), req.note)
 
 
 @router.post('/formula-drafts/{id}/approve')

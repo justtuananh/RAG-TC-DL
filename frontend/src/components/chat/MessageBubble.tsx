@@ -31,7 +31,7 @@ export default function MessageBubble({ message, index, isLast, proc, steps, act
             borderRadius: "16px 16px 5px 16px",
             background: COLOR.accent,
             color: COLOR.textOnDark,
-            fontSize: "14px",
+            fontSize: "16px",
             lineHeight: 1.55,
             boxShadow: `0 2px 5px ${COLOR.brandShadowSoft}`,
           }}
@@ -87,7 +87,7 @@ export default function MessageBubble({ message, index, isLast, proc, steps, act
             background: isErr ? COLOR.dangerBg : COLOR.surfaceAlt,
             border: `1px solid ${isErr ? COLOR.dangerBorder : COLOR.border}`,
             color: isErr ? COLOR.danger : COLOR.textPrimary,
-            fontSize: "14px",
+            fontSize: "16px",
             lineHeight: 1.65,
           }}
         >
@@ -102,7 +102,7 @@ export default function MessageBubble({ message, index, isLast, proc, steps, act
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 6,
-                fontSize: "11.5px",
+                fontSize: "13px",
                 color: COLOR.accent,
                 background: COLOR.surfaceAlt,
                 border: `1px solid ${COLOR.accentSoftBorder}`,
@@ -124,13 +124,13 @@ export default function MessageBubble({ message, index, isLast, proc, steps, act
             <div
               style={{ marginTop: 11, paddingTop: 10, borderTop: `1px solid ${COLOR.border}`, display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}
             >
-              <span style={{ fontSize: "11.5px", color: COLOR.textMuted, fontWeight: 600 }}>Nguồn:</span>
+              <span style={{ fontSize: "13px", color: COLOR.textMuted, fontWeight: 600 }}>Nguồn:</span>
               {message.citeChips.map((c) => (
                 <button
                   key={c.index}
                   onClick={() => actions.openCite(c.index)}
                   title="Bấm để mở nguồn này"
-                  className="inline-flex items-center gap-[5px] px-[10px] py-1 bg-white border border-line rounded-full font-sans text-[11.5px] font-semibold text-brand-dark cursor-pointer hover:bg-row-hover hover:border-brand"
+                  className="inline-flex items-center gap-[5px] px-[10px] py-1 bg-white border border-line rounded-full font-sans text-[13px] font-semibold text-brand-dark cursor-pointer hover:bg-row-hover hover:border-brand"
                 >
                   <span style={{ fontWeight: 700 }}>{c.n}</span> {c.code}
                 </button>
@@ -191,7 +191,7 @@ export default function MessageBubble({ message, index, isLast, proc, steps, act
         {isErr && isLast && (
           <button
             onClick={() => actions.regenerate()}
-            className="inline-flex items-center gap-2 px-[11px] py-[7px] border border-line bg-white rounded-[9px] font-sans text-[12.5px] text-secondary cursor-pointer hover:border-brand hover:bg-row-hover hover:text-brand-dark"
+            className="inline-flex items-center gap-2 px-[11px] py-[7px] border border-line bg-white rounded-[9px] font-sans text-[14.5px] text-secondary cursor-pointer hover:border-brand hover:bg-row-hover hover:text-brand-dark"
           >
             <IcRefresh size={14} style={{ color: COLOR.accent }} /> Thử lại
           </button>

@@ -115,8 +115,8 @@ export default function Sidebar({ state, actions }: { state: AppState; actions: 
         </div>
         {!collapsed && (
           <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.2, minWidth: 0 }}>
-            <span style={{ fontSize: "14.5px", fontWeight: 700, color: COLOR.textOnDark, whiteSpace: "nowrap" }}>Trợ lý Kiểm định</span>
-            <span style={{ fontSize: "10.5px", color: COLOR.sidebarTextMuted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <span style={{ fontSize: "16.5px", fontWeight: 700, color: COLOR.textOnDark, whiteSpace: "nowrap" }}>Trợ lý Kiểm định</span>
+            <span style={{ fontSize: "12px", color: COLOR.sidebarTextMuted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               Tra cứu quy trình kiểm định
             </span>
           </div>
@@ -128,7 +128,7 @@ export default function Sidebar({ state, actions }: { state: AppState; actions: 
         <button
           onClick={startNewChat}
           title="Bắt đầu hội thoại mới"
-          className="inline-flex items-center justify-center gap-[7px] border-none rounded-[10px] font-sans text-[13.5px] font-semibold cursor-pointer hover:brightness-110"
+          className="inline-flex items-center justify-center gap-[7px] border-none rounded-[10px] font-sans text-[15.5px] font-semibold cursor-pointer hover:brightness-110"
           style={{ width: collapsed ? 38 : "100%", height: 38, background: COLOR.accent, color: COLOR.textOnDark, boxShadow: `0 2px 6px ${COLOR.brandShadow}` }}
         >
           <IcPlus size={16} />
@@ -150,7 +150,7 @@ export default function Sidebar({ state, actions }: { state: AppState; actions: 
               aria-label={it.label}
               title={it.label}
               aria-current={active ? "page" : undefined}
-              className="relative flex items-center gap-3 h-[38px] border-none rounded-[9px] font-sans text-[13.5px] font-semibold cursor-pointer transition-colors"
+              className="relative flex items-center gap-3 h-[38px] border-none rounded-[9px] font-sans text-[15.5px] font-semibold cursor-pointer transition-colors"
               style={{
                 padding: collapsed ? "0" : "0 12px",
                 justifyContent: collapsed ? "center" : "flex-start",
@@ -181,7 +181,7 @@ export default function Sidebar({ state, actions }: { state: AppState; actions: 
           <div style={{ flexShrink: 0, padding: "0 12px 8px" }}>
             <div
               style={{
-                fontSize: "10.5px",
+                fontSize: "12px",
                 fontWeight: 700,
                 letterSpacing: ".06em",
                 textTransform: "uppercase",
@@ -200,7 +200,7 @@ export default function Sidebar({ state, actions }: { state: AppState; actions: 
                 value={state.histSearch}
                 onChange={(e) => actions.setHistSearch(e.target.value)}
                 placeholder="Tìm hội thoại…"
-                className="flex-1 min-w-0 border-none outline-none font-sans text-[12.5px] bg-transparent"
+                className="flex-1 min-w-0 border-none outline-none font-sans text-[14.5px] bg-transparent"
                 style={{ color: COLOR.textOnDark }}
               />
             </div>
@@ -214,7 +214,7 @@ export default function Sidebar({ state, actions }: { state: AppState; actions: 
                     display: "flex",
                     alignItems: "center",
                     gap: 6,
-                    fontSize: "9.5px",
+                    fontSize: "11px",
                     fontWeight: 700,
                     letterSpacing: ".07em",
                     textTransform: "uppercase",
@@ -233,7 +233,7 @@ export default function Sidebar({ state, actions }: { state: AppState; actions: 
               </div>
             ))}
             {groups.length === 0 && (
-              <div style={{ textAlign: "center", padding: "26px 12px", color: COLOR.sidebarTextMuted, fontSize: "12.5px", lineHeight: 1.6 }}>
+              <div style={{ textAlign: "center", padding: "26px 12px", color: COLOR.sidebarTextMuted, fontSize: "14.5px", lineHeight: 1.6 }}>
                 {noneAtAll ? "Chưa có hội thoại. Hãy bắt đầu hỏi — cuộc trò chuyện sẽ tự lưu vào đây." : "Không tìm thấy hội thoại."}
               </div>
             )}
@@ -311,12 +311,12 @@ function ConvRow({ conv, state, actions }: { conv: Conversation; state: AppState
               }
             }}
             onBlur={actions.commitRenameConv}
-            className="w-full outline-none rounded-md px-[6px] py-[2px] font-sans text-[12.5px] font-semibold"
+            className="w-full outline-none rounded-md px-[6px] py-[2px] font-sans text-[14.5px] font-semibold"
             style={{ background: COLOR.sidebarBgAlt, border: `1px solid ${COLOR.accent}`, color: COLOR.textOnDark }}
           />
         ) : (
           <div
-            className="text-[12.5px] whitespace-nowrap overflow-hidden text-ellipsis"
+            className="text-[14.5px] whitespace-nowrap overflow-hidden text-ellipsis"
             style={{ fontWeight: active ? 700 : 500, color: active ? COLOR.textOnDark : COLOR.sidebarText }}
           >
             {conv.title}

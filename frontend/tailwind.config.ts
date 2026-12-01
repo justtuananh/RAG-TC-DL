@@ -4,6 +4,8 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      // Cỡ chữ nhỏ nhất dễ đọc ở zoom 100% (text-xs mặc định 12px quá nhỏ).
+      fontSize: { xs: ["0.875rem", "1.25rem"] },
       colors: {
         // Xanh quân đội hiện đại (forest) - theme token duy nhất, xem thêm src/theme.ts
         primary: "#2D6A43",

@@ -56,7 +56,7 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
         >
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <IcFile size={15} style={{ color: COLOR.accent }} />
-            <span style={{ fontWeight: 700, fontSize: "13.5px", color: COLOR.textSecondary }}>Nguồn của câu trả lời</span>
+            <span style={{ fontWeight: 700, fontSize: "15.5px", color: COLOR.textSecondary }}>Nguồn của câu trả lời</span>
             <span
               title="Mỗi câu trả lời đều dựa trên tài liệu thật. Bấm số [1], [2]… trong câu trả lời để nhảy tới đúng đoạn được tô sáng ở đây."
               style={{
@@ -68,7 +68,7 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
                 borderRadius: 9999,
                 background: COLOR.accentSoft,
                 color: COLOR.textMuted,
-                fontSize: "10.5px",
+                fontSize: "12px",
                 fontWeight: 700,
                 cursor: "help",
               }}
@@ -76,7 +76,7 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
               ?
             </span>
             <div style={{ flex: 1 }} />
-            <span style={{ fontSize: "11.5px", fontWeight: 700, background: COLOR.accentSoft, color: COLOR.accent, padding: "3px 10px", borderRadius: 9999 }}>
+            <span style={{ fontSize: "13px", fontWeight: 700, background: COLOR.accentSoft, color: COLOR.accent, padding: "3px 10px", borderRadius: 9999 }}>
               {srcs.length} nguồn
             </span>
             <button
@@ -114,7 +114,7 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
                     gap: 7,
                     padding: "6px 11px",
                     borderRadius: 9999,
-                    fontSize: "12px",
+                    fontSize: "14px",
                     fontWeight: 600,
                     cursor: "pointer",
                     fontFamily: "inherit",
@@ -164,7 +164,7 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
                 flex: 1,
                 minWidth: 0,
                 fontWeight: 700,
-                fontSize: "13px",
+                fontSize: "15px",
                 color: COLOR.textPrimary,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
@@ -184,7 +184,7 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
                 color: lv.c,
                 padding: "4px 9px",
                 borderRadius: 9999,
-                fontSize: "11px",
+                fontSize: "12.5px",
                 fontWeight: 700,
                 whiteSpace: "nowrap",
                 cursor: "help",
@@ -194,7 +194,7 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
               {lv.t} · {pct}%
             </span>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "11px", color: COLOR.textMuted }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "12.5px", color: COLOR.textMuted }}>
             <IcFolder size={12} style={{ color: COLOR.textMuted, flexShrink: 0 }} />
             <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{src.section_path}</span>
           </div>
@@ -222,7 +222,7 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
                 marginBottom: 5,
                 borderBottom: `1px dashed ${COLOR.border}`,
                 fontFamily: "Arial,sans-serif",
-                fontSize: "11px",
+                fontSize: "12.5px",
                 fontWeight: 500,
                 color: COLOR.textMuted,
               }}
@@ -252,7 +252,7 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
                   background: COLOR.accent,
                   color: COLOR.textOnDark,
                   fontFamily: "Arial,sans-serif",
-                  fontSize: "9.5px",
+                  fontSize: "11px",
                   fontWeight: 700,
                   letterSpacing: ".03em",
                   padding: "2px 8px",
@@ -266,7 +266,9 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
 
             {/* ngữ cảnh đầy đủ (parent_text) */}
             <div style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${COLOR.border}` }}>
-              <div style={{ fontFamily: "Arial,sans-serif", fontSize: "11px", fontWeight: 600, color: COLOR.textMuted, marginBottom: 6 }}>Ngữ cảnh đầy đủ</div>
+              <div style={{ fontFamily: "Arial,sans-serif", fontSize: "12.5px", fontWeight: 600, color: COLOR.textMuted, marginBottom: 6 }}>
+                Ngữ cảnh đầy đủ
+              </div>
               <Markdown className="md-doc">{src.parent_text}</Markdown>
             </div>
           </div>
@@ -288,13 +290,13 @@ export default function SourcePanel({ state, actions }: { state: AppState; actio
           {src.kind !== "registry" && (
             <button
               onClick={actions.openSourceDoc}
-              className="inline-flex items-center gap-[7px] h-9 px-[13px] border border-line bg-white rounded-[9px] font-sans text-[12.5px] font-semibold text-secondary cursor-pointer hover:border-brand hover:text-brand-dark hover:bg-row-hover"
+              className="inline-flex items-center gap-[7px] h-9 px-[13px] border border-line bg-white rounded-[9px] font-sans text-[14.5px] font-semibold text-secondary cursor-pointer hover:border-brand hover:text-brand-dark hover:bg-row-hover"
             >
               <IcExternal size={14} /> Mở tài liệu gốc
             </button>
           )}
           <div style={{ flex: 1 }} />
-          <span style={{ fontSize: "11.5px", color: COLOR.textMuted }}>{src.kind === "registry" ? "danh mục 877" : src.kind}</span>
+          <span style={{ fontSize: "13px", color: COLOR.textMuted }}>{src.kind === "registry" ? "danh mục 877" : src.kind}</span>
         </div>
       </aside>
     </>

@@ -25,7 +25,7 @@ function placeMenu(anchor: DOMRect, menu: { width: number; height: number }): Me
 }
 
 const item =
-  "w-full flex items-center gap-2 px-3 h-9 border-none bg-transparent font-sans text-[13px] text-left cursor-pointer whitespace-nowrap hover:bg-row-hover";
+  "w-full flex items-center gap-2 px-3 h-9 border-none bg-transparent font-sans text-[15px] text-left cursor-pointer whitespace-nowrap hover:bg-row-hover";
 
 export default function DocActionsMenu({ doc, actions }: { doc: DocItem; actions: Actions }) {
   const [open, setOpen] = useState(false);

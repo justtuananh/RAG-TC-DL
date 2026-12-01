@@ -75,7 +75,7 @@ describe("persistence - tin nhắn cũ của nhánh số liệu", () => {
 describe("persistence - bảo toàn dữ liệu chưa đọc được", () => {
   beforeEach(() => localStorage.clear());
 
-  it.each(["{bad json", '{"conversations":[]}', '[null]'])("không ghi đè dữ liệu gốc sau khi nạp lỗi: %s", (raw) => {
+  it.each(["{bad json", '{"conversations":[]}', "[null]"])("không ghi đè dữ liệu gốc sau khi nạp lỗi: %s", (raw) => {
     localStorage.setItem("qtkd.conversations.v1", raw);
     const loaded = loadConversations();
     saveConversations(loaded);
@@ -94,7 +94,10 @@ describe("persistence - bảo toàn dữ liệu chưa đọc được", () => {
 });
 
 describe("persistence - tiếp tục lưu sau khi sao lưu dữ liệu lỗi", () => {
-  beforeEach(() => { localStorage.clear(); vi.restoreAllMocks(); });
+  beforeEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
 
   it("giữ bản gốc trước khi lưu hội thoại mới", () => {
     const raw = "{bad json";

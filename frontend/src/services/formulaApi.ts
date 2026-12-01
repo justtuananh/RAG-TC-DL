@@ -28,6 +28,17 @@ export interface FormulaProposal {
   variables: FormulaVariable[];
   conditions: { key: string; label: string }[];
   test_cases: FormulaCase[];
+  /** Công thức người rà soát sửa lại; không có thì dùng source.latex (bản trích từ tài liệu). */
+  latex?: string;
+}
+/** Gợi ý từ công thức + phần "trong đó" của tài liệu (POST /api/formula-drafts/{id}/analyze). */
+export interface FormulaSuggestion {
+  title: string;
+  expression: string;
+  unit: string;
+  variables: FormulaVariable[];
+  missing: string[];
+  notes: string[];
 }
 export interface FormulaDraft {
   id: string;
@@ -65,6 +76,7 @@ function draftShape(value: unknown): boolean {
   if (
     !record(proposal) ||
     !fields(proposal, ["title", "expression", "unit"]) ||
+    !optional(proposal, "latex", (x) => typeof x === "string") ||
     !Array.isArray(proposal.variables) ||
     !Array.isArray(proposal.conditions) ||
     !Array.isArray(proposal.test_cases)
@@ -152,3 +164,16 @@ export const calculateFormula = async (draft: FormulaDraft, inputs: Record<strin
     await request<unknown>(`/api/formula-drafts/${draft.id}/calculate`, "POST", { revision: draft.revision, inputs, confirmations }),
     (data) => record(data) && fields(data, ["value", "unit", "source", "source_hash", "approved_by"]),
   );
+export const analyzeFormula = async (draft: FormulaDraft, latex: string) =>
+  checked<FormulaSuggestion>(
+    await request<unknown>(`/api/formula-drafts/${draft.id}/analyze`, "POST", { latex }),
+    (data) =>
+      record(data) &&
+      fields(data, ["title", "expression", "unit"]) &&
+      strings(data.missing) &&
+      strings(data.notes) &&
+      Array.isArray(data.variables) &&
+      data.variables.every((v) => record(v) && fields(v, ["key", "label", "unit"])),
+  );
+export const dismissFormulaDraft = async (draft: FormulaDraft, note = "") =>
+  checked<FormulaDraft>(await request<unknown>(`/api/formula-drafts/${draft.id}/dismiss`, "POST", { revision: draft.revision, note }), draftShape);

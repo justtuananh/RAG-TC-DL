@@ -34,7 +34,7 @@ export default function App() {
         height: "calc(100vh / 0.88)",
         width: "100%",
         background: COLOR.bg,
-        fontSize: "14px",
+        fontSize: "16px",
         color: COLOR.textPrimary,
         overflow: "hidden",
         display: "flex",

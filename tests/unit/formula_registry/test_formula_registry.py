@@ -530,3 +530,72 @@ def test_reviewer_is_the_signed_in_user_not_the_request_body(env):
         )
     assert response.status_code == 200
     assert registry.get(draft['id'])['review']['reviewer'] == 'Người Duyệt (duyet)'
+
+
+def test_proposal_may_carry_an_edited_latex(tmp_path):
+    """Công thức sửa lại (proposal.latex) lưu cùng bản nháp; source.latex giữ nguyên bản trích từ tài liệu."""
+    import pytest
+
+    from formula_registry.validation import validate_shape
+
+    base = dict(title='', expression='', unit='', variables=[], conditions=[], test_cases=[])
+    validate_shape(dict(base, latex=r'\overline{t_{k}}'))
+    with pytest.raises(ValueError):
+        validate_shape(dict(base, latex=1))
+
+
+def test_dismiss_marks_a_non_calculation_formula(env):
+    """Công thức chỉ là ký hiệu: bỏ qua nhanh, có lý do mặc định; sửa và lưu lại thì quay về chờ duyệt."""
+    _, registry, draft = env
+    done = registry.dismiss(draft['id'], draft['revision'], 'Kỹ thuật viên')
+    assert done['status'] == 'rejected'
+    assert done['review']['decision'] == 'dismiss' and done['review']['note'].startswith('Bỏ qua')
+    assert done['history'][-1]['action'] == 'dismiss'
+    from formula_registry.store import Conflict
+
+    with pytest.raises(Conflict):
+        registry.dismiss(done['id'], done['revision'], 'Kỹ thuật viên')
+    again = registry.update(done['id'], done['revision'], copy.deepcopy(done['proposal']))
+    assert again['status'] == 'pending_review'
+
+
+def test_custom_unit_is_valid_but_never_converted(env):
+    """Đơn vị tự nhập (không có trong danh sách): duyệt được, số liệu phải đúng đơn vị đó."""
+    from formula_lab.engine import Invalid, calculate, unit_info
+
+    assert unit_info('vòng/phút') == ('custom:vòng/phút', '1')
+    assert unit_info('N.m') is not None and unit_info('Pa')[0] == 'pressure'
+    for bad in ('', '12', 'a b', '<b>', 'x' * 21):
+        assert unit_info(bad) is None
+    spec = dict(
+        id='demo',
+        expression='n*2',
+        unit='vòng/phút',
+        variables=[dict(key='n', label='Tốc độ', unit='vòng/phút')],
+        conditions=[],
+        revision='1',
+    )
+    assert calculate(spec, {'n': {'value': '3', 'unit': 'vòng/phút'}}, {})['value'] == '6'
+    with pytest.raises(Invalid):
+        calculate(spec, {'n': {'value': '3', 'unit': 'Pa'}}, {})
+
+
+def test_extraction_fills_meaning_and_units_from_the_parameters_section(tmp_path, monkeypatch):
+    """Công thức OMML (không có ngữ cảnh trong báo cáo trích xuất): ý nghĩa/đơn vị vẫn lấy từ Markdown."""
+    monkeypatch.setenv('FORMULA_REGISTRY_DB', str(tmp_path / 'registry.sqlite3'))
+    source = tmp_path / 'demo.docx'
+    source.write_bytes(b'x')
+    markdown = 'Áp suất thủy tĩnh:\n\n$ p = ρ·g·h $\n\nρ: khối lượng riêng (kg/m³); g: gia tốc trọng trường (m/s²); h: chiều cao (m)\n'
+    entry = dict(formula_detail=[dict(fid='F001', kind='omml', latex='p = ρ·g·h', section='2')])
+    registry = Registry()
+    import hashlib
+
+    register_extraction(source, 'demo', hashlib.sha256(b'x').hexdigest(), entry, markdown, registry)
+    p = registry.list('demo')[0]['proposal']
+    assert p['title'] == 'F001 — Áp suất thủy tĩnh'
+    assert [(v['key'], v['unit']) for v in p['variables']] == [
+        ('g', 'm/s2'),
+        ('h', 'm'),
+        ('rho', 'kg/m3'),
+    ]
+    assert all(v['label'] for v in p['variables'])

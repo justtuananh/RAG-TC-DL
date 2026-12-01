@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 
+from .analyze import analyze
 from .store import ROOT, Registry
 
 _FUNCTIONS = ('sqrt', 'abs')
@@ -229,12 +230,19 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
             formulas.append(
                 dict(card['formulas'][0], section=card['section'], context=card['context'])
             )
+    siblings = {f['fid']: f.get('latex') or '' for f in formulas}
     for formula in formulas:
         latex = formula.get('latex') or ''
         # Biểu thức không có "=" (x ± U, t ≈ ...) vẫn có bản nháp để người rà soát thấy đủ công thức của tài liệu,
         # nhưng không gợi ý biểu thức tính: không tính được nên không duyệt được, chỉ từ chối hoặc để tra cứu.
         no_equation = bool(latex) and '=' not in latex
         fid = formula['fid']
+        # Ngữ cảnh quanh công thức (cũng là đầu vào nhận diện ý nghĩa/đơn vị): công thức OMML không có
+        # chỗ giữ ⟦Fxxx⟧ trong báo cáo trích xuất nên tìm theo LaTeX trong Markdown.
+        context = formula.get('context', '')
+        if not context:
+            at = markdown.find(latex) if latex else -1
+            context = markdown[max(0, at - 700) : at + len(latex) + 1200] if at >= 0 else ''
         template = known.get((source_hash, fid))
         warnings = [
             'Bản nháp chưa được người dùng phê duyệt. Cần đối chiếu nguồn và bổ sung ca tính đối chứng.'
@@ -270,16 +278,21 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
                 'Giữ để đối chiếu với tài liệu; nếu không cần tính thì từ chối.'
             )
         else:
-            expression, variables = simple_expression(latex)
+            # Biểu thức, biến, ý nghĩa và đơn vị nhận diện từ công thức + phần "trong đó" của tài liệu.
+            found = analyze(latex, context, siblings)
+            expression, variables = found['expression'], found['variables']
+            if not expression:
+                expression, variables = simple_expression(latex)
+            title = f'{fid} — {found["title"] or formula.get("section") or Path(source_path).stem}'
             proposal = dict(
-                title=f'{fid} — {formula.get("section") or Path(source_path).stem}',
+                title=title[:200],
                 expression=expression,
-                unit='',
+                unit=found['unit'] if found['expression'] else '',
                 variables=variables,
                 conditions=[dict(key='applicability', label='')],
             )
             warnings.append(
-                'Gợi ý cú pháp chưa xác định ý nghĩa biến, đơn vị hay điều kiện áp dụng.'
+                'Biến, ý nghĩa và đơn vị gợi ý từ phần "trong đó" của tài liệu; cần đối chiếu trước khi duyệt.'
             )
             if not expression:
                 warnings.append(
@@ -288,10 +301,6 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
         if not proposal['conditions']:
             proposal['conditions'] = [dict(key='applicability', label='')]
         proposal['test_cases'] = []
-        context = formula.get('context', '')
-        if not context:
-            at = markdown.find(latex) if latex else -1
-            context = markdown[max(0, at - 700) : at + len(latex) + 1200] if at >= 0 else ''
         candidates.append(
             dict(
                 source=dict(

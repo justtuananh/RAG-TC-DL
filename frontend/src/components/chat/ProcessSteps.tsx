@@ -22,7 +22,7 @@ export function StepList({ proc }: { proc: Proc }) {
         const done = i < proc.step;
         const labelStyle: CSSProperties = done ? { color: COLOR.accent, fontWeight: 500 } : { color: COLOR.textPrimary, fontWeight: 600 };
         return (
-          <div key={i} className="animate-fadeUp" data-phase={i} data-done={done} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "13px" }}>
+          <div key={i} className="animate-fadeUp" data-phase={i} data-done={done} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "15px" }}>
             {done ? (
               <span
                 style={{
@@ -44,7 +44,7 @@ export function StepList({ proc }: { proc: Proc }) {
                 style={{ flexShrink: 0, width: 19, height: 19, border: `2px solid ${COLOR.accentSoft}`, borderTopColor: COLOR.accent, borderRadius: "50%" }}
               />
             )}
-            <span style={{ ...labelStyle, fontSize: "13px" }}>{done ? d.d : d.a}</span>
+            <span style={{ ...labelStyle, fontSize: "15px" }}>{done ? d.d : d.a}</span>
           </div>
         );
       })}
@@ -83,7 +83,7 @@ export default function ProcessSteps({ proc }: { proc: Proc }) {
           boxShadow: `0 6px 18px -10px ${COLOR.shadowPageSoft}`,
         }}
       >
-        <div style={{ fontSize: "12.5px", fontWeight: 700, color: COLOR.textSecondary, marginBottom: 11, display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ fontSize: "14.5px", fontWeight: 700, color: COLOR.textSecondary, marginBottom: 11, display: "flex", alignItems: "center", gap: 8 }}>
           <span
             className="animate-spin"
             style={{ width: 14, height: 14, border: `2px solid ${COLOR.border}`, borderTopColor: COLOR.accent, borderRadius: "50%" }}

@@ -5,7 +5,7 @@ import { FAQS } from "../../store/seed";
 import { IcArrowDown, IcArrowRight, IcChevronDown, IcChevronUp, IcMessage, IcShield, IcSparkles, IcUpload } from "../common/icons";
 import { COLOR, SHADOW } from "../../theme";
 
-const sectionTitle = { fontSize: "16.5px", fontWeight: 700, color: COLOR.textPrimary, margin: "28px 0 13px" } as const;
+const sectionTitle = { fontSize: "19px", fontWeight: 700, color: COLOR.textPrimary, margin: "28px 0 13px" } as const;
 const card = { background: COLOR.surface, border: `1px solid ${COLOR.border}`, borderRadius: 13, padding: 18, boxShadow: SHADOW.sm } as const;
 
 function Step({ n, icon, title, desc }: { n: number; icon: ReactNode; title: string; desc: string }) {
@@ -20,7 +20,7 @@ function Step({ n, icon, title, desc }: { n: number; icon: ReactNode; title: str
             background: COLOR.accent,
             color: COLOR.textOnDark,
             fontWeight: 700,
-            fontSize: "14px",
+            fontSize: "16px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -30,8 +30,8 @@ function Step({ n, icon, title, desc }: { n: number; icon: ReactNode; title: str
         </span>
         {icon}
       </div>
-      <div style={{ fontWeight: 700, fontSize: "14.5px", color: COLOR.textPrimary, marginBottom: 5 }}>{title}</div>
-      <div style={{ fontSize: "13px", color: COLOR.textSecondary, lineHeight: 1.6 }}>{desc}</div>
+      <div style={{ fontWeight: 700, fontSize: "16.5px", color: COLOR.textPrimary, marginBottom: 5 }}>{title}</div>
+      <div style={{ fontSize: "15px", color: COLOR.textSecondary, lineHeight: 1.6 }}>{desc}</div>
     </div>
   );
 }
@@ -48,7 +48,7 @@ function UploadStep({ n, children }: { n: number; children: ReactNode }) {
           background: COLOR.accentSoft,
           color: COLOR.accentDark,
           fontWeight: 700,
-          fontSize: "12.5px",
+          fontSize: "14.5px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -56,7 +56,7 @@ function UploadStep({ n, children }: { n: number; children: ReactNode }) {
       >
         {n}
       </span>
-      <div style={{ fontSize: "13.5px", color: COLOR.textSecondary, lineHeight: 1.6, paddingTop: 2 }}>{children}</div>
+      <div style={{ fontSize: "15.5px", color: COLOR.textSecondary, lineHeight: 1.6, paddingTop: 2 }}>{children}</div>
     </div>
   );
 }
@@ -75,8 +75,8 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
             boxShadow: `0 10px 26px -12px ${COLOR.brandShadowLg}`,
           }}
         >
-          <div style={{ fontSize: "22px", fontWeight: 700, marginBottom: 6 }}>Hướng dẫn sử dụng</div>
-          <div style={{ fontSize: "14.5px", lineHeight: 1.6, opacity: 0.95, maxWidth: 560 }}>
+          <div style={{ fontSize: "25.5px", fontWeight: 700, marginBottom: 6 }}>Hướng dẫn sử dụng</div>
+          <div style={{ fontSize: "16.5px", lineHeight: 1.6, opacity: 0.95, maxWidth: 560 }}>
             Trợ lý giúp bạn tra cứu nhanh các quy trình kiểm định — không cần nhớ tài liệu nằm ở đâu, chỉ cần hỏi bằng tiếng Việt.
           </div>
         </div>
@@ -111,7 +111,7 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
             <button
               key={i}
               onClick={() => actions.askSample(q)}
-              className="inline-flex items-center gap-2 px-[15px] py-[10px] bg-white border border-line rounded-[11px] font-sans text-[13.5px] text-on-surface cursor-pointer text-left hover:border-brand hover:bg-primary-container hover:text-brand-dark"
+              className="inline-flex items-center gap-2 px-[15px] py-[10px] bg-white border border-line rounded-[11px] font-sans text-[15.5px] text-on-surface cursor-pointer text-left hover:border-brand hover:bg-primary-container hover:text-brand-dark"
             >
               <IcArrowRight size={15} style={{ flexShrink: 0, color: COLOR.accent }} />
               {q}
@@ -122,7 +122,7 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
         {/* how to read sources */}
         <div style={sectionTitle}>Cách đọc &amp; kiểm chứng nguồn</div>
         <div style={{ display: "flex", gap: 18, ...card, borderRadius: 15, padding: 20, flexWrap: "wrap" }}>
-          <div style={{ flex: 1, minWidth: 250, fontSize: "13.5px", color: COLOR.textSecondary, lineHeight: 1.7 }}>
+          <div style={{ flex: 1, minWidth: 250, fontSize: "15.5px", color: COLOR.textSecondary, lineHeight: 1.7 }}>
             <p style={{ margin: "0 0 10px" }}>Mỗi con số màu xanh trong câu trả lời tương ứng với một đoạn trong tài liệu gốc.</p>
             <p style={{ margin: 0 }}>
               Khi bạn <strong style={{ color: COLOR.accentDark }}>bấm vào số [1]</strong>, hệ thống sẽ mở đúng trang tài liệu và{" "}
@@ -130,7 +130,7 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
             </p>
           </div>
           <div style={{ flex: 1, minWidth: 250, background: COLOR.surfaceAlt, border: `1px solid ${COLOR.border}`, borderRadius: 12, padding: 15 }}>
-            <div style={{ fontSize: "13px", color: COLOR.textPrimary, lineHeight: 1.6, marginBottom: 6 }}>
+            <div style={{ fontSize: "15px", color: COLOR.textPrimary, lineHeight: 1.6, marginBottom: 6 }}>
               …phải đạt <strong>≥ 3 phút</strong> ở 20&nbsp;°C{" "}
               <span
                 style={{
@@ -144,7 +144,7 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
                   border: `1px solid ${COLOR.accentSoftBorder}`,
                   color: COLOR.accentDark,
                   borderRadius: 6,
-                  fontSize: "11.5px",
+                  fontSize: "13px",
                   fontWeight: 700,
                   verticalAlign: -3,
                 }}
@@ -163,7 +163,7 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
                 borderRadius: "0 8px 8px 0",
                 padding: "11px 13px",
                 fontFamily: "'Times New Roman',serif",
-                fontSize: "13px",
+                fontSize: "15px",
                 color: COLOR.textPrimary,
                 lineHeight: 1.55,
               }}
@@ -176,7 +176,7 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
                   background: COLOR.highlightStrong,
                   color: COLOR.textOnDark,
                   fontFamily: "Arial,sans-serif",
-                  fontSize: "9px",
+                  fontSize: "10.5px",
                   fontWeight: 700,
                   padding: "2px 8px",
                   borderRadius: 9999,
@@ -204,7 +204,7 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
           </div>
           <button
             onClick={() => actions.go("docs")}
-            className="inline-flex items-center gap-2 h-10 px-[17px] border-none rounded-[10px] bg-brand text-white font-sans text-[13.5px] font-semibold cursor-pointer shadow-brand hover:bg-brand-dark"
+            className="inline-flex items-center gap-2 h-10 px-[17px] border-none rounded-[10px] bg-brand text-white font-sans text-[15.5px] font-semibold cursor-pointer shadow-brand hover:bg-brand-dark"
           >
             <IcUpload size={16} /> Mở mục Tài liệu
           </button>
@@ -221,14 +221,14 @@ export default function GuideTab({ state, actions }: { state: AppState; actions:
                   onClick={() => actions.toggleFaq(i)}
                   className="w-full flex items-center justify-between gap-3 px-4 py-[14px] bg-transparent border-none cursor-pointer font-sans text-left"
                 >
-                  <span style={{ fontWeight: 600, fontSize: "14px", color: COLOR.textPrimary }}>{f.q}</span>
+                  <span style={{ fontWeight: 600, fontSize: "16px", color: COLOR.textPrimary }}>{f.q}</span>
                   {open ? (
                     <IcChevronUp size={17} strokeWidth={2.5} style={{ flexShrink: 0, color: COLOR.accent }} />
                   ) : (
                     <IcChevronDown size={17} strokeWidth={2.5} style={{ flexShrink: 0, color: COLOR.textMuted }} />
                   )}
                 </button>
-                {open && <div style={{ padding: "0 16px 15px", fontSize: "13.5px", color: COLOR.textSecondary, lineHeight: 1.7 }}>{f.a}</div>}
+                {open && <div style={{ padding: "0 16px 15px", fontSize: "15.5px", color: COLOR.textSecondary, lineHeight: 1.7 }}>{f.a}</div>}
               </div>
             );
           })}

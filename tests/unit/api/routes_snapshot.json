@@ -244,6 +244,18 @@
   ]
  ],
  [
+  "/api/formula-drafts/{id}/analyze",
+  [
+   "POST"
+  ]
+ ],
+ [
+  "/api/formula-drafts/{id}/dismiss",
+  [
+   "POST"
+  ]
+ ],
+ [
   "/api/formula-drafts/{id}/approve",
   [
    "POST"

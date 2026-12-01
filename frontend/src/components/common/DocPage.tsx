@@ -15,7 +15,7 @@ const paper: CSSProperties = {
   fontFamily: "'Times New Roman',Georgia,serif",
   color: COLOR.textPrimary,
   lineHeight: 1.65,
-  fontSize: "13.5px",
+  fontSize: "15.5px",
 };
 const headerRow: CSSProperties = {
   display: "flex",
@@ -25,7 +25,7 @@ const headerRow: CSSProperties = {
   marginBottom: 5,
   borderBottom: `1px dashed ${COLOR.border}`,
   fontFamily: "Arial,sans-serif",
-  fontSize: "10.5px",
+  fontSize: "12px",
   letterSpacing: ".08em",
   color: COLOR.textMuted,
   textTransform: "uppercase",
@@ -33,12 +33,12 @@ const headerRow: CSSProperties = {
 const hStyle: CSSProperties = {
   fontFamily: "Arial,sans-serif",
   fontWeight: 700,
-  fontSize: "14px",
+  fontSize: "16px",
   letterSpacing: ".03em",
   color: COLOR.textPrimary,
   margin: "18px 0 7px",
 };
-const subStyle: CSSProperties = { fontFamily: "Arial,sans-serif", fontWeight: 700, fontSize: "13px", color: COLOR.accentDark, margin: "14px 0 5px" };
+const subStyle: CSSProperties = { fontFamily: "Arial,sans-serif", fontWeight: 700, fontSize: "15px", color: COLOR.accentDark, margin: "14px 0 5px" };
 const noteStyle: CSSProperties = {
   display: "flex",
   gap: 8,
@@ -48,7 +48,7 @@ const noteStyle: CSSProperties = {
   padding: "11px 13px",
   margin: "13px 0",
   fontFamily: "Arial,sans-serif",
-  fontSize: "12.5px",
+  fontSize: "14.5px",
   color: COLOR.textSecondary,
   lineHeight: 1.55,
 };
@@ -60,7 +60,7 @@ const formulaPlain: CSSProperties = {
   margin: "9px 0",
   textAlign: "center",
   fontFamily: "Arial,sans-serif",
-  fontSize: "16px",
+  fontSize: "18.5px",
   color: COLOR.textPrimary,
 };
 const tableStyle: CSSProperties = {
@@ -68,7 +68,7 @@ const tableStyle: CSSProperties = {
   borderCollapse: "collapse",
   margin: "13px 0",
   fontFamily: "Arial,sans-serif",
-  fontSize: "12.5px",
+  fontSize: "14.5px",
 };
 const thStyle: CSSProperties = {
   textAlign: "left",
@@ -84,7 +84,7 @@ const footStyle: CSSProperties = {
   textAlign: "center",
   letterSpacing: ".18em",
   fontFamily: "Arial,sans-serif",
-  fontSize: "10.5px",
+  fontSize: "12px",
   fontWeight: 700,
   padding: 8,
   borderRadius: 4,
@@ -201,7 +201,7 @@ export default function DocPage({ code, topRight, footLabel, blocks, withHighlig
                   background: COLOR.highlightStrong,
                   color: COLOR.textOnDark,
                   fontFamily: "Arial,sans-serif",
-                  fontSize: "9.5px",
+                  fontSize: "11px",
                   fontWeight: 700,
                   letterSpacing: ".03em",
                   padding: "2px 8px",
@@ -221,7 +221,7 @@ export default function DocPage({ code, topRight, footLabel, blocks, withHighlig
                     margin: "11px 0 2px",
                     textAlign: "center",
                     fontFamily: "Arial,sans-serif",
-                    fontSize: "16px",
+                    fontSize: "18.5px",
                     letterSpacing: ".02em",
                     color: COLOR.textPrimary,
                   }}
