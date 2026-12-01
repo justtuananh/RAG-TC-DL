@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { COLOR } from "./theme";
 import Sidebar from "./components/layout/Sidebar";
 import TopBar from "./components/layout/TopBar";
@@ -13,6 +14,17 @@ import { useAppStore } from "./store/useAppStore";
 
 export default function App() {
   const { state, actions } = useAppStore();
+  // Link "#huong-dan/<phần>" ở bất kỳ màn hình nào mở trang Hướng dẫn đúng phần đó.
+  const goRef = useRef(actions.go);
+  goRef.current = actions.go;
+  useEffect(() => {
+    const sync = () => {
+      if (window.location.hash.startsWith("#huong-dan/")) goRef.current("guide");
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const { auth } = state;
 
   // Đăng nhập bắt buộc: đang khôi phục phiên thì để trống (tránh nháy màn hình đăng nhập),

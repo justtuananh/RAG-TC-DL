@@ -1,4 +1,4 @@
-import type { DocItem, FaqItem, Source } from "../types";
+import type { DocItem, Source } from "../types";
 
 // ── Dữ liệu khởi tạo — transcribe 1:1 từ mockup `design/kiemdinh.html` ──
 
@@ -7,29 +7,6 @@ export const SAMPLES: string[] = [
   "Công thức hiệu chỉnh nhiệt độ cho thời gian quay tự do?",
   "Sai số cho phép của áp kế pít tông cấp 0,05 là bao nhiêu?",
   "Điều kiện môi trường khi kiểm định áp kế là gì?",
-];
-
-export const FAQS: FaqItem[] = [
-  {
-    q: "Trợ lý lấy thông tin từ đâu?",
-    a: "Mọi câu trả lời đều dựa trên các tài liệu quy trình đã được tải lên hệ thống. Mỗi câu trả lời đều kèm số trích dẫn [1], [2]… — bấm vào để xem đúng đoạn trong tài liệu gốc.",
-  },
-  {
-    q: "Làm sao biết câu trả lời có đáng tin không?",
-    a: "Bấm vào số trích dẫn màu xanh trong câu trả lời. Hệ thống sẽ mở tài liệu gốc và tô sáng đúng đoạn được dùng để trả lời, kèm mức “độ tin cậy” của đoạn đó.",
-  },
-  {
-    q: "Tôi tải tài liệu mới lên bằng cách nào?",
-    a: "Vào tab Tài liệu, kéo thả tệp Word (.docx) vào khung tải lên, hoặc bấm để chọn tệp. Bấm “Xử lý” để hệ thống trích xuất nội dung; khi trạng thái chuyển “Đã sẵn sàng”, bạn có thể hỏi về tài liệu đó.",
-  },
-  {
-    q: "Cuộc trò chuyện có được lưu lại không?",
-    a: "Có. Mọi cuộc trò chuyện được lưu ở thanh Lịch sử bên trái. Bạn có thể tìm kiếm, đổi tên hoặc ghim các hội thoại quan trọng để mở lại nhanh. Bấm nút thu gọn để ẩn hoặc hiện thanh này.",
-  },
-  {
-    q: "Tôi nên đặt câu hỏi thế nào cho hiệu quả?",
-    a: "Hỏi ngắn gọn, đúng trọng tâm như đang hỏi một đồng nghiệp. Ví dụ: “Thời gian quay tự do tối thiểu là bao nhiêu?”. Nếu chưa rõ, cứ hỏi tiếp — trợ lý sẽ hỏi lại cho rõ.",
-  },
 ];
 
 export const SOURCES: Source[] = [

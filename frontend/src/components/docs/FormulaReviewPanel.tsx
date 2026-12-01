@@ -194,6 +194,15 @@ export default function FormulaReviewPanel({
             <option value="all">Tất cả ({drafts.length})</option>
           </select>
         )}
+        <a
+          href="#huong-dan/cong-thuc"
+          className="text-[14.5px] text-brand underline"
+          title="Hướng dẫn rà soát và phê duyệt công thức"
+          // Bấm lại khi địa chỉ đã là #huong-dan/... thì trình duyệt không phát hashchange: tự phát.
+          onClick={() => window.location.hash === "#huong-dan/cong-thuc" && window.dispatchEvent(new HashChangeEvent("hashchange"))}
+        >
+          Hướng dẫn
+        </a>
         <details className="relative">
           <summary aria-label="Thao tác khác" className={`${button} list-none cursor-pointer`}>
             ⋯
