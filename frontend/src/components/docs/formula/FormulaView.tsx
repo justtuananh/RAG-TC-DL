@@ -208,7 +208,7 @@ export default function FormulaView({
           )}
           {pending && (can.edit || can.approve) && (
             <button className={button} disabled={locked || working} onClick={dismiss} title="Công thức không cần tính (ký hiệu nhắc lại, ví dụ minh hoạ)">
-              🗑 Bỏ qua công thức này
+              ✕ Bỏ qua công thức này
             </button>
           )}
           <a className="text-brand underline ml-auto" href={`/api/documents/${encodeURIComponent(source.document_id)}/file`} target="_blank" rel="noreferrer">

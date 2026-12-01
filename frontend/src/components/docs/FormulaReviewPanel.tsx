@@ -236,60 +236,89 @@ export default function FormulaReviewPanel({
       {!loading && drafts.length > 0 && !visible.length && <p className="py-6 text-secondary">Không có công thức nào khớp.</p>}
 
       <ul aria-label="Danh sách công thức" className="divide-y divide-line rounded-[14px] border border-line bg-surface overflow-hidden">
-        {visible.map((d) => {
+        {visible.map((d, i) => {
           const open = d.id === activeId;
+          const section = d.source.section || "";
+          // Công thức liền nhau cùng mục được gom dưới một tiêu đề mục: dòng chỉ còn mã, công thức, tên, trạng thái.
+          const newGroup = i === 0 || (visible[i - 1].source.section || "") !== section;
+          const title = shortTitle(d.proposal.title, d.source.fid);
+          const ownTitle = title !== section && title !== d.source.fid ? title : "";
           return (
             <li key={d.id} className={open ? "bg-surface-container-low" : undefined}>
+              {newGroup && (
+                <div className="flex items-baseline gap-2 border-b border-line bg-surface-container-low px-4 py-1.5 text-[13px] text-secondary">
+                  <span className="truncate font-semibold" title={section}>
+                    {section || "Không rõ mục"}
+                  </span>
+                  <span className="shrink-0">· {visible.filter((x) => (x.source.section || "") === section).length} công thức</span>
+                </div>
+              )}
               <div className="flex items-stretch hover:bg-primary-container">
                 <button
-                  className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left disabled:cursor-not-allowed"
+                  className="grid min-w-0 flex-1 grid-cols-[3.25rem_minmax(0,1fr)_minmax(0,1fr)_9.5rem] items-center gap-x-4 px-4 py-3 text-left disabled:cursor-not-allowed"
                   aria-expanded={open}
                   disabled={busy || editorBusy}
                   onClick={() => select(d.id)}
                 >
-                  <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: tone[d.status].color }} />
-                  <span className="sr-only">{dismissed(d) ? "Đã bỏ qua" : labels[d.status]}</span>
-                  <strong className="w-12 shrink-0 text-brand">{d.source.fid}</strong>
-                  <span className="formula-row min-w-0 max-w-[45%] shrink-0 overflow-hidden whitespace-nowrap py-1 text-[22px]">
+                  <strong className="text-brand">{d.source.fid}</strong>
+                  {/* Cột công thức rộng cố định để các dòng thẳng hàng; công thức dài bị mờ dần ở mép phải. */}
+                  <span className="formula-row overflow-hidden whitespace-nowrap py-1 text-[22px] [mask-image:linear-gradient(to_right,black_85%,transparent)]">
                     {d.proposal.latex || d.source.latex ? (
                       <FormulaMath latex={d.proposal.latex ?? d.source.latex} />
                     ) : (
                       <em className="text-secondary text-[14px]">chưa đọc được</em>
                     )}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-secondary" title={d.proposal.title}>
-                    {shortTitle(d.proposal.title, d.source.fid)}
-                    {/* Mục của tài liệu luôn hiện (tên công thức có thể khác tên mục) để đối chiếu nguồn. */}
-                    {d.source.section && shortTitle(d.proposal.title, d.source.fid) !== d.source.section && (
-                      <span data-section className="ml-2 text-[13px] text-icon-muted">
-                        · {d.source.section}
+                  <span className="grid min-w-0 gap-0.5">
+                    {ownTitle && (
+                      <span className="truncate font-medium" title={d.proposal.title}>
+                        {ownTitle}
                       </span>
                     )}
-                  </span>
-                  {symbolOnly(d) && d.status === "pending_review" && (
-                    <span
-                      className="shrink-0 rounded-full border border-line px-2 text-[13px] text-secondary"
-                      title='Không có dấu "=": thường chỉ là ký hiệu nhắc lại'
-                    >
-                      chỉ là ký hiệu
+                    <span className="flex min-w-0 items-center gap-2 text-[13px] text-secondary">
+                      <span data-status className="inline-flex shrink-0 items-center gap-1.5" style={{ color: tone[d.status].color }}>
+                        <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: tone[d.status].color }} />
+                        {dismissed(d) ? "Đã bỏ qua" : labels[d.status]}
+                      </span>
+                      {/* Mục đã hiện ở tiêu đề nhóm; giữ cho trình đọc màn hình và bộ kiểm thử. */}
+                      {section && (
+                        <span data-section className="sr-only">
+                          {section}
+                        </span>
+                      )}
                     </span>
-                  )}
-                  {dismissed(d) && <span className="shrink-0 rounded-full border border-line px-2 text-[13px] text-secondary">đã bỏ qua</span>}
-                  <span className="shrink-0 text-secondary">{d.proposal.unit || "—"}</span>
-                  <span aria-hidden className="shrink-0 text-icon-muted">
-                    {open ? "▾" : "▸"}
+                  </span>
+                  <span className="flex shrink-0 items-center justify-end gap-2">
+                    {symbolOnly(d) && d.status === "pending_review" && (
+                      <span
+                        className="rounded-full border border-line px-2 text-[13px] text-secondary"
+                        title='Không có dấu "=": thường chỉ là ký hiệu nhắc lại'
+                      >
+                        chỉ là ký hiệu
+                      </span>
+                    )}
+                    {d.proposal.unit && (
+                      <span className="rounded-full border border-line px-2 text-[13px] text-secondary" title="Đơn vị kết quả">
+                        {d.proposal.unit}
+                      </span>
+                    )}
+                    <span aria-hidden className="w-3 text-icon-muted">
+                      {open ? "▾" : "▸"}
+                    </span>
                   </span>
                 </button>
-                {reviewing && d.status === "pending_review" && (
+                {reviewing && d.status === "pending_review" ? (
                   <button
-                    className="shrink-0 px-3 text-[17px] text-icon-muted hover:text-error disabled:opacity-40"
+                    className="my-auto mr-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[16px] text-icon-muted hover:bg-error-container hover:text-error disabled:opacity-40"
                     title={`Bỏ qua ${d.source.fid} (không cần tính)`}
                     aria-label={`Bỏ qua ${d.source.fid}`}
                     disabled={busy || editorBusy}
                     onClick={() => dismissOne(d)}
                   >
-                    🗑
+                    ✕
                   </button>
+                ) : (
+                  reviewing && <span aria-hidden className="mr-2 w-8 shrink-0" />
                 )}
               </div>
               {open && (

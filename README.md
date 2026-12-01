@@ -67,7 +67,7 @@ Tài liệu → chọn DOCX → **Công thức và phê duyệt**.
 
 1. Hệ thống tự tạo bản nháp cho mỗi công thức: cách tính, đại lượng, ý nghĩa và đơn vị lấy từ phần "trong đó" của tài liệu.
 2. Kỹ thuật viên mở **Chỉnh sửa** và làm đủ 5 bước có đánh dấu ✓: công thức (sửa trực quan nếu đọc sai), cách tính, đại lượng, điều kiện áp dụng, một ca kiểm tra.
-3. Công thức chỉ là ký hiệu nhắc lại thì **Bỏ qua** (🗑); khôi phục được.
+3. Công thức chỉ là ký hiệu nhắc lại thì **Bỏ qua** (✕); khôi phục được.
 4. Người duyệt đối chiếu tài liệu gốc rồi **Duyệt**; máy chủ chạy lại ca kiểm tra trước khi chấp nhận.
 5. Công thức đã duyệt dùng được trong **Tính thử** và trong chat ("Tính … với …").
 

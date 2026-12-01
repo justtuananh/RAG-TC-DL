@@ -171,7 +171,7 @@ A lower layer never imports a higher one;
   (`ingestion/jobs.py` `get_preview_path`). The source-excerpt viewer renders through
   `components/common/SourceExcerpt.tsx`: Markdown section with the quote highlighted by
   source offset (no `rehype-raw`).
-  Formula review (`components/docs/FormulaReviewPanel.tsx`, `components/docs/formula/`): each row shows the formula (KaTeX), a "chỉ là ký hiệu" tag for formulas without "=", and 🗑 to dismiss; the ⋯ menu dismisses all symbol-only formulas at once.
+  Formula review (`components/docs/FormulaReviewPanel.tsx`, `components/docs/formula/`): each row shows the formula (KaTeX), a "chỉ là ký hiệu" tag for formulas without "=", and ✕ to dismiss; the ⋯ menu dismisses all symbol-only formulas at once.
   The editor is five numbered steps with a ✓/○ checklist (`suggest.ts` `readySteps`, same rules the server checks on approval): formula (MathLive `MathInput.tsx`, lazy-loaded, offline fonts from KaTeX), calculation (`expr.ts` renders the engine expression readably), quantities, conditions, one test case.
   `UnitField.tsx` picks a unit from the list or takes a typed one.
   `frontend-legacy/` is the earlier plain-JS React prototype, kept for reference. Quick local

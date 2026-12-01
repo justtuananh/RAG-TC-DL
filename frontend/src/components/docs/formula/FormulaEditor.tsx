@@ -512,7 +512,7 @@ export default function FormulaEditor({
 
 function StepTitle({ n, title, done }: { n: number; title: string; done: boolean }) {
   return (
-    <h4 className="flex items-center gap-2 font-semibold">
+    <h4 className="flex items-center gap-2 font-semibold" style={done ? { color: COLOR.success } : undefined}>
       <span
         aria-hidden
         className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] text-white"
@@ -538,7 +538,12 @@ function Checklist({ steps, onGo }: { steps: ReadyStep[]; onGo: (id: string) => 
       <ol className="mt-1 grid gap-0.5">
         {steps.map((s, i) => (
           <li key={s.id}>
-            <button type="button" className="text-left hover:underline" onClick={() => onGo(s.id)}>
+            <button
+              type="button"
+              className={`text-left hover:underline ${s.done ? "font-medium" : ""}`}
+              style={s.done ? { color: COLOR.success } : undefined}
+              onClick={() => onGo(s.id)}
+            >
               {s.done ? "✓" : "○"} Bước {i + 1}. {s.title}
               {!s.done && <span className="text-secondary"> · {s.hint}</span>}
             </button>
