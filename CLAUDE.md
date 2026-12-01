@@ -174,6 +174,7 @@ A lower layer never imports a higher one;
   Formula review (`components/docs/FormulaReviewPanel.tsx`, `components/docs/formula/`): each row shows the formula (KaTeX), a "chỉ là ký hiệu" tag for formulas without "=", and ✕ to dismiss; the ⋯ menu dismisses all symbol-only formulas at once.
   The editor is five numbered steps with a ✓/○ checklist (`suggest.ts` `readySteps`, same rules the server checks on approval): formula (MathLive `MathInput.tsx`, lazy-loaded, offline fonts from KaTeX), calculation (`expr.ts` renders the engine expression readably), quantities, conditions, one test case.
   `UnitField.tsx` picks a unit from the list or takes a typed one.
+  The guide (`components/guide/`) has one part per task (bắt đầu, hỏi đáp, tính toán, tài liệu, công thức, câu hỏi thường gặp) listed in `guideParts.tsx`; `#huong-dan/<id>` opens a part from any screen (the formula panel links to `#huong-dan/cong-thuc`). Keep its text in line with what the screens actually do.
   `frontend-legacy/` is the earlier plain-JS React prototype, kept for reference. Quick local
   run of the api + Vite together: `./run.sh`. See `frontend/README.md`.
 - `core/latex.py` - shared `fix_latex` normalizer (strip backticks around `$…$`; `\[…\]`/`\(…\)` →

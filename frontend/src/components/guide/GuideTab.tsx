@@ -1,237 +1,133 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AppState } from "../../types";
 import type { Actions } from "../../store/useAppStore";
-import { FAQS } from "../../store/seed";
-import { IcArrowDown, IcArrowRight, IcChevronDown, IcChevronUp, IcMessage, IcShield, IcSparkles, IcUpload } from "../common/icons";
-import { COLOR, SHADOW } from "../../theme";
+import { IcArrowRight, IcChevronLeft } from "../common/icons";
+import { GUIDE_HASH, PARTS } from "./guideParts";
+import BatDau from "./sections/BatDau";
+import HoiDap from "./sections/HoiDap";
+import TinhToan from "./sections/TinhToan";
+import TaiLieu from "./sections/TaiLieu";
+import CongThuc from "./sections/CongThuc";
+import HoiDapThuongGap from "./sections/HoiDapThuongGap";
 
-const sectionTitle = { fontSize: "19px", fontWeight: 700, color: COLOR.textPrimary, margin: "28px 0 13px" } as const;
-const card = { background: COLOR.surface, border: `1px solid ${COLOR.border}`, borderRadius: 13, padding: 18, boxShadow: SHADOW.sm } as const;
-
-function Step({ n, icon, title, desc }: { n: number; icon: ReactNode; title: string; desc: string }) {
-  return (
-    <div style={card}>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 11 }}>
-        <span
-          style={{
-            width: 28,
-            height: 28,
-            borderRadius: 9999,
-            background: COLOR.accent,
-            color: COLOR.textOnDark,
-            fontWeight: 700,
-            fontSize: "16px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          {n}
-        </span>
-        {icon}
-      </div>
-      <div style={{ fontWeight: 700, fontSize: "16.5px", color: COLOR.textPrimary, marginBottom: 5 }}>{title}</div>
-      <div style={{ fontSize: "15px", color: COLOR.textSecondary, lineHeight: 1.6 }}>{desc}</div>
-    </div>
-  );
-}
-
-function UploadStep({ n, children }: { n: number; children: ReactNode }) {
-  return (
-    <div style={{ display: "flex", gap: 11, alignItems: "flex-start" }}>
-      <span
-        style={{
-          flexShrink: 0,
-          width: 25,
-          height: 25,
-          borderRadius: 9999,
-          background: COLOR.accentSoft,
-          color: COLOR.accentDark,
-          fontWeight: 700,
-          fontSize: "14.5px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        {n}
-      </span>
-      <div style={{ fontSize: "15.5px", color: COLOR.textSecondary, lineHeight: 1.6, paddingTop: 2 }}>{children}</div>
-    </div>
-  );
+function partFromHash(): string {
+  try {
+    const hash = window.location.hash;
+    if (hash.startsWith(GUIDE_HASH)) {
+      const id = decodeURIComponent(hash.slice(GUIDE_HASH.length));
+      if (PARTS.some((p) => p.id === id)) return id;
+    }
+  } catch {
+    /* môi trường không có location */
+  }
+  return PARTS[0].id;
 }
 
 export default function GuideTab({ state, actions }: { state: AppState; actions: Actions }) {
+  const [current, setCurrent] = useState(partFromHash);
+  const mainRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const index = Math.max(
+    0,
+    PARTS.findIndex((p) => p.id === current),
+  );
+  const part = PARTS[index];
+
+  // Màn hình hẹp: mục lục là thanh cuộn ngang, đưa phần đang chọn vào tầm nhìn.
+  useEffect(() => {
+    navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+  }, [current]);
+
+  useEffect(() => {
+    const onHash = () => setCurrent(partFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  function open(id: string) {
+    setCurrent(id);
+    try {
+      window.history.replaceState(null, "", GUIDE_HASH + id);
+    } catch {
+      /* bỏ qua */
+    }
+    mainRef.current?.scrollTo?.({ top: 0 });
+  }
+
+  let body: ReactNode;
+  switch (part.id) {
+    case "hoi-dap":
+      body = <HoiDap examples={state.examples} actions={actions} />;
+      break;
+    case "tinh-toan":
+      body = <TinhToan />;
+      break;
+    case "tai-lieu":
+      body = <TaiLieu actions={actions} />;
+      break;
+    case "cong-thuc":
+      body = <CongThuc />;
+      break;
+    case "cau-hoi":
+      body = <HoiDapThuongGap open={state.faqOpen} onToggle={actions.toggleFaq} />;
+      break;
+    default:
+      body = <BatDau />;
+  }
+  const prev = PARTS[index - 1];
+  const next = PARTS[index + 1];
+
   return (
-    <main style={{ flex: 1, minHeight: 0, overflowY: "auto", background: COLOR.bg }}>
-      <div style={{ maxWidth: 840, margin: "0 auto", padding: "28px 24px 56px" }}>
-        {/* hero */}
-        <div
-          style={{
-            background: `linear-gradient(135deg, ${COLOR.accent}, ${COLOR.accentDark})`,
-            borderRadius: 16,
-            padding: "26px 28px",
-            color: COLOR.textOnDark,
-            boxShadow: `0 10px 26px -12px ${COLOR.brandShadowLg}`,
-          }}
-        >
-          <div style={{ fontSize: "25.5px", fontWeight: 700, marginBottom: 6 }}>Hướng dẫn sử dụng</div>
-          <div style={{ fontSize: "16.5px", lineHeight: 1.6, opacity: 0.95, maxWidth: 560 }}>
-            Trợ lý giúp bạn tra cứu nhanh các quy trình kiểm định — không cần nhớ tài liệu nằm ở đâu, chỉ cần hỏi bằng tiếng Việt.
-          </div>
-        </div>
+    <main ref={mainRef} className="min-h-0 flex-1 overflow-y-auto bg-background">
+      <div className="mx-auto max-w-[1120px] px-4 pb-14 pt-6 sm:px-6">
+        <h1 className="mb-1 text-[26px] font-bold text-on-surface">Hướng dẫn sử dụng</h1>
+        <p className="mb-5 text-[16px] text-secondary">Chọn phần cần xem. Mỗi phần ghi rõ dành cho vai trò nào.</p>
 
-        {/* 3 steps */}
-        <div style={sectionTitle}>Bắt đầu trong 3 bước</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 13 }}>
-          <Step
-            n={1}
-            icon={<IcMessage size={19} style={{ color: COLOR.accent }} />}
-            title="Đặt câu hỏi"
-            desc="Gõ câu hỏi như đang hỏi đồng nghiệp, rồi nhấn Gửi. Không cần dùng từ khóa kỹ thuật."
-          />
-          <Step
-            n={2}
-            icon={<IcSparkles size={19} style={{ color: COLOR.accent }} />}
-            title="Đọc câu trả lời"
-            desc="Trợ lý tổng hợp từ tài liệu và trả lời ngắn gọn, kèm số trích dẫn [1], [2]…"
-          />
-          <Step
-            n={3}
-            icon={<IcShield size={19} style={{ color: COLOR.accent }} />}
-            title="Kiểm chứng nguồn"
-            desc="Bấm số [1] để mở tài liệu gốc và xem đúng đoạn được tô sáng. Luôn biết câu trả lời từ đâu."
-          />
-        </div>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[270px_minmax(0,1fr)]">
+          <nav ref={navRef} aria-label="Các phần hướng dẫn" className="min-w-0 md:sticky md:top-0 md:self-start">
+            <ol className="flex gap-2 overflow-x-auto pb-1 md:grid md:gap-1 md:overflow-visible md:pb-0">
+              {PARTS.map((p, i) => {
+                const active = p.id === part.id;
+                return (
+                  <li key={p.id} className="shrink-0">
+                    <button
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => open(p.id)}
+                      className={`flex w-full items-start gap-2.5 rounded-[11px] border px-3 py-2.5 text-left transition-colors ${
+                        active ? "border-brand bg-primary-container text-brand-dark" : "border-transparent text-on-surface hover:bg-surface-container-low"
+                      }`}
+                    >
+                      <span className={`mt-1 ${active ? "text-brand" : "text-icon-muted"}`}>{p.icon}</span>
+                      <span className="grid gap-0.5">
+                        <span className="whitespace-nowrap text-[15.5px] font-semibold md:whitespace-normal">
+                          {i + 1}. {p.title}
+                        </span>
+                        <span className="hidden text-[13.5px] text-secondary md:block">{p.desc}</span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
 
-        {/* sample questions */}
-        <div style={sectionTitle}>Câu hỏi mẫu — bấm để hỏi ngay</div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 9 }}>
-          {state.examples.map((q, i) => (
-            <button
-              key={i}
-              onClick={() => actions.askSample(q)}
-              className="inline-flex items-center gap-2 px-[15px] py-[10px] bg-white border border-line rounded-[11px] font-sans text-[15.5px] text-on-surface cursor-pointer text-left hover:border-brand hover:bg-primary-container hover:text-brand-dark"
-            >
-              <IcArrowRight size={15} style={{ flexShrink: 0, color: COLOR.accent }} />
-              {q}
-            </button>
-          ))}
-        </div>
-
-        {/* how to read sources */}
-        <div style={sectionTitle}>Cách đọc &amp; kiểm chứng nguồn</div>
-        <div style={{ display: "flex", gap: 18, ...card, borderRadius: 15, padding: 20, flexWrap: "wrap" }}>
-          <div style={{ flex: 1, minWidth: 250, fontSize: "15.5px", color: COLOR.textSecondary, lineHeight: 1.7 }}>
-            <p style={{ margin: "0 0 10px" }}>Mỗi con số màu xanh trong câu trả lời tương ứng với một đoạn trong tài liệu gốc.</p>
-            <p style={{ margin: 0 }}>
-              Khi bạn <strong style={{ color: COLOR.accentDark }}>bấm vào số [1]</strong>, hệ thống sẽ mở đúng trang tài liệu và{" "}
-              <strong style={{ color: COLOR.warning }}>tô sáng đoạn được dùng để trả lời</strong>, kèm độ tin cậy — để bạn yên tâm kiểm chứng.
-            </p>
-          </div>
-          <div style={{ flex: 1, minWidth: 250, background: COLOR.surfaceAlt, border: `1px solid ${COLOR.border}`, borderRadius: 12, padding: 15 }}>
-            <div style={{ fontSize: "15px", color: COLOR.textPrimary, lineHeight: 1.6, marginBottom: 6 }}>
-              …phải đạt <strong>≥ 3 phút</strong> ở 20&nbsp;°C{" "}
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minWidth: 21,
-                  height: 21,
-                  padding: "0 5px",
-                  background: COLOR.accentSoft,
-                  border: `1px solid ${COLOR.accentSoftBorder}`,
-                  color: COLOR.accentDark,
-                  borderRadius: 6,
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  verticalAlign: -3,
-                }}
-              >
-                [1]
-              </span>
-            </div>
-            <div style={{ display: "flex", justifyContent: "center", margin: "7px 0" }}>
-              <IcArrowDown size={19} style={{ color: COLOR.textMuted }} />
-            </div>
-            <div
-              style={{
-                position: "relative",
-                background: COLOR.highlight,
-                borderLeft: `4px solid ${COLOR.highlightStrong}`,
-                borderRadius: "0 8px 8px 0",
-                padding: "11px 13px",
-                fontFamily: "'Times New Roman',serif",
-                fontSize: "15px",
-                color: COLOR.textPrimary,
-                lineHeight: 1.55,
-              }}
-            >
-              <span
-                style={{
-                  position: "absolute",
-                  top: -9,
-                  right: 11,
-                  background: COLOR.highlightStrong,
-                  color: COLOR.textOnDark,
-                  fontFamily: "Arial,sans-serif",
-                  fontSize: "10.5px",
-                  fontWeight: 700,
-                  padding: "2px 8px",
-                  borderRadius: 9999,
-                }}
-              >
-                Đoạn trả lời
-              </span>
-              Thời gian quay tự do tối thiểu của pít tông áp kế chuẩn phải đạt ≥ 3 phút trong điều kiện chuẩn (20&nbsp;°C).
-            </div>
-          </div>
-        </div>
-
-        {/* upload guide */}
-        <div style={sectionTitle}>Tải tài liệu mới lên</div>
-        <div style={{ ...card, borderRadius: 15, padding: 20 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 11, marginBottom: 15 }}>
-            <UploadStep n={1}>
-              Mở tab <strong style={{ color: COLOR.accentDark }}>Tài liệu</strong>, kéo thả tệp PDF/Word vào khung tải lên hoặc bấm để chọn tệp.
-            </UploadStep>
-            <UploadStep n={2}>
-              Bấm nút <strong style={{ color: COLOR.accentDark }}>Xử lý</strong> trên tài liệu vừa tải; chờ trạng thái chuyển sang{" "}
-              <strong style={{ color: COLOR.accentDark }}>Đã sẵn sàng</strong> (chỉ vài giây).
-            </UploadStep>
-            <UploadStep n={3}>Quay lại tab Trò chuyện và hỏi về nội dung tài liệu vừa tải lên.</UploadStep>
-          </div>
-          <button
-            onClick={() => actions.go("docs")}
-            className="inline-flex items-center gap-2 h-10 px-[17px] border-none rounded-[10px] bg-brand text-white font-sans text-[15.5px] font-semibold cursor-pointer shadow-brand hover:bg-brand-dark"
-          >
-            <IcUpload size={16} /> Mở mục Tài liệu
-          </button>
-        </div>
-
-        {/* FAQ */}
-        <div style={sectionTitle}>Câu hỏi thường gặp</div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-          {FAQS.map((f, i) => {
-            const open = state.faqOpen === i;
-            return (
-              <div key={i} style={{ background: COLOR.surface, border: `1px solid ${COLOR.border}`, borderRadius: 12, overflow: "hidden" }}>
-                <button
-                  onClick={() => actions.toggleFaq(i)}
-                  className="w-full flex items-center justify-between gap-3 px-4 py-[14px] bg-transparent border-none cursor-pointer font-sans text-left"
-                >
-                  <span style={{ fontWeight: 600, fontSize: "16px", color: COLOR.textPrimary }}>{f.q}</span>
-                  {open ? (
-                    <IcChevronUp size={17} strokeWidth={2.5} style={{ flexShrink: 0, color: COLOR.accent }} />
-                  ) : (
-                    <IcChevronDown size={17} strokeWidth={2.5} style={{ flexShrink: 0, color: COLOR.textMuted }} />
-                  )}
+          <article aria-label={part.title} className="min-w-0 rounded-[16px] border border-line bg-surface px-5 py-6 shadow-sm sm:px-8">
+            {body}
+            <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              {prev ? (
+                <button onClick={() => open(prev.id)} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline">
+                  <IcChevronLeft size={16} /> {prev.title}
                 </button>
-                {open && <div style={{ padding: "0 16px 15px", fontSize: "15.5px", color: COLOR.textSecondary, lineHeight: 1.7 }}>{f.a}</div>}
-              </div>
-            );
-          })}
+              ) : (
+                <span />
+              )}
+              {next && (
+                <button onClick={() => open(next.id)} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline">
+                  Tiếp: {next.title} <IcArrowRight size={16} />
+                </button>
+              )}
+            </footer>
+          </article>
         </div>
       </div>
     </main>
