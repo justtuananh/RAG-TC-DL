@@ -15,7 +15,7 @@ const inputCls =
 const labelStyle = { fontSize: "14.5px", fontWeight: 600, color: COLOR.textSecondary } as const;
 
 const FEATURES = [
-  "Tra cứu nguyên văn quy trình kiểm định (QTKĐ)",
+  "Tra cứu nguyên văn TCVN 6165:2009, TCVN ISO/IEC 17025:2017, TCVN/QS 877:2014, quy trình kiểm định, quy trình hiệu chuẩn",
   "Công thức giữ đúng như tài liệu gốc, kèm trích dẫn nguồn",
   "Tải xuống tệp gốc đúng định dạng đã tải lên",
 ];
@@ -65,10 +65,6 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
           >
             <IcBrand size={21} style={{ color: COLOR.star }} />
           </span>
-          <div style={{ lineHeight: 1.25 }}>
-            <div style={{ fontSize: "18.5px", fontWeight: 700 }}>Trợ lý Kiểm định</div>
-            <div style={{ fontSize: "14px", color: COLOR.sidebarTextMuted }}>Tra cứu quy trình kiểm định</div>
-          </div>
         </div>
 
         <div>
