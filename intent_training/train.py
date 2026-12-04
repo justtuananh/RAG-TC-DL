@@ -80,7 +80,36 @@ def fit_temperature(logits: list[list[float]], gold: list[int]) -> float:
             total += math.log(sum(math.exp(x - m) for x in z)) + m - z[g]
         return total
 
-    return min(_TEMPERATURE_GRID, key=nll)
+    # Không nhỏ hơn 1: dev toàn câu sinh dễ hơn câu hỏi thật, không có căn cứ làm xác suất chắc hơn mô hình thô.
+    return max(1.0, min(_TEMPERATURE_GRID, key=nll))
+
+
+def balanced_epoch(examples: list[Example], cap: int, rng: random.Random) -> list[int]:
+    """Chỉ số câu dùng cho một epoch: mỗi nhãn tối đa ``cap`` câu, bốc lại mỗi epoch.
+
+    Câu hỏi thật gần như toàn "nội dung văn bản": không cân bằng thì mô hình nghiêng hẳn về nhãn đó.
+    """
+    by_label: dict[str, list[int]] = defaultdict(list)
+    for i, e in enumerate(examples):
+        by_label[e.label].append(i)
+    chosen: list[int] = []
+    for label in sorted(by_label):
+        idx = by_label[label]
+        chosen += rng.sample(idx, cap) if len(idx) > cap else idx
+    return chosen
+
+
+def smoothed_loss(logits, gold, valid, eps: float):
+    """Cross-entropy có label smoothing chỉ trên các nhãn thật của câu hỏi (bỏ ô đệm ``MASKED_LOGIT``).
+
+    ``label_smoothing`` của torch rải xác suất lên cả ô đệm: loss phình lên hàng trăm và smoothing lệch.
+    """
+    import torch  # noqa: PLC0415
+
+    logp = torch.log_softmax(logits, -1)
+    nll = -logp.gather(1, gold[:, None]).squeeze(1)
+    uniform = -(logp * valid).sum(-1) / valid.sum(-1)
+    return ((1 - eps) * nll + eps * uniform).mean()
 
 
 def question_key(question: str) -> str:
@@ -102,7 +131,8 @@ def dataset(per_label: int, seed: int) -> list[Example]:
     return out
 
 
-def _items(tokens, examples: list[Example], max_len: int) -> list[tuple[dict, int]]:
+def _items(tokens, examples: list[Example], max_len: int) -> list[list[tuple[dict, int]]]:
+    """Các mẫu (đầu vào, nhãn đúng) của từng câu hỏi: nhóm, và dạng câu hỏi nếu có."""
     from quyet.encoder import inputs as I  # noqa: PLC0415, N812 - gói tùy chọn
     from quyet.questions import parse_questions  # noqa: PLC0415
 
@@ -111,8 +141,12 @@ def _items(tokens, examples: list[Example], max_len: int) -> list[tuple[dict, in
     out = []
     for e in examples:
         state_ids = tokens.encode(I.serialize_state(intent_model.state(e.question, e.previous)))
-        for qid, gold in targets(e, questions):
-            out.append((I.build_item(tokens, decisions[qid], state_ids, False, max_len), gold))
+        out.append(
+            [
+                (I.build_item(tokens, decisions[qid], state_ids, False, max_len), gold)
+                for qid, gold in targets(e, questions)
+            ]
+        )
     return out
 
 
@@ -132,7 +166,7 @@ def _forward(model, batch, pad_id: int, device: str):
     b = {k: torch.from_numpy(v).to(device) for k, v in arrays.items()}
     gold = torch.tensor([g for _, g in batch], device=device)
     with torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.startswith("cuda")):
-        return model(b).float(), gold
+        return model(b).float(), gold, b["marker_mask"]
 
 
 def _dev_logits(model, items, pad_id: int, device: str) -> list[list[float]]:
@@ -142,7 +176,7 @@ def _dev_logits(model, items, pad_id: int, device: str) -> list[list[float]]:
     out = []
     with torch.no_grad():
         for batch in _batches(items, 64, None):
-            logits, _ = _forward(model, batch, pad_id, device)
+            logits, _, _ = _forward(model, batch, pad_id, device)
             for (it, _), row in zip(batch, logits.cpu().tolist(), strict=True):
                 out.append(row[: len(it["markers"])])
     model.train()
@@ -155,7 +189,7 @@ def _accuracy(logits: list[list[float]], items) -> float:
     ) / len(items)
 
 
-def _train(model, train_items, dev_items, args, pad_id: int, device: str):
+def _train(model, train_set, train_items, dev_items, args, pad_id: int, device: str):
     import torch  # noqa: PLC0415
 
     for p in model.encoder.embeddings.parameters():
@@ -167,19 +201,23 @@ def _train(model, train_items, dev_items, args, pad_id: int, device: str):
     opt = torch.optim.AdamW(
         [{"params": body, "lr": args.lr}, {"params": head, "lr": args.lr * 5}], weight_decay=0.01
     )
-    steps = args.epochs * math.ceil(len(train_items) / args.batch)
+    rng = random.Random(args.seed)
+    epochs = [
+        [it for i in balanced_epoch(train_set, args.label_cap, rng) for it in train_items[i]]
+        for _ in range(args.epochs)
+    ]
+    steps = sum(math.ceil(len(items) / args.batch) for items in epochs)
     warm = max(1, int(steps * 0.06))
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min((s + 1) / warm, max(0.0, (steps - s) / (steps - warm)))
     )
-    rng = random.Random(args.seed)
     best, best_acc = None, -1.0
     model.train()
-    for epoch in range(args.epochs):
+    for epoch, epoch_items in enumerate(epochs):
         t0, total = time.time(), 0.0
-        for batch in _batches(train_items, args.batch, rng):
-            logits, gold = _forward(model, batch, pad_id, device)
-            loss = torch.nn.functional.cross_entropy(logits, gold)
+        for batch in _batches(epoch_items, args.batch, rng):
+            logits, gold, valid = _forward(model, batch, pad_id, device)
+            loss = smoothed_loss(logits, gold, valid, args.label_smoothing)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(body + head, 1.0)
             opt.step()
@@ -190,7 +228,7 @@ def _train(model, train_items, dev_items, args, pad_id: int, device: str):
         logger.info(
             "epoch %d: loss %.4f, dev acc %.4f (%.0fs)",
             epoch + 1,
-            total / len(train_items),
+            total / len(epoch_items),
             acc,
             time.time() - t0,
         )
@@ -256,6 +294,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--lr", type=float, default=2e-5)
     parser.add_argument("--dev-share", type=float, default=0.1)
+    parser.add_argument(
+        "--label-cap", type=int, default=300, help="số câu tối đa mỗi nhãn trong một epoch"
+    )
+    parser.add_argument("--label-smoothing", type=float, default=0.1)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args(argv)
@@ -273,16 +315,11 @@ def main(argv: list[str] | None = None) -> None:
     examples = dataset(args.per_label, args.seed)
     train_set, dev = split(examples, args.dev_share, args.seed)
     max_len = int(base_cfg["max_len"])
-    train_items, dev_items = _items(tokens, train_set, max_len), _items(tokens, dev, max_len)
-    logger.info(
-        "%d câu huấn luyện (%d mẫu), %d câu dev (%d mẫu)",
-        len(train_set),
-        len(train_items),
-        len(dev),
-        len(dev_items),
-    )
+    train_items = _items(tokens, train_set, max_len)
+    dev_items = [it for items in _items(tokens, dev, max_len) for it in items]
+    logger.info("%d câu huấn luyện, %d câu dev (%d mẫu)", len(train_set), len(dev), len(dev_items))
     pad_id = tokens.tok.pad_token_id
-    dev_acc = _train(model, train_items, dev_items, args, pad_id, args.device)
+    dev_acc = _train(model, train_set, train_items, dev_items, args, pad_id, args.device)
     temps = _temperatures(model, dev_items, pad_id, args.device, base_cfg.get("temperatures") or {})
     meta = {
         "version": time.strftime("1.0.0+qtkd.%Y%m%d"),

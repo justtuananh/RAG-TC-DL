@@ -99,10 +99,23 @@ def test_fit_temperature_softens_overconfident_logits():
     assert math.isfinite(t)
 
 
-def test_fit_temperature_of_perfect_logits_stays_sharp():
-    t = train.fit_temperature([[3.0, 0.0], [0.0, 3.0]], [0, 1])
+def test_fit_temperature_never_sharpens_below_one():
+    # dev toàn câu sinh dễ hơn câu hỏi thật: không có căn cứ làm xác suất chắc hơn mô hình thô
+    assert train.fit_temperature([[3.0, 0.0], [0.0, 3.0]], [0, 1]) == 1.0
 
-    assert t <= 1.0
+
+def test_balanced_epoch_caps_each_label_and_rotates_examples():
+    examples = [Example(f"n{i}", "van_ban/noi_dung") for i in range(50)] + [
+        Example(f"k{i}", "khac") for i in range(5)
+    ]
+    rng = __import__("random").Random(0)
+
+    first = train.balanced_epoch(examples, cap=10, rng=rng)
+    second = train.balanced_epoch(examples, cap=10, rng=rng)
+
+    assert sum(examples[i].label == "van_ban/noi_dung" for i in first) == 10
+    assert sum(examples[i].label == "khac" for i in first) == 5  # nhãn ít câu giữ đủ
+    assert set(first) != set(second)  # mỗi epoch bốc lại: qua nhiều epoch thấy hết câu thật
 
 
 def test_score_counts_accepted_alternative_labels_and_confident_coverage():
@@ -130,6 +143,7 @@ def test_score_counts_accepted_alternative_labels_and_confident_coverage():
     assert s["subsets"]["kiem_dinh_vien"]["label_accuracy"] == 1.0
     assert s["per_label"]["khac"] == {"n": 1, "recall": 0.0, "precision": None}
     assert [e["question"] for e in s["errors"]] == ["d"]
+    assert s["false_bypass"] == ["d"]  # câu "khác" bị coi là văn bản đủ chắc: bỏ qua danh mục nhầm
 
 
 def test_predicted_label_of_group_without_types_is_the_group():
@@ -141,3 +155,21 @@ def test_predicted_label_of_group_without_types_is_the_group():
         == "danh_muc/nang_luc"
     )
     assert evaluate.predicted_label(None) == "?"
+
+
+def test_smoothed_loss_ignores_padded_option_slots():
+    import torch
+    from quyet.encoder.modeling import MASKED_LOGIT
+
+    logits = torch.tensor([[2.0, 0.0, MASKED_LOGIT, MASKED_LOGIT], [0.0, 1.0, 3.0, 0.0]])
+    valid = torch.tensor([[True, True, False, False], [True, True, True, True]])
+    gold = torch.tensor([0, 2])
+
+    loss = train.smoothed_loss(logits, gold, valid, eps=0.1)
+
+    logp0 = torch.log_softmax(torch.tensor([2.0, 0.0]), -1)
+    logp1 = torch.log_softmax(torch.tensor([0.0, 1.0, 3.0, 0.0]), -1)
+    want0 = -(0.9 * logp0[0] + 0.1 * logp0.mean())
+    want1 = -(0.9 * logp1[2] + 0.1 * logp1.mean())
+    assert loss.item() == pytest.approx(((want0 + want1) / 2).item(), rel=1e-5)
+    assert loss.item() < 5  # không bị ô đệm (-1e4) thổi phồng

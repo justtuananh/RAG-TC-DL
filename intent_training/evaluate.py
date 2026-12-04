@@ -72,6 +72,13 @@ def score(examples: list[Example], intents: list[Intent | None], min_confidence:
             for src in sorted({e.source for e in examples})
         },
         "per_label": per_label,
+        # đi sai đường lúc chạy: chat bỏ qua danh mục 877 cho câu hỏi vốn không thuộc nhóm được bỏ qua
+        "false_bypass": [
+            e.question
+            for e, i in pairs
+            if intent_model.bypasses_registry(i)
+            and not _ok_groups(e) & set(get_settings().intent_model.bypass_registry)
+        ],
         "errors": [
             {
                 "id": e.id,
@@ -79,6 +86,9 @@ def score(examples: list[Example], intents: list[Intent | None], min_confidence:
                 "gold": e.label,
                 "predicted": predicted_label(i),
                 "confidence": None if i is None else round(i.confidence, 3),
+                "type_confidence": None
+                if i is None or i.type is None
+                else round(i.type_confidence, 3),
             }
             for e, i in pairs
             if predicted_label(i) not in _ok_labels(e)
@@ -101,6 +111,7 @@ def report(name: str, s: dict, seconds: float) -> str:
         "",
         f"- Số câu: {s['n']}; nhãn đầy đủ đúng: {s['label_accuracy']:.1%}; nhóm đúng: {s['group_accuracy']:.1%}",
         f"- Đủ chắc (≥ ngưỡng): phủ {s['confident_coverage']:.1%} số câu, nhóm đúng {s['confident_group_accuracy'] or 0:.1%}",
+        f"- Bỏ qua danh mục 877 nhầm: {len(s['false_bypass'])} câu",
         f"- Thời gian: {seconds / max(s['n'], 1) * 1000:.0f} ms/câu",
         "",
         "| Nguồn | Số câu | Nhãn đúng | Nhóm đúng |",
@@ -122,7 +133,7 @@ def report(name: str, s: dict, seconds: float) -> str:
         "Câu sai:",
         "",
         *(
-            f"- {e['id']} `{e['gold']}` → `{e['predicted']}` ({e['confidence']}): {e['question']}"
+            f"- {e['id']} `{e['gold']}` → `{e['predicted']}` (nhóm {e['confidence']}, dạng {e['type_confidence']}): {e['question']}"
             for e in s["errors"]
         ),
         "",
