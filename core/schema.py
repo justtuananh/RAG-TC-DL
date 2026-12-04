@@ -469,6 +469,22 @@ class RegistrySettings(_Section):
     aliases: list[RegistryAlias] = Field(default_factory=list)
 
 
+class IntentModelSettings(_Section):
+    """Quyet-Small phân loại ý định câu hỏi trước khi tra sổ đăng ký (chạy CPU, không sinh văn bản).
+
+    ``labels``: nhãn → mô tả (``None`` cho nhãn "khác"). Câu hỏi nội dung văn bản / tính toán mà mô hình
+    chắc từ ``min_confidence`` trở lên (``bypass_registry``) không bị sổ đăng ký chặn lại.
+    Thiếu gói ``quyet`` hoặc tải lỗi thì tắt âm thầm: chat chạy như cũ.
+    """
+
+    enabled: bool = True
+    model: str = "chinhnc/Quyet-1.0-Small"  # id Hugging Face hoặc thư mục cục bộ (chạy offline)
+    min_confidence: float = Field(default=0.6, ge=0, le=1)
+    instructions: str = "Câu hỏi của kiểm định viên thuộc loại nào?"
+    labels: dict[str, str | None] = Field(default_factory=dict)
+    bypass_registry: list[str] = Field(default_factory=list)
+
+
 class DocSummarySettings(_Section):
     """Bản tóm tắt tài liệu do LLM viết lúc nạp; chat chỉ dùng bản người duyệt đã phê duyệt.
 
@@ -509,6 +525,7 @@ class Settings(_Section):
     limit_clarify: LimitClarifySettings = Field(default_factory=LimitClarifySettings)
     doc_scopes: DocScopesSettings = Field(default_factory=DocScopesSettings)
     registry: RegistrySettings = Field(default_factory=RegistrySettings)
+    intent_model: IntentModelSettings = Field(default_factory=IntentModelSettings)
 
     def llm_model(self, role: LlmRole) -> str:
         """Model chat (vai trò LLM duy nhất còn lại)."""

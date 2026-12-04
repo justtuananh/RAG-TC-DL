@@ -21,6 +21,7 @@ from core.settings_loader import get_settings
 from knowledge.catalog_codes import CatalogCode
 from knowledge.catalog_units import question_quantities
 from knowledge.registry import CapabilityEntry, ProcedureEntry, StandardEntry
+from query import intent_model
 from retrieval import registry_match
 from retrieval.normalize import fold
 from retrieval.registry_match import DocLink, Entry
@@ -470,6 +471,9 @@ def plan(question: str, prior_questions: Sequence[str] = ()) -> RegistryPlan | N
     """Kế hoạch trả lời theo sổ đăng ký, hoặc ``None`` để chat đi tiếp như cũ."""
     if not get_settings().registry.enabled:
         return None
+    previous = prior_questions[-1] if prior_questions else ""
+    if intent_model.bypasses_registry(intent_model.classify(question, previous)):
+        return None  # hỏi nội dung văn bản / tính toán: để RAG và bộ tính trả lời, không liệt kê danh mục
     resolved = _resolve(question)
     subject = ""
     if resolved is None:

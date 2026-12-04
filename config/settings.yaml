@@ -310,6 +310,24 @@ api:
 # Sổ đăng ký danh mục 877 (docs/KIEN_TRUC_DANH_MUC_877.md). Mọi câu hỏi tra sổ đăng ký trước:
 # câu hỏi chung trả lời tất định từ 4 file danh mục, câu hỏi sâu chỉ tìm trong tài liệu sổ đăng ký chỉ ra.
 # Mẫu *_pattern so trên chữ đã bỏ dấu, chữ thường; followup_pattern so trên chữ CÓ dấu ("đó" ≠ "đo" ≠ "độ").
+# Quyet-Small (CPU, ~1,3 GB RAM) chọn loại câu hỏi trước khi tra sổ đăng ký 877. Không sinh văn bản.
+# Offline: đặt model là thư mục đã tải sẵn (huggingface-cli download chinhnc/Quyet-1.0-Small --local-dir ...).
+intent_model:
+  enabled: ${QUYET_ENABLED:-true}
+  model: ${QUYET_MODEL:-chinhnc/Quyet-1.0-Small}
+  min_confidence: 0.6             # dưới mức này không chặn gì: sổ đăng ký chạy như khi chưa có mô hình
+  instructions: "Câu hỏi của kiểm định viên thuộc loại nào?"
+  bypass_registry: [content, verdict, unit]   # loại câu hỏi không bao giờ là tra danh mục
+  labels:
+    content: "hỏi nội dung của một văn bản quy trình: điều kiện, chu kỳ, phép kiểm, phương pháp, công thức, định nghĩa, yêu cầu chuẩn dùng để kiểm định"
+    verdict: "đưa số đo thực tế và hỏi kết quả đạt hay không đạt, tính sai số"
+    unit: "yêu cầu đổi đơn vị đo"
+    exists: "hỏi đơn vị có kiểm định hoặc hiệu chuẩn được một thiết bị hay không"
+    list: "yêu cầu liệt kê quy trình hoặc phương tiện đo theo lĩnh vực"
+    procedure: "hỏi một thiết bị kiểm định hoặc hiệu chuẩn theo quy trình nào, mã quy trình nào"
+    standard: "hỏi về chuẩn mẫu hiện có của đơn vị: liệt kê, dải đo, độ không đảm bảo, chu kỳ, chọn chuẩn trong kho"
+    other: null
+
 registry:
   enabled: true
   max_upload_mb: 20               # file danh mục tải lên lớn hơn thì từ chối

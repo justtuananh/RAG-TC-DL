@@ -24,6 +24,7 @@ import pytest
 # Test không phụ thuộc .env của máy dev và không gọi service lúc khởi động.
 os.environ["QTKD_LOAD_DOTENV"] = "0"
 os.environ["QTKD_STARTUP_CHECKS"] = "false"
+os.environ["QUYET_ENABLED"] = "false"  # unit test không nạp mô hình Quyet thật (torch, 1,3 GB)
 
 import tempfile
 
@@ -90,6 +91,20 @@ def _no_real_network(request, monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", _guard, raising=True)
     monkeypatch.setattr(socket.socket, "connect_ex", _guard, raising=True)
     monkeypatch.setattr(socket, "socketpair", _socketpair, raising=True)
+
+
+@pytest.fixture(autouse=True)
+def _no_real_registry(request, monkeypatch):
+    """Sổ đăng ký danh mục 877 đọc Postgres qua libpq (không đi qua guard socket): unit test không được
+    thấy danh mục thật của máy dev. Sổ đăng ký thiếu DB thì rỗng (chat chạy như cũ)."""
+    if _is_live(request):
+        return
+    from knowledge import registry
+
+    def _refuse():
+        raise RuntimeError("Unit test thử đọc sổ đăng ký danh mục thật - hãy mock nó.")
+
+    monkeypatch.setattr(registry, "_session", _refuse)
 
 
 # ── Reset singleton lazy của retrieval/* ──────────────────────────────────────
