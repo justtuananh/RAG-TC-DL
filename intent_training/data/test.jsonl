@@ -1,0 +1,173 @@
+{"id": "K1-01", "question": "Kiểm định bàn tạo áp 1400 bar thì điều kiện môi trường phòng kiểm định như thế nào?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-02", "question": "Phòng kiểm định áp kế pít tông H3000 cần giữ nhiệt độ và độ ẩm bao nhiêu?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-03", "question": "Kiểm định DPI 610 thì nhiệt độ, độ ẩm phòng yêu cầu thế nào?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-04", "question": "Chu kỳ kiểm định của van an toàn là bao lâu?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-05", "question": "Áp kế pít tông kiểm định định kỳ mấy năm một lần?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-06", "question": "Bàn tạo áp với bình phân ly chu kỳ kiểm định khác nhau không?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-07", "question": "Kiểm định bàn tạo áp phải làm những phép kiểm định nào?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-08", "question": "Van an toàn kiểm định sau sửa chữa có phải làm đủ các phép như kiểm định ban đầu không?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-09", "question": "Kiểm định áp kế chuẩn cấp chính xác 0,05 thì theo chu trình A hay B, cần bao nhiêu điểm đo và mấy loạt?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien", "accept": ["van_ban/yeu_cau_chuan"]}
+{"id": "K1-10", "question": "Áp kế chuẩn phạm vi đo 3000 bar thì dùng chu trình kiểm định nào?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-11", "question": "Van an toàn phải đo mấy lần để kiểm tra khả năng tái hoạt động?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-12", "question": "Kiểm tra độ tụt áp bàn tạo áp thì giữ áp bao lâu và đọc sau bao lâu?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-13", "question": "Áp kế chuẩn không đạt một chỉ tiêu thì xử lý biên bản và tem thế nào?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-14", "question": "Độ chênh áp của van an toàn là gì?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K1-15", "question": "Công thức tính sai số của áp kế khi kiểm định áp kế chuẩn hiện số?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien", "accept": ["tinh_toan"]}
+{"id": "K1-16", "question": "Sai số tương đối của H3000 tính thế nào và giới hạn bao nhiêu?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien", "accept": ["tinh_toan"]}
+{"id": "K1-17", "question": "Tôi kiểm định van an toàn chỉnh đặt 250 bar thì áp kế chuẩn phải có giới hạn đo trong khoảng nào?", "label": "van_ban/yeu_cau_chuan", "source": "kiem_dinh_vien"}
+{"id": "K1-18", "question": "Kiểm định bàn tạo áp 1400 bar thì áp kế chuẩn cần sai số bao nhiêu?", "label": "van_ban/yeu_cau_chuan", "source": "kiem_dinh_vien"}
+{"id": "K1-19", "question": "Áp kế chuẩn hiện số cấp 0,05 cần kiểm định thì chuẩn dùng phải có độ không đảm bảo đo thế nào?", "label": "van_ban/yeu_cau_chuan", "source": "kiem_dinh_vien"}
+{"id": "K1-20", "question": "Áp kế pít tông cần kiểm định cấp 0,01 thì áp kế pít tông chuẩn phải có độ không đảm bảo đo bao nhiêu?", "label": "van_ban/yeu_cau_chuan", "source": "kiem_dinh_vien"}
+{"id": "K1-21", "question": "Kiểm định H3000 cần áp kế chuẩn loại nào?", "label": "van_ban/yeu_cau_chuan", "source": "kiem_dinh_vien", "accept": ["danh_muc/chuan_cho_thiet_bi"]}
+{"id": "K1-22", "question": "Tôi cần kiểm định bàn tạo áp 1400 bar, trong danh mục chuẩn mẫu có áp kế chuẩn nào dùng được?", "label": "van_ban/yeu_cau_chuan", "source": "kiem_dinh_vien", "accept": ["danh_muc/chuan_cho_thiet_bi"]}
+{"id": "K1-23", "question": "Kiểm định van an toàn chỉnh đặt 100 bar thì nên chọn chuẩn nào trong kho?", "label": "van_ban/yeu_cau_chuan", "source": "kiem_dinh_vien", "accept": ["danh_muc/chuan_cho_thiet_bi"]}
+{"id": "K1-24", "question": "Áp kế chuẩn hiện số 0 đến 700 bar cấp 0,05 cần kiểm định theo QTKĐ 1.160, trong danh mục có chuẩn nào đáp ứng độ không đảm bảo đo?", "label": "van_ban/yeu_cau_chuan", "source": "kiem_dinh_vien", "accept": ["danh_muc/chuan_cho_thiet_bi"]}
+{"id": "K1-25", "question": "Van an toàn chỉnh đặt 250 bar, kiểm định ba lần áp suất mở van đọc được 253,1; 254,6; 252,8 bar. Sai số áp suất chỉnh đặt có đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-26", "question": "Van an toàn chỉnh đặt 10 bar, mở van ở 10,4 bar thì có đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-27", "question": "Van an toàn chỉnh đặt 3 bar, mở ở 3,12 bar có đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-28", "question": "Van an toàn chỉnh đặt 40 bar, đường kính trong 20 mm, môi chất khí, đo áp suất đóng 36,5 bar. Độ chênh áp bao nhiêu và có đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-29", "question": "Van an toàn chỉnh đặt 2 bar, áp suất đóng 1,65 bar, độ chênh áp có đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-30", "question": "Bàn tạo áp 1400 bar, sau 5 phút giữ ở áp suất làm việc lớn nhất bị tụt 80 bar. Có đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-31", "question": "Bình phân ly 1400 bar tụt áp 60 bar sau 5 phút thì đạt chưa?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-32", "question": "H3000 kiểm tại điểm 700 bar, áp suất danh nghĩa 700,00 bar, chỉ thị áp kế chuẩn 699,2 bar. Tính sai số tuyệt đối, sai số tương đối và kết luận.", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-33", "question": "H3000 điểm 300 bar, chỉ thị chuẩn 300,2 bar có đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-34", "question": "H3000 chịu tải 700 bar 15 phút, 5 phút sau áp suất giảm 30 bar. Kiểm tra độ kín có đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-35", "question": "Tốc độ hạ pít tông H3000 đo ba lần được 2,6; 3,1; 3,0 mm/min. Có đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-36", "question": "DPI 610 giữ ở 700 bar, sau 5 phút giảm 40 bar, đạt không?", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-37", "question": "Áp kế chuẩn hiện số: trung bình các loạt đọc 100,02 bar, chuẩn đọc 100,00 bar, độ không đảm bảo đo mở rộng 0,01 bar, sai số cơ bản cho phép ±0,08 bar. Tính sai số và kết luận.", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-38", "question": "Áp kế chuẩn cấp 0,05 phạm vi 0 đến 700 bar thì sai số cho phép là bao nhiêu bar?", "label": "tinh_toan", "source": "kiem_dinh_vien", "accept": ["van_ban/noi_dung"]}
+{"id": "K1-39", "question": "Đổi 1400 bar sang MPa và kPa giúp tôi.", "label": "tinh_toan", "source": "kiem_dinh_vien"}
+{"id": "K1-40", "question": "Hiệu chuẩn áp kế pít tông thì làm theo quy trình nào, các bước ra sao?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien", "accept": ["van_ban/noi_dung"]}
+{"id": "K1-41", "question": "Cho tôi các bước hiệu chuẩn thiết bị DPI 610.", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien"}
+{"id": "K3-02", "question": "Vậy nếu mở ở 260 bar thì sao?", "label": "tinh_toan", "source": "kiem_dinh_vien", "previous": "Van an toàn chỉnh đặt 250 bar, mở van ở 254 bar có đạt không?"}
+{"id": "K2-01", "question": "Kiểm định đồng hồ đo áp suất lò xo theo quy trình nào?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-02", "question": "Hiệu chuẩn đồng hồ áp suất thì dùng quy trình nào?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-03", "question": "Nhiệt kế thủy tinh chất lỏng kiểm định theo quy trình nào?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-04", "question": "Máy đo pH hiệu chuẩn theo quy trình nào?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-05", "question": "Tủ vi khí hậu hiệu chuẩn theo quy trình nào?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-06", "question": "Takhomet hiện số kiểm định theo quy trình nào?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-07", "question": "Bình phân ly 1400 bar kiểm định theo quy trình nào, kho có văn bản chưa?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-08", "question": "DPI 610 kiểm định theo quy trình nào, kho có văn bản chưa?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-09", "question": "QTKĐ 1.021 và QTHC 1.021 khác nhau thế nào?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien", "accept": ["van_ban/noi_dung"]}
+{"id": "K2-10", "question": "Liệt kê các quy trình kiểm định lĩnh vực áp suất.", "label": "danh_muc/liet_ke_quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-11", "question": "Đơn vị mình đang có những quy trình hiệu chuẩn nào?", "label": "danh_muc/liet_ke_quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-12", "question": "Các quy trình về nhiệt độ gồm những quy trình nào?", "label": "danh_muc/liet_ke_quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-13", "question": "Lĩnh vực dung tích có những quy trình kiểm định nào?", "label": "danh_muc/liet_ke_quy_trinh", "source": "kiem_dinh_vien"}
+{"id": "K2-14", "question": "Liệt kê các chuẩn mẫu lĩnh vực áp suất của đơn vị.", "label": "danh_muc/liet_ke_chuan", "source": "kiem_dinh_vien"}
+{"id": "K2-15", "question": "Đơn vị có chuẩn mẫu nào đo được tới 1400 bar?", "label": "danh_muc/liet_ke_chuan", "source": "kiem_dinh_vien", "accept": ["danh_muc/chuan_cho_thiet_bi"]}
+{"id": "K2-16", "question": "Áp kế pittông Fluke 7302 có phạm vi đo, độ không đảm bảo đo và chu kỳ hiệu chuẩn bao nhiêu?", "label": "thiet_bi/thong_so", "source": "kiem_dinh_vien", "accept": ["danh_muc/liet_ke_chuan"]}
+{"id": "K2-17", "question": "Áp kế lò xo chuẩn MO-1226 có những dải đo nào, cấp chính xác bao nhiêu?", "label": "thiet_bi/thong_so", "source": "kiem_dinh_vien", "accept": ["danh_muc/liet_ke_chuan"]}
+{"id": "K2-18", "question": "Chuẩn mẫu đo nhiệt độ của đơn vị gồm những thiết bị nào?", "label": "danh_muc/liet_ke_chuan", "source": "kiem_dinh_vien"}
+{"id": "K2-19", "question": "Đơn vị có kiểm định được van an toàn không?", "label": "danh_muc/nang_luc", "source": "kiem_dinh_vien"}
+{"id": "K2-20", "question": "Đơn vị có hiệu chuẩn được áp kế không?", "label": "danh_muc/nang_luc", "source": "kiem_dinh_vien"}
+{"id": "K2-21", "question": "Đơn vị có năng lực hiệu chuẩn những lĩnh vực nào?", "label": "danh_muc/nang_luc", "source": "kiem_dinh_vien"}
+{"id": "K2-22", "question": "Năng lực kiểm định lĩnh vực nhiệt độ của đơn vị gồm những phương tiện đo nào?", "label": "danh_muc/nang_luc", "source": "kiem_dinh_vien"}
+{"id": "K2-23", "question": "Đơn vị có kiểm định được DPI 610 không, hiệu chuẩn được không?", "label": "danh_muc/nang_luc", "source": "kiem_dinh_vien"}
+{"id": "K2-24", "question": "Kiểm định bàn tạo áp cần những phương tiện nào, đơn vị có chuẩn nào đáp ứng?", "label": "van_ban/yeu_cau_chuan", "source": "kiem_dinh_vien", "accept": ["danh_muc/chuan_cho_thiet_bi"]}
+{"id": "K3-01", "question": "Còn quy trình hiệu chuẩn của thiết bị đó?", "label": "danh_muc/quy_trinh", "source": "kiem_dinh_vien", "previous": "DPI 610 kiểm định theo quy trình nào?"}
+{"id": "K3-03", "question": "Còn chu kỳ của quy trình đó?", "label": "van_ban/noi_dung", "source": "kiem_dinh_vien", "previous": "Kiểm định bàn tạo áp theo quy trình nào?"}
+{"id": "T-001", "question": "Theo TCVN 6165, độ chính xác của phép đo được hiểu là gì?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-002", "question": "Hiệu chuẩn khác kiểm định ở chỗ nào theo định nghĩa trong TCVN 6165?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-003", "question": "Thế nào là độ lặp lại của kết quả đo?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-004", "question": "ISO/IEC 17025 yêu cầu phòng thí nghiệm lưu hồ sơ kỹ thuật những gì?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-005", "question": "Theo 17025 thì phòng thí nghiệm phải xử lý công việc không phù hợp ra sao?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-006", "question": "QTKĐ 1.005 dùng cho phương tiện đo nào?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-007", "question": "Nhiệt kế chỉ thị hiện số kiểm định phải qua mấy bước kiểm tra bên ngoài?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-008", "question": "QTKĐ 1.044 có những chế độ kiểm định nào?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-009", "question": "Kiểm định bình chuẩn dung tích cần chuẩn bị nước như thế nào trước khi đo?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-010", "question": "Takhomet kiểm định ở những điểm tốc độ nào?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-011", "question": "Kiểm tra kỹ thuật của van an toàn gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-012", "question": "Áp suất chỉnh đặt là gì?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-013", "question": "Bình phân ly cần thử bền ở áp suất bao nhiêu lần áp suất làm việc?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-014", "question": "Trong quy trình 1.160 bước kiểm tra đo lường tiến hành thế nào?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-015", "question": "Kiểm định xong áp kế pít tông thì dán tem ở đâu?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-016", "question": "QTHC 1.024 áp dụng cho loại thiết bị gì?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-017", "question": "Hiệu chuẩn thiết bị chuyển đổi nhiệt độ theo QTHC 1.021 cần điều kiện môi trường ra sao?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-018", "question": "ĐLVN 08:2011 quy định chu kỳ kiểm định áp kế lò xo bao lâu?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-019", "question": "Kiểm định lưu lượng kế phải chuẩn bị những gì trước khi tiến hành?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-020", "question": "Quy trình 1.213 ai biên soạn?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-021", "question": "Khi kiểm tra độ kín bình phân ly phát hiện rò rỉ thì kết luận thế nào?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-022", "question": "Sai số cho phép của nhiệt kế thủy tinh được quy định trong bảng nào?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-023", "question": "Các thuật ngữ dùng trong QTKĐ 1.062 gồm những gì?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-024", "question": "áp kế chuẩn sau sửa chữa kiểm định lại có phải làm phép thử độ trễ k", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-025", "question": "Giấy chứng nhận kiểm định của đồng hồ đo tốc độ vòng quay ghi những nội dung nào?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-026", "question": "Độ không đảm bảo đo chuẩn là gì?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "T-027", "question": "Kiểm định áp kế lò xo cấp 1,6 dải 0-60 bar thì chuẩn phải có cấp chính xác bao nhiêu?", "label": "van_ban/yeu_cau_chuan", "source": "tu_soan"}
+{"id": "T-028", "question": "Nhiệt kế hiện số phạm vi -50 đến 200 °C, độ phân giải 0,1 thì cần nhiệt kế chuẩn thế nào?", "label": "van_ban/yeu_cau_chuan", "source": "tu_soan"}
+{"id": "T-029", "question": "Muốn kiểm định van an toàn 16 bar, chuẩn áp suất cần phạm vi đo và sai số ra sao?", "label": "van_ban/yeu_cau_chuan", "source": "tu_soan"}
+{"id": "T-030", "question": "Hiệu chuẩn tủ nhiệt 0 đến 150 độ C sai số ±0,5 °C thì dùng chuẩn nào trong kho cho đạt tỷ số 1/3?", "label": "van_ban/yeu_cau_chuan", "source": "tu_soan"}
+{"id": "T-031", "question": "Takhomet đo đến 10000 vòng/phút cấp 0,5, trong kho có chuẩn tốc độ nào đủ yêu cầu?", "label": "van_ban/yeu_cau_chuan", "source": "tu_soan"}
+{"id": "T-032", "question": "Áp kế hiện số 0-1000 bar sai số 0,1% FS thì chuẩn mẫu phải có độ không đảm bảo đo tối đa bao nhiêu?", "label": "van_ban/yeu_cau_chuan", "source": "tu_soan"}
+{"id": "T-033", "question": "Bình chuẩn dung tích 20 lít kiểm định cần phương tiện chuẩn có độ chính xác thế nào?", "label": "van_ban/yeu_cau_chuan", "source": "tu_soan"}
+{"id": "T-034", "question": "Cần kiểm định một áp kế chuẩn 0 đến 25 MPa cấp 0,1, chọn giúp chuẩn trong danh mục", "label": "van_ban/yeu_cau_chuan", "source": "tu_soan"}
+{"id": "T-035", "question": "Áp kế điện tử kiểm định theo văn bản nào?", "label": "danh_muc/quy_trinh", "source": "tu_soan"}
+{"id": "T-036", "question": "Khí áp kế hộp màng dùng quy trình gì?", "label": "danh_muc/quy_trinh", "source": "tu_soan"}
+{"id": "T-037", "question": "Nhiệt ẩm kế thì theo QTKĐ số mấy?", "label": "danh_muc/quy_trinh", "source": "tu_soan"}
+{"id": "T-038", "question": "Đồng hồ đo tốc độ vòng quay kiểm định áp dụng quy trình nào", "label": "danh_muc/quy_trinh", "source": "tu_soan"}
+{"id": "T-039", "question": "Cột đo xăng dầu thì kiểm định theo ĐLVN nào?", "label": "danh_muc/quy_trinh", "source": "tu_soan"}
+{"id": "T-040", "question": "Hiệu chuẩn nhiệt kế điện trở platin dùng quy trình nào?", "label": "danh_muc/quy_trinh", "source": "tu_soan"}
+{"id": "T-041", "question": "Mã quy trình kiểm định van an toàn là gì?", "label": "danh_muc/quy_trinh", "source": "tu_soan"}
+{"id": "T-042", "question": "Bể đong kiểm định dựa trên quy trình nào, có trong kho tài liệu không?", "label": "danh_muc/quy_trinh", "source": "tu_soan"}
+{"id": "T-043", "question": "Kiểm định áp kế lò xo thì đơn vị mình dùng được chuẩn mẫu nào?", "label": "danh_muc/chuan_cho_thiet_bi", "source": "tu_soan"}
+{"id": "T-044", "question": "Hiệu chuẩn nhiệt kế thủy tinh thì lấy chuẩn nào của đơn vị?", "label": "danh_muc/chuan_cho_thiet_bi", "source": "tu_soan"}
+{"id": "T-045", "question": "Van an toàn thì kiểm bằng chuẩn nào trong danh mục?", "label": "danh_muc/chuan_cho_thiet_bi", "source": "tu_soan"}
+{"id": "T-046", "question": "Để kiểm định takhomet có thể dùng những thiết bị chuẩn nào?", "label": "danh_muc/chuan_cho_thiet_bi", "source": "tu_soan"}
+{"id": "T-047", "question": "Kiểm định bình chuẩn dung tích đơn vị có chuẩn gì?", "label": "danh_muc/chuan_cho_thiet_bi", "source": "tu_soan"}
+{"id": "T-048", "question": "Chuẩn nào của đơn vị dùng để hiệu chuẩn tủ vi khí hậu?", "label": "danh_muc/chuan_cho_thiet_bi", "source": "tu_soan"}
+{"id": "T-049", "question": "Kể tên các QTKĐ thuộc lĩnh vực tốc độ vòng quay.", "label": "danh_muc/liet_ke_quy_trinh", "source": "tu_soan"}
+{"id": "T-050", "question": "Có bao nhiêu quy trình kiểm định lĩnh vực lưu lượng?", "label": "danh_muc/liet_ke_quy_trinh", "source": "tu_soan"}
+{"id": "T-051", "question": "danh sách quy trình hiệu chuẩn nhiệt độ", "label": "danh_muc/liet_ke_quy_trinh", "source": "tu_soan"}
+{"id": "T-052", "question": "Những ĐLVN nào về áp suất đang được áp dụng?", "label": "danh_muc/liet_ke_quy_trinh", "source": "tu_soan"}
+{"id": "T-053", "question": "Liệt kê toàn bộ quy trình hóa lý.", "label": "danh_muc/liet_ke_quy_trinh", "source": "tu_soan"}
+{"id": "T-054", "question": "Kể các thiết bị chuẩn mẫu về tốc độ vòng quay.", "label": "danh_muc/liet_ke_chuan", "source": "tu_soan"}
+{"id": "T-055", "question": "Đơn vị có bao nhiêu chuẩn mẫu áp suất?", "label": "danh_muc/liet_ke_chuan", "source": "tu_soan"}
+{"id": "T-056", "question": "Liệt kê áp kế pít tông chuẩn đang có", "label": "danh_muc/liet_ke_chuan", "source": "tu_soan"}
+{"id": "T-057", "question": "Những chuẩn nhiệt độ nào sắp hết hạn hiệu chuẩn trong chu kỳ 12 tháng?", "label": "danh_muc/liet_ke_chuan", "source": "tu_soan"}
+{"id": "T-058", "question": "Danh mục chuẩn mẫu được công nhận theo 877 có những gì về dung tích?", "label": "danh_muc/liet_ke_chuan", "source": "tu_soan"}
+{"id": "T-059", "question": "Chuẩn mẫu nào của đơn vị đo được nhiệt độ âm?", "label": "danh_muc/liet_ke_chuan", "source": "tu_soan"}
+{"id": "T-060", "question": "Đơn vị kiểm định được những phương tiện đo áp suất nào?", "label": "danh_muc/nang_luc", "source": "tu_soan"}
+{"id": "T-061", "question": "Có hiệu chuẩn được nhiệt kế không?", "label": "danh_muc/nang_luc", "source": "tu_soan"}
+{"id": "T-062", "question": "Năng lực hiệu chuẩn lĩnh vực độ ẩm gồm những gì?", "label": "danh_muc/nang_luc", "source": "tu_soan"}
+{"id": "T-063", "question": "Đơn vị có làm được kiểm định cột đo nhiên liệu không?", "label": "danh_muc/nang_luc", "source": "tu_soan"}
+{"id": "T-064", "question": "Phạm vi năng lực kiểm định tốc độ vòng quay của đơn vị đến bao nhiêu vòng/phút?", "label": "danh_muc/nang_luc", "source": "tu_soan"}
+{"id": "T-065", "question": "Bên mình nhận kiểm định áp kế pít tông tới cấp chính xác mấy?", "label": "danh_muc/nang_luc", "source": "tu_soan"}
+{"id": "T-066", "question": "PG 7601 có độ không đảm bảo đo bao nhiêu?", "label": "thiet_bi/thong_so", "source": "tu_soan"}
+{"id": "T-067", "question": "Áp kế pít tông MP-600 tạo được áp suất trong dải nào?", "label": "thiet_bi/thong_so", "source": "tu_soan"}
+{"id": "T-068", "question": "WIKA T3500 cấp chính xác bao nhiêu?", "label": "thiet_bi/thong_so", "source": "tu_soan"}
+{"id": "T-069", "question": "Khối lượng bộ quả cân của MP-2500 là bao nhiêu?", "label": "thiet_bi/thong_so", "source": "tu_soan"}
+{"id": "T-070", "question": "MPA-15 đo áp suất tuyệt đối đến bao nhiêu?", "label": "thiet_bi/thong_so", "source": "tu_soan"}
+{"id": "T-071", "question": "Diện tích hiệu dụng pít tông của WIKA M2800 bằng bao nhiêu?", "label": "thiet_bi/thong_so", "source": "tu_soan"}
+{"id": "T-072", "question": "DPI 610 dùng nguồn pin loại gì và chạy được bao lâu?", "label": "thiet_bi/thong_so", "source": "tu_soan"}
+{"id": "T-073", "question": "Thông số kỹ thuật của MVP-2,5?", "label": "thiet_bi/thong_so", "source": "tu_soan"}
+{"id": "T-074", "question": "Cách lắp và sử dụng Fluke 7302 như thế nào?", "label": "thiet_bi/van_hanh", "source": "tu_soan"}
+{"id": "T-075", "question": "Vận hành PG 7601 đo áp suất tuyệt đối làm thế nào?", "label": "thiet_bi/van_hanh", "source": "tu_soan"}
+{"id": "T-076", "question": "Đặt quả cân lên MP-60M theo trình tự nào?", "label": "thiet_bi/van_hanh", "source": "tu_soan"}
+{"id": "T-077", "question": "Trước khi dùng áp kế pít tông MP-6 phải cân bằng máy ra sao?", "label": "thiet_bi/van_hanh", "source": "tu_soan"}
+{"id": "T-078", "question": "Làm sao xả khí trong hệ thống của WIKA T3500?", "label": "thiet_bi/van_hanh", "source": "tu_soan"}
+{"id": "T-079", "question": "Bảo quản áp kế pít tông sau khi dùng xong thế nào?", "label": "thiet_bi/van_hanh", "source": "tu_soan"}
+{"id": "T-080", "question": "Cách quay pít tông MP-2500 đúng tốc độ?", "label": "thiet_bi/van_hanh", "source": "tu_soan"}
+{"id": "T-081", "question": "Hướng dẫn sử dụng nhanh của MPA-15", "label": "thiet_bi/van_hanh", "source": "tu_soan"}
+{"id": "T-082", "question": "MP-600 bị tụt áp nhanh khi đặt quả cân thì kiểm tra chỗ nào?", "label": "thiet_bi/sua_chua", "source": "tu_soan"}
+{"id": "T-083", "question": "Fluke 7302 pít tông bị kẹt không quay được thì xử lý sao?", "label": "thiet_bi/sua_chua", "source": "tu_soan"}
+{"id": "T-084", "question": "PG 7601 báo lỗi chân không không đạt thì khắc phục thế nào?", "label": "thiet_bi/sua_chua", "source": "tu_soan"}
+{"id": "T-085", "question": "DPI 610 màn hình không lên thì làm gì?", "label": "thiet_bi/sua_chua", "source": "tu_soan"}
+{"id": "T-086", "question": "Dầu trong áp kế pít tông bị bẩn thì thay thế ra sao?", "label": "thiet_bi/sua_chua", "source": "tu_soan"}
+{"id": "T-087", "question": "Áp kế pít tông WIKA M2800 rò dầu ở van thì sửa thế nào?", "label": "thiet_bi/sua_chua", "source": "tu_soan"}
+{"id": "T-088", "question": "Đổi 25 kgf/cm² sang bar.", "label": "tinh_toan", "source": "tu_soan"}
+{"id": "T-089", "question": "Nhiệt kế chỉ 100,3 °C khi chuẩn 100,0 °C, sai số cho phép ±0,5 °C có đạt không?", "label": "tinh_toan", "source": "tu_soan"}
+{"id": "T-090", "question": "Tính trung bình ba lần đo 10,02; 10,05; 10,01 bar.", "label": "tinh_toan", "source": "tu_soan"}
+{"id": "T-091", "question": "Takhomet đọc 3005 vòng/phút, chuẩn 3000, sai số tương đối bao nhiêu phần trăm?", "label": "tinh_toan", "source": "tu_soan"}
+{"id": "T-092", "question": "100 psi bằng bao nhiêu MPa", "label": "tinh_toan", "source": "tu_soan"}
+{"id": "T-093", "question": "Áp kế lò xo cấp 1,6 thang 0-100 bar, tại 50 bar chỉ 51,2 bar có đạt không?", "label": "tinh_toan", "source": "tu_soan"}
+{"id": "T-094", "question": "Xin chào", "label": "khac", "source": "tu_soan"}
+{"id": "T-095", "question": "Bạn là ai, bạn làm được gì?", "label": "khac", "source": "tu_soan"}
+{"id": "T-096", "question": "Hôm nay thời tiết Hà Nội thế nào?", "label": "khac", "source": "tu_soan"}
+{"id": "T-097", "question": "Cảm ơn nhé", "label": "khac", "source": "tu_soan"}
+{"id": "T-098", "question": "Viết giúp tôi một bài thơ về mùa thu", "label": "khac", "source": "tu_soan"}
+{"id": "T-099", "question": "Giá vàng hôm nay bao nhiêu?", "label": "khac", "source": "tu_soan"}
+{"id": "F-01", "question": "Còn dùng chuẩn nào để kiểm?", "previous": "Van an toàn kiểm định theo quy trình nào?", "label": "danh_muc/chuan_cho_thiet_bi", "source": "tu_soan"}
+{"id": "F-02", "question": "Thế còn lĩnh vực nhiệt độ?", "previous": "Liệt kê các chuẩn mẫu lĩnh vực áp suất.", "label": "danh_muc/liet_ke_chuan", "source": "tu_soan"}
+{"id": "F-03", "question": "Vậy điều kiện môi trường khi kiểm định nó?", "previous": "Bình phân ly kiểm định theo quy trình nào?", "label": "van_ban/noi_dung", "source": "tu_soan"}
+{"id": "F-04", "question": "Nếu đọc 101,5 bar thì sao?", "previous": "Áp kế lò xo cấp 1 thang 0-160 bar tại 100 bar đọc 100,8 bar có đạt không?", "label": "tinh_toan", "source": "tu_soan"}
+{"id": "F-05", "question": "Còn cách vận hành nó?", "previous": "Áp kế pít tông MP-60M có dải đo bao nhiêu?", "label": "thiet_bi/van_hanh", "source": "tu_soan"}
+{"id": "F-06", "question": "Hiệu chuẩn thì sao?", "previous": "Đơn vị có kiểm định được nhiệt kế không?", "label": "danh_muc/nang_luc", "source": "tu_soan"}

@@ -47,6 +47,7 @@ class PathSettings(_Section):
     registry_dir: Path = Path(
         "registry_sources"
     )  # file danh mục 877 đã nạp (sổ đăng ký), không vào Qdrant
+    intent_model_dir: Path = Path("models/quyet-qtkd")  # Quyet-Small đã fine-tune (intent_training)
 
 
 class ServiceSettings(_Section):
@@ -469,20 +470,42 @@ class RegistrySettings(_Section):
     aliases: list[RegistryAlias] = Field(default_factory=list)
 
 
-class IntentModelSettings(_Section):
-    """Quyet-Small phân loại ý định câu hỏi trước khi tra sổ đăng ký (chạy CPU, không sinh văn bản).
+class IntentQuestion(_Section):
+    """Một câu hỏi phân loại của Quyet: lời hỏi và nhãn → mô tả (``None`` khi nhãn không cần mô tả)."""
 
-    ``labels``: nhãn → mô tả (``None`` cho nhãn "khác"). Câu hỏi nội dung văn bản / tính toán mà mô hình
-    chắc từ ``min_confidence`` trở lên (``bypass_registry``) không bị sổ đăng ký chặn lại.
-    Thiếu gói ``quyet`` hoặc tải lỗi thì tắt âm thầm: chat chạy như cũ.
+    instructions: str
+    labels: dict[str, str | None]
+
+    @model_validator(mode="after")
+    def _two_labels(self) -> IntentQuestion:
+        if not 2 <= len(self.labels) <= 10:
+            raise ValueError("một câu hỏi phân loại Quyet cần từ 2 đến 10 nhãn")
+        return self
+
+
+class IntentModelSettings(_Section):
+    """Quyet-Small đã fine-tune (``paths.intent_model_dir``) phân loại câu hỏi hai tầng, chạy CPU, không sinh văn bản.
+
+    Tầng 1 ``group``: nhóm dữ liệu câu hỏi cần tra (văn bản / danh mục / tài liệu thiết bị / tính toán / khác).
+    Tầng 2 ``types``: dạng câu hỏi trong từng nhóm; nhóm không có trong ``types`` thì không có tầng 2.
+    Nhóm trong ``bypass_registry`` mà mô hình chắc từ ``min_confidence`` không bị sổ đăng ký 877 chặn lại.
+    Đổi nhãn hay mô tả thì phải huấn luyện lại (``python -m intent_training.train``).
+    Thiếu gói ``quyet`` hoặc thư mục mô hình thì tắt âm thầm: chat chạy như cũ.
     """
 
     enabled: bool = True
-    model: str = "chinhnc/Quyet-1.0-Small"  # id Hugging Face hoặc thư mục cục bộ (chạy offline)
+    base_model: str = "chinhnc/Quyet-1.0-Small"  # mô hình gốc để fine-tune
     min_confidence: float = Field(default=0.6, ge=0, le=1)
-    instructions: str = "Câu hỏi của kiểm định viên thuộc loại nào?"
-    labels: dict[str, str | None] = Field(default_factory=dict)
+    group: IntentQuestion
+    types: dict[str, IntentQuestion] = Field(default_factory=dict)
     bypass_registry: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _known_groups(self) -> IntentModelSettings:
+        unknown = (set(self.types) | set(self.bypass_registry)) - set(self.group.labels)
+        if unknown:
+            raise ValueError(f"intent_model: nhóm không có trong group.labels: {sorted(unknown)}")
+        return self
 
 
 class DocSummarySettings(_Section):
@@ -525,7 +548,7 @@ class Settings(_Section):
     limit_clarify: LimitClarifySettings = Field(default_factory=LimitClarifySettings)
     doc_scopes: DocScopesSettings = Field(default_factory=DocScopesSettings)
     registry: RegistrySettings = Field(default_factory=RegistrySettings)
-    intent_model: IntentModelSettings = Field(default_factory=IntentModelSettings)
+    intent_model: IntentModelSettings
 
     def llm_model(self, role: LlmRole) -> str:
         """Model chat (vai trò LLM duy nhất còn lại)."""

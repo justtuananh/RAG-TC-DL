@@ -1,0 +1,751 @@
+{"id": "R-0000", "question": "Câu trả lời của chatbot", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0001", "question": "QTKĐ 1.061:2021 áp dụng cho loại van nào và phạm vi làm việc đến bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0002", "question": "QTKĐ 1.061:2021 quy định những chế độ kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0003", "question": "QTKĐ 1.061:2021 thay thế cho quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0004", "question": "Cơ quan nào biên soạn QTKĐ 1.061:2021?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0005", "question": "Van an toàn được định nghĩa như thế nào trong QTKĐ 1.061:2021?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0006", "question": "Áp suất chỉnh đặt của van an toàn là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0007", "question": "Độ quá áp của van an toàn được hiểu như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0008", "question": "Áp suất đóng của van an toàn là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0009", "question": "Áp suất xả của van an toàn là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0010", "question": "Độ chênh áp của van an toàn được định nghĩa thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0011", "question": "Khi kiểm định van an toàn phải thực hiện những phép kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0012", "question": "Điều kiện nhiệt độ, độ ẩm, áp suất khí quyển khi kiểm định van an toàn là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0013", "question": "Phòng thí nghiệm kiểm định van an toàn phải đáp ứng yêu cầu gì về môi trường?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0014", "question": "Trước khi kiểm định, phương tiện kiểm định và van an toàn phải được xử lý thế nào về điều kiện môi trường?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0015", "question": "Môi trường truyền áp suất được chọn như thế nào đối với van an toàn không được phép tiếp xúc với chất lỏng?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0016", "question": "Với các van an toàn khác, môi trường truyền áp suất thường là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0017", "question": "Khi kết nối hệ thống chuẩn mẫu, nếu là hệ thống thủy lực thì phải làm gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0018", "question": "Kiểm tra bên ngoài van an toàn gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0019", "question": "Trên van an toàn phải có những ký hiệu, mã hiệu nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0020", "question": "Đối với van an toàn kiểm định định kỳ, yêu cầu về kẹp chì hoặc dấu niêm phong là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0021", "question": "Kiểm tra khả năng làm việc của van an toàn được tiến hành ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0022", "question": "Van an toàn phải kín ở áp suất nào và phải mở khi nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0023", "question": "Kiểm tra độ kín và tính chịu tải của van an toàn ở áp suất bằng bao nhiêu lần áp suất lớn nhất theo thiết kế?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0024", "question": "Đối với van có hệ thống xả kín, đầu ra có phải thử ở áp suất 1,5 lần áp suất lớn nhất theo thiết kế không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0025", "question": "Áp suất thử độ kín phải được duy trì trong thời gian bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0026", "question": "Thời gian thử thủy tĩnh tối thiểu cho van DN ≤ 50 ở áp suất đến 40 bar là bao nhiêu phút?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0027", "question": "Thời gian thử thủy tĩnh tối thiểu cho van có DN từ 50 đến 65 và áp suất chỉnh đặt lớn hơn 63 bar là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0028", "question": "Thời gian thử thủy tĩnh tối thiểu cho van DN từ 150 đến 200 ở áp suất đến 40 bar là bao nhiêu phút?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0029", "question": "Với van DN từ 500 đến 600 và áp suất chỉnh đặt lớn hơn 63 bar, thời gian thử thủy tĩnh tối thiểu là bao nhiêu phút?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0030", "question": "Khi van đang chịu áp suất, có được điều chỉnh van không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0031", "question": "Khi thử van bằng khí và đang tăng áp suất, những ai được phép đến gần?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0032", "question": "Có được để áp suất vượt quá áp suất thử quy định không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0033", "question": "Khi kiểm tra đo lường, van an toàn được kiểm tra tại bao nhiêu điểm tương ứng với áp suất chỉnh đặt?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0034", "question": "Sai số của áp suất chỉnh đặt được xác định bằng công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0035", "question": "Giá trị cho phép của sai số áp suất chỉnh đặt là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0036", "question": "Độ chênh áp tối đa của van an toàn là bao nhiêu phần trăm áp suất chỉnh đặt?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0037", "question": "Van có đường kính trong nhỏ hơn 15 mm có độ chênh áp cho phép là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0038", "question": "Van có áp suất chỉnh đặt nhỏ hơn 3 bar có giới hạn độ chênh áp là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0039", "question": "Đối với van không điều chỉnh được độ chênh áp suất, độ chênh áp cho phép là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0040", "question": "Đối với chất lỏng không chịu nén, giới hạn độ chênh áp tối đa là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0041", "question": "Phải tiến hành phép kiểm tra độ chênh áp mấy lần để kiểm tra khả năng tái hoạt động của van?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0042", "question": "Phương tiện chuẩn dùng để kiểm định van an toàn phải có giới hạn đo trên như thế nào so với áp suất chỉnh đặt của van?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0043", "question": "Sai số của áp kế hiện số chuẩn dùng kiểm định van an toàn phải nhỏ hơn hoặc bằng bao nhiêu phần sai số cho phép của van?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0044", "question": "Thiết bị tạo áp suất dùng kiểm định van an toàn phải tạo được áp suất lớn hơn bao nhiêu lần áp suất chỉnh đặt của van?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0045", "question": "Độ tăng áp khi tạo chân không và độ giảm áp khi tạo áp suất dư của thiết bị tạo áp không được vượt quá bao nhiêu trong 5 phút?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0046", "question": "Ẩm kế dùng trong kiểm định van an toàn có phạm vi đo và sai số cho phép là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0047", "question": "Barômét dùng trong kiểm định van an toàn có phạm vi đo và sai số cho phép là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0048", "question": "Thước đo dùng trong kiểm định van an toàn có phạm vi đo và sai số cho phép là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0049", "question": "Sau khi kiểm định đạt, van an toàn được xử lý như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0050", "question": "Chu kỳ kiểm định của van an toàn là bao nhiêu tháng?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0051", "question": "Nếu van an toàn không đạt một trong các chỉ tiêu kỹ thuật thì xử lý thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0052", "question": "Trong quá trình kiểm định, nếu một nội dung kiểm tra không đạt thì có tiếp tục các bước sau không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0053", "question": "Biên bản kiểm định van an toàn được lập theo mẫu nào của QTKĐ 1.061:2021?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0054", "question": "Khi xác định áp suất mở van, thời điểm giá trị áp suất hệ thống bắt đầu bị tụt có ý nghĩa gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0055", "question": "Thời gian thử thủy tĩnh tối thiểu của van DN ≤ 50 và van DN từ 450 đến 500 ở áp suất lớn hơn 63 bar khác nhau thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0056", "question": "QTKĐ 1.062:2021 áp dụng cho thiết bị nào và phạm vi làm việc đến bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0057", "question": "QTKĐ 1.062:2021 thay thế quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0058", "question": "QTKĐ 1.062:2021 quy định các chế độ kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0059", "question": "Điều kiện nhiệt độ khi kiểm định bàn tạo áp là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0060", "question": "Độ ẩm tương đối cho phép khi kiểm định bàn tạo áp là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0061", "question": "Áp suất khí quyển khi kiểm định bàn tạo áp là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0062", "question": "Phòng kiểm định bàn tạo áp phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0063", "question": "Trước khi kiểm định, bàn tạo áp và áp kế chuẩn phải để trong phòng ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0064", "question": "Khi bàn tạo áp dùng môi trường truyền áp suất là chất lỏng, cần kiểm tra gì trước khi kiểm định?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0065", "question": "Nếu chất lỏng làm việc của bàn tạo áp bị bẩn, lẫn tạp chất thì phải làm gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0066", "question": "Chất lỏng bổ sung hoặc thay mới cho bàn tạo áp phải có yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0067", "question": "Kiểm tra bên ngoài bàn tạo áp gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0068", "question": "Trên bàn tạo áp phải ghi những thông tin gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0069", "question": "Kiểm tra kỹ thuật bàn tạo áp gồm những nội dung nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0070", "question": "Khi kiểm tra bơm nén phụ, cần quan sát hiện tượng gì tại các vị trí lắp áp kế?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0071", "question": "Bơm phụ phải có khả năng tạo áp suất tới bao nhiêu phần giới hạn áp suất làm việc của bàn tạo áp?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0072", "question": "Nếu bàn tạo áp có van an toàn bảo vệ bơm phụ, áp suất được nén tới khi nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0073", "question": "Không được tăng áp suất vượt quá bao nhiêu phần trăm giới hạn áp suất làm việc tối đa khi kiểm tra van an toàn của bàn tạo áp?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0074", "question": "Nếu tăng tới 20% giới hạn làm việc tối đa mà van an toàn vẫn chưa xả thì kết luận thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0075", "question": "Với bàn tạo áp một cấp không có bơm nén phụ, việc kiểm tra bơm chính được tiến hành như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0076", "question": "Khi kiểm tra bơm chính, áp suất phải tăng như thế nào và đạt tới đâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0077", "question": "Với bàn tạo áp có bơm nén phụ, dùng bơm phụ tạo áp suất đến bao nhiêu phần giới hạn làm việc lớn nhất?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0078", "question": "Sau khi dùng bơm phụ tạo áp, phải làm gì trước khi dùng bơm chính?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0079", "question": "Đối với bàn tạo áp có môi trường truyền áp suất là không khí, việc kiểm tra được tiến hành ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0080", "question": "Khi kiểm tra đo lường, áp suất được tạo đến đâu và duy trì trong bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0081", "question": "Sau khi duy trì áp suất 20 phút, độ tụt áp được quan sát trong bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0082", "question": "Độ tụt áp sau 5 phút của bàn tạo áp không được vượt quá bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0083", "question": "Sau khi kiểm tra xong, áp suất trong hệ thống được xử lý thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0084", "question": "Áp kế chuẩn dùng kiểm định bàn tạo áp phải có sai số không vượt quá bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0085", "question": "Đồng hồ bấm giây dùng kiểm định bàn tạo áp có phạm vi và sai số như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0086", "question": "Nhiệt kế thủy tinh thủy ngân dùng kiểm định bàn tạo áp có phạm vi và sai số bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0087", "question": "Chu kỳ kiểm định của bàn tạo áp là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0088", "question": "Sau khi kiểm định đạt, bàn tạo áp được cấp gì và dán gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0089", "question": "Nếu bàn tạo áp không đạt, cấp loại biên bản nào và xử lý tem cũ ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0090", "question": "Khi một nội dung kiểm tra không đạt, có tiếp tục kiểm tra các bước sau không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0091", "question": "QTKĐ 1.063:2021 áp dụng cho bình phân ly có phạm vi làm việc đến bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0092", "question": "QTKĐ 1.063:2021 thay thế quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0093", "question": "QTKĐ 1.063:2021 quy định những chế độ kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0094", "question": "Điều kiện nhiệt độ, độ ẩm, áp suất khí quyển khi kiểm định bình phân ly là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0095", "question": "Phòng kiểm định bình phân ly phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0096", "question": "Trước khi kiểm định, bình phân ly và phương tiện kiểm định phải để trong phòng ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0097", "question": "Kiểm tra bên ngoài bình phân ly gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0098", "question": "Bình phân ly phải có đầy đủ những bộ phận nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0099", "question": "Các vị trí gá, chìa vặn tháo lắp của bình phân ly phải ở tình trạng nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0100", "question": "Trên bình phân ly phải ghi những thông tin gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0101", "question": "Kiểm tra kỹ thuật bình phân ly được áp dụng cho trường hợp kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0102", "question": "Đối với kiểm định định kỳ, có áp dụng kiểm tra kỹ thuật không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0103", "question": "Khi kiểm định ban đầu, dùng dụng cụ gì để kiểm tra dung tích chứa và kích thước ngoài?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0104", "question": "Trước khi đo dung tích làm việc, phải tháo cút nối nào và làm gì với bình?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0105", "question": "Dùng ống đong chia độ bao nhiêu mL và đổ nước cất đến vạch nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0106", "question": "Nước cất được rót vào bình phân ly qua cút nào và dừng lại khi nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0107", "question": "Dung tích làm việc của bình phân ly được xác định theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0108", "question": "Dung tích làm việc của bình phân ly phải đạt yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0109", "question": "Khi kiểm tra đo lường, bình phân ly được đổ đầy bằng gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0110", "question": "Bình phân ly và áp kế chuẩn được lắp theo mấy cách?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0111", "question": "Áp suất trong bình phân ly được tăng đến giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0112", "question": "Sau khi đạt áp suất làm việc lớn nhất, van cách ly được đóng và duy trì áp suất trong bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0113", "question": "Sau 15 phút, quy trình đọc và ghi giá trị áp suất được thực hiện như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0114", "question": "Độ tụt áp của bình phân ly được tính từ những giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0115", "question": "Độ tụt áp trong bình trong 5 phút không được vượt quá bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0116", "question": "Áp kế chuẩn dùng kiểm định bình phân ly có phạm vi và cấp chính xác như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0117", "question": "Bàn tạo áp suất dùng kiểm định bình phân ly phải có độ tụt áp sau 5 phút không quá bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0118", "question": "Ống đong chia độ dùng kiểm định bình phân ly có phạm vi, cấp chính xác và độ chia bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0119", "question": "Chu kỳ kiểm định của bình phân ly là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0120", "question": "Sau khi kiểm định không đạt, bình phân ly được xử lý thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0121", "question": "QTKĐ 1.159:2021 áp dụng cho áp kế pít tông khí có phạm vi đo nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0122", "question": "Áp kế pít tông dầu theo QTKĐ 1.159:2021 có phạm vi đo và cấp chính xác đến bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0123", "question": "QTKĐ 1.159:2021 viện dẫn quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0124", "question": "Điều kiện nhiệt độ khi kiểm định áp kế pít tông là bao nhiêu và được phép thay đổi tối đa bao nhiêu mỗi giờ?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0125", "question": "Độ ẩm tương đối cho phép khi kiểm định áp kế pít tông là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0126", "question": "Phòng kiểm định áp kế pít tông phải đáp ứng những yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0127", "question": "Trước khi kiểm định, phương tiện kiểm định và áp kế pít tông phải để trong vị trí kiểm định ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0128", "question": "Với áp kế pít tông có ĐKĐBĐ nhỏ hơn 0,015%, phải tiến hành đo gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0129", "question": "Đối với áp suất tuyệt đối, bơm chân không phải hút trước trong bao lâu và dùng khí gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0130", "question": "Áp suất tuyệt đối trong buồng chân không phải nhỏ hơn bao nhiêu Pa?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0131", "question": "Khi sử dụng môi trường truyền áp suất là chất lỏng, phải làm gì với bọt khí?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0132", "question": "Trước khi kiểm định, phải kiểm tra hoạt động của áp kế pít tông ở bao nhiêu phần trăm giới hạn đo trên?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0133", "question": "Nếu áp kế hoạt động bình thường ở 50% giới hạn đo trên thì tiếp tục kiểm tra ở đâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0134", "question": "Mốc cơ sở áp suất chuẩn thường được xác định ở vị trí nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0135", "question": "Kiểm tra bên ngoài áp kế pít tông gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0136", "question": "Trên các quả cân phải được ghi khắc những thông tin gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0137", "question": "Yêu cầu đối với các quả cân có cùng giá trị áp suất danh nghĩa là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0138", "question": "Pít tông phải chuyển động như thế nào trong xi lanh đo?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0139", "question": "Kiểm tra phương của lực tác dụng và độ vuông góc của đĩa cân gốc được thực hiện bằng gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0140", "question": "Kiểm tra độ vuông góc của đĩa cân gốc với trục pít tông: độ lệch vượt quá bao nhiêu thì phải điều chỉnh?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0141", "question": "Kiểm tra độ kín của hệ thống tạo môi trường áp suất được thực hiện ở giới hạn đo nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0142", "question": "Đối với áp kế đo chân không và áp suất tuyệt đối, kiểm tra độ kín ở những giới hạn nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0143", "question": "Sau khi tạo áp suất tới giới hạn, phải chịu tải trong bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0144", "question": "Tốc độ hạ Vt1 không được lớn hơn bao nhiêu phần trăm tốc độ hạ Vt2?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0145", "question": "Thời gian quay tự do của pít tông được định nghĩa như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0146", "question": "Thời gian quay tự do được xác định ở áp suất bằng bao nhiêu phần trăm giới hạn đo trên?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0147", "question": "Vận tốc góc ban đầu khi xác định thời gian quay tự do là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0148", "question": "Thời gian quay tự do được xác định khi pít tông quay theo những chiều nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0149", "question": "Khi chênh lệch nhiệt độ pít tông/xi lanh lớn hơn 3 oC, thời gian quay tự do của áp kế pít tông được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0150", "question": "Sai số cho phép của phép đo thời gian quay tự do của áp kế pít tông là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0151", "question": "Sai số cho phép của phép đo nhiệt độ môi trường truyền áp suất khi kiểm định áp kế pít tông là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0152", "question": "Sai số cho phép của phép đo vận tốc góc ban đầu khi kiểm định áp kế pít tông là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0153", "question": "Tốc độ hạ của pít tông được xác định ở áp suất bằng bao nhiêu phần trăm giới hạn đo trên?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0154", "question": "Tốc độ hạ của pít tông áp kế được lấy trung bình từ mấy lần đo?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0155", "question": "Tốc độ hạ của pít tông không được vượt quá bao nhiêu so với giá trị quy định tại Bảng 4 của QTKĐ 1.159:2021?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0156", "question": "Độ nhạy của áp kế pít tông được xác định tại áp suất bằng bao nhiêu phần trăm giá trị đo trên?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0157", "question": "Áp kế pít tông được gọi là nhạy khi đặt khối lượng tương đương với áp suất bằng bao nhiêu phần trăm sai số cơ bản?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0158", "question": "Sai số khối lượng tương đối của đĩa cân gốc, pít tông, các quả cân được xác định theo phương pháp nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0159", "question": "Với áp kế có cấp chính xác từ 0,01% đến 0,05%, số điểm đo là bao nhiêu và phân bố thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0160", "question": "Với áp kế có cấp chính xác lớn hơn 0,05%, số điểm đo và các giá trị áp suất kiểm định là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0161", "question": "Sai số do cột chất lỏng gây ra không được vượt quá bao nhiêu phần sai số cho phép của áp kế?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0162", "question": "Khi cân bằng áp suất, các pít tông phải quay nhằm mục đích gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0163", "question": "Điều kiện để các pít tông ở vị trí cân bằng áp suất là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0164", "question": "Hệ số tuyến tính R được dùng để làm gì trong xác định diện tích hiệu dụng?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0165", "question": "Trường hợp R < 0,8 thì diện tích hiệu dụng và hệ số giãn nở áp suất được xác định thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0166", "question": "Trường hợp R ≥ 0,8 thì diện tích hiệu dụng được so sánh với giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0167", "question": "ĐKĐBĐ kiểu A của áp kế pít tông được ước lượng như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0168", "question": "ĐKĐBĐ mở rộng được tính với hệ số phủ k bằng bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0169", "question": "Khối lượng riêng không khí ở điều kiện tiêu chuẩn là bao nhiêu và có thể thay đổi tối đa bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0170", "question": "Nhiệt độ tiêu chuẩn dùng trong tính toán của áp kế pít tông là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0171", "question": "Áp kế pít tông chuẩn phải có ĐKĐBĐ nhỏ hơn bao nhiêu sai số cho phép của áp kế cần kiểm định khi cấp chính xác của nó từ 0,01% đến 0,02%?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0172", "question": "Nhiệt kế dùng kiểm định áp kế pít tông có phạm vi và sai số cho phép bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0173", "question": "Đồng hồ bấm giây điện tử dùng kiểm định áp kế pít tông có sai số cho phép bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0174", "question": "Chu kỳ kiểm định của áp kế pít tông là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0175", "question": "Sau khi kiểm định không đạt, áp kế pít tông được cấp loại biên bản nào và xử lý tem cũ ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0176", "question": "QTKĐ 1.160:2021 áp dụng cho loại áp kế nào và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0177", "question": "Cấp chính xác tối đa mà QTKĐ 1.160:2021 áp dụng là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0178", "question": "Nhiệt độ môi trường khi kiểm định theo QTKĐ 1.160:2021 là bao nhiêu và được thay đổi tối đa bao nhiêu mỗi giờ?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0179", "question": "Độ ẩm tương đối cho phép khi kiểm định theo QTKĐ 1.160:2021 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0180", "question": "Phòng kiểm định theo QTKĐ 1.160:2021 phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0181", "question": "Có được để ánh sáng mặt trời chiếu trực tiếp vào áp kế không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0182", "question": "Phương tiện kiểm định và áp kế phải để trong phòng ít nhất bao lâu trước khi kiểm định?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0183", "question": "Trước khi kiểm định, đầu nối của phương tiện kiểm định và áp kế phải được làm gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0184", "question": "Nếu dùng môi trường truyền áp suất là chất lỏng, phải đẩy hết gì trong hệ thống?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0185", "question": "Độ lệch cho phép khi lắp đặt áp kế chuẩn là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0186", "question": "Đối với áp kế chuẩn, chân không kế chuẩn kiểu chất lỏng, độ lệch cho phép khi lắp đặt là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0187", "question": "Khi lắp áp kế và chuẩn, phải chú ý điều gì về độ cao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0188", "question": "Nếu có chênh lệch chiều cao cột chất lỏng thì phải làm gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0189", "question": "Công thức bù áp suất do chênh lệch chiều cao cột chất lỏng gồm những đại lượng nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0190", "question": "Với trường hợp đo áp suất dư và môi trường truyền áp suất là khí, nguồn khí phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0191", "question": "Khi đo áp suất dư bằng khí, van điều áp và bộ phận điều chỉnh được dùng như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0192", "question": "Trong trường hợp đo áp suất tuyệt đối bằng khí, khi nào được phép dùng chuẩn đo áp suất dư kết hợp thiết bị đo áp suất khí quyển?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0193", "question": "Giá trị áp suất tuyệt đối đo được bằng tổng của những giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0194", "question": "Trong sơ đồ đo áp suất chênh áp bằng khí, các van cân bằng áp suất phải ở trạng thái nào khi tạo áp suất nền?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0195", "question": "Khi đo áp suất chênh áp, sau khi đóng van cân bằng thì áp suất chênh áp được tạo bằng gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0196", "question": "Với môi trường truyền áp suất là chất lỏng, các van điều áp được thay thế bằng gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0197", "question": "Khi nào có thể sử dụng bình phân ly trong kiểm định áp kế?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0198", "question": "Kiểm tra bên ngoài áp kế chuẩn gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0199", "question": "Bộ phận chỉ thị của áp kế phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0200", "question": "Kiểm tra kỹ thuật áp kế chuẩn gồm những nội dung nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0201", "question": "Bộ phận chỉ thị của áp kế phải hoạt động và chỉ thị được ít nhất đến giới hạn nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0202", "question": "Chức năng chỉnh zero phải hoạt động như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0203", "question": "Giá trị độ chia nhỏ nhất hoặc độ phân giải chỉ thị phải tuân theo dãy nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0204", "question": "Đối với áp kế có phạm vi đo lớn hơn 2500 bar, phải sử dụng chu trình kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0205", "question": "Chu trình kiểm định A gồm những loạt đo nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0206", "question": "Chu trình kiểm định B gồm những loạt đo nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0207", "question": "Khi áp suất đạt điểm đo lớn nhất, áp kế chỉ thị số phải chịu tải trong bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0208", "question": "Đối với áp kế chỉ thị tương tự, thời gian chịu tải tại điểm đo lớn nhất là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0209", "question": "Thời gian thay đổi áp suất và thời gian chờ đọc kết quả phải lớn hơn bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0210", "question": "Có được bật chức năng tự tạo áp suất trên áp kế trong thời gian chờ ổn định để đọc số liệu không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0211", "question": "Khi điều chỉnh áp suất, có được điều chỉnh quá giá trị ở từng điểm đo đã quy định không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0212", "question": "Sai số của áp kế được xác định theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0213", "question": "Sai số của áp kế không được vượt quá giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0214", "question": "Chu kỳ kiểm định của áp kế chuẩn hiện số và lò xo theo QTKĐ 1.160:2021 là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0215", "question": "Sau khi kiểm định đạt, áp kế được dán tem và cấp giấy gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0216", "question": "QTKĐ 1.190:2023 áp dụng cho thiết bị nào và giới hạn đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0217", "question": "DPI 610 theo QTKĐ 1.190:2023 có cấp chính xác bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0218", "question": "Nhiệt độ môi trường khi kiểm định DPI 610 là bao nhiêu và thay đổi tối đa bao nhiêu mỗi giờ?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0219", "question": "Độ ẩm tương đối khi kiểm định DPI 610 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0220", "question": "Phòng kiểm định DPI 610 phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0221", "question": "Có được để ánh sáng mặt trời chiếu trực tiếp vào DPI 610 không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0222", "question": "Phương tiện kiểm định và DPI 610 phải để trong phòng ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0223", "question": "Trước khi kiểm định, đầu nối của DPI 610 phải được làm gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0224", "question": "Nếu dùng môi trường truyền áp suất là chất lỏng, phải loại bỏ gì khỏi hệ thống?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0225", "question": "Độ lệch cho phép khi lắp DPI 610 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0226", "question": "Khi lắp DPI 610 và chuẩn, phải bảo đảm điều gì về độ cao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0227", "question": "Nếu chênh lệch chiều cao cột chất lỏng, phải tính gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0228", "question": "Nguồn khí dùng kiểm định DPI 610 phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0229", "question": "Với trường hợp đo áp suất dư bằng khí, van điều áp được dùng như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0230", "question": "Khi đo áp suất tuyệt đối bằng khí, khi nào được dùng chuẩn đo áp suất dư kết hợp thiết bị đo áp suất khí quyển?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0231", "question": "Trong sơ đồ đo chênh áp bằng khí, khi tạo áp suất nền các van cân bằng phải ở trạng thái nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0232", "question": "Với môi trường truyền áp suất là chất lỏng, nguồn tạo áp khí được thay bằng gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0233", "question": "Kiểm tra bên ngoài DPI 610 gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0234", "question": "Màn hình của DPI 610 phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0235", "question": "Kiểm tra kỹ thuật DPI 610 gồm những nội dung nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0236", "question": "Các phím chức năng của DPI 610 phải hoạt động như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0237", "question": "Bộ phận điều chỉnh áp suất của DPI 610 phải hoạt động ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0238", "question": "Khi xác định độ tăng/giảm áp, áp suất được tạo đến đâu và duy trì trong bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0239", "question": "Sau khi duy trì 15 phút, độ giảm hoặc tăng áp được quan sát trong bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0240", "question": "Độ tăng/giảm áp sau 5 phút không được vượt quá bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0241", "question": "Chu trình kiểm định DPI 610 gồm những loạt đo nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0242", "question": "Khi cần xác định độ tái lặp lại, thực hiện thêm những loạt đo nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0243", "question": "Khi áp suất đạt điểm đo lớn nhất, DPI 610 phải chịu tải trong bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0244", "question": "Thời gian thay đổi áp suất và chờ đọc kết quả phải lớn hơn bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0245", "question": "Có được điều chỉnh áp suất quá giá trị tại từng điểm đo không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0246", "question": "Sai số của DPI 610 được xác định theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0247", "question": "Sai số của DPI 610 không được vượt quá giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0248", "question": "Khi dùng áp kế pít tông làm chuẩn, phải áp dụng phương trình nào để tính áp suất?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0249", "question": "Chu kỳ kiểm định của DPI 610 là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0250", "question": "Sau khi kiểm định không đạt, DPI 610 được xử lý thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0251", "question": "QTKĐ 1.071:2022 áp dụng cho thiết bị nào và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0252", "question": "H3000 có cấp chính xác bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0253", "question": "Nhiệt độ môi trường khi kiểm định H3000 là bao nhiêu và thay đổi tối đa bao nhiêu mỗi giờ?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0254", "question": "Độ ẩm tương đối cho phép khi kiểm định H3000 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0255", "question": "Phòng kiểm định H3000 phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0256", "question": "Phương tiện kiểm định và H3000 phải để trong vị trí kiểm định ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0257", "question": "Khi môi trường truyền áp suất của chuẩn và H3000 khác nhau, có thể dùng gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0258", "question": "Trước khi kiểm định, phải kiểm tra độ sạch của dầu như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0259", "question": "Hoạt động của H3000 được kiểm tra ở áp suất bao nhiêu trước?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0260", "question": "Nếu H3000 hoạt động bình thường ở 350 bar thì tiếp tục kiểm tra ở đâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0261", "question": "Mốc cơ sở áp suất chuẩn của H3000 được xác định ở vị trí nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0262", "question": "Kiểm tra bên ngoài H3000 gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0263", "question": "Trên các quả cân của H3000 phải ghi khắc những gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0264", "question": "Kiểm tra độ vuông góc của đĩa cân gốc với trục pít tông bằng gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0265", "question": "Theo QTKĐ 1.071:2022, độ vuông góc của đĩa cân gốc với trục pít tông lệch quá bao nhiêu thì phải điều chỉnh?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0266", "question": "Khi kiểm tra độ kín, đặt các quả cân để thiết lập điểm áp suất bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0267", "question": "Hệ thống phải chịu tải trong bao lâu khi kiểm tra độ kín?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0268", "question": "Độ giảm áp suất sau 5 phút không được vượt quá bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0269", "question": "Tốc độ hạ Vt1 không được lớn hơn bao nhiêu phần trăm Vt2?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0270", "question": "Thời gian quay tự do của pít tông H3000 được xác định ở áp suất bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0271", "question": "Vận tốc góc ban đầu khi đo thời gian quay tự do là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0272", "question": "Công thức hiệu chỉnh thời gian quay tự do của pít tông H3000 khi chênh lệch nhiệt độ lớn hơn 3 oC là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0273", "question": "Phép đo thời gian quay tự do của pít tông H3000 có sai số cho phép là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0274", "question": "Nhiệt độ môi trường truyền áp suất khi kiểm định H3000 được đo với sai số cho phép bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0275", "question": "Vận tốc góc ban đầu khi kiểm tra H3000 được đo với sai số cho phép bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0276", "question": "Thời gian quay tự do của pít tông H3000 không được nhỏ hơn bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0277", "question": "Tốc độ hạ của pít tông được xác định ở áp suất bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0278", "question": "Tốc độ hạ của pít tông H3000 được lấy trung bình từ bao nhiêu lần đo?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0279", "question": "Tốc độ hạ của pít tông H3000 không được vượt quá bao nhiêu mm/min?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0280", "question": "Độ nhạy của H3000 được xác định ở áp suất bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0281", "question": "H3000 được coi là nhạy khi đặt khối lượng bao nhiêu mg tương đương với áp suất bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0282", "question": "Sai số đo áp suất của H3000 được xác định bằng hiệu giữa những giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0283", "question": "Khi xác định sai số, đĩa cân gốc phải được quay với vận tốc tối thiểu bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0284", "question": "Sai số được xác định cho những đối tượng nào và tại giá trị áp suất nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0285", "question": "Sai số tương đối của H3000 không được vượt quá bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0286", "question": "Khi quả cân được khắc độ theo gia tốc trọng trường tại nơi đo, giá trị P được tính thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0287", "question": "Khi quả cân được khắc độ theo gia tốc trọng trường khác, giá trị P được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0288", "question": "Chu kỳ kiểm định của H3000 là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0289", "question": "Sau khi kiểm định đạt, H3000 được dán tem và cấp gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0290", "question": "Nếu H3000 không đạt, xử lý tem kiểm định cũ như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0291", "question": "QTKĐ 1.016:2014 áp dụng cho loại áp kế nào và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0292", "question": "QTKĐ 1.016:2014 áp dụng cho những chế độ kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0293", "question": "Độ chính xác tối đa của áp kế thuộc phạm vi QTKĐ 1.016:2014 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0294", "question": "Nhiệt độ môi trường khi kiểm định áp kế có độ chính xác nhỏ hơn 0,4% là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0295", "question": "Nhiệt độ môi trường khi kiểm định áp kế có độ chính xác lớn hơn hoặc bằng 0,4% là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0296", "question": "Độ ẩm tương đối cho phép khi kiểm định theo QTKĐ 1.016:2014 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0297", "question": "Với phương tiện đo thông thường có giới hạn đo đến 2,5 bar, môi trường truyền áp suất là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0298", "question": "Với giới hạn đo lớn hơn 2,5 bar đến 600 bar, môi trường truyền áp suất là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0299", "question": "Với giới hạn đo lớn hơn 600 bar, môi trường truyền áp suất là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0300", "question": "Đối với phương tiện đo dùng để đo ôxy có giới hạn đo đến 6 bar, môi trường truyền áp suất là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0301", "question": "Đối với phương tiện đo ôxy có giới hạn đo lớn hơn 6 bar, môi trường truyền áp suất là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0302", "question": "Có được dùng buồng ngăn cách khí - chất lỏng để kiểm định phương tiện đo ôxy không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0303", "question": "Phương tiện kiểm định và chuẩn đo lường phải để trong phòng kiểm định ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0304", "question": "Trước khi kiểm định, đầu nối của phương tiện đo và chuẩn phải được làm gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0305", "question": "Khi dùng môi trường truyền áp suất là chất lỏng, phải đẩy hết gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0306", "question": "Trước khi kiểm định, hệ thống tạo áp suất được kiểm tra bằng cách nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0307", "question": "Kiểm tra bên ngoài áp kế gồm những yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0308", "question": "Bộ phận chỉ thị của áp kế chuẩn hiện số và lò xo phải đáp ứng những yêu cầu nào về nét, chữ số, mặt kính?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0309", "question": "Đối với áp kế lò xo, kim chỉ thị phải chuyển động như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0310", "question": "Chức năng chỉnh zero của áp kế phải hoạt động ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0311", "question": "Đơn vị đo áp suất ghi trên áp kế phải là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0312", "question": "Đối với áp kế lò xo, giá trị độ chia nhỏ nhất phải tuân theo dãy nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0313", "question": "Các điểm đo phải phân bố như thế nào trên thang đo?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0314", "question": "Với áp kế có độ chính xác nhỏ hơn 0,1%, số điểm kiểm định và số loạt đo là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0315", "question": "Với áp kế có độ chính xác từ 0,1% đến 0,6%, số điểm và số loạt đo là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0316", "question": "Với áp kế có độ chính xác lớn hơn 0,6%, số điểm và số loạt đo là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0317", "question": "Trước khi đo, thời gian duy trì áp suất tại giá trị nhỏ nhất và lớn nhất là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0318", "question": "Thời gian duy trì áp suất ở mỗi điểm đo và thời gian thay đổi điểm đo không được nhỏ hơn bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0319", "question": "Riêng tại điểm giới hạn đo lớn nhất, thời gian duy trì áp suất trước khi đo chiều giảm là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0320", "question": "Đối với áp kế lò xo, trước khi đọc kết quả phải làm gì để giảm ảnh hưởng của ma sát?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0321", "question": "Sai số cơ bản cho phép của áp kế khi kiểm định ban đầu là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0322", "question": "Sai số cơ bản cho phép của áp kế khi kiểm định định kỳ là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0323", "question": "Trong QTKĐ 1.016:2014, K được xác định theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0324", "question": "Sai số của áp kế cần kiểm định được xác định theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0325", "question": "Độ hồi sai của áp kế được xác định theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0326", "question": "Sai số khi tăng và khi giảm áp suất không được vượt quá giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0327", "question": "Độ hồi sai không được vượt quá giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0328", "question": "Áp kế pít tông dùng làm chuẩn phải có sai số như thế nào so với sai số cho phép của phương tiện cần kiểm định?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0329", "question": "Thiết bị tạo áp suất dùng kiểm định phải có độ tăng/giảm áp không vượt quá bao nhiêu trong 5 phút sau khi chịu tải 15 phút?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0330", "question": "Ni vô dùng trong kiểm định áp kế có sai số cho phép bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0331", "question": "QTKĐ 1.133:2020 áp dụng cho nhiệt kế nào và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0332", "question": "Nhiệt kế chỉ thị kim theo QTKĐ 1.133:2020 có sai số cho phép tối thiểu là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0333", "question": "QTKĐ 1.133:2020 áp dụng cho những chế độ kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0334", "question": "Điều kiện nhiệt độ khi kiểm định nhiệt kế chỉ thị kim là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0335", "question": "Độ ẩm tương đối khi kiểm định nhiệt kế chỉ thị kim là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0336", "question": "Nhiệt kế cần kiểm định phải được đặt như thế nào trong môi trường kiểm định?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0337", "question": "Nhiệt kế phải được đặt trong môi trường kiểm định ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0338", "question": "Kiểm tra bên ngoài nhiệt kế chỉ thị kim gồm nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0339", "question": "Kiểm tra kỹ thuật nhiệt kế chỉ thị kim gồm nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0340", "question": "Vạch chia của nhiệt kế phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0341", "question": "Kim chỉ thị của nhiệt kế không được có hiện tượng gì khi tăng, giảm nhiệt độ?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0342", "question": "Phép kiểm định nhiệt kế chỉ thị kim được thực hiện bằng phương pháp nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0343", "question": "Số chỉ của nhiệt kế cần kiểm định được so sánh với giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0344", "question": "Các điểm nhiệt độ kiểm tra phải cách đều nhau như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0345", "question": "Khoảng cách giữa hai điểm nhiệt độ kiểm tra liền kề không được lớn hơn bao nhiêu giá trị độ chia nhỏ nhất?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0346", "question": "Số điểm nhiệt độ kiểm tra không ít hơn bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0347", "question": "Sau khi nhiệt độ ổn định bao lâu thì tiến hành đọc số chỉ?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0348", "question": "Trình tự kiểm tra các điểm nhiệt độ được thực hiện như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0349", "question": "Sai số tại điểm nhiệt độ kiểm tra được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0350", "question": "Sai số tại mỗi điểm theo chiều tăng và giảm không được vượt quá giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0351", "question": "Độ hồi sai tại điểm kiểm tra được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0352", "question": "Độ hồi sai tại mỗi điểm không được vượt quá giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0353", "question": "Tổ hợp chuẩn nhiệt độ phải có sai số như thế nào so với sai số cho phép của nhiệt kế cần kiểm?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0354", "question": "Kết quả kiểm định được ghi vào mẫu nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0355", "question": "Nếu nhiệt kế đạt các chỉ tiêu, xử lý thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0356", "question": "Nếu nhiệt kế không đạt, xử lý tem kiểm định cũ ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0357", "question": "Trong quá trình kiểm định nhiệt kế chỉ thị kim, nếu một nội dung kiểm tra không đạt thì xử lý thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0358", "question": "Nhiệt kế chỉ thị kim có phạm vi -80 oC đến 700 oC thuộc quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0359", "question": "Số hiệu chính của chuẩn được sử dụng như thế nào trong tính sai số?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0360", "question": "Độ hồi sai được xác định từ hai giá trị nhiệt độ nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0361", "question": "QTKĐ 1.158:2021 áp dụng cho thiết bị nào và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0362", "question": "Thiết bị đo nhiệt độ kiểu chỉ thị số theo QTKĐ 1.158:2021 có sai số cho phép tối thiểu bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0363", "question": "QTKĐ 1.158:2021 áp dụng cho những chế độ kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0364", "question": "Điều kiện nhiệt độ khi kiểm định thiết bị đo nhiệt độ số là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0365", "question": "Độ ẩm tương đối khi kiểm định thiết bị đo nhiệt độ số là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0366", "question": "Khi kiểm định tại hiện trường, điều kiện nhiệt độ và độ ẩm phải theo quy định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0367", "question": "Phương tiện kiểm định và thiết bị phải để trong môi trường kiểm định ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0368", "question": "Trước khi kiểm định, cần chuẩn bị nguồn điện như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0369", "question": "Phần hiển thị của thiết bị phải được vệ sinh ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0370", "question": "Kiểm tra bên ngoài thiết bị đo nhiệt độ số gồm nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0371", "question": "Kiểm tra kỹ thuật thiết bị đo nhiệt độ số gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0372", "question": "Phần hiển thị số phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0373", "question": "Giá trị nhiệt độ hiển thị tại điều kiện môi trường phải như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0374", "question": "Đối với thiết bị dùng phần mềm đọc dữ liệu, phải bảo đảm điều gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0375", "question": "Sai số của thiết bị được xác định bằng phương pháp nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0376", "question": "Thiết bị đo nhiệt độ kiểu chỉ thị số phải kiểm tra ít nhất bao nhiêu điểm nhiệt độ và phân bố thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0377", "question": "Quá trình kiểm định được thực hiện theo chiều nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0378", "question": "Sau khi nhiệt độ ổn định bao lâu thì đọc giá trị?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0379", "question": "Tại mỗi điểm phải đọc ít nhất bao nhiêu lần và cách nhau bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0380", "question": "Trình tự kiểm tra theo chiều tăng và chiều giảm như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0381", "question": "Giá trị nhiệt độ chuẩn trung bình được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0382", "question": "Giá trị nhiệt độ trung bình đọc trên thiết bị được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0383", "question": "Sai số tại điểm kiểm tra được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0384", "question": "Kết quả đo đạt yêu cầu khi nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0385", "question": "Độ hồi sai được xác định theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0386", "question": "Độ hồi sai đạt yêu cầu khi nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0387", "question": "Tổ hợp chuẩn nhiệt độ phải có ĐKĐBĐ như thế nào so với sai số cho phép của thiết bị?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0388", "question": "Đồng hồ bấm giây điện tử dùng kiểm định có phạm vi và sai số bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0389", "question": "Chu kỳ kiểm định của thiết bị đo nhiệt độ kiểu chỉ thị số là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0390", "question": "Sau khi kiểm định không đạt, thiết bị được xử lý thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0391", "question": "QTHC 1.021:2020 áp dụng cho loại thiết bị nào và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0392", "question": "Thiết bị chuyển đổi nhiệt độ loại điện áp và loại dòng điện có sai số cho phép đến bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0393", "question": "QTHC 1.021:2020 quy định những phép hiệu chuẩn nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0394", "question": "Điều kiện nhiệt độ khi hiệu chuẩn thiết bị chuyển đổi nhiệt độ là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0395", "question": "Độ ẩm môi trường khi hiệu chuẩn thiết bị chuyển đổi nhiệt độ là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0396", "question": "Phương tiện hiệu chuẩn và đối tượng hiệu chuẩn phải được đặt trong vị trí hiệu chuẩn ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0397", "question": "Phương tiện hiệu chuẩn phải làm việc theo tài liệu nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0398", "question": "Kiểm tra bên ngoài đối tượng hiệu chuẩn gồm nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0399", "question": "Khi kiểm tra kỹ thuật, điện trở cách điện được đo bằng dụng cụ nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0400", "question": "Điện trở cách điện giữa vỏ bảo vệ và đầu đo phải không nhỏ hơn bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0401", "question": "Khi đo điện trở cách điện, các cực của Megômmét được nối như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0402", "question": "Khi kiểm tra trạng thái hoạt động, hệ thống chuẩn được thiết lập về nhiệt độ nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0403", "question": "Tín hiệu điện đầu ra phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0404", "question": "Phép kiểm tra đo lường được thực hiện bằng cách nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0405", "question": "Thiết bị chuyển đổi nhiệt độ phải kiểm tra ít nhất bao nhiêu điểm nhiệt độ?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0406", "question": "Các điểm kiểm tra phải được chia đều trong dải nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0407", "question": "Khi nhiệt độ đạt giá trị cần kiểm tra, phải để ổn định ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0408", "question": "Trình tự đọc số chỉ tại mỗi điểm được thực hiện như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0409", "question": "Số lượt đọc tại mỗi điểm không ít hơn bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0410", "question": "Sau khi kiểm tra chiều tăng, tiến hành chiều giảm từ đâu đến đâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0411", "question": "Hệ số quy đổi tín hiệu điện c được tính từ những đại lượng nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0412", "question": "Giá trị chuyển đổi tương ứng từ nhiệt độ sang tín hiệu điện được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0413", "question": "Giá trị nhiệt độ chuẩn trung bình tại mỗi điểm được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0414", "question": "Giá trị tín hiệu điện trung bình tại mỗi điểm được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0415", "question": "Sai số tín hiệu điện tại mỗi điểm được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0416", "question": "Độ hồi trễ tại mỗi điểm được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0417", "question": "Tổ hợp chuẩn phải có sai số hoặc ĐKĐBĐ như thế nào so với đối tượng hiệu chuẩn?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0418", "question": "Thiết bị đo điện áp và dòng điện một chiều phải có sai số như thế nào so với đối tượng?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0419", "question": "Chu kỳ hiệu chuẩn được khuyến nghị của thiết bị chuyển đổi nhiệt độ là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0420", "question": "Sau khi hiệu chuẩn, thiết bị được dán tem và cấp giấy gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0421", "question": "QTHC 1.024:2021 áp dụng cho tủ vi khí hậu có nhiệt độ làm việc bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0422", "question": "Tủ vi khí hậu thuộc QTHC 1.024:2021 có độ ẩm làm việc bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0423", "question": "QTHC 1.024:2021 quy định những phép hiệu chuẩn nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0424", "question": "Điều kiện nhiệt độ khi hiệu chuẩn tủ vi khí hậu là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0425", "question": "Độ ẩm môi trường khi hiệu chuẩn tủ vi khí hậu là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0426", "question": "Nguồn điện khi hiệu chuẩn tủ vi khí hậu phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0427", "question": "Tủ vi khí hậu phải được chuẩn bị làm việc theo tài liệu nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0428", "question": "Các đầu đo nhiệt độ và độ ẩm chuẩn phải được bố trí như thế nào trong tủ?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0429", "question": "Khoảng cách từ đầu đo đến thành tủ là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0430", "question": "Một đầu đo chuẩn được bố trí ở vị trí nào của tủ?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0431", "question": "Với tủ có thể tích ≤ 0,5 m3, số đầu đo chuẩn là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0432", "question": "Với tủ có thể tích > 0,5 m3, số đầu đo chuẩn là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0433", "question": "Kiểm tra bên ngoài tủ vi khí hậu gồm những yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0434", "question": "Gioăng của tủ phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0435", "question": "Lượng nước dự trữ dùng tạo ẩm phải như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0436", "question": "Đối với tủ mới đưa vào sử dụng, các cơ cấu giá đỡ an toàn khi vận chuyển phải được xử lý ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0437", "question": "Kiểm tra kỹ thuật tủ vi khí hậu gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0438", "question": "Bộ chỉ thị của tủ phải hoạt động như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0439", "question": "Quạt đối lưu của tủ phải hoạt động ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0440", "question": "Phép kiểm tra đo lường tủ được thực hiện bằng phương pháp nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0441", "question": "Số điểm nhiệt độ, độ ẩm kiểm tra không ít hơn bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0442", "question": "Các điểm kiểm tra phải cách đều và được kiểm tra theo chiều nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0443", "question": "Các phép đo được thực hiện khi giá trị của tủ đã ổn định trong bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0444", "question": "Số lần đọc tại mỗi điểm không nhỏ hơn bao nhiêu và cách nhau bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0445", "question": "Giá trị nhiệt độ và độ ẩm trung bình đọc trên tủ được dùng làm gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0446", "question": "Giá trị nhiệt độ và độ ẩm trung bình tại tâm hình học đọc trên chuẩn được dùng làm gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0447", "question": "Trình tự đọc tại một điểm kiểm tra được thực hiện như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0448", "question": "Khi kiểm tra nhiệt độ, tham số độ ẩm được đặt ở trạng thái nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0449", "question": "Khi kiểm tra độ ẩm, nhiệt độ trong tủ được giữ không đổi ở bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0450", "question": "Số hiệu chính nhiệt độ tại mỗi điểm được xác định từ những giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0451", "question": "Độ ổn định nhiệt độ của tủ được xác định từ những giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0452", "question": "Độ đồng đều nhiệt độ của tủ được xác định từ những vị trí đầu đo nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0453", "question": "Số hiệu chính độ ẩm tại mỗi điểm được xác định từ những giá trị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0454", "question": "Độ ổn định độ ẩm của tủ được xác định như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0455", "question": "Độ đồng đều độ ẩm của tủ được xác định từ những vị trí đầu đo nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0456", "question": "Tủ vi khí hậu sau khi hiệu chuẩn được dán tem và cấp giấy gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0457", "question": "Chu kỳ hiệu chuẩn được khuyến nghị của tủ vi khí hậu là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0458", "question": "Kết luận sự phù hợp của tủ được thực hiện khi nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0459", "question": "Khi một nội dung kiểm tra không đạt, có tiếp tục các bước sau không?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0460", "question": "Độ không đảm bảo đo của phép hiệu chuẩn tủ được chia thành những loại nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0461", "question": "QTKĐ 1.061:2016 áp dụng cho khí áp kế có phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0462", "question": "Khí áp kế thuộc QTKĐ 1.061:2016 có sai số cho phép đến bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0463", "question": "QTKĐ 1.061:2016 áp dụng cho những chế độ kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0464", "question": "Điều kiện nhiệt độ khi kiểm định khí áp kế là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0465", "question": "Độ ẩm tương đối khi kiểm định khí áp kế là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0466", "question": "Khí áp kế và phương tiện kiểm định phải được đặt trong vị trí kiểm định ít nhất bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0467", "question": "Trước khi kiểm định, phải khởi động thử những thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0468", "question": "Khí áp kế được đặt vào đâu trong tủ kiểm định?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0469", "question": "Tủ kiểm định khí áp kế được nối với những thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0470", "question": "Kiểm tra bên ngoài khí áp kế gồm những yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0471", "question": "Mặt kính của khí áp kế phải như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0472", "question": "Khí áp kế phải có đầy đủ những thông tin gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0473", "question": "Đối với khí áp kế tương tự, kim chỉ thị phải đáp ứng yêu cầu gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0474", "question": "Đầu kim phải phủ được bao nhiêu chiều dài của vạch chia ngắn nhất?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0475", "question": "Nhiệt kế kèm theo khí áp kế phải được gắn ở đâu và còn trong chu kỳ nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0476", "question": "Tư thế lắp đặt, đơn vị đo, số sản xuất phải được ghi như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0477", "question": "Kiểm tra kỹ thuật khí áp kế gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0478", "question": "Các phím chức năng của khí áp kế phải hoạt động như thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0479", "question": "Bộ phận chỉ thị phải chỉ thị được ít nhất đến đâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0480", "question": "Đơn vị đo áp suất ghi trên khí áp kế phải là gì?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0481", "question": "Sai số cơ bản cho phép của khí áp kế khi kiểm định ban đầu là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0482", "question": "Sai số cơ bản cho phép của khí áp kế khi kiểm định định kỳ là bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0483", "question": "Nếu độ chính xác không được công bố, sai số cho phép của khí áp kế tương tự được xác định thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0484", "question": "Sai số được kiểm tra tại ít nhất bao nhiêu điểm và theo những chiều nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0485", "question": "Tại mỗi điểm đo, áp suất phải ổn định trong bao lâu; tại giới hạn đo trên là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0486", "question": "Danh mục quy trình kiểm định của Phòng gồm những lĩnh vực nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0487", "question": "QTKĐ 1.159:2021 thuộc lĩnh vực nào và có phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0488", "question": "QTKĐ 1.016:2014 thuộc lĩnh vực nào và độ chính xác đến bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0489", "question": "QTKĐ 1.160:2021 thuộc lĩnh vực nào và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0490", "question": "QTKĐ 1.061:2016 dùng cho thiết bị gì và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0491", "question": "QTKĐ 1.071:2022 dùng cho thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0492", "question": "QTKĐ 1.190:2023 dùng cho thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0493", "question": "QTKĐ 1.133:2020 dùng cho thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0494", "question": "QTKĐ 1.158:2021 dùng cho thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0495", "question": "QTHC 1.021:2020 dùng cho thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0496", "question": "QTHC 1.024:2021 dùng cho thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0497", "question": "Lĩnh vực tốc độ vòng quay trong danh mục gồm những quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0498", "question": "Lĩnh vực dung tích, lưu lượng gồm những quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0499", "question": "Lĩnh vực hóa lý gồm những quy trình kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0500", "question": "Quy trình nào trong danh mục dùng cho tủ sấy?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0501", "question": "Kiểm định Van An Toàn (QTKĐ 1.061)", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0502", "question": "Phạm vi đo lường của van an toàn trong QTKĐ 1.061 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0503", "question": "Điều kiện môi trường cần thiết khi kiểm định van an toàn là gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0504", "question": "Độ chênh áp (blowdown) của van an toàn được xác định như thế nào?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0505", "question": "Van an toàn cần được kiểm định định kỳ bao lâu một lần?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0506", "question": "Các bước kiểm tra bên ngoài van an toàn gồm những gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0507", "question": "Sai số cho phép của van an toàn theo QTKĐ 1.061 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0508", "question": "Kiểm định Bàn Tạo Áp (QTKĐ 1.062)", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0509", "question": "Bàn tạo áp trong QTKĐ 1.062 có thể tạo áp suất tối đa bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0510", "question": "Kiểm tra độ kín của bàn tạo áp được thực hiện như thế nào?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0511", "question": "Thiết bị chuẩn nào được sử dụng để kiểm định bàn tạo áp?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0512", "question": "Bàn tạo áp phải giữ áp suất trong bao lâu khi kiểm tra độ kín?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0513", "question": "Điều kiện về nhiệt độ khi kiểm định bàn tạo áp là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0514", "question": "Kiểm định Bình Phân Ly (QTKĐ 1.063)", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0515", "question": "Bình phân ly dùng để làm gì trong hệ thống đo lường áp suất?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0516", "question": "Áp suất làm việc tối đa của bình phân ly theo QTKĐ 1.063 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0517", "question": "Các phép kiểm tra kỹ thuật đối với bình phân ly gồm những gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0518", "question": "Tại sao QTKĐ 1.063 có độ chính xác truy xuất thấp hơn các quy trình khác?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0519", "question": "Kiểm định Cân Piston (QTKĐ 1.071)", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0520", "question": "Model cân piston được đề cập trong QTKĐ 1.071 là gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0521", "question": "Phạm vi đo của cân piston H3000-SP-70/700 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0522", "question": "Diện tích hiệu dụng của piston là gì và cách tính như thế nào?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0523", "question": "Thời gian quay tự do của piston (free-spinning time) tối thiểu là bao nhiêu giây?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0524", "question": "Công thức tính áp suất của cân piston là gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0525", "question": "Hệ số nở nhiệt của piston ảnh hưởng đến kết quả đo như thế nào?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0526", "question": "Kiểm định Áp Kế Piston (QTKĐ 1.159)", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0527", "question": "Phạm vi đo của áp kế piston theo QTKĐ 1.159 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0528", "question": "Độ nhạy của áp kế piston được kiểm tra như thế nào?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0529", "question": "Sai số cho phép của áp kế piston loại chính xác cao là bao nhiêu phần trăm?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0530", "question": "Áp kế piston cần bao nhiêu lần đo để xác định sai số?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0531", "question": "Môi chất sử dụng trong quá trình kiểm định áp kế piston là gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0532", "question": "Kiểm định Áp Kế Chuẩn (QTKĐ 1.160)", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0533", "question": "QTKĐ 1.160 áp dụng cho những loại áp kế chuẩn nào?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0534", "question": "Phạm vi đo của áp kế chuẩn theo QTKĐ 1.160 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0535", "question": "Độ tụt áp cho phép trong kiểm định áp kế chuẩn là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0536", "question": "Chu kỳ kiểm định của áp kế chuẩn là bao lâu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0537", "question": "Sự khác biệt giữa áp kế số và áp kế lò xo trong QTKĐ 1.160 là gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0538", "question": "Kiểm định Thiết Bị DPI 610 (QTKĐ 1.190)", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0539", "question": "Thiết bị DPI 610 có phạm vi đo áp suất bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0540", "question": "DPI 610 thuộc hãng sản xuất nào?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0541", "question": "Điều kiện môi trường khi kiểm định DPI 610 là gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0542", "question": "Sai số cho phép của DPI 610 theo QTKĐ 1.190 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0543", "question": "DPI 610 có thể đo các đại lượng nào ngoài áp suất?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0544", "question": "Quy Trình Kiểm Định Chung", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0545", "question": "Ba giai đoạn kiểm định chính trong tất cả các QTKĐ là gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0546", "question": "Kiểm định ban đầu, định kỳ và sau sửa chữa khác nhau như thế nào?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0547", "question": "Thiết bị đo nhiệt độ và độ ẩm cần có độ chính xác bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0548", "question": "Khi nào một thiết bị bị kết luận không đạt kiểm định?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0549", "question": "Giấy chứng nhận kiểm định có giá trị trong bao lâu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0550", "question": "Ai có thẩm quyền cấp giấy chứng nhận kiểm định?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0551", "question": "Biên bản kiểm định cần ghi những thông tin gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0552", "question": "Điều Kiện Môi Trường & Kỹ Thuật", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0553", "question": "Nhiệt độ phòng tiêu chuẩn khi thực hiện kiểm định là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0554", "question": "Độ ẩm tương đối cho phép trong phòng kiểm định là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0555", "question": "Áp suất khí quyển tiêu chuẩn trong các QTKĐ là bao nhiêu mbar?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0556", "question": "Tại sao cần kiểm soát nhiệt độ chặt chẽ khi kiểm định thiết bị đo áp suất?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0557", "question": "Thuật Ngữ & Khái Niệm", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0558", "question": "Sự khác biệt giữa \"kiểm định\" (calibration/verification) và \"hiệu chuẩn\" (calibration) là gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0559", "question": "AKKĐ là viết tắt của gì và được sử dụng trong quy trình nào?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0560", "question": "Áp suất chuẩn trong chế độ đo áp suất tương đối tại điểm kiểm tra thứ i ứng với điểm mốc cơ sở áp suất của áp kế píttông chuẩn được tính theo công thức", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0561", "question": "diện tích hiệu dụng của píttông của AKKĐ tại điểm kiểm tra thứ i được tính từ công thức nào", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0562", "question": "Xác định hệ số tuyến tính R như thế nào", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
+{"id": "R-0563", "question": "Theo QTKĐ 1.005 thì phòng kiểm định nhiệt ẩm kế phải đảm bảo nhiệt độ và độ ẩm môi trường bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0564", "question": "Kiểm định thiết bị đo nhiệt độ - độ ẩm không khí thì phải kiểm tra ít nhất mấy điểm và mỗi điểm đọc số chỉ mấy lần?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0565", "question": "QTKĐ 1.017 yêu cầu kiểm chỉ thị nhiệt độ hiện số ở tối thiểu bao nhiêu điểm, có phải đo cả chiều tăng và chiều giảm không?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0566", "question": "Bộ chỉ thị nhiệt độ dùng với cặp nhiệt khi nối tắt đầu vào thì phải hiển thị giá trị gì mới đạt?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0567", "question": "Sai số cho phép của nhiệt kế điện trở công nghiệp cấp A và cấp B được tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0568", "question": "Khi xác định sai số nhiệt kế điện trở Pt100 theo điện trở thì tính điện trở chuẩn Rc thế nào, các hệ số A, B, C bằng bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0569", "question": "Kiểm định cặp nhiệt điện bằng vôn mét chuẩn mà đầu tự do không giữ ở 0 độ C thì hiệu chính sức nhiệt điện động như thế nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0570", "question": "Bình ổn nhiệt điểm không TH-12 đạt yêu cầu khi sai lệch bình phương trung bình nhiệt độ tái lập không quá bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0571", "question": "Theo QTKĐ 1.092, kiểm tra độ đồng đều trường nhiệt độ của bình ổn nhiệt làm thế nào và yêu cầu bao nhiêu độ trên cm?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0572", "question": "Nhiệt kế thủy tinh thủy ngân nhúng toàn phần, phạm vi 0 đến 100 độ C, độ chia 0,1 độ thì sai số cho phép là bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0573", "question": "QTKĐ 1.106 tính số hiệu chính cho phần cột chất lỏng lộ ra ngoài theo công thức nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0574", "question": "Độ ổn định nhiệt độ của lò nhiệt độ chuẩn TCH-1200 được tính thế nào và giới hạn cho phép là bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0575", "question": "Chu kỳ kiểm định lò nhiệt độ chuẩn theo QTKĐ 1.197 là bao lâu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0576", "question": "Khi kiểm định nhiệt kế trong bình ổn nhiệt thì chiều sâu nhúng tối thiểu là bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0577", "question": "Điện trở cách điện giữa vỏ và dây dẫn của cảm biến nhiệt độ đo bằng megaôm phải đạt tối thiểu bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0578", "question": "Tổ hợp chuẩn dùng kiểm định phương tiện đo nhiệt độ phải có sai số hoặc độ không đảm bảo đo nhỏ hơn bao nhiêu so với sai số cho phép của thiết bị cần kiểm?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0579", "question": "Thiết bị đo nhiệt độ phải đặt trong phòng kiểm định bao lâu trước khi bắt đầu kiểm định?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0580", "question": "Ống đong chia độ dung tích 100 mL thì sai số cho phép lớn nhất là bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0581", "question": "Theo QTKĐ 1.085, khi kiểm định dụng cụ đo dung tích thủy tinh thì nhiệt độ nước được thay đổi tối đa bao nhiêu trong một phép đo?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0582", "question": "Bình định mức cấp B dung tích 100 mL có sai số cho phép lớn nhất bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0583", "question": "Kiểm tra độ kín van xả của buret làm thế nào, giữ nước trong bao lâu và mức nước được thay đổi bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0584", "question": "QTKĐ 1.022 quy định chênh lệch nhiệt độ giữa nước cất và môi trường khi kiểm định không vượt quá bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0585", "question": "Nhiệt độ tiêu chuẩn của dụng cụ đo dung tích thủy tinh như bình định mức, ống đong, pipet là bao nhiêu độ?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0586", "question": "Cột đo xăng dầu khi kiểm định có sai số lớn nhất cho phép bao nhiêu, chênh lệch sai số giữa hai lần thử cùng lưu lượng được bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0587", "question": "Lưu lượng lớn nhất đạt được của cột bơm xăng phải tối thiểu bao nhiêu phần trăm lưu lượng ghi trên nhãn và tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0588", "question": "Lượng cấp phát tối thiểu Vmin của cột đo xăng dầu được hiểu là gì?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0589", "question": "QTKĐ 1.205 yêu cầu sai số lưu lượng của thiết bị FC9531 nằm trong giới hạn nào và phải kiểm những kênh nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0590", "question": "Sai số đo lưu lượng tương đối của lưu lượng kế chất lỏng tại mỗi điểm kiểm tra tính theo công thức nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0591", "question": "Thiết bị đo lưu lượng chất lỏng có chu kỳ kiểm định bao lâu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0592", "question": "Khi kiểm định thiết bị đo lưu lượng bằng chuẩn lưu lượng thì cần tối thiểu bao nhiêu điểm kiểm tra và mỗi điểm đọc mấy lần?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0593", "question": "Kiểm định thiết bị đo lưu lượng thì nguồn điện cung cấp phải có điện áp và tần số bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0594", "question": "Kiểm định takhomet đo không tiếp xúc thì đặt tần số máy phát chuẩn theo tốc độ cần kiểm như thế nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0595", "question": "Quy trình kiểm định takhomet hiện số áp dụng cho phạm vi đo tiếp xúc và không tiếp xúc đến bao nhiêu vòng/phút?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0596", "question": "Ai là chủ nhiệm biên soạn QTKĐ 1.072?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0597", "question": "Quy trình kiểm định đồng hồ đo tốc độ vòng quay kim chỉ ИO-30 dự kiến gồm những phép kiểm tra đo lường nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0598", "question": "Sai số đo tốc độ vòng quay khi kiểm định được tính như thế nào và lấy trung bình bao nhiêu lần đọc?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0599", "question": "Máy đo pH có giá trị độ chia 0,01 pH thì sai số cho phép là bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0600", "question": "Theo QTKĐ 1.107, kiểm tra độ trôi của phương tiện đo pH thực hiện ra sao?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0601", "question": "Độ lặp lại của máy đo pH xác định bằng cách nào và không được lớn hơn bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0602", "question": "Theo QTKĐ 1.033, độ tụt áp của bàn tạo áp sau 5 phút không được vượt quá bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0603", "question": "Kiểm định bàn tạo áp đến 1 400 bar thì điều kiện môi trường và áp suất khí quyển yêu cầu bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0604", "question": "QTKĐ 1.037 xác định dung tích làm việc của bình phân ly bằng cách nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0605", "question": "Kiểm định bình phân ly thì phải duy trì áp suất làm việc lớn nhất bao lâu rồi mới chỉnh lại và đọc độ giảm áp?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0606", "question": "Áp kế lò xo trong bộ thiết bị kiểm tra khí tài lặn ПКУ-М có những phạm vi đo và cấp chính xác nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0607", "question": "QTKĐ 1.139 hiệu chính áp suất thủy tĩnh thế nào khi áp kế chuẩn và áp kế cần kiểm đặt lệch độ cao?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0608", "question": "Khi kiểm tra độ kín giữa khoang + và khoang - của áp kế chênh áp ПКУ-М thì áp suất được phép thay đổi bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0609", "question": "QTKĐ 1.140 yêu cầu giữ áp suất ổn định bao lâu tại mỗi điểm đo và tại giới hạn đo trên trước khi đọc kết quả?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0610", "question": "Van an toàn trên thiết bị kiểm tra khí tài lặn ПКУ-М phải bắt đầu xả khí ở áp suất bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0611", "question": "QTKĐ 1.141 yêu cầu sai số lưu lượng tiêu hao của thiết bị ПКУ-М không vượt quá bao nhiêu phần trăm?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0612", "question": "Sai số cơ bản cho phép của áp kế kim khi kiểm định ban đầu và định kỳ là bao nhiêu, giá trị K tính thế nào?", "label": "van_ban/noi_dung", "source": "eval_set_linh_vuc.jsonl"}
+{"id": "R-0613", "question": "Chu kỳ kiểm định bàn tạo áp theo QTKĐ 1.062 là bao nhiêu tháng?", "label": "van_ban/noi_dung", "source": "eval_set_ext.jsonl"}
+{"id": "R-0614", "question": "Chu kỳ kiểm định của bình phân ly là bao nhiêu tháng?", "label": "van_ban/noi_dung", "source": "eval_set_ext.jsonl"}
+{"id": "R-0615", "question": "Chu kỳ kiểm định của thiết bị DPI 610 là bao lâu?", "label": "van_ban/noi_dung", "source": "eval_set_ext.jsonl"}
+{"id": "R-0616", "question": "Hệ số a và b khi đánh giá độ không đảm bảo đo thiết bị đo áp suất số được xác định bằng phương pháp nào?", "label": "van_ban/noi_dung", "source": "eval_set_ext.jsonl"}
+{"id": "R-0617", "question": "QTKĐ 1.159 viện dẫn tài liệu nào?", "label": "van_ban/noi_dung", "source": "eval_set_ext.jsonl"}
+{"id": "R-0618", "question": "Khi kiểm tra độ kín hệ thống tạo môi trường áp suất của áp kế pittông tiêu chuẩn, tốc độ hạ Vt1 không được lớn hơn bao nhiêu phần trăm tốc độ hạ Vt2?", "label": "van_ban/noi_dung", "source": "eval_set_ext.jsonl"}
+{"id": "R-0619", "question": "Các phép kiểm định áp kế pít tông H3000 gồm những phép nào?", "label": "van_ban/noi_dung", "source": "eval_set_ext.jsonl"}
+{"id": "R-0620", "question": "ĐKĐBĐ diện tích hiệu dụng khi xác định độ chính xác áp kế pittông tiêu chuẩn lấy từ giấy chứng nhận hiệu chuẩn với hệ số phủ bằng bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_ext.jsonl"}
+{"id": "R-0621", "question": "Chu kỳ kiểm định của thiết bị đo áp suất số AKKĐ là bao lâu?", "label": "van_ban/noi_dung", "source": "eval_set_ext.jsonl"}
+{"id": "R-0622", "question": "Sai số cho phép của áp suất chỉnh đặt van an toàn là bao nhiêu?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0623", "question": "Điều kiện nhiệt độ, độ ẩm và áp suất khí quyển khi tiến hành kiểm định van an toàn là gì?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0624", "question": "Van an toàn kiểm định định kỳ có cần kẹp chì hoặc dấu niêm phong không?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0625", "question": "Phạm vi làm việc tối đa của van an toàn theo QTKĐ 1.061 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0626", "question": "Sai số cho phép của phép đo thời gian quay tự do của píttông áp kế (QTKĐ 1.159) là bao nhiêu giây?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0627", "question": "Nhiệt độ môi trường khi kiểm định áp kế píttông tiêu chuẩn (1.159) là bao nhiêu và được phép thay đổi tối đa bao nhiêu mỗi giờ?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0628", "question": "Công thức tính sai số của áp suất chỉnh đặt van an toàn là gì?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0629", "question": "Công thức hiệu chỉnh thời gian quay tự do của píttông khi chênh lệch nhiệt độ lớn hơn 3 oC (QTKĐ 1.159)?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0630", "question": "Công thức tính khối lượng quy đổi M theo áp suất chuẩn P và diện tích hiệu dụng A0 của áp kế píttông (1.159)?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0631", "question": "Khi kiểm tra kỹ thuật và đo lường van an toàn: áp suất thử độ kín bằng bao nhiêu lần áp suất thiết kế, và sai số cho phép cùng độ chênh áp tối đa của áp suất chỉnh đặt là bao nhiêu?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0632", "question": "Để kiểm định van an toàn cần đảm bảo điều kiện môi trường nào, và thời gian thử thủy tĩnh tối thiểu cho van DN ≤ 50 ở áp suất đến 40 bar là bao nhiêu phút?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0633", "question": "Kiểm tra bên ngoài van an toàn yêu cầu những gì, và sai số cho phép của áp suất chỉnh đặt là bao nhiêu?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0634", "question": "So sánh nhiệt độ môi trường tiêu chuẩn khi kiểm định van an toàn (1.061) và khi kiểm định áp kế píttông tiêu chuẩn (1.159).", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0635", "question": "Độ ẩm tương đối cho phép khi kiểm định van an toàn so với khi kiểm định áp kế píttông tiêu chuẩn khác nhau thế nào?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0636", "question": "Nêu công thức sai số áp suất chỉnh đặt của van an toàn và công thức hiệu chỉnh thời gian quay tự do của píttông áp kế.", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0637", "question": "Khi thử van xả áp bằng nước, sai số áp suất mở van được phép lệch nhiều nhất bao nhiêu?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0638", "question": "Phòng đo cần giữ nhiệt độ và độ ẩm khoảng bao nhiêu thì mới được kiểm định van an toàn?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0639", "question": "Bao lâu thì phải kiểm lại van an toàn một lần?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0640", "question": "Cái van lò hơi loại nhỏ nhất giữ áp nước bao lâu khi thử kín?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0641", "question": "Píttông quay tự do mà nhiệt độ lệch nhiều thì tính lại thời gian thế nào?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0642", "question": "Van an toàn lúc kiểm tra ngoài thì người ta soi những gì?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0643", "question": "Quy trình kiểm định công tơ điện một pha như thế nào?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0644", "question": "Cách hiệu chuẩn cân điện tử trong phòng thí nghiệm?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0645", "question": "Tính giúp tôi sai số áp suất chỉnh đặt nếu áp suất mở van Pm = 42 bar và áp suất chỉnh đặt Pcd = 40 bar.", "label": "tinh_toan", "source": "answer_set.jsonl"}
+{"id": "R-0646", "question": "Nhiệt độ sôi của nước ở áp suất khí quyển tiêu chuẩn là bao nhiêu?", "label": "khac", "source": "answer_set.jsonl"}
+{"id": "R-0647", "question": "Giá của một van an toàn DN50 trên thị trường hiện nay là bao nhiêu?", "label": "khac", "source": "answer_set.jsonl"}
+{"id": "R-0648", "question": "Quy trình kiểm định đồng hồ đo lưu lượng khí công nghiệp?", "label": "van_ban/noi_dung", "source": "answer_set.jsonl"}
+{"id": "R-0649", "question": "Độ không đảm bảo đo mở rộng của Fluke 7302 ở dải 100 đến 1000 bar là bao nhiêu?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0650", "question": "PG 7601 có mấy cụm pittông, cụm dải 3 đo từ bao nhiêu đến bao nhiêu kPa?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0651", "question": "Đo áp suất tuyệt đối trên PG 7601 thì phải hút chân không trong chuông xuống dưới bao nhiêu Pa?", "label": "thiet_bi/van_hanh", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0652", "question": "Trên MVP-2,5 khi đo chân không thì xoay píttông với tốc độ bao nhiêu vòng/phút?", "label": "thiet_bi/van_hanh", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0653", "question": "MP-6 số 5393 sai số cho phép ở vùng 40 đến 60 kPa là bao nhiêu?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0654", "question": "Dùng MP-6 thì chênh lệch cột dầu 1 cm gây sai số khoảng bao nhiêu kPa?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0655", "question": "Dầu dùng cho MP-60M phải có độ nhớt động học bao nhiêu ở 20 °C?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0656", "question": "MP-600 dùng môi chất truyền áp là loại dầu gì, độ nhớt bao nhiêu?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0657", "question": "Pha dầu cho MP-2500 làm việc ở 250 MPa theo tỷ lệ nào để không bị đông đặc?", "label": "thiet_bi/van_hanh", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0658", "question": "WIKA M2800 dùng cảm biến gì để đo nhiệt độ cụm pittông?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0659", "question": "Khí cấp cho WIKA T3500 cần độ tinh khiết và điểm sương bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0660", "question": "Với MPA-15, áp suất tuyệt đối thực được tính thế nào khi trong chuông còn chân không dư?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0661", "question": "Thiết bị chuẩn mẫu WIKA T3500 có số hiệu (serial) là bao nhiêu?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0662", "question": "Vận hành thiết bị chuẩn mẫu MP-2500 ở áp suất trên 100 MPa cần lưu ý an toàn gì?", "label": "thiet_bi/van_hanh", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0663", "question": "Thiết bị chuẩn mẫu PG 7601 yêu cầu nhiệt độ và độ ẩm phòng hiệu chuẩn như thế nào?", "label": "thiet_bi/van_hanh", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0664", "question": "Thiết bị chuẩn mẫu MPA-15 đo áp suất tuyệt đối trong phạm vi nào, đổi ra kPa là bao nhiêu?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0665", "question": "Thiết bị chuẩn mẫu MP-60M số hiệu 651 có sai số cho phép bao nhiêu ở vùng dưới 10% dải đo?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0666", "question": "Cách xả khí hệ thống trên thiết bị chuẩn mẫu Fluke 7302 trước khi đo?", "label": "thiet_bi/van_hanh", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0667", "question": "Thiết bị chuẩn mẫu MP-600 phải hiệu chính biến dạng đàn hồi khi làm việc ở áp suất trên bao nhiêu bar?", "label": "thiet_bi/thong_so", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0668", "question": "Thiết bị chuẩn mẫu nào đo được áp suất tuyệt đối?", "label": "danh_muc/liet_ke_chuan", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0669", "question": "Thiết bị chuẩn mẫu nào tạo được áp suất âm để hiệu chuẩn áp chân không kế?", "label": "danh_muc/liet_ke_chuan", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0670", "question": "Thiết bị chuẩn mẫu nào có phạm vi đo lên tới 5 000 bar?", "label": "danh_muc/liet_ke_chuan", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0671", "question": "Thiết bị chuẩn mẫu nào dùng khí Nitơ làm môi chất làm việc?", "label": "danh_muc/liet_ke_chuan", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0672", "question": "Thiết bị chuẩn mẫu nào có cấp chính xác 0,02?", "label": "danh_muc/liet_ke_chuan", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0673", "question": "Thiết bị chuẩn mẫu nào dùng dầu thầu dầu làm môi chất truyền áp?", "label": "danh_muc/liet_ke_chuan", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0674", "question": "Thiết bị chuẩn mẫu nào có xuất xứ từ Áo?", "label": "danh_muc/liet_ke_chuan", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0675", "question": "Thiết bị chuẩn mẫu nào yêu cầu độ ẩm phòng thí nghiệm không vượt quá 75% RH?", "label": "danh_muc/liet_ke_chuan", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0676", "question": "Phòng thí nghiệm phải xử lý khiếu nại như thế nào?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0677", "question": "Theo TCVN ISO/IEC 17025:2017, giấy chứng nhận hiệu chuẩn phải bao gồm những thông tin gì?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0678", "question": "Khi phát hiện công việc thí nghiệm không phù hợp thì phòng thí nghiệm phải làm gì?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0679", "question": "ISO/IEC 17025 yêu cầu liên kết chuẩn đo lường cho kết quả đo như thế nào?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0680", "question": "Phòng thí nghiệm theo dõi giá trị sử dụng của kết quả bằng những cách nào?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0681", "question": "Quy tắc ra quyết định được định nghĩa thế nào trong TCVN ISO/IEC 17025?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0682", "question": "Chương trình đánh giá nội bộ của phòng thí nghiệm phải đáp ứng những yêu cầu gì?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0683", "question": "Điều kiện môi trường của phòng thí nghiệm phải được theo dõi và kiểm soát ra sao?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0684", "question": "Theo ISO/IEC 17025, phòng thí nghiệm phải giữ bí mật thông tin khách hàng như thế nào?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0685", "question": "Trong trường hợp nào thiết bị đo bắt buộc phải được hiệu chuẩn?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0686", "question": "Độ không đảm bảo đo được định nghĩa thế nào?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0687", "question": "Theo TCVN 6165, tính liên kết chuẩn là gì?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0688", "question": "Hiệu chuẩn là gì theo thuật ngữ đo lường học?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0689", "question": "TCVN 6165:1996 định nghĩa độ lặp lại của kết quả các phép đo như thế nào?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0690", "question": "Sai số cho phép lớn nhất của phương tiện đo nghĩa là gì?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0691", "question": "Theo TCVN 6165, chuẩn công tác khác chuẩn chính ở điểm nào?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0692", "question": "Đại lượng ảnh hưởng là gì?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0693", "question": "Theo TCVN 6165, điều kiện chuẩn của phương tiện đo được hiểu ra sao?", "label": "van_ban/noi_dung", "source": "eval_set_chuan_mau_tcvn.jsonl"}
+{"id": "R-0694", "question": "Kiểm tra bên ngoài van an toàn cần đáp ứng những yêu cầu gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0695", "question": "Khoảng thời gian tối thiểu cho thử thủy tĩnh van an toàn DN≤50 áp suất đến 40 bar là bao nhiêu phút?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0696", "question": "Độ chênh áp tối đa của van an toàn là bao nhiêu phần trăm?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0697", "question": "Điều kiện môi trường khi tiến hành kiểm định van an toàn?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0698", "question": "Phạm vi áp dụng của QTKĐ 1.061 van an toàn?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0699", "question": "Áp suất thử độ kín van an toàn bằng bao nhiêu lần áp suất lớn nhất theo thiết kế?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0700", "question": "Van an toàn kiểm định định kỳ cần có kẹp chì hoặc dấu niêm phong không?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0701", "question": "Phương tiện kiểm định van an toàn gồm những thiết bị gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0702", "question": "Độ tụt áp suất cho phép sau 5 phút của bàn tạo áp?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0703", "question": "Thời gian duy trì áp suất trước khi đo độ tụt áp của bàn tạo áp là bao nhiêu phút?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0704", "question": "Điều kiện kiểm định bàn tạo áp QTKĐ 1.062?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0705", "question": "Kiểm tra bên ngoài bàn tạo áp cần những nội dung gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0706", "question": "Phương tiện kiểm định bàn tạo áp gồm những thiết bị gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0707", "question": "Phạm vi áp dụng QTKĐ 1.062 bàn tạo áp?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0708", "question": "Kiểm tra kỹ thuật bàn tạo áp có những bước kiểm tra gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0709", "question": "Phạm vi áp dụng QTKĐ 1.063 bình phân ly?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0710", "question": "Điều kiện kiểm định bình phân ly QTKĐ 1.063?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0711", "question": "Kiểm tra đo lường bình phân ly QTKĐ 1.063 như thế nào?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0712", "question": "Phương tiện kiểm định bình phân ly QTKĐ 1.063?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0713", "question": "Kiểm tra kỹ thuật bình phân ly QTKĐ 1.063 có những bước gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0714", "question": "Các phép kiểm định bình phân ly QTKĐ 1.063 gồm những phép nào?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0715", "question": "Thời gian quay tự do pít tông H3000 được xác định ở áp suất bao nhiêu bar?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0716", "question": "Công thức tính thời gian quay tự do pít tông H3000 khi nhiệt độ lệch quá 3°C?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0717", "question": "Sai số tương đối của H3000 không được vượt quá bao nhiêu phần trăm?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0718", "question": "Độ nhạy H3000 được xác định ở áp suất nào và khối lượng tương đương bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0719", "question": "Tốc độ hạ pít tông H3000 được xác định ở áp suất nào?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0720", "question": "Điều kiện môi trường phòng kiểm định H3000?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0721", "question": "Kiểm tra độ vuông góc đĩa cân gốc H3000 khi nào phải điều chỉnh?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0722", "question": "Kiểm tra độ kín thiết bị tạo áp suất H3000 theo yêu cầu gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0723", "question": "Thời gian quay tự do tối thiểu pittông áp kế cấp chính xác 0.05 giới hạn đo đến 6 MPa là bao nhiêu phút?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0724", "question": "Công thức tính thời gian quay tự do pittông khi nhiệt độ lệch quá 3°C QTKĐ 1.159?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0725", "question": "Vận tốc góc ban đầu khi xác định thời gian quay tự do pittông áp kế?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0726", "question": "Tốc độ hạ pittông xác định ở áp suất bằng bao nhiêu phần trăm giới hạn đo trên QTKĐ 1.159?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0727", "question": "Công thức tính tốc độ hạ pittông khi nhiệt độ lệch so với nhiệt độ tiêu chuẩn?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0728", "question": "Phương trình cơ bản áp kế pittông dùng để tính giá trị áp suất tạo bởi chuẩn là gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0729", "question": "Điều kiện kiểm định áp kế pittông tiêu chuẩn QTKĐ 1.159?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0730", "question": "Sai số cho phép khi đo thời gian quay tự do pittông là bao nhiêu giây QTKĐ 1.159?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0731", "question": "Xác định độ chính xác áp kế pittông tiêu chuẩn QTKĐ 1.159 như thế nào?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0732", "question": "Phương tiện kiểm định áp kế pittông tiêu chuẩn QTKĐ 1.159?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0733", "question": "Phương pháp xác định sai số thiết bị đo áp suất số QTKĐ 1.160?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0734", "question": "Điều kiện môi trường khi kiểm định thiết bị đo áp suất số QTKĐ 1.160?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0735", "question": "Sơ đồ lắp đặt thiết bị khi kiểm định thiết bị đo áp suất số QTKĐ 1.160?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0736", "question": "Phương tiện kiểm định thiết bị đo áp suất số QTKĐ 1.160?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0737", "question": "Phạm vi áp dụng QTKĐ 1.160 thiết bị đo áp suất số?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0738", "question": "Kiểm tra kỹ thuật thiết bị đo áp suất số QTKĐ 1.160 bao gồm những gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0739", "question": "Số loạt đo tối thiểu khi xác định sai số DPI 610 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0740", "question": "Công thức tính áp suất tạo bởi áp kế pittông chuẩn khi kiểm định DPI 610?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0741", "question": "Yêu cầu lắp đặt DPI 610 trước khi kiểm định?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0742", "question": "Xác định độ tăng giảm áp DPI 610 theo trình tự nào?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0743", "question": "Phương tiện kiểm định DPI 610 gồm những thiết bị gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0744", "question": "Điều kiện môi trường khi kiểm định DPI 610?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0745", "question": "Số điểm đo tối thiểu trong chu trình kiểm định DPI 610?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0746", "question": "Đánh giá độ không đảm bảo đo DPI 610 theo phương pháp nào?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0747", "question": "Kiểm tra kỹ thuật DPI 610 bao gồm những nội dung gì?", "label": "van_ban/noi_dung", "source": "eval_set.jsonl"}
+{"id": "R-0748", "question": "Sai số tương đối cho phép của áp kế pít tông H3000 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "answer_set_ext.jsonl"}
+{"id": "R-0749", "question": "Hệ số a và b khi đánh giá độ không đảm bảo đo thiết bị đo áp suất số được tìm bằng phương pháp nào?", "label": "van_ban/noi_dung", "source": "answer_set_ext.jsonl"}
+{"id": "R-0750", "question": "Dựa theo quy trình kiểm định 1.159.2021 bạn có biết cách tính diện tích hiệu dụng áp kế pít tông không", "label": "van_ban/noi_dung", "source": "answer_set_ext.jsonl"}

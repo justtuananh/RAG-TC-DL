@@ -1,7 +1,9 @@
-"""Quyet-Small phân loại ý định câu hỏi (settings ``intent_model``).
+"""Quyet-Small đã fine-tune phân loại câu hỏi hai tầng (settings ``intent_model``).
 
-Mô hình chỉ CHỌN một nhãn trong danh sách cố định và trả độ tin cậy; không sinh văn bản. Nó là lớp thêm:
-thiếu gói ``quyet``, tải lỗi hay dự đoán lỗi đều trả ``None`` và chat chạy như khi chưa có mô hình.
+Tầng 1 là nhóm dữ liệu câu hỏi cần tra, tầng 2 là dạng câu hỏi trong nhóm đó. Mô hình chỉ CHỌN nhãn trong danh
+sách cố định và trả độ tin cậy; không sinh văn bản. Nó là lớp thêm: thiếu gói ``quyet``, thiếu thư mục mô hình hay
+dự đoán lỗi đều trả ``None`` và chat chạy như khi chưa có mô hình.
+``state`` và ``questions`` là đầu vào DUY NHẤT của mô hình: ``intent_training`` huấn luyện đúng trên chúng.
 Dùng hiện tại: câu hỏi về nội dung văn bản / tính toán không bị sổ đăng ký danh mục chặn lại.
 """
 
@@ -17,7 +19,8 @@ from core.settings_loader import get_settings
 
 logger = logging.getLogger(__name__)
 
-_QUESTION = "intent"
+GROUP_QUESTION = "nhom"
+_TYPE_PREFIX = "loai:"
 _lock = threading.Lock()
 _loaded: Any = None
 _load_failed = False
@@ -25,8 +28,34 @@ _load_failed = False
 
 @dataclass(frozen=True)
 class Intent:
-    label: str
+    group: str
     confidence: float
+    type: str | None = None  # dạng câu hỏi trong nhóm; None khi nhóm không có tầng 2
+    type_confidence: float = 0.0
+
+
+def type_question(group: str) -> str:
+    """Mã câu hỏi tầng 2 của một nhóm."""
+    return _TYPE_PREFIX + group
+
+
+def state(question: str, previous_question: str = "") -> dict[str, str]:
+    """Trạng thái đưa vào mô hình; ``previous_question`` là câu hỏi liền trước khi đây là câu hỏi tiếp."""
+    if previous_question:
+        return {"previous_question": previous_question, "message": question}
+    return {"message": question}
+
+
+def questions() -> dict[str, dict]:
+    """Các câu hỏi phân loại (định dạng Quyet): nhóm, rồi dạng câu hỏi của từng nhóm có tầng 2."""
+    cfg = get_settings().intent_model
+
+    def choice(q) -> dict:
+        return {"type": "choice", "instructions": q.instructions, "criteria": dict(q.labels)}
+
+    return {GROUP_QUESTION: choice(cfg.group)} | {
+        type_question(g): choice(q) for g, q in cfg.types.items()
+    }
 
 
 def _import_quyet():
@@ -42,10 +71,10 @@ def _load():
         if _loaded is not None or _load_failed:
             return _loaded
         try:
-            _loaded = _import_quyet().load(get_settings().intent_model.model)
+            _loaded = _import_quyet().load(str(get_settings().paths.intent_model_dir))
         except Exception as e:  # noqa: BLE001 - lớp thêm: thiếu gói/trọng số thì chat chạy như cũ
             _load_failed = True
-            logger.warning("Không nạp được mô hình ý định Quyet, bỏ qua: %s", e)
+            logger.warning("Không nạp được mô hình phân loại câu hỏi Quyet, bỏ qua: %s", e)
         return _loaded
 
 
@@ -57,9 +86,18 @@ def reset() -> None:
     _classify_cached.cache_clear()
 
 
-def _questions() -> dict:
+def intent_from_answers(answers: dict) -> Intent | None:
+    """Kết quả ``predict`` của Quyet → ``Intent`` (nhóm lạ thì ``None``)."""
+    group = answers[GROUP_QUESTION]
     cfg = get_settings().intent_model
-    return {_QUESTION: {"type": "choice", "instructions": cfg.instructions, "criteria": cfg.labels}}
+    if group["choice"] not in cfg.group.labels:
+        return None
+    sub = answers.get(type_question(group["choice"]))
+    if sub is None:
+        return Intent(group["choice"], float(group["confidence"]))
+    return Intent(
+        group["choice"], float(group["confidence"]), sub["choice"], float(sub["confidence"])
+    )
 
 
 @lru_cache(maxsize=512)
@@ -67,23 +105,17 @@ def _classify_cached(question: str, previous_question: str) -> Intent | None:
     model = _load()
     if model is None:
         return None
-    state = {"message": question}
-    if previous_question:
-        state = {"previous_question": previous_question, "message": question}
     try:
         with _lock:
-            answer = model.predict(state, _questions())["answers"][_QUESTION]
-        label, confidence = answer["choice"], float(answer["confidence"])
+            answers = model.predict(state(question, previous_question), questions())["answers"]
+        return intent_from_answers(answers)
     except Exception as e:  # noqa: BLE001 - dự đoán lỗi thì coi như không có ý kiến
         logger.warning("Quyet dự đoán lỗi, bỏ qua: %s", e)
         return None
-    if label not in get_settings().intent_model.labels:
-        return None
-    return Intent(label, confidence)
 
 
 def classify(question: str, previous_question: str = "") -> Intent | None:
-    """Loại câu hỏi và độ tin cậy; ``previous_question`` là câu hỏi liền trước khi đây là câu hỏi tiếp."""
+    """Nhóm + dạng câu hỏi kèm độ tin cậy, hoặc ``None`` khi tắt / không có mô hình."""
     if not get_settings().intent_model.enabled:
         return None
     return _classify_cached(question, previous_question)
@@ -94,4 +126,4 @@ def bypasses_registry(intent: Intent | None) -> bool:
     if intent is None:
         return False
     cfg = get_settings().intent_model
-    return intent.label in cfg.bypass_registry and intent.confidence >= cfg.min_confidence
+    return intent.group in cfg.bypass_registry and intent.confidence >= cfg.min_confidence

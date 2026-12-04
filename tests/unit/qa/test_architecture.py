@@ -15,6 +15,7 @@ _BACKEND = [
     "evaluation",
     "formula_registry",
     "ingestion",
+    "intent_training",
     "knowledge",
     "llm",
     "query",
