@@ -1,3 +1,7 @@
-# Tùy chọn: bộ phân loại ý định Quyet-Small (settings: intent_model). Thiếu gói này chat vẫn chạy như cũ.
-# torch bản CPU: pip install --index-url https://download.pytorch.org/whl/cpu torch
-quyet>=1.2,<2
+# Bộ phân loại câu hỏi Quyet-Small (settings: intent_model, query/intent_model.py).
+# Thiếu gói này hoặc thiếu thư mục mô hình (paths.intent_model_dir) thì chat vẫn chạy như cũ.
+# Chạy (CPU): cài torch bản CPU trước, rồi file này:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements-quyet.txt
+# Huấn luyện (GPU, venv riêng .venv-train): torch bản CUDA 12.8 thay cho bản CPU, xem README.md "Phân loại câu hỏi".
+quyet==1.2.0

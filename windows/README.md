@@ -217,6 +217,11 @@ Cách gọn nhất là cài mới rồi tải lại tài liệu qua giao diện,
   Đặt `MARKER_PYTHON` trong `.env` trỏ tới `python.exe` của môi trường đó.
   Không có Marker thì upload `.pdf` báo `MarkerNotConfigured`, không âm thầm trích mất công thức.
 
+- **Bộ phân loại câu hỏi Quyet-Small**: gói cài chưa kèm gói `quyet` và thư mục mô hình, nên bước phân loại tự tắt; chat vẫn chạy như cũ.
+  Bật tay (chưa kiểm chứng trên Windows): chép thư mục `models\quyet-qtkd` từ máy đã huấn luyện vào `data\models\quyet-qtkd`,
+  chạy `runtime\python\python.exe -m pip install quyet==1.2.0`, thêm `QUYET_MODEL_DIR=<đường dẫn tới data\models\quyet-qtkd>` vào `app\.env`, rồi khởi động lại.
+  Cách huấn luyện mô hình xem mục "Phân loại câu hỏi" trong `README.md` ở gốc repo.
+
 ## 11. Xử lý sự cố
 
 | Hiện tượng | Cách xử lý |

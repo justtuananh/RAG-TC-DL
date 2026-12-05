@@ -5,6 +5,7 @@ Trợ lý tra cứu quy trình kiểm định (QTKĐ) bằng tiếng Việt, ch�
 - **Hỏi đáp:** trả lời kèm trích dẫn nguồn, công thức hiển thị đúng như tài liệu gốc.
 - **Tính toán:** chỉ dùng công thức đã được người duyệt phê duyệt. LLM không tự tạo phép tính.
 - **Tài liệu:** tải lên `.docx`, `.doc`, `.pdf`; công thức MathType / Equation Editor được bóc thành LaTeX.
+- **Phân loại câu hỏi:** mô hình Quyet-Small đã fine-tune xếp câu hỏi vào nhóm dữ liệu cần tra (văn bản, danh mục, tài liệu thiết bị, tính toán) trước khi tìm kiếm.
 
 Lần cài đầu cần mạng để tải thư viện và model; sau đó vận hành offline.
 Windows không dùng Docker: xem [`windows/HUONG-DAN-CAI-DAT.md`](windows/HUONG-DAN-CAI-DAT.md).
@@ -19,12 +20,13 @@ Windows không dùng Docker: xem [`windows/HUONG-DAN-CAI-DAT.md`](windows/HUONG-
 | Embedding (`bge-m3`) / Reranker (`bge-reranker-v2-m3`) | 8010 / 8011 | Truy hồi |
 | Qdrant | 6333 (chỉ local) | Vector store |
 | PostgreSQL | 5432 | Tài khoản, tài liệu, số QTKĐ |
+| Quyet-Small (trong API, CPU) | - | Phân loại câu hỏi; trọng số ở `models/quyet-qtkd/` |
 
 Mọi tham số nằm trong `config/settings.yaml`; biến trong `.env` ghi đè theo mẫu `${TÊN:-mặc_định}`.
 
 ## Cài đặt (Docker)
 
-Yêu cầu: Docker Compose v2, GPU NVIDIA + Container Toolkit (đích: RTX 5060 8 GB), RAM ≥ 16 GB, ~40 GB ổ đĩa.
+Yêu cầu: Docker Compose v2 kèm buildx/BuildKit (Dockerfile dùng `RUN --mount`; Arch: `pacman -S docker-buildx`), GPU NVIDIA + Container Toolkit (đích: RTX 5060 8 GB), RAM ≥ 16 GB, ~40 GB ổ đĩa.
 
 ```bash
 cp .env.example .env              # đặt QDRANT_API_KEY (bắt buộc); production: JWT_SECRET_KEY, POSTGRES_PASSWORD
@@ -37,6 +39,10 @@ docker compose up -d --build                                 # lần đầu 10�
 make db-upgrade                                              # tạo bảng (compose không tự chạy migration)
 docker compose exec api python scripts/create_admin.py      # tài khoản quản trị đầu tiên
 ```
+
+Bộ phân loại câu hỏi cần thư mục `models/quyet-qtkd/` (~1,3 GB, không có trong git), được mount vào API.
+Chép thư mục này từ máy đã huấn luyện, hoặc tự huấn luyện (mục "Phân loại câu hỏi" bên dưới), rồi `docker compose restart api`.
+Thiếu thư mục thì chat vẫn chạy, chỉ không có bước phân loại.
 
 Mở http://localhost:3000 và đăng nhập.
 
@@ -74,6 +80,44 @@ Tài liệu → chọn DOCX → **Công thức và phê duyệt**.
 Sửa định nghĩa thu hồi phê duyệt; đổi hoặc xoá tài liệu nguồn làm công thức hết hiệu lực.
 Nhật ký duyệt không thay thế phê duyệt chuyên môn.
 
+## Phân loại câu hỏi (Quyet-Small)
+
+Trước khi tìm kiếm, API cho mô hình Quyet-Small (328M tham số, chạy CPU, khoảng 1 giây/câu) phân loại câu hỏi theo hai tầng.
+Mô hình chỉ chọn nhãn trong danh sách cố định, không sinh văn bản và không đưa ra kết luận đạt/không đạt.
+
+| Nhóm (tầng 1) | Dữ liệu cần tra | Dạng câu hỏi (tầng 2) |
+|---|---|---|
+| `van_ban` | TCVN, QTKĐ, QTHC, ĐLVN | `noi_dung` (khái niệm, quy định), `yeu_cau_chuan` (chuẩn mẫu phải có thông số thế nào) |
+| `danh_muc` | Bảng kê theo 877 | `quy_trinh`, `chuan_cho_thiet_bi`, `liet_ke_quy_trinh`, `liet_ke_chuan`, `nang_luc` |
+| `thiet_bi` | Tài liệu hướng dẫn thiết bị (`A_*`) | `thong_so`, `van_hanh`, `sua_chua` |
+| `tinh_toan` | Bộ tính / công thức đã duyệt | - |
+| `khac` | Ngoài lĩnh vực | - |
+
+Hiện kết quả phân loại dùng để chặn một lỗi: câu hỏi `van_ban` hoặc `tinh_toan` có độ tin cậy từ `intent_model.min_confidence` (0,6) không bị danh mục 877 trả lời thay.
+Nhãn, mô tả và ngưỡng nằm trong `intent_model:` của `config/settings.yaml`; tắt bằng `QUYET_ENABLED=false`.
+Đổi nhãn hoặc mô tả thì phải huấn luyện lại.
+
+Kết quả hiện tại trên bộ chấm giữ riêng 173 câu (68 câu kiểm định viên + câu tự soạn, không dùng để huấn luyện):
+đúng nhóm 97,7%, đúng nhãn đầy đủ 94,8%; mô hình gốc chưa fine-tune đạt 62,4% và 48,5%.
+
+Huấn luyện cần GPU NVIDIA và một venv riêng có torch CUDA (`.venv-dev` giữ torch CPU cho runtime).
+Tắt các container trước khi huấn luyện để giải phóng VRAM (`docker compose stop`), mỗi epoch khoảng 2 phút trên RTX 5060.
+
+```bash
+python3.11 -m venv .venv-train
+.venv-train/bin/pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+.venv-train/bin/pip install -r requirements-quyet.txt pydantic PyYAML python-dotenv   # chỉ đủ cho huấn luyện
+
+.venv-train/bin/python -m intent_training.train          # ghi models/quyet-qtkd/ (kèm training_meta.json)
+.venv-dev/bin/python -m intent_training.evaluate         # chấm trên intent_training/data/test.jsonl
+.venv-dev/bin/python -m intent_training.evaluate --model chinhnc/Quyet-1.0-Small   # mô hình gốc để so
+.venv-dev/bin/python -m intent_training.entities         # làm mới thực thể từ sổ đăng ký 877 (cần Postgres)
+```
+
+Dữ liệu huấn luyện: câu hỏi thật trong `intent_training/data/train_real.jsonl` và câu sinh theo mẫu từ thực thể thật của sổ đăng ký (`intent_training/synth.py`).
+Không thêm câu của `test.jsonl` vào dữ liệu huấn luyện; `make check` có test chặn việc này.
+Mô hình gốc `chinhnc/Quyet-1.0-Small` theo giấy phép Apache-2.0: giữ `LICENSE` và `NOTICE` trong thư mục mô hình khi chép sang máy khác.
+
 ## Vận hành
 
 | Lệnh | Tác dụng |
@@ -83,7 +127,7 @@ Nhật ký duyệt không thay thế phê duyệt chuyên môn.
 | `make rebuild` | Build lại sạch |
 | `make index` / `make reindex` | Index Markdown trong `build/spike_a/` vào Qdrant |
 
-Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công thức), `qdrant_storage/`, `build/spike_a/`, volume `postgres_storage`.
+Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công thức), `qdrant_storage/`, `build/spike_a/`, volume `postgres_storage`, `models/quyet-qtkd/` (hoặc huấn luyện lại).
 
 | Lỗi | Xử lý |
 |---|---|
@@ -92,12 +136,16 @@ Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công t
 | Build chết với `EOF` / `ReadTimeoutError` | `COMPOSE_PARALLEL_LIMIT=1 docker compose up -d --build`, chạy lại |
 | `api` không lên | `docker compose logs api`; production thiếu `JWT_SECRET_KEY` hoặc còn mật khẩu mặc định |
 | Chat chậm | Ollama chạy một phần trên CPU: `docker compose exec ollama ollama ps`, kiểm tra VRAM |
+| Log `Không nạp được mô hình phân loại câu hỏi Quyet` | Thiếu `models/quyet-qtkd/` hoặc gói `quyet`; chat vẫn chạy, chép mô hình vào rồi khởi động lại API |
+| Huấn luyện chạy rất chậm, GPU 0% | Đang dùng torch CPU: chạy bằng `.venv-train`, kiểm tra `torch.cuda.is_available()` |
 
 ## Phát triển
 
 ```bash
 python3.12 -m venv .venv-dev
 .venv-dev/bin/python -m pip install -r requirements-app.txt -r requirements-dev.txt
+.venv-dev/bin/python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+.venv-dev/bin/python -m pip install -r requirements-quyet.txt   # bộ phân loại câu hỏi (tùy chọn)
 (cd frontend && npm ci)
 ./run.sh --no-docker            # api :8080 + Vite :5173 (các dịch vụ model vẫn chạy bằng Docker)
 ```

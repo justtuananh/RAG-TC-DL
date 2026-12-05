@@ -236,6 +236,9 @@ services:
       - ./approval_copies:/app/approval_copies
       # File danh mục 877 đã nạp vào sổ đăng ký (paths.registry_dir): sao lưu cùng TC_DL/.
       - ./registry_sources:/app/registry_sources
+      # Quyet-Small đã fine-tune (paths.intent_model_dir): tạo bằng python -m intent_training.train.
+      # Thiếu thư mục này thì bộ phân loại tự tắt, chat chạy như cũ.
+      - ./models:/app/models:ro
     environment:
       FORMULA_REGISTRY_DB: /app/.formula-registry/registry.sqlite3
       HOME: /tmp   # UID host không có thư mục nhà trong image

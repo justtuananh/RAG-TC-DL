@@ -48,6 +48,14 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 RUN TORCH_DEVICE=cpu /opt/venv-pdf/bin/python -c "from marker.models import create_model_dict; from marker.util import download_font; create_model_dict(); download_font()" \
     && chmod -R a+rX /opt/cache /opt/venv-pdf
 
+# Bộ phân loại câu hỏi Quyet-Small (query/intent_model.py): torch bản CPU trong môi trường chính.
+# Trọng số đã fine-tune KHÔNG nằm trong image: mount ./models lúc chạy (docker-compose.yml, paths.intent_model_dir).
+COPY requirements-quyet.txt ./
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --retries 10 --timeout 120 torch==2.15.0 \
+        --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
+    && pip install --retries 10 --timeout 120 -r requirements-quyet.txt
+
 # Đặt SAU các lớp nặng (apt/pip/Marker) để không làm mất cache của chúng. Tên tệp QTKĐ có chữ "Đ": locale ASCII làm đường dẫn/print văng UnicodeEncodeError ('ascii' codec).
 ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONUTF8=1 PYTHONIOENCODING=utf-8
 

@@ -48,6 +48,10 @@ logs/
 tests/
 .venv-dev/
 .venv-pdf/
+.venv-train/
+.venv-quyet/
+# Mô hình Quyet đã fine-tune (~1,3 GB): mount lúc chạy (docker-compose.yml), không bake vào image
+models/
 *.xlsx
 *.doc
 *.docx

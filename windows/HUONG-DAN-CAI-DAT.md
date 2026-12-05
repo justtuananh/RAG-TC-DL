@@ -372,6 +372,8 @@ Log của từng dịch vụ nằm trong `%LOCALAPPDATA%\QTKD-RAG\data\logs\`.
 - LibreOffice và Marker là thành phần tùy chọn, không nằm trong gói mặc định.
 - Chưa chạy end-to-end trên Windows thật trong môi trường phát triển.
   Lần cài đầu trên một máy Windows sạch cần được kiểm tra kỹ.
+- Gói chưa kèm bộ phân loại câu hỏi Quyet-Small (gói `quyet` và thư mục mô hình ~1,3 GB), nên bước phân loại tự tắt; chat vẫn chạy như cũ.
+  Cách bật tay nằm ở mục "Thành phần tùy chọn" của `windows/README.md`.
 - Gói chưa được ký số, nên SmartScreen có thể cảnh báo.
 - Chưa có tự động cập nhật; nâng cấp bằng cách dựng gói mới và chạy `CaiDat.bat`.
 
