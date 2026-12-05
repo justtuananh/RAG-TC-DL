@@ -25,6 +25,7 @@ import unicodedata
 import zipfile
 from pathlib import Path
 
+from core.degree import fix_degree_text
 from .convert_legacy import CONVERTED_DIR, convert_legacy
 from .extract_docx import extract_docx
 from .extract_pdf_marker import extract_pdf_marker
@@ -178,7 +179,7 @@ def _process_xlsx(
     res = extract_xlsx(source)
     stem = _safe(Path(name).stem)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / f"{stem}.md").write_text(res.markdown, encoding="utf-8")
+    (out_dir / f"{stem}.md").write_text(fix_degree_text(res.markdown), encoding="utf-8")
 
     return {
         "file": name, "status": "ok", "source_format": source_format,
@@ -203,7 +204,7 @@ def _process_pdf(f: Path, out_dir: Path) -> dict:
     res = extract_pdf_marker(str(f))
     stem = _safe(f.stem)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / f"{stem}.md").write_text(res.markdown, encoding="utf-8")
+    (out_dir / f"{stem}.md").write_text(fix_degree_text(res.markdown), encoding="utf-8")
 
     return {
         "file": f.name, "status": "ok", "source_format": "pdf",

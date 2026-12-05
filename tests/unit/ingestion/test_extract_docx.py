@@ -8,7 +8,6 @@ import pytest
 from lxml import etree
 
 from ingestion.extract_docx import (
-    _fix_degree_text,
     _heading_level,
     _load_styles,
     _local,
@@ -267,20 +266,6 @@ def test_omml_braces_are_valid_latex_delimiters():
         f'<m:oMath xmlns:m="{M}"><m:d><m:dPr><m:begChr m:val="{{"/><m:endChr m:val="}}"/></m:dPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:d></m:oMath>'
     )
     assert omml_to_latex(node) == r'\left\{ x \right\}'
-
-
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("Phạm vi đo từ 35 oC đến 42 oC.", "Phạm vi đo từ 35 °C đến 42 °C."),
-        ("| Loại | (20300) oC .(10-6C-1) |", "| Loại | (20300) °C .(10-6C-1) |"),
-        ("Đo 2 oFx không đổi", "Đo 2 oFx không đổi"),
-        ("Đơn vị tính: oC | L | oC", "Đơn vị tính: °C | L | °C"),
-        ("Mục ngoC không đổi", "Mục ngoC không đổi"),
-    ],
-)
-def test_plain_o_after_number_before_c_or_f_becomes_degree_sign(text, expected):
-    assert _fix_degree_text(text) == expected
 
 
 def _docx_with_paragraphs(tmp_path, paragraphs):
