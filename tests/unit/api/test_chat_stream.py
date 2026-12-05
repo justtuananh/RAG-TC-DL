@@ -555,3 +555,30 @@ def test_recheck_answer_is_deterministic(monkeypatch):
     )
     assert len(events) == 1 and '4903,325 Pa' in events[0]['answer']
     assert [s['file_stem'] for s in events[0]['sources']] == ['T09']
+
+
+def test_sse_fixes_degree_signs_in_text_and_answer_but_not_sources():
+    import json
+
+    from api.services.chat_stream import _sse
+
+    line = _sse({"type": "done", "answer": "Từ 35 oC", "text": "20 ºC", "sources": [{"parent_text": "35 oC"}]})
+    event = json.loads(line[len("data: "):])
+
+    assert event["answer"] == "Từ 35 °C"
+    assert event["text"] == "20 °C"
+    assert event["sources"] == [{"parent_text": "35 oC"}]
+
+
+def test_sources_payload_fixes_degree_signs_for_hits_that_skip_the_retriever():
+    from api.services.chat_stream import _build_sources_payload
+
+    hit = {
+        "payload": {"text": "Đo 20 oC", "file_stem": "QTKĐ_1.021_2014", "section_path": "1", "kind": "paragraph"},
+        "rerank_score": 1.0,
+    }
+
+    [source] = _build_sources_payload([hit])
+
+    assert "oC" not in source["child_text"]
+    assert "20 °C" in source["child_text"]

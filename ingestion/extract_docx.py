@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from lxml import etree
 
 from core import outline
+from core.degree import fix_degree_text
 
 from .docx_grid import grid_slots
 from .omml import omml_to_latex
@@ -45,15 +46,6 @@ def _q(tag: str) -> str:
     """'w:t' -> '{namespace}t' for ElementTree comparisons."""
     prefix, local = tag.split(":")
     return f"{{{NS[prefix]}}}{local}"
-
-
-# Nhiều văn bản gõ độ bằng chữ "o" thường rồi "C"/"F" ("35 oC", "Đơn vị tính: oC"), không dùng chữ chỉ số trên.
-# Chỉ đổi khi "o" không nằm giữa một từ (không đứng sau chữ cái) và C/F là một ký tự đơn.
-_DEGREE_TEXT = re.compile(r"(?<![^\W\d_])o(?=[CF](?!\w))")
-
-
-def _fix_degree_text(markdown: str) -> str:
-    return _DEGREE_TEXT.sub("°", markdown)
 
 
 def _local(tag) -> str:
@@ -469,7 +461,7 @@ def extract_docx(path: str) -> DocResult:
         _assign_numbered_sections(md, formulas, formula_md_index)
 
     return DocResult(
-        markdown=_fix_degree_text("\n\n".join(md).strip() + "\n"),
+        markdown=fix_degree_text("\n\n".join(md).strip() + "\n"),
         formulas=formulas,
         n_headings=n_headings,
         n_tables=n_tables,
