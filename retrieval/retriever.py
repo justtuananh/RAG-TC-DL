@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Iterable
 
+from core.degree import fix_degree_text
 from core.settings_loader import get_settings
 from embedding import embedder
 from reranking import reranker
@@ -58,8 +59,31 @@ def annotate_subsections(hits: list[dict]) -> list[dict]:
     return hits
 
 
+def fix_degree_signs(hits: list[dict]) -> list[dict]:
+    """Sửa ký hiệu độ viết sai (oC, ºC, ℃) trong văn bản đoạn khớp, mục cha và đoạn neo.
+
+    Index dựng từ Markdown cũ vẫn mang "oC"; sửa tại đây để ngữ cảnh LLM, khung nguồn và
+    đoạn trích đều thấy °C mà không cần lập chỉ mục lại. Trả bản sao: payload dùng chung với
+    chỉ mục BM25 trong bộ nhớ nên không sửa tại chỗ.
+    """
+
+    def payload_fixed(payload: dict) -> dict:
+        text = payload.get("text")
+        return {**payload, "text": fix_degree_text(text)} if isinstance(text, str) else payload
+
+    fixed = []
+    for hit in hits:
+        copy = {**hit, "payload": payload_fixed(hit["payload"])}
+        if hit.get("parent_payload"):
+            copy["parent_payload"] = payload_fixed(hit["parent_payload"])
+        if hit.get("anchor_texts"):
+            copy["anchor_texts"] = [fix_degree_text(t) for t in hit["anchor_texts"]]
+        fixed.append(copy)
+    return fixed
+
+
 def retrieve(query: str, top_k: int | None = None, top_n: int | None = None) -> list[dict]:
-    return annotate_subsections(_retrieve(query, top_k, top_n))
+    return annotate_subsections(fix_degree_signs(_retrieve(query, top_k, top_n)))
 
 
 def retrieve_pinned(
@@ -95,7 +119,7 @@ def retrieve_pinned(
         )
         return retrieve(query, top_k, top_n)
     logger.info("Tìm sâu theo danh mục trong %d tài liệu", len(pinned))
-    return annotate_subsections(hits)
+    return annotate_subsections(fix_degree_signs(hits))
 
 
 def _retrieve(query: str, top_k: int | None = None, top_n: int | None = None) -> list[dict]:

@@ -16,6 +16,7 @@ from collections.abc import Iterator
 from sqlalchemy.orm import Session
 
 from api.schemas import ChatMessage, ChatRequest
+from core.degree import fix_degree_text
 from core.latex import fix_latex, restore_formulas
 from core.settings_loader import get_settings
 from knowledge.catalog_codes import parse_codes
@@ -54,6 +55,10 @@ logger = logging.getLogger(__name__)
 
 
 def _sse(obj: dict) -> str:
+    # Câu trả lời trích nguyên văn từ Markdown (mục, tổng quan, danh mục) và đầu ra LLM đều qua đây:
+    # sửa ký hiệu độ sai (oC, ºC) tại điểm phát. Nguồn đã sửa từ truy xuất, nên không đụng tới
+    # (vị trí đoạn trích tính theo văn bản nguồn).
+    obj = {k: fix_degree_text(v) if k in ("text", "answer") and isinstance(v, str) else v for k, v in obj.items()}
     return f"data: {json.dumps(obj, ensure_ascii=False)}\n\n"
 
 
@@ -94,7 +99,8 @@ def _history_to_prior(history: list[ChatMessage]) -> list[list[str]]:
 def _build_sources_payload(results: list[dict]) -> list[dict]:
     quote_anchors = get_settings().llm.context.quote_anchors
     out = []
-    for i, r in enumerate(results, 1):
+    # Hit từ mục/tổng quan/danh mục đọc thẳng Markdown không qua retriever: sửa độ ở đây (idempotent).
+    for i, r in enumerate(retriever.fix_degree_signs(results), 1):
         p = r["payload"]
         pp = r.get("parent_payload")
         child_text = p["text"]
