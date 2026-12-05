@@ -213,3 +213,23 @@ def test_registry_still_runs_when_model_is_unavailable(monkeypatch):
     registry_answer.plan("Liệt kê các quy trình kiểm định lĩnh vực áp suất.")
 
     assert called
+
+
+def test_preload_loads_the_model_in_the_background(monkeypatch):
+    loaded = []
+    monkeypatch.setattr(intent_model, "_load", lambda: loaded.append(1))
+
+    thread = intent_model.preload()
+    thread.join(timeout=5)
+
+    assert loaded == [1]
+    assert thread.daemon  # không giữ tiến trình API lại khi tắt
+
+
+def test_preload_does_nothing_when_disabled(settings_override, monkeypatch):
+    settings_override({"intent_model.enabled": False})
+    monkeypatch.setattr(
+        intent_model, "_load", lambda: pytest.fail("không được tải mô hình khi đã tắt")
+    )
+
+    assert intent_model.preload() is None

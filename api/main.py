@@ -41,6 +41,7 @@ from api.spa import mount_spa
 from core.settings_loader import get_settings
 from core.startup import startup
 from formula_registry import api as formula_review
+from query import intent_model
 from vectorstore import qdrant
 
 _ROUTERS = (system, auth, chat, documents, summaries, approval_copies, registry, formula_review)
@@ -49,6 +50,7 @@ _ROUTERS = (system, auth, chat, documents, summaries, approval_copies, registry,
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     startup(vector_size_probe=qdrant.collection_vector_size)
+    intent_model.preload()
     yield
 
 

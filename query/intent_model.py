@@ -78,6 +78,15 @@ def _load():
         return _loaded
 
 
+def preload() -> threading.Thread | None:
+    """Nạp mô hình ở luồng nền lúc API khởi động: câu hỏi đầu tiên không phải chờ ~20 giây nạp trọng số."""
+    if not get_settings().intent_model.enabled:
+        return None
+    thread = threading.Thread(target=_load, name="quyet-preload", daemon=True)
+    thread.start()
+    return thread
+
+
 def reset() -> None:
     """Quên mô hình và kết quả đã lưu (test)."""
     global _loaded, _load_failed
