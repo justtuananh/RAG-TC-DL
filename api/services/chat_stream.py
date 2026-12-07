@@ -169,6 +169,11 @@ def _registry_plan(message: str, prior_questions: list[str]) -> registry_answer.
     return plan
 
 
+def _document_question(message: str, plan: registry_answer.RegistryPlan | None) -> str:
+    """Câu đưa cho tìm sâu và LLM: phần sổ đăng ký đã trả lời thì chỉ hỏi phần thuộc về văn bản."""
+    return plan.document_question if plan is not None and plan.document_question else message
+
+
 def _routed(message: str) -> bool:
     try:
         return bool(router.route_files(message))
@@ -487,8 +492,10 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
         else history_context.standalone_query(req.message, prior)
     )
     # Câu hỏi tiếp "còn cái thứ 2 thì sao": tìm kiếm và LLM cần tên đối tượng, không phải "cái thứ 2".
-    llm_question = req.message
-    if registry_plan is not None and registry_plan.subject:
+    llm_question = _document_question(req.message, registry_plan)
+    if llm_question != req.message:
+        retrieval_query = llm_question
+    elif registry_plan is not None and registry_plan.subject:
         llm_question = f"{req.message} (đối tượng: {registry_plan.subject})"
         retrieval_query = f"{registry_plan.subject}: {req.message}"
     calc_stems: list[str] = []

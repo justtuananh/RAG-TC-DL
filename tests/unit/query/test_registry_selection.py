@@ -165,3 +165,15 @@ def test_standard_type_named_after_the_word_standard_is_not_the_device_under_tes
 
     assert selection is not None
     assert [registry_answer._entry_name(e) for e in selection.devices] == ["Bàn tạo áp"]
+
+
+def test_selection_asks_the_documents_only_for_the_standard_requirement():
+    # K1-24: LLM không thấy danh mục nên không được hỏi "danh mục có chuẩn nào"; chỉ hỏi yêu cầu chuẩn theo quy trình
+    plan = registry_answer.plan(
+        "Kiểm định van an toàn chỉnh đặt 100 bar thì nên chọn chuẩn nào trong kho?"
+    )
+
+    assert plan is not None
+    assert "Van an toàn" in plan.document_question
+    assert "1/N" in plan.document_question or "sai số" in plan.document_question
+    assert "kho" not in plan.document_question

@@ -52,3 +52,15 @@ def test_standard_selection_without_documents_still_searches_when_the_code_is_ro
     )
 
     assert kept is not None and kept.mode == "both" and not kept.no_document
+
+
+def test_document_question_replaces_the_user_question_for_search_and_llm():
+    plan = RegistryPlan(
+        mode="both", text="...", document_question="Yêu cầu chuẩn khi kiểm định Van an toàn?"
+    )
+
+    assert (
+        chat_stream._document_question("Nên chọn chuẩn nào trong kho?", plan)
+        == plan.document_question
+    )
+    assert chat_stream._document_question("Câu hỏi khác", None) == "Câu hỏi khác"

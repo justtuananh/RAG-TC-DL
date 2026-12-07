@@ -72,6 +72,9 @@ class RegistryPlan:
     # Câu hỏi tiếp dựa vào tiêu điểm ("cái thứ 2"): tên đối tượng để nối vào câu hỏi cho tìm kiếm và LLM.
     subject: str = ""
     kind: str = ""  # "selection": danh sách chuẩn mẫu cho thiết bị cần kiểm (không phụ thuộc số hiệu văn bản)
+    # Câu hỏi đưa cho tìm sâu và LLM thay câu người dùng: phần danh mục đã trả lời thì LLM (không thấy danh mục)
+    # không được hỏi lại ("danh mục có chuẩn nào" → chỉ hỏi yêu cầu chuẩn theo quy trình).
+    document_question: str = ""
 
 
 @dataclass(frozen=True)
@@ -464,14 +467,25 @@ def _selection(question: str) -> _Selection | None:
     return _Selection(tuple(devices), tuple(kept), tuple(excluded), quantity_text)
 
 
-def _selection_answer(selection: _Selection) -> tuple[str, list[dict]]:
-    # Một năng lực khớp tên thì gọi theo năng lực; nhiều năng lực (câu nêu mã quy trình dùng chung) thì gọi theo quy trình.
+def _subject(selection: _Selection) -> str:
+    """Tên thiết bị cần kiểm: một năng lực khớp tên thì theo năng lực; nhiều năng lực (mã quy trình dùng chung)
+    thì "theo <quy trình>"."""
     capabilities = [e for e in selection.devices if isinstance(e, CapabilityEntry)]
     procedures = [e for e in selection.devices if isinstance(e, ProcedureEntry)]
-    named = capabilities if len(capabilities) == 1 or not procedures else procedures
-    subject = ", ".join(dict.fromkeys(_entry_name(e) for e in named))
-    if named is procedures:
-        subject = "theo " + subject
+    if len(capabilities) == 1 or not procedures:
+        return ", ".join(dict.fromkeys(_entry_name(e) for e in capabilities or selection.devices))
+    return "theo " + ", ".join(dict.fromkeys(_entry_name(e) for e in procedures))
+
+
+def _requirement_question(selection: _Selection) -> str:
+    return (
+        f"Chuẩn dùng để kiểm định {_subject(selection)} phải có phạm vi đo và sai số (độ không đảm bảo đo, "
+        "tỷ số 1/N so với sai số cho phép) như thế nào?"
+    )
+
+
+def _selection_answer(selection: _Selection) -> tuple[str, list[dict]]:
+    subject = _subject(selection)
     rules = (
         f"Chuẩn mẫu dùng để kiểm {subject} phải: (1) có phạm vi đo phủ phạm vi đo của thiết bị cần kiểm; "
         "(2) có sai số (độ không đảm bảo đo) nhỏ hơn hoặc bằng 1/N sai số cho phép của thiết bị cần kiểm, "
@@ -599,7 +613,7 @@ def plan(question: str, prior_questions: Sequence[str] = ()) -> RegistryPlan | N
         text, hits = _selection_answer(selection)
         # Yêu cầu chuẩn (tỷ số 1/N, phạm vi) nằm trong bảng phương tiện của quy trình thiết bị cần kiểm: tìm sâu ở đó.
         plan_ = _deep_plan(_Resolved(selection.devices, (), True, True), text, hits)
-        return replace(plan_, kind="selection")
+        return replace(plan_, kind="selection", document_question=_requirement_question(selection))
     resolved = _resolve(question)
     subject = ""
     if resolved is None:
