@@ -62,6 +62,9 @@ class _Alt:
     words: tuple[str, ...]
     squashed: str
     ends: tuple[int, ...]
+    # Tên gọi khác do người soạn trong settings (registry.aliases): khớp trọn thì không cần đủ min_match_chars
+    # ("áp kế" là cả một loại phương tiện dù chỉ 4 chữ cái).
+    curated: bool = False
 
 
 @dataclass(frozen=True)
@@ -87,7 +90,7 @@ _loaded_generation = -1
 _loaded_at = 0.0
 
 
-def _alt(entry: Entry, text: str) -> _Alt | None:
+def _alt(entry: Entry, text: str, *, curated: bool = False) -> _Alt | None:
     tokens = tuple(words(text))
     if not tokens:
         return None
@@ -96,7 +99,9 @@ def _alt(entry: Entry, text: str) -> _Alt | None:
     for token in tokens:
         total += len(token)
         ends.append(total)
-    return _Alt(entry=entry, words=tokens, squashed="".join(tokens), ends=tuple(ends))
+    return _Alt(
+        entry=entry, words=tokens, squashed="".join(tokens), ends=tuple(ends), curated=curated
+    )
 
 
 def _names(entry: Entry) -> list[str]:
@@ -104,7 +109,9 @@ def _names(entry: Entry) -> list[str]:
         return [entry.name, re.sub(r"\(.*?\)", " ", entry.name), *entry.name.split(",")]
     if isinstance(entry, ProcedureEntry):
         subject = re.split(r"\s+-\s+", entry.title)[0]
-        return [entry.title, subject, _SUBJECT_SPLIT_RE.split(subject)[0]]
+        # "Thiết bị hiệu chuẩn áp suất kiểu DPI 610": người dùng gọi bằng model ("DPI 610"), model nằm giữa tên.
+        models = [m.group(1) for m in re.finditer(r"\bkiểu\s+(\S.*)$", subject, re.IGNORECASE)]
+        return [entry.title, subject, _SUBJECT_SPLIT_RE.split(subject)[0], *models]
     return [entry.name, re.sub(r"\(.*?\)", " ", entry.name)]
 
 
@@ -121,8 +128,11 @@ def _build_alts(data_: RegistryData) -> tuple[_Alt, ...]:
     result: list[_Alt] = []
     for entry in (*data_.capabilities, *data_.procedures, *data_.standards):
         seen: set[str] = set()
-        for text in (*_names(entry), *_aliases(entry)):
-            alt = _alt(entry, text)
+        named = [(text, False) for text in _names(entry)] + [
+            (text, True) for text in _aliases(entry)
+        ]
+        for text, curated in named:
+            alt = _alt(entry, text, curated=curated)
             if alt is not None and alt.squashed not in seen:
                 seen.add(alt.squashed)
                 result.append(alt)
@@ -223,12 +233,12 @@ def _prefix_match(qwords: list[str], start: int, alt: _Alt) -> tuple[int, int]:
 
 def _accept(alt: _Alt, chars: int) -> tuple[float, bool] | None:
     cfg = get_settings().registry
-    if chars < cfg.min_match_chars:
+    full = chars == len(alt.squashed)
+    if chars < cfg.min_match_chars and not (alt.curated and full):
         return None
     matched = alt.words[: sum(1 for end in alt.ends if end <= chars)]
     if all(word in cfg.generic_words for word in matched):
         return None
-    full = chars == len(alt.squashed)
     if not full and len(matched) < 2:
         return None
     return chars / len(alt.squashed), full

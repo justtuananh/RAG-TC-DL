@@ -367,6 +367,8 @@ registry:
     procedure: '\b(?:(?:quy trinh|qtkd|qthc|van ban)(?: (?:kiem dinh|hieu chuan))? (?:nao|gi)|theo (?:quy trinh|qtkd|qthc) nao|ap dung (?:quy trinh|qtkd|qthc) nao)\b'
     range: '\b(?:dai do|dai tao|pham vi do|pham vi lam viec|cap chinh xac|ccx|do chinh xac|tham so do luong|dac tinh do luong)\b'
     interval: '\bchu ky\b'
+    # So sánh mã ("QTKĐ 1.021 và QTHC 1.021 khác nhau thế nào"): kho chưa có văn bản thì nói mỗi mã là gì theo danh mục.
+    compare: '\b(?:khac nhau|khac gi|so sanh|phan biet|giong nhau)\b'
   deep_pattern: '\b(?:cach|the nao|ra sao|nhu nao|dieu kien|cac buoc|trinh tu|cong thuc|sai so cho phep|xu ly ket qua|danh gia|yeu cau ky thuat|phuong tien kiem dinh|can (?:nhung )?(?:chuan|thiet bi|phuong tien) gi|dung (?:nhung )?(?:chuan|thiet bi) gi|thao tac|do kin|do tut ap|bien ban|de lam gi|noi ve gi|tom tat)\b'
   standard_pattern: '(?<!tieu )(?<!hieu )\bchuan(?: mau)?\b(?! (?:bi|muc|hoa|xac))'   # không bắt "tiêu chuẩn", "hiệu chuẩn"
   # Câu hỏi về cái đơn vị đang có: chỉ sổ đăng ký trả lời được, không bao giờ để bộ phân loại câu hỏi (intent_model) bỏ qua.
@@ -382,3 +384,11 @@ registry:
       aliases: [may do huyet ap]
     - name: nhiet am ke
       aliases: [am ke, may do nhiet do do am]
+    - name: ap ke lo xo                   # năng lực "Áp kế lò xo, chân không kế lò xo"
+      aliases: [dong ho ap suat lo xo, dong ho do ap suat lo xo, dong ho ap suat, dong ho do ap suat]
+    - name: kieu lo xo                    # ĐLVN 08 "Áp kế, áp chân không kế, chân không kế kiểu lò xo"
+      aliases: [dong ho ap suat lo xo, dong ho do ap suat lo xo, ap ke lo xo]
+    - name: do ph                         # "Thiết bị đo độ pH", "Phương tiện đo độ pH"
+      aliases: [may do ph, but do ph, may ph]
+    - name: ap ke                         # "áp kế" chung: mọi loại áp kế (pít tông, hiện số, lò xo, khí áp kế...)
+      aliases: [ap ke]

@@ -84,6 +84,9 @@ class _Resolved:
     kind_mismatch: str = (
         ""  # hỏi "hiệu chuẩn" mà danh mục chỉ có năng lực kiểm định (hoặc ngược lại)
     )
+    kinds_asked: tuple[
+        str, ...
+    ] = ()  # câu hỏi nêu cả "kiểm định" lẫn "hiệu chuẩn": trả lời riêng từng việc
 
 
 # ── Phân loại và chọn dòng danh mục ──────────────────────────────────────────
@@ -96,6 +99,9 @@ def _general_types(q: str) -> tuple[str, ...]:
 
 def _is_deep(q: str) -> bool:
     return bool(re.search(get_settings().registry.deep_pattern, q))
+
+
+_KIND_WORDS = (("kiem_dinh", "kiem dinh"), ("hieu_chuan", "hieu chuan"))
 
 
 def _kind_filter(q: str, entries: Sequence[Entry]) -> tuple[list[Entry], str]:
@@ -185,7 +191,9 @@ def _resolve(question: str) -> _Resolved | None:
     found = registry_match.match(question)
     browsing = found.empty
     if browsing:
-        if not general or deep or found.codes:
+        # Duyệt theo lĩnh vực chỉ cho câu liệt kê / đếm. Câu "X theo quy trình nào" / "có ... X không" mà X không
+        # khớp dòng nào thì nhường cho tìm văn bản, không liệt kê cả lĩnh vực hay trả "Có".
+        if not set(general) & _LISTING_TYPES or deep or found.codes:
             return None
         entries = _browse(question, q)
         confident = True
@@ -200,8 +208,16 @@ def _resolve(question: str) -> _Resolved | None:
         # Câu nêu mã văn bản và hỏi nội dung văn bản: "những phương tiện kiểm định nào" là tên mục của văn bản,
         # không phải câu liệt kê / đếm dòng danh mục.
         general = tuple(name for name in general if name not in _LISTING_TYPES)
+    kinds_asked = tuple(k for k, label in _KIND_WORDS if label in q)
     return _Resolved(
-        tuple(entries), general, deep, confident, tuple(excluded), quantity_text, mismatch
+        tuple(entries),
+        general,
+        deep,
+        confident,
+        tuple(excluded),
+        quantity_text,
+        mismatch,
+        kinds_asked if len(kinds_asked) > 1 else (),
     )
 
 
@@ -370,6 +386,16 @@ def _lead(resolved: _Resolved) -> str:
     if resolved.kind_mismatch:
         return f"Danh mục 877 không ghi năng lực {resolved.kind_mismatch} cho đối tượng này. Danh mục ghi:"
     general = set(resolved.general)
+    if resolved.kinds_asked and "exists" in general:
+        # "kiểm định được không, hiệu chuẩn được không": trả lời riêng từng việc theo loại năng lực / quy trình có.
+        have = {getattr(e, "kind", None) for e in entries}
+        answers = [
+            f"{_KIND_LABEL[k].capitalize()}: có."
+            if k in have
+            else f"{_KIND_LABEL[k].capitalize()}: danh mục 877 không ghi năng lực {_KIND_LABEL[k]} cho đối tượng này."
+            for k in resolved.kinds_asked
+        ]
+        return " ".join(answers) + " Danh mục ghi:"
     if "exists" in general and not {"count", "list"} & general:
         return "Có. Theo danh mục 877:"
     if {"count", "list"} & general:
@@ -524,6 +550,9 @@ def _no_document_answer(entries: Sequence[Entry], missing: Sequence[str]) -> Reg
 
 def _deep_plan(resolved: _Resolved, text: str = "", hits: list[dict] | None = None) -> RegistryPlan:
     links, missing = _links(resolved.entries)
+    if not links and not text and "compare" in resolved.general:
+        # Kho chưa có văn bản để so nội dung: danh mục vẫn cho biết mỗi mã là quy trình gì.
+        text, hits = _general_answer(resolved)
     if not links:
         if text:
             text = text + "\n\n" + _deep_note([], missing)
@@ -563,7 +592,15 @@ def plan(question: str, prior_questions: Sequence[str] = ()) -> RegistryPlan | N
         if not focus:
             return None
         q = fold(question)
-        resolved = _Resolved(focus, _general_types(q), _is_deep(q), confident=True)
+        _, mismatch = _kind_filter(q, focus)
+        resolved = _Resolved(
+            focus, _general_types(q), _is_deep(q), confident=True, kind_mismatch=mismatch
+        )
+        if mismatch:
+            # "Còn hiệu chuẩn thì sao?" về thiết bị chỉ có quy trình kiểm định: nói rõ danh mục không ghi,
+            # không tìm sâu rồi để LLM gọi các bước kiểm định là hiệu chuẩn.
+            text, hits = _general_answer(resolved)
+            return RegistryPlan(mode="answer", text=text, hits=hits)
         subject = "; ".join(_entry_name(e) for e in focus)
     plan_ = _plan(resolved)
     if plan_ is not None and subject:
@@ -572,7 +609,8 @@ def plan(question: str, prior_questions: Sequence[str] = ()) -> RegistryPlan | N
 
 
 def _plan(resolved: _Resolved) -> RegistryPlan | None:
-    general = set(resolved.general)
+    # "compare" không tự trả lời bằng danh mục: so sánh nội dung là việc của văn bản (xem _deep_plan).
+    general = set(resolved.general) - {"compare"}
     # "Chu kỳ" của phương tiện / quy trình nằm trong văn bản QTKĐ; chỉ chuẩn mẫu có chu kỳ trong danh mục.
     if general == {"interval"} and not any(isinstance(e, StandardEntry) for e in resolved.entries):
         general = set()
@@ -583,5 +621,9 @@ def _plan(resolved: _Resolved) -> RegistryPlan | None:
         return None
     if resolved.deep and general & _GENERAL_WITH_DEEP:
         text, hits = _general_answer(resolved)
+        if resolved.kind_mismatch:
+            # Hỏi "các bước hiệu chuẩn" mà chỉ có quy trình kiểm định: phần tìm sâu phía sau là các bước kiểm định.
+            other = "kiểm định" if resolved.kind_mismatch == "hiệu chuẩn" else "hiệu chuẩn"
+            text += f"\n\nNội dung dưới đây trích từ quy trình {other}, không phải quy trình {resolved.kind_mismatch}."
         return _deep_plan(resolved, text, hits)
     return _deep_plan(resolved)
