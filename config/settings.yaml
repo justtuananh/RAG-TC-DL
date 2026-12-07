@@ -369,6 +369,8 @@ registry:
     interval: '\bchu ky\b'
   deep_pattern: '\b(?:cach|the nao|ra sao|nhu nao|dieu kien|cac buoc|trinh tu|cong thuc|sai so cho phep|xu ly ket qua|danh gia|yeu cau ky thuat|phuong tien kiem dinh|can (?:nhung )?(?:chuan|thiet bi|phuong tien) gi|dung (?:nhung )?(?:chuan|thiet bi) gi|thao tac|do kin|do tut ap|bien ban|de lam gi|noi ve gi|tom tat)\b'
   standard_pattern: '(?<!tieu )(?<!hieu )\bchuan(?: mau)?\b(?! (?:bi|muc|hoa|xac))'   # không bắt "tiêu chuẩn", "hiệu chuẩn"
+  # Câu hỏi về cái đơn vị đang có: chỉ sổ đăng ký trả lời được, không bao giờ để bộ phân loại câu hỏi (intent_model) bỏ qua.
+  holdings_pattern: '\b(?:(?:cua|o) don vi|don vi (?:minh|co|duoc|dang)|ben minh|trong kho|kho (?:co|da co|chua co)|trong danh muc|danh muc (?:chuan|co)|877)\b'
   procedure_pattern: '\b(?:quy trinh|qtkd|qthc|dlvn|van ban)\b'
   followup_pattern: '\b(?:đó|này|kia|trên|nó|ấy)\b|\b(?:thứ|mục|cái)\s+(?:\d+|nhất|hai|ba|tư|bốn|năm|sáu|bảy|tám|chín|mười)\b|^\s*(?:còn|thế còn|vậy còn)\b'
   aliases:

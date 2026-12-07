@@ -233,3 +233,28 @@ def test_preload_does_nothing_when_disabled(settings_override, monkeypatch):
     )
 
     assert intent_model.preload() is None
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Chuẩn mẫu đo nhiệt độ của đơn vị gồm những thiết bị nào?",
+        "Kiểm định van an toàn chỉnh đặt 100 bar thì nên chọn chuẩn nào trong kho?",
+        "Trong danh mục chuẩn mẫu có áp kế chuẩn nào dùng được?",
+        "Bên mình kiểm định được nhiệt kế không?",
+    ],
+)
+def test_questions_about_the_units_holdings_never_skip_the_registry(monkeypatch, question):
+    # Danh mục 877 là nguồn duy nhất biết đơn vị đang có gì: mô hình xếp nhầm vào "văn bản" cũng không được bỏ qua.
+    monkeypatch.setattr(
+        intent_model,
+        "classify",
+        lambda q, prev="": intent_model.Intent("van_ban", 0.95, "noi_dung", 0.95),
+    )
+    called = []
+    monkeypatch.setattr(registry_answer, "_resolve", lambda q: called.append(q))
+    monkeypatch.setattr(registry_answer, "_focus", lambda q, prior: ())
+
+    registry_answer.plan(question)
+
+    assert called == [question]

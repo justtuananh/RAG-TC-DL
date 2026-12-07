@@ -49,6 +49,8 @@ _GENERAL_WITH_DEEP = {"procedure", "range", "count", "list"}
 _LISTING_TYPES = frozenset({"list", "count"})
 _MAX_FOCUS_TURNS = 6
 _MAX_EXCLUDED_NAMES = 8
+# Câu chọn chuẩn phải nói tới việc kiểm thiết bị: "kiểm định / hiệu chuẩn / kiểm ... dùng chuẩn nào".
+_TESTING_RE = re.compile(r"\b(?:kiem dinh|hieu chuan|kiem)\b")
 
 
 @dataclass(frozen=True)
@@ -396,6 +398,80 @@ def _general_answer(resolved: _Resolved) -> tuple[str, list[dict]]:
     return "\n\n".join(parts), cite.hits
 
 
+# ── Chọn chuẩn mẫu cho thiết bị cần kiểm ─────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class _Selection:
+    devices: tuple[Entry, ...]  # thiết bị cần kiểm (năng lực / quy trình khớp tên)
+    standards: tuple[StandardEntry, ...]  # chuẩn cùng lĩnh vực, có dải chứa giá trị câu hỏi nêu
+    excluded: tuple[StandardEntry, ...]  # chuẩn cùng lĩnh vực nhưng dải không chứa giá trị đó
+    quantity_text: str
+
+
+def _measures(standard: StandardEntry) -> bool:
+    """Chuẩn có phạm vi ĐO (dải đo, phạm vi đo, giá trị tạo áp suất). Thiết bị chỉ ghi "phạm vi làm việc" /
+    "áp suất làm việc" (bàn tạo áp, bình phân ly, thiết bị tạo áp) là phụ trợ, không dùng làm chuẩn so sánh."""
+    return any("lam viec" not in fold(r.label) for r in standard.ranges)
+
+
+def _selection(question: str) -> _Selection | None:
+    """Câu hỏi chọn chuẩn mẫu để kiểm một thiết bị ("kiểm định bàn tạo áp 1400 bar, kho có chuẩn nào dùng được").
+
+    Ứng viên là chuẩn mẫu CÙNG LĨNH VỰC với thiết bị cần kiểm, có phạm vi đo phủ giá trị câu hỏi nêu. Tên thiết
+    bị cần kiểm không được dùng để chọn chuẩn: "bàn tạo áp" khớp tên chuẩn "Bàn tạo áp suất (Nga)" nhưng đó là
+    một thiết bị cùng loại, không phải chuẩn để kiểm nó."""
+    q = fold(question)
+    if not (re.search(get_settings().registry.standard_pattern, q) and _TESTING_RE.search(q)):
+        return None
+    devices = registry_match.match(question).devices
+    if not devices:
+        return None
+    terms = registry_match.fields_of(devices)
+    candidates = [
+        s
+        for s in registry_match.data().standards
+        if registry_match.in_field(s, terms) and _measures(s)
+    ]
+    kept, excluded, quantity_text = _quantity_filter(question, candidates, strict=True)
+    return _Selection(tuple(devices), tuple(kept), tuple(excluded), quantity_text)
+
+
+def _selection_answer(selection: _Selection) -> tuple[str, list[dict]]:
+    subject = ", ".join(dict.fromkeys(_entry_name(e) for e in selection.devices))
+    rules = (
+        f"Chuẩn mẫu dùng để kiểm {subject} phải: (1) có phạm vi đo phủ phạm vi đo của thiết bị cần kiểm; "
+        "(2) có sai số (độ không đảm bảo đo) nhỏ hơn hoặc bằng 1/N sai số cho phép của thiết bị cần kiểm, "
+        "tỷ số 1/N theo bảng phương tiện kiểm định của quy trình."
+    )
+    condition = f" có dải chứa {selection.quantity_text}" if selection.quantity_text else ""
+    excluded = ", ".join(_entry_name(e) for e in selection.excluded[:_MAX_EXCLUDED_NAMES])
+    if not selection.standards:
+        considered = f" (đã xét: {excluded})" if excluded else ""
+        return (
+            f"{rules}\n\nDanh mục 877 không có chuẩn mẫu cùng lĩnh vực{condition}{considered}.",
+            [],
+        )
+    cite = _Citations()
+    shown = selection.standards[: get_settings().registry.max_list]
+    parts = [
+        rules,
+        f"Theo danh mục 877, có **{len(selection.standards)}** chuẩn mẫu cùng lĩnh vực{condition}:",
+        "\n".join(_entry_block(e, set(), cite) for e in shown),
+    ]
+    if len(selection.standards) > len(shown):
+        parts.append(
+            f"(Đã liệt kê {len(shown)}/{len(selection.standards)}; nêu dải đo của thiết bị để thu hẹp.)"
+        )
+    if excluded:
+        parts.append(f"Không có dải chứa {selection.quantity_text}: {excluded}.")
+    parts.append(
+        "Điều kiện (2) chưa được so tự động: đối chiếu độ chính xác của từng chuẩn ở trên với sai số cho phép "
+        "của thiết bị cần kiểm."
+    )
+    return "\n\n".join(parts), cite.hits
+
+
 # ── Tìm sâu ──────────────────────────────────────────────────────────────────
 
 
@@ -471,9 +547,15 @@ def plan(question: str, prior_questions: Sequence[str] = ()) -> RegistryPlan | N
     """Kế hoạch trả lời theo sổ đăng ký, hoặc ``None`` để chat đi tiếp như cũ."""
     if not get_settings().registry.enabled:
         return None
-    previous = prior_questions[-1] if prior_questions else ""
-    if intent_model.bypasses_registry(intent_model.classify(question, previous)):
-        return None  # hỏi nội dung văn bản / tính toán: để RAG và bộ tính trả lời, không liệt kê danh mục
+    if not re.search(get_settings().registry.holdings_pattern, fold(question)):
+        previous = prior_questions[-1] if prior_questions else ""
+        if intent_model.bypasses_registry(intent_model.classify(question, previous)):
+            return None  # hỏi nội dung văn bản / tính toán: để RAG và bộ tính trả lời, không liệt kê danh mục
+    selection = _selection(question)
+    if selection is not None:
+        text, hits = _selection_answer(selection)
+        # Yêu cầu chuẩn (tỷ số 1/N, phạm vi) nằm trong bảng phương tiện của quy trình thiết bị cần kiểm: tìm sâu ở đó.
+        return _deep_plan(_Resolved(selection.devices, (), True, True), text, hits)
     resolved = _resolve(question)
     subject = ""
     if resolved is None:

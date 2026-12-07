@@ -356,7 +356,7 @@
 {"id": "R-0355", "question": "Nếu nhiệt kế đạt các chỉ tiêu, xử lý thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0356", "question": "Nếu nhiệt kế không đạt, xử lý tem kiểm định cũ ra sao?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0357", "question": "Trong quá trình kiểm định nhiệt kế chỉ thị kim, nếu một nội dung kiểm tra không đạt thì xử lý thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
-{"id": "R-0358", "question": "Nhiệt kế chỉ thị kim có phạm vi -80 oC đến 700 oC thuộc quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0358", "question": "Nhiệt kế chỉ thị kim có phạm vi -80 oC đến 700 oC thuộc quy trình nào?", "label": "danh_muc/quy_trinh", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0359", "question": "Số hiệu chính của chuẩn được sử dụng như thế nào trong tính sai số?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0360", "question": "Độ hồi sai được xác định từ hai giá trị nhiệt độ nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0361", "question": "QTKĐ 1.158:2021 áp dụng cho thiết bị nào và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
@@ -484,7 +484,7 @@
 {"id": "R-0483", "question": "Nếu độ chính xác không được công bố, sai số cho phép của khí áp kế tương tự được xác định thế nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0484", "question": "Sai số được kiểm tra tại ít nhất bao nhiêu điểm và theo những chiều nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0485", "question": "Tại mỗi điểm đo, áp suất phải ổn định trong bao lâu; tại giới hạn đo trên là bao lâu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
-{"id": "R-0486", "question": "Danh mục quy trình kiểm định của Phòng gồm những lĩnh vực nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0486", "question": "Danh mục quy trình kiểm định của Phòng gồm những lĩnh vực nào?", "label": "danh_muc/liet_ke_quy_trinh", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0487", "question": "QTKĐ 1.159:2021 thuộc lĩnh vực nào và có phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0488", "question": "QTKĐ 1.016:2014 thuộc lĩnh vực nào và độ chính xác đến bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0489", "question": "QTKĐ 1.160:2021 thuộc lĩnh vực nào và phạm vi đo bao nhiêu?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
@@ -495,10 +495,10 @@
 {"id": "R-0494", "question": "QTKĐ 1.158:2021 dùng cho thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0495", "question": "QTHC 1.021:2020 dùng cho thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0496", "question": "QTHC 1.024:2021 dùng cho thiết bị nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
-{"id": "R-0497", "question": "Lĩnh vực tốc độ vòng quay trong danh mục gồm những quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
-{"id": "R-0498", "question": "Lĩnh vực dung tích, lưu lượng gồm những quy trình nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
-{"id": "R-0499", "question": "Lĩnh vực hóa lý gồm những quy trình kiểm định nào?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
-{"id": "R-0500", "question": "Quy trình nào trong danh mục dùng cho tủ sấy?", "label": "van_ban/noi_dung", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0497", "question": "Lĩnh vực tốc độ vòng quay trong danh mục gồm những quy trình nào?", "label": "danh_muc/liet_ke_quy_trinh", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0498", "question": "Lĩnh vực dung tích, lưu lượng gồm những quy trình nào?", "label": "danh_muc/liet_ke_quy_trinh", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0499", "question": "Lĩnh vực hóa lý gồm những quy trình kiểm định nào?", "label": "danh_muc/liet_ke_quy_trinh", "source": "500_cau_hoi_tai_lieu.xlsx"}
+{"id": "R-0500", "question": "Quy trình nào trong danh mục dùng cho tủ sấy?", "label": "danh_muc/quy_trinh", "source": "500_cau_hoi_tai_lieu.xlsx"}
 {"id": "R-0501", "question": "Kiểm định Van An Toàn (QTKĐ 1.061)", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
 {"id": "R-0502", "question": "Phạm vi đo lường của van an toàn trong QTKĐ 1.061 là bao nhiêu?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}
 {"id": "R-0503", "question": "Điều kiện môi trường cần thiết khi kiểm định van an toàn là gì?", "label": "van_ban/noi_dung", "source": "QA.xlsx"}

@@ -19,6 +19,7 @@ import logging
 import re
 import threading
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from core.settings_loader import get_settings
@@ -191,6 +192,9 @@ class RegistryMatch:
     codes: tuple[CatalogCode, ...] = ()  # mã nêu tường minh trong câu hỏi
     coverage: float = 0.0  # độ khớp tên tốt nhất (1.0 khi khớp mã, model, số hiệu hay trọn tên)
     explicit: bool = False  # khớp bằng mã / model / số hiệu, không phải đoán theo tên
+    # Năng lực / quy trình câu hỏi nêu (thiết bị cần kiểm), giữ cả khi câu nói về chuẩn mẫu và chỉ còn chuẩn
+    # trong ``standards``: "kiểm định bàn tạo áp dùng chuẩn nào" cần biết thiết bị cần kiểm là bàn tạo áp.
+    devices: tuple[Entry, ...] = ()
 
     @property
     def empty(self) -> bool:
@@ -353,6 +357,7 @@ def match(question: str) -> RegistryMatch:
             codes=tuple(codes),
             coverage=1.0,
             explicit=True,
+            devices=(*_ordered(capabilities, CapabilityEntry), *_ordered(by_code, ProcedureEntry)),
         )
     qwords = words(question)
     hits = _name_hits(qwords, snapshot.alts) or _fuzzy_hits(qwords, snapshot.alts)
@@ -362,6 +367,7 @@ def match(question: str) -> RegistryMatch:
     # quy trình hiệu chuẩn QTHC 1.024, không phải chuẩn "Tủ vi khí hậu (Italia)" của phòng).
     standards = [h for h in hits if isinstance(h.entry, StandardEntry)]
     others = [h for h in hits if not isinstance(h.entry, StandardEntry)]
+    device_entries = [h.entry for h in _drop_shadowed(others)]
     if re.search(get_settings().registry.standard_pattern, fold(question)):
         hits = standards or hits
     else:
@@ -374,6 +380,10 @@ def match(question: str) -> RegistryMatch:
         standards=_ordered(entries, StandardEntry),
         codes=tuple(codes),
         coverage=max(h.coverage for h in hits),
+        devices=(
+            *_ordered(device_entries, CapabilityEntry),
+            *_ordered(device_entries, ProcedureEntry),
+        ),
     )
 
 
@@ -411,6 +421,11 @@ def field_terms(question: str) -> set[str]:
             ):
                 terms.add(term)
     return terms
+
+
+def fields_of(entries: Sequence[Entry]) -> set[str]:
+    """Lĩnh vực (dạng ``field_terms``) của các dòng: chọn chuẩn mẫu cùng lĩnh vực với thiết bị cần kiểm."""
+    return {" ".join(words(v)) for e in entries for v in _field_values(e) if v}
 
 
 def in_field(entry: Entry, terms: set[str]) -> bool:

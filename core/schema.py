@@ -465,6 +465,9 @@ class RegistrySettings(_Section):
     general_patterns: dict[str, str] = Field(default_factory=dict)  # loại câu chung → mẫu
     deep_pattern: str = r"\b(?:cach|the nao|ra sao|dieu kien|cac buoc|cong thuc)\b"
     standard_pattern: str = r"\bchuan mau\b"
+    # Câu hỏi về cái ĐƠN VỊ đang có (của đơn vị, bên mình, trong kho, trong danh mục): chỉ sổ đăng ký trả lời được,
+    # nên không bao giờ bỏ qua sổ đăng ký dù bộ phân loại câu hỏi xếp nó vào nhóm khác.
+    holdings_pattern: str = r"\b(?:cua don vi|don vi (?:co|minh)|ben minh|trong kho|trong danh muc)\b"
     procedure_pattern: str = r"\b(?:quy trinh|qtkd|qthc|dlvn|van ban)\b"
     followup_pattern: str = r"\b(?:đó|này|kia|trên|nó)\b|\bthứ\s+\d+\b"
     aliases: list[RegistryAlias] = Field(default_factory=list)
