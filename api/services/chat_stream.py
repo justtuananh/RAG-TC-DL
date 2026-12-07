@@ -12,6 +12,7 @@ import logging
 import re
 import time
 from collections.abc import Iterator
+from dataclasses import replace
 
 from sqlalchemy.orm import Session
 
@@ -153,7 +154,18 @@ def _registry_plan(message: str, prior_questions: list[str]) -> registry_answer.
     # Câu nêu mã tài liệu mà kho ghim được ("QTKĐ 1.061 nói về gì"): mã thắng. Số trong danh mục có thể là
     # quy trình khác cùng số (danh mục: 1.061:2016 khí áp kế; kho: 1.061:2021 van an toàn).
     if (plan.no_document or any(c.prefix for c in parse_codes(message))) and _routed(message):
-        return None
+        if plan.kind != "selection":
+            return None
+        # Danh sách chuẩn (lọc theo lĩnh vực, dải đo) vẫn đúng; chỉ bỏ vùng ghim của danh mục để router ghim văn bản.
+        return replace(
+            plan,
+            mode="both",
+            no_document=False,
+            stems=frozenset(),
+            catalog_block="",
+            note="",
+            routing_hint="",
+        )
     return plan
 
 
@@ -489,7 +501,7 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
     try:
         if calc_stems:
             results = retriever.retrieve_pinned(retrieval_query, calc_stems)
-        elif registry_plan is not None:
+        elif registry_plan is not None and registry_plan.stems:
             # Tầng 2: chỉ tìm trong tài liệu sổ đăng ký chỉ ra; điểm thấp thì tự tìm toàn kho.
             results = retriever.retrieve_pinned(retrieval_query, registry_plan.stems)
         else:

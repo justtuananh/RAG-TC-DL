@@ -71,6 +71,7 @@ class RegistryPlan:
     no_document: bool = False  # danh mục có, kho không nối được văn bản nào
     # Câu hỏi tiếp dựa vào tiêu điểm ("cái thứ 2"): tên đối tượng để nối vào câu hỏi cho tìm kiếm và LLM.
     subject: str = ""
+    kind: str = ""  # "selection": danh sách chuẩn mẫu cho thiết bị cần kiểm (không phụ thuộc số hiệu văn bản)
 
 
 @dataclass(frozen=True)
@@ -597,7 +598,8 @@ def plan(question: str, prior_questions: Sequence[str] = ()) -> RegistryPlan | N
     if selection is not None:
         text, hits = _selection_answer(selection)
         # Yêu cầu chuẩn (tỷ số 1/N, phạm vi) nằm trong bảng phương tiện của quy trình thiết bị cần kiểm: tìm sâu ở đó.
-        return _deep_plan(_Resolved(selection.devices, (), True, True), text, hits)
+        plan_ = _deep_plan(_Resolved(selection.devices, (), True, True), text, hits)
+        return replace(plan_, kind="selection")
     resolved = _resolve(question)
     subject = ""
     if resolved is None:
