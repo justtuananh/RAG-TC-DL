@@ -562,8 +562,15 @@ def test_sse_fixes_degree_signs_in_text_and_answer_but_not_sources():
 
     from api.services.chat_stream import _sse
 
-    line = _sse({"type": "done", "answer": "Từ 35 oC", "text": "20 ºC", "sources": [{"parent_text": "35 oC"}]})
-    event = json.loads(line[len("data: "):])
+    line = _sse(
+        {
+            "type": "done",
+            "answer": "Từ 35 oC",
+            "text": "20 ºC",
+            "sources": [{"parent_text": "35 oC"}],
+        }
+    )
+    event = json.loads(line[len("data: ") :])
 
     assert event["answer"] == "Từ 35 °C"
     assert event["text"] == "20 °C"
@@ -574,7 +581,12 @@ def test_sources_payload_fixes_degree_signs_for_hits_that_skip_the_retriever():
     from api.services.chat_stream import _build_sources_payload
 
     hit = {
-        "payload": {"text": "Đo 20 oC", "file_stem": "QTKĐ_1.021_2014", "section_path": "1", "kind": "paragraph"},
+        "payload": {
+            "text": "Đo 20 oC",
+            "file_stem": "QTKĐ_1.021_2014",
+            "section_path": "1",
+            "kind": "paragraph",
+        },
         "rerank_score": 1.0,
     }
 

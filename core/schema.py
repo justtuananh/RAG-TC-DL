@@ -467,7 +467,9 @@ class RegistrySettings(_Section):
     standard_pattern: str = r"\bchuan mau\b"
     # Câu hỏi về cái ĐƠN VỊ đang có (của đơn vị, bên mình, trong kho, trong danh mục): chỉ sổ đăng ký trả lời được,
     # nên không bao giờ bỏ qua sổ đăng ký dù bộ phân loại câu hỏi xếp nó vào nhóm khác.
-    holdings_pattern: str = r"\b(?:cua don vi|don vi (?:co|minh)|ben minh|trong kho|trong danh muc)\b"
+    holdings_pattern: str = (
+        r"\b(?:cua don vi|don vi (?:co|minh)|ben minh|trong kho|trong danh muc)\b"
+    )
     procedure_pattern: str = r"\b(?:quy trinh|qtkd|qthc|dlvn|van ban)\b"
     followup_pattern: str = r"\b(?:đó|này|kia|trên|nó)\b|\bthứ\s+\d+\b"
     aliases: list[RegistryAlias] = Field(default_factory=list)

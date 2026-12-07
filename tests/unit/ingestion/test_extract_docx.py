@@ -4,7 +4,6 @@ _heading_level chỉ tin style heading rõ ràng (KHÓA bug QTKD_1.071: bullet/l
 từng bị nhận nhầm là heading). _table_md dựng Markdown + escape '|'.
 """
 
-import pytest
 from lxml import etree
 
 from ingestion.extract_docx import (

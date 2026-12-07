@@ -58,7 +58,10 @@ def _sse(obj: dict) -> str:
     # Câu trả lời trích nguyên văn từ Markdown (mục, tổng quan, danh mục) và đầu ra LLM đều qua đây:
     # sửa ký hiệu độ sai (oC, ºC) tại điểm phát. Nguồn đã sửa từ truy xuất, nên không đụng tới
     # (vị trí đoạn trích tính theo văn bản nguồn).
-    obj = {k: fix_degree_text(v) if k in ("text", "answer") and isinstance(v, str) else v for k, v in obj.items()}
+    obj = {
+        k: fix_degree_text(v) if k in ("text", "answer") and isinstance(v, str) else v
+        for k, v in obj.items()
+    }
     return f"data: {json.dumps(obj, ensure_ascii=False)}\n\n"
 
 
