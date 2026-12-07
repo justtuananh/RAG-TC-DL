@@ -16,7 +16,7 @@ from pathlib import Path
 
 from core.settings_loader import get_settings
 from intent_training.data import TEST_PATH, Example, check_labels, read_jsonl
-from query import intent_model
+from query import intent_model, registry_answer
 from query.intent_model import Intent
 
 
@@ -76,7 +76,7 @@ def score(examples: list[Example], intents: list[Intent | None], min_confidence:
         "false_bypass": [
             e.question
             for e, i in pairs
-            if intent_model.bypasses_registry(i)
+            if registry_answer.skips_registry(e.question, i)
             and not _ok_groups(e) & set(get_settings().intent_model.bypass_registry)
         ],
         "errors": [

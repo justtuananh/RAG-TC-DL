@@ -572,13 +572,23 @@ def _deep_plan(resolved: _Resolved, text: str = "", hits: list[dict] | None = No
 # ── Điểm vào ─────────────────────────────────────────────────────────────────
 
 
+def _about_holdings(question: str) -> bool:
+    return bool(re.search(get_settings().registry.holdings_pattern, fold(question)))
+
+
+def skips_registry(question: str, intent: intent_model.Intent | None) -> bool:
+    """Chat bỏ qua danh mục 877: bộ phân loại chắc là câu nội dung văn bản / tính toán, và câu không hỏi về cái
+    đơn vị đang có (chỉ danh mục biết). Một chỗ quyết định cho cả runtime lẫn bộ chấm ``intent_training``."""
+    return not _about_holdings(question) and intent_model.bypasses_registry(intent)
+
+
 def plan(question: str, prior_questions: Sequence[str] = ()) -> RegistryPlan | None:
     """Kế hoạch trả lời theo sổ đăng ký, hoặc ``None`` để chat đi tiếp như cũ."""
     if not get_settings().registry.enabled:
         return None
-    if not re.search(get_settings().registry.holdings_pattern, fold(question)):
+    if not _about_holdings(question):  # câu về cái đơn vị có: không cần hỏi bộ phân loại
         previous = prior_questions[-1] if prior_questions else ""
-        if intent_model.bypasses_registry(intent_model.classify(question, previous)):
+        if skips_registry(question, intent_model.classify(question, previous)):
             return None  # hỏi nội dung văn bản / tính toán: để RAG và bộ tính trả lời, không liệt kê danh mục
     selection = _selection(question)
     if selection is not None:
