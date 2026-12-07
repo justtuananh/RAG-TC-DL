@@ -347,6 +347,14 @@ def _ordered(entries, kind) -> tuple:
     return tuple(sorted(unique.values(), key=lambda e: (e.source_file, e.row)))
 
 
+def _standard_word_index(qwords: list[str]) -> int | None:
+    """Vị trí chữ "chuẩn" đầu tiên không thuộc "hiệu chuẩn" / "tiêu chuẩn"."""
+    for i, word in enumerate(qwords):
+        if word == "chuan" and (i == 0 or qwords[i - 1] not in ("hieu", "tieu")):
+            return i
+    return None
+
+
 def match(question: str) -> RegistryMatch:
     """Các dòng danh mục mà câu hỏi nói tới; rỗng khi không khớp gì hoặc chưa có danh mục đã duyệt."""
     snapshot = _current()
@@ -377,7 +385,10 @@ def match(question: str) -> RegistryMatch:
     # quy trình hiệu chuẩn QTHC 1.024, không phải chuẩn "Tủ vi khí hậu (Italia)" của phòng).
     standards = [h for h in hits if isinstance(h.entry, StandardEntry)]
     others = [h for h in hits if not isinstance(h.entry, StandardEntry)]
-    device_entries = [h.entry for h in _drop_shadowed(others)]
+    # Thiết bị cần kiểm là tên đứng TRƯỚC chữ "chuẩn" đầu tiên: sau đó là loại chuẩn được hỏi
+    # ("kiểm định bàn tạo áp ..., danh mục chuẩn mẫu có áp kế chuẩn nào": thiết bị là bàn tạo áp).
+    cut = _standard_word_index(qwords)
+    device_entries = [h.entry for h in _drop_shadowed(others) if cut is None or h.start < cut]
     if re.search(get_settings().registry.standard_pattern, fold(question)):
         hits = standards or hits
     else:

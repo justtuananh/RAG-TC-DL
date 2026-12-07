@@ -48,6 +48,7 @@ _DATA = RegistryData(
         _capability(1, "Bàn tạo áp", "Áp suất", "Dải đo: Từ 0 MPa đến 140 MPa"),
         _capability(2, "Van an toàn", "Áp suất", "Dải đo: Từ 0 MPa đến 140 MPa; CCX: Đến 0,5"),
         _capability(3, "Nhiệt kế thủy tinh chất lỏng", "Nhiệt độ", "Dải đo: Từ - 80 °C đến 110 °C"),
+        _capability(4, "Áp kế píttông", "Áp suất", "Dải đo: Từ 0 MPa đến 500 MPa; CCX: Đến 0,01"),
     ),
     standards=(
         _standard(
@@ -154,3 +155,13 @@ def test_working_range_equipment_is_not_a_measuring_standard():
 def test_plain_listing_of_standards_is_not_a_selection():
     assert registry_answer._selection("Liệt kê các chuẩn mẫu lĩnh vực áp suất.") is None
     assert registry_answer._selection("Đơn vị có chuẩn mẫu nào đo được tới 1400 bar?") is None
+
+
+def test_standard_type_named_after_the_word_standard_is_not_the_device_under_test():
+    # K1-22: "áp kế chuẩn" đứng sau "chuẩn mẫu" là loại chuẩn được hỏi, không phải thiết bị cần kiểm
+    selection = registry_answer._selection(
+        "Tôi cần kiểm định bàn tạo áp 1400 bar, trong danh mục chuẩn mẫu có áp kế chuẩn nào dùng được?"
+    )
+
+    assert selection is not None
+    assert [registry_answer._entry_name(e) for e in selection.devices] == ["Bàn tạo áp"]

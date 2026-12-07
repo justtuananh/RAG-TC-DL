@@ -464,7 +464,13 @@ def _selection(question: str) -> _Selection | None:
 
 
 def _selection_answer(selection: _Selection) -> tuple[str, list[dict]]:
-    subject = ", ".join(dict.fromkeys(_entry_name(e) for e in selection.devices))
+    # Một năng lực khớp tên thì gọi theo năng lực; nhiều năng lực (câu nêu mã quy trình dùng chung) thì gọi theo quy trình.
+    capabilities = [e for e in selection.devices if isinstance(e, CapabilityEntry)]
+    procedures = [e for e in selection.devices if isinstance(e, ProcedureEntry)]
+    named = capabilities if len(capabilities) == 1 or not procedures else procedures
+    subject = ", ".join(dict.fromkeys(_entry_name(e) for e in named))
+    if named is procedures:
+        subject = "theo " + subject
     rules = (
         f"Chuẩn mẫu dùng để kiểm {subject} phải: (1) có phạm vi đo phủ phạm vi đo của thiết bị cần kiểm; "
         "(2) có sai số (độ không đảm bảo đo) nhỏ hơn hoặc bằng 1/N sai số cho phép của thiết bị cần kiểm, "
@@ -550,9 +556,6 @@ def _no_document_answer(entries: Sequence[Entry], missing: Sequence[str]) -> Reg
 
 def _deep_plan(resolved: _Resolved, text: str = "", hits: list[dict] | None = None) -> RegistryPlan:
     links, missing = _links(resolved.entries)
-    if not links and not text and "compare" in resolved.general:
-        # Kho chưa có văn bản để so nội dung: danh mục vẫn cho biết mỗi mã là quy trình gì.
-        text, hits = _general_answer(resolved)
     if not links:
         if text:
             text = text + "\n\n" + _deep_note([], missing)
@@ -619,8 +622,11 @@ def plan(question: str, prior_questions: Sequence[str] = ()) -> RegistryPlan | N
 
 
 def _plan(resolved: _Resolved) -> RegistryPlan | None:
-    # "compare" không tự trả lời bằng danh mục: so sánh nội dung là việc của văn bản (xem _deep_plan).
-    general = set(resolved.general) - {"compare"}
+    if "compare" in resolved.general and resolved.confident and resolved.entries:
+        # So sánh mã: mở đầu bằng mỗi mã là quy trình gì theo danh mục, rồi tìm sâu nếu kho có văn bản.
+        text, hits = _general_answer(resolved)
+        return _deep_plan(resolved, text, hits)
+    general = set(resolved.general)
     # "Chu kỳ" của phương tiện / quy trình nằm trong văn bản QTKĐ; chỉ chuẩn mẫu có chu kỳ trong danh mục.
     if general == {"interval"} and not any(isinstance(e, StandardEntry) for e in resolved.entries):
         general = set()

@@ -249,3 +249,14 @@ def test_steps_for_a_missing_calibration_are_labelled_as_verification(monkeypatc
 
     assert plan is not None and plan.mode == "both"
     assert "quy trình kiểm định" in plan.text.split("\n")[-1]
+
+
+def test_comparing_codes_with_documents_still_leads_with_what_each_code_is(monkeypatch):
+    # K2-09 trên máy có văn bản QTKĐ 1.021: tìm sâu vẫn chạy, nhưng mở đầu bằng mỗi mã là quy trình gì
+    link = registry_match.DocLink(stem="QTKD_1.021_2014", label="QTKĐ 1.021:2014")
+    monkeypatch.setattr(registry_answer, "_links", lambda entries: ([link], []))
+
+    plan = registry_answer.plan("QTKĐ 1.021 và QTHC 1.021 khác nhau thế nào?")
+
+    assert plan is not None and plan.mode == "both"
+    assert "Bình chuẩn dung tích" in plan.text and "Thiết bị chuyển đổi nhiệt độ" in plan.text
