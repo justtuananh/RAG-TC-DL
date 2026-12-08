@@ -30,6 +30,14 @@ Khi tiến hành kiểm định phải sử dụng các phương tiện được
 Nhiệt độ môi trường: (20 ± 2) °C.
 """
 
+DLVN = """ÁP KẾ KIỂU LÒ XO
+QUY TRÌNH KIỂM ĐỊNH
+# 3 Phương tiện kiểm định
+| 1 | Áp kế chuẩn | (0 đến 6) bar | Sai số nhỏ hơn hoặc bằng 1/4 sai số cho phép của áp kế cần kiểm định |
+| 2 | Áp kế chuẩn | (0 đến 60) bar | Sai số nhỏ hơn hoặc bằng 1/4 sai số cho phép của áp kế cần kiểm định |
+| 3 | Áp kế píttông | (0 đến 600) bar | Sai số nhỏ hơn hoặc bằng 1/4 sai số cho phép của áp kế cần kiểm định |
+"""
+
 HAI_TY_SO = """QTKĐ 9.001 : 2020
 ÁP KẾ
 QUY TRÌNH KIỂM ĐỊNH
@@ -41,7 +49,7 @@ QUY TRÌNH KIỂM ĐỊNH
 
 @pytest.fixture
 def docs(tmp_path, settings_override, monkeypatch):
-    files = {"AP_KE": AP_KE, "HAI": HAI_TY_SO}
+    files = {"AP_KE": AP_KE, "HAI": HAI_TY_SO, "ĐLVN_08-2011_Áp_kế_kiểu_lò_xo_2": DLVN}
     for stem, text in files.items():
         (tmp_path / f"{stem}.md").write_text(text, encoding="utf-8")
     settings_override({"paths.markdown_dir": str(tmp_path)})
@@ -141,3 +149,18 @@ def test_range_without_parentheses_and_decimal_class(docs):
     assert answer is not None
     assert "(2,5 − 0) × 1,6 / 100 = **0,04 MPa**" in answer.text
     assert "1/4 × 0,04 MPa = **0,01 MPa**" in answer.text
+
+
+def test_same_requirement_in_several_rows_is_quoted_once_under_the_asked_code(docs):
+    # Máy thật: ĐLVN 08:2011 ghi cùng câu 1/4 ở 4 dòng Bảng 2; tên tệp không phải tên gọi của văn bản.
+    by_code, _ = docs
+    by_code["ĐLVN 08:2011"] = {"ĐLVN_08-2011_Áp_kế_kiểu_lò_xo_2"}
+
+    answer = standard_requirement.try_answer(QUESTION)
+
+    assert answer is not None
+    assert answer.text.count("> Sai số nhỏ hơn hoặc bằng 1/4") == 1
+    assert len(answer.hits) == 1
+    assert "của ĐLVN 08:2011: **1/4**" in answer.text
+    assert "Áp_kế" not in answer.text
+    assert "1/4 × 0,2 bar = **0,05 bar**" in answer.text

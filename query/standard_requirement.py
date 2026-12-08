@@ -102,12 +102,18 @@ def _device(q: str) -> _Device | None:
     return _Device(low, high, _UNITS[span.group(3)], number(normalize(accuracy.group(1))))
 
 
-def _documents(question: str) -> tuple[list[str], list[str]]:
-    """(file_stem trong kho, mã câu hỏi nêu mà kho chưa có văn bản). Câu nêu mã thì chỉ dùng văn bản của mã đó."""
+def _label(stem: str) -> str:
+    profile = doc_profile.profile_for(stem)
+    return profile.label if profile is not None else stem
+
+
+def _documents(question: str) -> tuple[dict[str, str], list[str]]:
+    """({file_stem: tên gọi}, mã câu hỏi nêu mà kho chưa có văn bản). Câu nêu mã thì chỉ dùng văn bản của mã đó
+    và gọi văn bản bằng mã ("ĐLVN 08:2011"): hồ sơ tài liệu chỉ đọc được mã QTKĐ/TCVN, còn lại là tên tệp."""
     codes = [code for code in parse_codes(question) if code.prefix]
     if not codes:
-        return sorted(router.route_files(question)), []
-    stems: list[str] = []
+        return {stem: _label(stem) for stem in sorted(router.route_files(question))}, []
+    documents: dict[str, str] = {}
     missing: list[str] = []
     for code in codes:
         catalog = registry_match.procedure_for(code)
@@ -115,8 +121,9 @@ def _documents(question: str) -> tuple[list[str], list[str]]:
         found = {link.stem for link in links} | router.route_files(code.key)
         if not found:
             missing.append(code.key)
-        stems.extend(sorted(found - set(stems)))
-    return stems, missing
+        for stem in sorted(found):
+            documents.setdefault(stem, code.key)
+    return documents, missing
 
 
 def _clauses(section_text: str) -> list[_Clause]:
@@ -134,6 +141,8 @@ def _clauses(section_text: str) -> list[_Clause]:
             if not 0 < numerator < denominator:
                 continue
             text = " ".join(piece.strip(" -").split())
+            if any(c.text == text for c in clauses):
+                continue  # nhiều dòng của Bảng 2 ghi cùng một yêu cầu: trích một lần
             clauses.append(
                 _Clause(text, numerator, denominator, bool(_CONDITION_RE.search(folded)))
             )
@@ -159,10 +168,8 @@ def _hit(stem: str, section_path: str, text: str) -> dict:
     return {"payload": payload, "rerank_score": 1.0}
 
 
-def _ratio_lines(stem: str, device: _Device, hits: list[dict]) -> list[str]:
-    profile = doc_profile.profile_for(stem)
+def _ratio_lines(stem: str, label: str, device: _Device, hits: list[dict]) -> list[str]:
     markdown = doc_sections.read_markdown(stem)
-    label = profile.label if profile is not None else stem
     if markdown is None:
         return [f"   - Không đọc được văn bản {label} để tra tỷ số."]
     section = doc_sections.find_section(markdown, _EQUIPMENT_TITLE)
@@ -207,7 +214,7 @@ def try_answer(question: str) -> RequirementAnswer | None:
     device = _device(q)
     if device is None:
         return None
-    stems, missing = _documents(question)
+    documents, missing = _documents(question)
     error = format_decimal(device.allowed_error)
     lines = [
         "Chuẩn mẫu phải thỏa mãn cả hai điều kiện:",
@@ -220,15 +227,15 @@ def try_answer(question: str) -> RequirementAnswer | None:
         f"{format_decimal(device.accuracy_class)} / 100 = **{error} {device.unit}**.",
     ]
     hits: list[dict] = []
-    for stem in stems:
-        lines.extend(_ratio_lines(stem, device, hits))
+    for stem, label in documents.items():
+        lines.extend(_ratio_lines(stem, label, device, hits))
     if missing:
         lines.append(
             f"   - Tỷ số quy định trong {', '.join(missing)}; kho chưa có văn bản "
             f"{', '.join(missing)} nên chưa xác định được tỷ số. Với tỷ số 1/N: sai số cho phép của chuẩn "
             f"mẫu ≤ {error} {device.unit} / N."
         )
-    elif not stems:
+    elif not documents:
         lines.append(
             "   - Câu hỏi chưa nêu quy trình áp dụng: nêu mã quy trình (QTKĐ, ĐLVN...) để tra tỷ số. "
             f"Với tỷ số 1/N: sai số cho phép của chuẩn mẫu ≤ {error} {device.unit} / N."
