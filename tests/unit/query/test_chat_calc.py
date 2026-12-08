@@ -512,3 +512,50 @@ def test_custom_unit_that_differs_from_the_formula_is_dropped(monkeypatch):
 
     # Không nhận số với đơn vị khác loại: không tính, để luồng chat hướng dẫn như cũ.
     assert chat_calc.try_calc(PLT, registry=Reg()) is None
+
+
+# --- Đại lượng được hỏi phải là đại lượng công thức tính ---
+
+
+def test_formula_for_another_quantity_is_not_used():
+    """Hỏi độ lệch chuẩn của số đọc: công thức trung bình số đọc khớp nhãn biến nhưng tính đại lượng khác."""
+    cfg = chat_calc.get_settings().calc
+    question = "Tính độ lệch chuẩn của số đọc trên takhomet chuẩn với 5 lần đo 1000, 1000.2, 999.8"
+    assert chat_calc._rank(question, [_mean_formula()], cfg) == []
+
+
+def test_asked_quantity_named_in_the_title_still_matches():
+    cfg = chat_calc.get_settings().calc
+    assert chat_calc._rank(PLT, [_mean_formula()], cfg)[0]["id"] == "F-mean"
+    assert chat_calc._rank(Q, [_formula()], cfg)[0]["id"] == "F-1"
+
+
+def test_question_without_a_named_quantity_is_not_filtered():
+    cfg = chat_calc.get_settings().calc
+    question = "Áp suất mở van Pm = 42 bar, áp suất chỉnh đặt Pcd = 40 bar, tính giúp"
+    assert chat_calc._rank(question, [_formula()], cfg)[0]["id"] == "F-1"
+
+
+def test_asked_quantity_ignores_conclusion_and_counting_words():
+    assert chat_calc._asked_quantity("Tính sai số và kết luận") == {"sai", "so"}
+    assert chat_calc._asked_quantity("Tính trung bình ba lần đo 10,02; 10,05 bar") == {
+        "trung",
+        "binh",
+    }
+    assert chat_calc._asked_quantity("Tính giúp tôi sai số áp suất chỉnh đặt nếu Pm = 42 bar") == {
+        "sai",
+        "so",
+        "ap",
+        "suat",
+        "chinh",
+        "dat",
+    }
+
+
+def test_asked_quantity_stops_at_the_second_quantity():
+    assert chat_calc._asked_quantity("Tính sai số tuyệt đối và sai số tương đối") == {
+        "sai",
+        "so",
+        "tuyet",
+        "doi",
+    }

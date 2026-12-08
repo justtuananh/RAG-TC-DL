@@ -142,14 +142,40 @@ def _norm_unit(raw: object) -> str | None:
 _fmt = format_decimal
 
 
+# "Tính <đại lượng> của/với/khi/trên ...": đại lượng người dùng muốn tính (đã bỏ dấu).
+_ASKED = re.compile(
+    r"\btinh(?:\s+toan)?\s+(?:giup\s+|cho\s+(?:toi|em|minh)\s+)?(.+?)"
+    r"(?=\s+(?:cua|voi|khi|tren|theo|tai|cho|biet|neu|la|bang|lan|o|duoc|va|hoac)\b|[,.:;?!(]|$)"
+)
+
+
+# Không phải tên đại lượng: lời nhờ, "kết luận", số đếm ("trung bình ba lần đo").
+_ASK_FILLER = frozenset(
+    "giup ho dum toi em minh ra lai nhe ket luan mot hai ba bon nam sau bay tam chin muoi cac nhung".split()
+)
+
+
+def _asked_quantity(message: str) -> set[str]:
+    m = _ASKED.search(_fold(message))
+    return _tokens(m.group(1)) - _ASK_FILLER if m else set()
+
+
 def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
     """Công thức đã duyệt mà câu hỏi nhắc tới các biến của nó (nhãn hoặc ký hiệu)."""
     msg = _tokens(message)
     msg_single = _tokens(message, min_len=1)
+    asked = _asked_quantity(message)
     scored = []
     for f in formulas:
         p = f["proposal"]
         variables = p.get("variables") or []
+        # Câu hỏi nêu đại lượng cần tính ("độ lệch chuẩn"): công thức phải nói tới đúng đại lượng đó trong tên
+        # hoặc nhãn biến. Chỉ trùng nhãn biến ("số đọc") thì công thức tính đại lượng khác (trung bình).
+        named = _tokens(p.get("title", "")) | {
+            t for v in variables for t in _tokens(v.get("label", "") + " " + v.get("key", ""))
+        }
+        if asked - named:
+            continue
         per_var = []
         for v in variables:
             label = _tokens(v.get("label", ""))
