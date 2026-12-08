@@ -135,7 +135,8 @@ A lower layer never imports a higher one;
   `api/spa.py` serves the built React app from `paths.frontend_dist` (`frontend/dist`) with SPA
   fallback, so a native install needs one port and no nginx; Docker still serves it via nginx.
   Login is mandatory (`auth.enabled`, default true): every route except `/api/health` and `/api/auth/login` needs a bearer token, and the React app shows only a full-page login screen until signed in.
-  Create the first account with `python scripts/create_admin.py`.
+  There are two roles (`db.models.UserRole`, migration 018): `viewer` reads, asks and calculates; `admin` does every write (`auth.require_admin`).
+  Create the first account with `python scripts/create_admin.py`; after that the admin manages accounts in the "Quản trị" tab (`api/routes/users.py`: create, change role, lock, reset password; accounts are never deleted, at least one active admin stays, an admin cannot demote or lock itself).
   `GET /api/documents/{id}/download` returns the original upload (same format) as an attachment named after the display name.
   Each SSE source carries `quote` (`retrieval/quote.py`): its matched children plus the formula each one refers to (a "trong đó" definition line brings the formula above it, a lead-in ending in ":" the formula after it), shown in the panel's "Đoạn trả lời" box.
 - `api/services/chat_stream.py` — **chat chỉ còn nhánh văn bản**: câu hỏi đi thẳng
@@ -184,14 +185,14 @@ A lower layer never imports a higher one;
   `core.latex.restore_formulas(answer, context)` runs after `fix_latex` in the api, Gradio and `answer_eval`: it puts back the context's verbatim LaTeX when the model only changed a formula's form (qwen2.5:7b adds or drops `\left \right`, adds `\tag`), see `docs/experiments/2026-10-05-7b-answer-fixes.md`.
 - `formula_registry/` - reviewed formula registry (PR #3), see `docs/FORMULA_DRAFT_APPROVAL.md`.
   `ingestion/jobs.py` registers one pending draft per extracted formula before embedding (`_register_formula_drafts`); a draft is never approved or executed automatically.
-  Router `formula_registry/api.py` is mounted in `api/main.py`: technician/admin create and edit drafts, approver/admin approve or reject (the recorded reviewer is the signed-in account), anyone can calculate with an approved formula.
+  Router `formula_registry/api.py` is mounted in `api/main.py`: admin creates, edits, approves and rejects drafts (the recorded reviewer is the signed-in account), anyone can calculate with an approved formula.
   Calculation uses the bounded Decimal engine `formula_lab/engine.py`; changing or deleting the source document invalidates its formulas.
   The SQLite store is `paths.formula_registry_db` (`FORMULA_REGISTRY_DB`); back it up together with `TC_DL/`.
   Chat first attempts supported generic arithmetic in `query/basic_calc.py`, then approved registry formulas in `query/chat_calc.py`; unsupported calculations receive `llm.guards.CALCULATION_GUIDE`. Generic arithmetic never approves or executes registry drafts.
   `formula_registry/analyze.py` suggests a draft from the formula's LaTeX and the document's "trong đó" lines: engine expression (overline → `_tb`, `Δt` → `delta_t`, `\frac{\sum_{i=1}^{N} x_i}{N}` → `mean(x)` with `x` a series), variables, meaning, units and title.
   Drafts are created with it at ingestion, and `POST /api/formula-drafts/{id}/analyze` re-runs it while the reviewer edits; it only suggests, never approves.
   `proposal.latex` holds a reviewer-corrected formula; `source.latex` always stays the verbatim extraction.
-  `POST /api/formula-drafts/{id}/dismiss` (technician, approver, admin) marks a formula that needs no calculation as rejected with `review.decision = "dismiss"`; saving the draft again brings it back to review.
+  `POST /api/formula-drafts/{id}/dismiss` (admin) marks a formula that needs no calculation as rejected with `review.decision = "dismiss"`; saving the draft again brings it back to review.
   Units: `formula_lab/engine.py` `unit_info()` accepts the `UNITS` table (incl. °C, %RH) and reviewer-typed custom units, which only match themselves (no conversion).
   `formula_lab/` holds the experiments and benchmarks that chose this approach (`TC_DL/TIEN_DO_NGHIEN_CUU_CONG_THUC.md`); only `engine.py` and `data/` are runtime code.
 - `retrieval/doc_profile.py` + `query/doc_overview.py` - document profile built from the Markdown: code (QTKĐ/TCVN), title, verbatim "Phạm vi áp dụng", section list and device-model keywords.
@@ -206,7 +207,7 @@ A lower layer never imports a higher one;
   Once the parameters narrow it to exactly one row of one simple table, it decides deterministically; a follow-up that only supplies the parameters is joined to the previous question (`limit_clarify:` in settings).
 - `retrieval/hybrid_retriever.filter_noise` keeps an appendix whose real title is content ("Bình định mức - Yêu cầu chung") even when `vectorstore/noise.py` flags its bare or "(Quy định)" path; appendices titled "Mẫu ..." stay filtered.
 - `knowledge/doc_summary.py` - LLM summary written after ingestion (background thread, table `document_summary`, migration 016).
-  It stays a draft until an approver approves it in the "Tóm tắt và phê duyệt" tab (`api/routes/summaries.py`); only an approved summary answers "tóm tắt / nói về gì".
+  It stays a draft until an admin approves it in the "Tóm tắt và phê duyệt" tab (`api/routes/summaries.py`); only an approved summary answers "tóm tắt / nói về gì".
   Numbers in the summary that are absent from the document are listed as warnings for the reviewer; re-processing a document whose Markdown changed turns its summary back into a new draft.
   Backfill existing documents with `python -m knowledge.doc_summary [stems] [--force]`.
 - `evaluation/run_eval.py` - Spike E regression harness. Computes recall@k + MRR for hybrid vs

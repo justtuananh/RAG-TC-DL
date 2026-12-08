@@ -3,8 +3,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
-from auth import get_current_user, require_role
-from db.models import AppUser, UserRole
+from auth import get_current_user, require_admin
+from db.models import AppUser
 from formula_lab.engine import UNITS, Invalid
 
 from .analyze import analyze
@@ -15,9 +15,6 @@ router = APIRouter(prefix='/api', tags=['formula-review'], dependencies=[Depends
 
 # Tạo/sửa nháp là việc của kỹ thuật viên; phê duyệt/từ chối là việc của người duyệt.
 # Xem và tính bằng công thức đã duyệt mở cho mọi người dùng đã đăng nhập.
-_editor = require_role(UserRole.TECHNICIAN, UserRole.ADMIN)
-_approver = require_role(UserRole.APPROVER, UserRole.ADMIN)
-_editor_or_approver = require_role(UserRole.TECHNICIAN, UserRole.APPROVER, UserRole.ADMIN)
 
 
 class Request(BaseModel):
@@ -67,7 +64,7 @@ def drafts(document_id: str):
 
 
 @router.post('/documents/{document_id}/formula-drafts/generate')
-def generate(document_id: str, _user: AppUser = Depends(_editor)):
+def generate(document_id: str, _user: AppUser = Depends(require_admin)):
     from ingestion import jobs as ingestion_jobs
 
     source = ingestion_jobs.get_source_path(document_id)
@@ -82,12 +79,12 @@ def detail(id: str):
 
 
 @router.put('/formula-drafts/{id}')
-def edit(id: str, req: EditRequest, _user: AppUser = Depends(_editor)):
+def edit(id: str, req: EditRequest, _user: AppUser = Depends(require_admin)):
     return call(Registry().update, id, req.revision, req.proposal)
 
 
 @router.post('/formula-drafts/{id}/analyze')
-def analyze_draft(id: str, req: AnalyzeRequest, _user: AppUser = Depends(_editor)):
+def analyze_draft(id: str, req: AnalyzeRequest, _user: AppUser = Depends(require_admin)):
     """Gợi ý biểu thức, biến, ý nghĩa, đơn vị cho công thức (có thể đã sửa) theo phần "trong đó" của tài liệu."""
     registry = Registry()
     record = call(registry.get, id)
@@ -103,20 +100,20 @@ class DismissRequest(Request):
 
 
 @router.post('/formula-drafts/{id}/dismiss')
-def dismiss(id: str, req: DismissRequest, user: AppUser = Depends(_editor_or_approver)):
+def dismiss(id: str, req: DismissRequest, user: AppUser = Depends(require_admin)):
     """Bỏ qua công thức không cần tính (kỹ thuật viên, người duyệt hoặc quản trị)."""
     return call(Registry().dismiss, id, req.revision, _reviewer(user), req.note)
 
 
 @router.post('/formula-drafts/{id}/approve')
-def approve(id: str, req: DecisionRequest, user: AppUser = Depends(_approver)):
+def approve(id: str, req: DecisionRequest, user: AppUser = Depends(require_admin)):
     return call(
         Registry().decide, id, req.revision, 'approve', _reviewer(user), req.note, req.confirmed
     )
 
 
 @router.post('/formula-drafts/{id}/reject')
-def reject(id: str, req: DecisionRequest, user: AppUser = Depends(_approver)):
+def reject(id: str, req: DecisionRequest, user: AppUser = Depends(require_admin)):
     return call(
         Registry().decide, id, req.revision, 'reject', _reviewer(user), req.note, req.confirmed
     )

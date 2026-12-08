@@ -9,7 +9,8 @@ vi.mock("../../services/formulaApi");
 // Người phê duyệt lấy từ tài khoản đang đăng nhập, không phải ô nhập tay.
 // Người phê duyệt lấy từ tài khoản đang đăng nhập, không phải ô nhập tay.
 const auth = vi.hoisted(() => ({ role: "admin" }));
-vi.mock("../../services/auth", () => ({
+vi.mock("../../services/auth", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../services/auth")>()),
   getToken: () => "token",
   userFromToken: () => ({ id: 7, username: "nguoi_duyet", full_name: null, role: auth.role }),
 }));
@@ -109,13 +110,6 @@ describe("Formula review workflow", () => {
     expect(host.textContent).not.toContain("Chỉnh sửa");
     expect(host.textContent).not.toContain("Tạo bản nháp từ DOCX");
     expect(field("Nhận xét và căn cứ")).toBeNull();
-  });
-
-  it("approvers can decide but not edit", async () => {
-    auth.role = "approver";
-    await mount();
-    expect(field("Nhận xét và căn cứ")).not.toBeNull();
-    expect(host.textContent).not.toContain("Chỉnh sửa");
   });
 
   it("requires explicit confirmation to approve, note optional, as the signed-in reviewer", async () => {

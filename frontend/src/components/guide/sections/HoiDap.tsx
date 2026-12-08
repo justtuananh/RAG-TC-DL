@@ -10,20 +10,20 @@ export default function HoiDap({ examples, actions }: { examples: string[]; acti
       </SectionHead>
 
       <Block title="Đặt câu hỏi">
-        <Steps>
-          {[
+        <Steps
+          items={[
             <>
               Mở <Ui>Trò chuyện</Ui>, gõ câu hỏi vào ô dưới cùng rồi nhấn <Ui>Enter</Ui> hoặc nút gửi.
             </>,
             <>Chờ trợ lý trả lời; các bước đang làm (tìm tài liệu, đọc, viết câu trả lời) hiện ngay trong khung chat.</>,
             <>Đọc câu trả lời và bấm số nguồn để đối chiếu với tài liệu gốc.</>,
           ]}
-        </Steps>
+        />
       </Block>
 
       <Block title="Hỏi thế nào cho trúng">
-        <Bullets>
-          {[
+        <Bullets
+          items={[
             <>
               Nêu số quy trình hoặc tên thiết bị để khoanh đúng tài liệu: <Ask>Theo QTKĐ 1.005, chu kỳ kiểm định là bao lâu?</Ask>
             </>,
@@ -41,7 +41,7 @@ export default function HoiDap({ examples, actions }: { examples: string[]; acti
               Hỏi tiếp trong cùng hội thoại, trợ lý nhớ các lượt trước: <Ask>Còn chu kỳ thì sao?</Ask>
             </>,
           ]}
-        </Bullets>
+        />
         <Note>Tên thiết bị dùng chung cho nhiều loại (ví dụ “áp kế pít tông”) sẽ được trả lời riêng cho từng loại. Muốn gọn, nêu rõ loại hoặc số QTKĐ.</Note>
       </Block>
 
@@ -81,8 +81,8 @@ export default function HoiDap({ examples, actions }: { examples: string[]; acti
       </Block>
 
       <Block title="Khi trợ lý không trả lời được">
-        <Bullets>
-          {[
+        <Bullets
+          items={[
             <>
               <strong>“Không tìm thấy”</strong>: tài liệu đã nạp không có nội dung đó. Thử nêu số QTKĐ, dùng đúng từ trong tài liệu, hoặc kiểm tra tài liệu đã
               được nạp chưa.
@@ -93,12 +93,12 @@ export default function HoiDap({ examples, actions }: { examples: string[]; acti
             </>,
             <>Trợ lý chỉ kết luận đạt hay không đạt khi giới hạn có trong nguồn được trích.</>,
           ]}
-        </Bullets>
+        />
       </Block>
 
       <Block wide title="Lịch sử và thao tác với câu trả lời">
-        <Bullets>
-          {[
+        <Bullets
+          items={[
             <>
               <Ui>Hội thoại mới</Ui> ở thanh bên trái để bắt đầu chủ đề khác (câu hỏi mới không bị lẫn ngữ cảnh cũ).
             </>,
@@ -108,7 +108,7 @@ export default function HoiDap({ examples, actions }: { examples: string[]; acti
               <Ui>Xuất hội thoại ra file</Ui> ở đầu khung chat: Word (.docx) để in, gửi; JSON để lưu dữ liệu thô.
             </>,
           ]}
-        </Bullets>
+        />
       </Block>
     </>
   );

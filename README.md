@@ -3,7 +3,7 @@
 Trợ lý tra cứu quy trình kiểm định (QTKĐ) bằng tiếng Việt, chạy hoàn toàn offline.
 
 - **Hỏi đáp:** trả lời kèm trích dẫn nguồn, công thức hiển thị đúng như tài liệu gốc.
-- **Tính toán:** chỉ dùng công thức đã được người duyệt phê duyệt. LLM không tự tạo phép tính.
+- **Tính toán:** chỉ dùng công thức đã được quản trị phê duyệt. LLM không tự tạo phép tính.
 - **Tài liệu:** tải lên `.docx`, `.doc`, `.pdf`; công thức MathType / Equation Editor được bóc thành LaTeX.
 - **Phân loại câu hỏi:** mô hình Quyet-Small đã fine-tune xếp câu hỏi vào nhóm dữ liệu cần tra (văn bản, danh mục, tài liệu thiết bị, tính toán) trước khi tìm kiếm.
 
@@ -72,9 +72,9 @@ Mỗi số QTKĐ chỉ giữ một phiên bản: bản ban hành mới hơn th�
 Tài liệu → chọn DOCX → **Công thức và phê duyệt**.
 
 1. Hệ thống tự tạo bản nháp cho mỗi công thức: cách tính, đại lượng, ý nghĩa và đơn vị lấy từ phần "trong đó" của tài liệu.
-2. Kỹ thuật viên mở **Chỉnh sửa** và làm đủ 5 bước có đánh dấu ✓: công thức (sửa trực quan nếu đọc sai), cách tính, đại lượng, điều kiện áp dụng, một ca kiểm tra.
+2. Quản trị mở **Chỉnh sửa** và làm đủ 5 bước có đánh dấu ✓: công thức (sửa trực quan nếu đọc sai), cách tính, đại lượng, điều kiện áp dụng, một ca kiểm tra.
 3. Công thức chỉ là ký hiệu nhắc lại thì **Bỏ qua** (✕); khôi phục được.
-4. Người duyệt đối chiếu tài liệu gốc rồi **Duyệt**; máy chủ chạy lại ca kiểm tra trước khi chấp nhận.
+4. Quản trị đối chiếu tài liệu gốc rồi **Duyệt**; máy chủ chạy lại ca kiểm tra trước khi chấp nhận.
 5. Công thức đã duyệt dùng được trong **Tính thử** và trong chat ("Tính … với …").
 
 Sửa định nghĩa thu hồi phê duyệt; đổi hoặc xoá tài liệu nguồn làm công thức hết hiệu lực.

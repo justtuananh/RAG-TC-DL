@@ -55,9 +55,9 @@ function ChecklistMock() {
 export default function CongThuc() {
   return (
     <>
-      <SectionHead title="Công thức: rà soát, phê duyệt, sử dụng" audience={["technician", "approver"]}>
-        Mỗi công thức bóc được từ tài liệu thành một bản nháp. Kỹ thuật viên hoàn thiện bản nháp qua 5 bước, người duyệt đối chiếu với tài liệu gốc rồi duyệt.
-        Chỉ công thức đã duyệt mới dùng được để tính.
+      <SectionHead title="Công thức: rà soát, phê duyệt, sử dụng" audience={["admin"]}>
+        Mỗi công thức bóc được từ tài liệu thành một bản nháp. Quản trị hoàn thiện bản nháp qua 5 bước, đối chiếu với tài liệu gốc rồi duyệt. Chỉ công thức đã
+        duyệt mới dùng được để tính.
       </SectionHead>
 
       <Block title="Danh sách công thức">
@@ -71,17 +71,17 @@ export default function CongThuc() {
         <Table
           head={["Trạng thái", "Ý nghĩa"]}
           rows={[
-            ["Chờ duyệt", "Bản nháp, cần kỹ thuật viên hoàn thiện và người duyệt duyệt."],
+            ["Chờ duyệt", "Bản nháp, cần quản trị hoàn thiện rồi duyệt."],
             ["Đã duyệt", "Dùng được để tính thử và tính trong chat."],
-            ["Đã từ chối / bỏ qua", "Người duyệt từ chối, hoặc công thức được bỏ qua vì không cần tính."],
+            ["Đã từ chối / bỏ qua", "Quản trị từ chối, hoặc công thức được bỏ qua vì không cần tính."],
             ["Nguồn hết hiệu lực", "Tài liệu nguồn đã bị xoá hoặc thay bằng phiên bản mới."],
           ]}
         />
       </Block>
 
       <Block title="Bỏ qua công thức không cần tính">
-        <Bullets>
-          {[
+        <Bullets
+          items={[
             <>
               Công thức chỉ là ký hiệu nhắc lại (không có dấu “=”) được gắn nhãn <Ui>chỉ là ký hiệu</Ui>.
             </>,
@@ -93,10 +93,10 @@ export default function CongThuc() {
               Bỏ nhầm: lọc <Ui>Đã từ chối / bỏ qua</Ui>, mở công thức, bấm <Ui>Khôi phục để rà soát</Ui>.
             </>,
           ]}
-        </Bullets>
+        />
       </Block>
 
-      <Block wide title="Kỹ thuật viên: hoàn thiện bản nháp qua 5 bước">
+      <Block wide title="Bước 1: hoàn thiện bản nháp qua 5 bước">
         <p>
           Mở công thức, bấm <Ui>Chỉnh sửa</Ui>. Hệ thống đã tự điền những gì đọc được từ công thức và phần “trong đó” của tài liệu (biến, ý nghĩa, đơn vị, tên).
           Danh sách 5 bước ở đầu form cho biết còn thiếu gì; bước xong chuyển xanh, bấm vào một bước để nhảy tới đó.
@@ -107,8 +107,8 @@ export default function CongThuc() {
           </Mock>
           <Table head={["Bước", "Cần làm"]} rows={STEPS.map((s, i) => [`${i + 1}. ${s.title}`, s.hint])} />
         </div>
-        <Bullets>
-          {[
+        <Bullets
+          items={[
             <>
               <strong>Sửa công thức</strong> (bước 1): bấm vào ô công thức và gõ như trong Word. Thanh mẫu có phân số, căn, chỉ số dưới, mũ, gạch trên, trị
               tuyệt đối, ngoặc, Σ/n…; <Ui>Bàn phím ký hiệu</Ui> có chữ Hy Lạp và các ký hiệu khác. Quen LaTeX thì dùng <Ui>Sửa dạng LaTeX</Ui>.
@@ -123,13 +123,13 @@ export default function CongThuc() {
               Bấm <Ui>Lưu thay đổi</Ui>. Lưu được cả khi chưa đủ bước; chỉ duyệt được khi đủ 5 bước.
             </>,
           ]}
-        </Bullets>
+        />
         <Note>Bản đã sửa công thức vẫn giữ công thức gốc của tài liệu để đối chiếu; màn hình hiện cả hai.</Note>
       </Block>
 
-      <Block title="Người duyệt: duyệt hoặc từ chối">
-        <Steps>
-          {[
+      <Block title="Bước 2: duyệt hoặc từ chối">
+        <Steps
+          items={[
             <>
               Mở công thức <Ui>Chờ duyệt</Ui>, bấm <Ui>Mở tài liệu gốc</Ui> để đối chiếu công thức, tên, đơn vị, điều kiện.
             </>,
@@ -140,10 +140,10 @@ export default function CongThuc() {
               Bấm <Ui>Duyệt</Ui>: máy chủ chạy lại ca kiểm tra, khớp mới chấp nhận. Hoặc <Ui>Từ chối</Ui> (bắt buộc ghi lý do).
             </>,
           ]}
-        </Steps>
+        />
         <p>
-          Nút Duyệt bị khoá khi còn mục trong <Ui>Cần bổ sung trước khi duyệt</Ui>: đọc danh sách đó, nhờ kỹ thuật viên hoàn thiện. Người duyệt được ghi bằng
-          tài khoản đang đăng nhập.
+          Nút Duyệt bị khoá khi còn mục trong <Ui>Cần bổ sung trước khi duyệt</Ui>: đọc danh sách đó và hoàn thiện cho đủ. Người duyệt được ghi bằng tài khoản
+          đang đăng nhập.
         </p>
         <Note kind="warn">
           Sửa một công thức đã duyệt sẽ thu hồi phê duyệt, công thức phải được duyệt lại. Nhật ký duyệt không thay thế phê duyệt chuyên môn theo quy định.

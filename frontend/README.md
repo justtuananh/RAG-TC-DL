@@ -47,7 +47,7 @@ src/
 
 ## Xác thực & phân quyền (Sprint 1)
 
-Backend package `api/` (`python -m api.main`) đã có `/api/auth/*` và bọc route ghi bằng vai trò technician/admin.
+Backend package `api/` (`python -m api.main`) đã có `/api/auth/*` và bọc route ghi bằng vai trò admin.
 Frontend nối vào đó:
 
 - `src/services/auth.ts` — lưu token JWT ở localStorage (`qtkd.auth.token`), giải mã payload để
@@ -59,7 +59,7 @@ Frontend nối vào đó:
 - Token hết hạn/401 ở bất kỳ request nào → xoá token và quay về màn hình đăng nhập kèm thông báo.
 - Nút **Tải xuống** (menu "Thao tác khác" của tài liệu, đầu khung xem tài liệu) gọi
   `GET /api/documents/{id}/download` và lưu tệp gốc đúng định dạng đã tải lên, đặt tên theo tên hiển thị.
-- Vai trò `viewer`/`approver` bị chặn tại UI; `technician`/`admin` mới thao tác ghi được.
+- Hai vai trò: `viewer` bị chặn thao tác ghi tại UI; `admin` làm mọi việc ghi và quản lý tài khoản ở tab Quản trị.
 
 Test: `npm test` (Vitest) — `src/services/auth.test.ts` phủ lưu/đọc token, hạn token, ma trận quyền,
 `authFetch` 401, login/me/refresh/logout.

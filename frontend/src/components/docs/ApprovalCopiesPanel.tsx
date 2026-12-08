@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { DragEvent } from "react";
 import type { UserRole } from "../../types";
 import { COLOR } from "../../theme";
-import { authFetch } from "../../services/auth";
+import { authFetch, canWrite } from "../../services/auth";
 import {
   APPROVAL_COPY_ACCEPT,
   approvalCopyFileUrl,
@@ -13,7 +13,6 @@ import {
 } from "../../services/approvalCopyApi";
 import { IcEye, IcFile, IcInfo, IcTrash, IcUpload } from "../common/icons";
 
-const UPLOADERS: (UserRole | null)[] = [null, "technician", "approver", "admin"];
 const DESK_BG = COLOR.surfaceMuted;
 const buttonBase =
   "inline-flex items-center justify-center gap-2 min-h-9 border rounded-lg px-3 py-2 font-sans text-[14.5px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-40 disabled:cursor-not-allowed";
@@ -151,7 +150,7 @@ export default function ApprovalCopiesPanel({ documentId, role }: ApprovalCopies
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const canUpload = UPLOADERS.includes(role);
+  const canUpload = role === null || canWrite(role);
   const selected = copies.find((c) => c.id === selectedId) ?? copies[0] ?? null;
 
   const load = useCallback(async () => {

@@ -23,11 +23,9 @@ Base = declarative_base()
 
 
 class UserRole(str, enum.Enum):
-    """User roles for access control."""
-    VIEWER = "viewer"          # Read-only access
-    TECHNICIAN = "technician"  # Upload, extract
-    APPROVER = "approver"      # Review and approve extractions
-    ADMIN = "admin"            # Full system management
+    """Vai trò: người xem chỉ đọc; quản trị làm mọi việc ghi (nạp, sửa, duyệt, quản lý tài khoản)."""
+    VIEWER = "viewer"
+    ADMIN = "admin"
 
 
 class AppUser(Base):

@@ -29,7 +29,7 @@ function makeToken(overrides: Partial<TokenPayload> = {}, expOffsetSec = 3600): 
   const payload: TokenPayload = {
     user_id: 7,
     username: "tech",
-    role: "technician",
+    role: "admin",
     exp: now + expOffsetSec,
     ...overrides,
   };
@@ -66,9 +66,9 @@ describe("lưu token ở localStorage", () => {
 
 describe("decodeToken", () => {
   it("đọc đúng payload user_id/username/role/exp", () => {
-    const token = makeToken({ user_id: 42, username: "kythuat", role: "technician" });
+    const token = makeToken({ user_id: 42, username: "kythuat", role: "admin" });
     const p = decodeToken(token);
-    expect(p).toMatchObject({ user_id: 42, username: "kythuat", role: "technician" });
+    expect(p).toMatchObject({ user_id: 42, username: "kythuat", role: "admin" });
     expect(typeof p?.exp).toBe("number");
   });
 
@@ -135,16 +135,14 @@ describe("vai trò & người dùng", () => {
   });
 
   it("canWrite đúng ma trận quyền", () => {
-    expect(canWrite("technician")).toBe(true);
     expect(canWrite("admin")).toBe(true);
     expect(canWrite("viewer")).toBe(false);
-    expect(canWrite("approver")).toBe(false);
     expect(canWrite(null)).toBe(false);
     expect(canWrite(undefined)).toBe(false);
   });
 
-  it("ROLE_LABEL phủ đủ 4 vai trò", () => {
-    expect(Object.keys(ROLE_LABEL).sort()).toEqual(["admin", "approver", "technician", "viewer"]);
+  it("ROLE_LABEL phủ đủ 2 vai trò", () => {
+    expect(Object.keys(ROLE_LABEL).sort()).toEqual(["admin", "viewer"]);
   });
 });
 
@@ -207,7 +205,7 @@ describe("authFetch", () => {
 
 describe("login / fetchMe / refresh / logout", () => {
   it("login thành công lưu token và trả người dùng", async () => {
-    const token = makeToken({ user_id: 9, username: "kythuat", role: "technician" });
+    const token = makeToken({ user_id: 9, username: "kythuat", role: "admin" });
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => jsonResponse({ access_token: token, token_type: "bearer" })),
@@ -216,7 +214,7 @@ describe("login / fetchMe / refresh / logout", () => {
     const user = await login("kythuat", "mật-khẩu");
 
     expect(getToken()).toBe(token);
-    expect(user).toMatchObject({ id: 9, username: "kythuat", role: "technician" });
+    expect(user).toMatchObject({ id: 9, username: "kythuat", role: "admin" });
   });
 
   it("login sai mật khẩu ném AuthError và KHÔNG lưu token", async () => {
@@ -232,12 +230,12 @@ describe("login / fetchMe / refresh / logout", () => {
   it("fetchMe gửi bearer và trả hồ sơ đầy đủ", async () => {
     const token = makeToken();
     setToken(token);
-    const spy = mockFetch(async () => jsonResponse({ id: 7, username: "tech", full_name: "Kỹ thuật", role: "technician", auth_enabled: true }));
+    const spy = mockFetch(async () => jsonResponse({ id: 7, username: "tech", full_name: "Kỹ thuật", role: "admin", auth_enabled: true }));
     vi.stubGlobal("fetch", spy);
 
     const { user, authEnabled } = await fetchMe();
 
-    expect(user).toEqual({ id: 7, username: "tech", full_name: "Kỹ thuật", role: "technician" });
+    expect(user).toEqual({ id: 7, username: "tech", full_name: "Kỹ thuật", role: "admin" });
     expect(authEnabled).toBe(true);
     expect(((spy.mock.calls[0][1] as RequestInit).headers as Headers).get("Authorization")).toBe(`Bearer ${token}`);
   });
@@ -257,7 +255,7 @@ describe("login / fetchMe / refresh / logout", () => {
   it("fetchMe coi thiếu auth_enabled là đang bật đăng nhập", async () => {
     vi.stubGlobal(
       "fetch",
-      mockFetch(async () => jsonResponse({ id: 7, username: "tech", full_name: null, role: "technician" })),
+      mockFetch(async () => jsonResponse({ id: 7, username: "tech", full_name: null, role: "admin" })),
     );
 
     expect((await fetchMe()).authEnabled).toBe(true);

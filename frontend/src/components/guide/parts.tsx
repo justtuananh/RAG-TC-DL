@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
 
 /** Đối tượng của một phần hướng dẫn (vai trò được làm việc đó). */
-export type Audience = "all" | "technician" | "approver" | "admin";
+export type Audience = "all" | "admin";
 
 const AUDIENCE_LABEL: Record<Audience, string> = {
   all: "Mọi người",
-  technician: "Kỹ thuật viên",
-  approver: "Người duyệt",
   admin: "Quản trị",
 };
 
@@ -45,10 +43,10 @@ export function Block({ title, children, id, wide }: { title: string; children: 
 }
 
 /** Danh sách bước đánh số. */
-export function Steps({ children }: { children: ReactNode[] }) {
+export function Steps({ items }: { items: ReactNode[] }) {
   return (
     <ol className="grid gap-2.5">
-      {children.map((child, i) => (
+      {items.map((child, i) => (
         <li key={i} className="flex items-start gap-3">
           <span
             aria-hidden
@@ -64,10 +62,10 @@ export function Steps({ children }: { children: ReactNode[] }) {
 }
 
 /** Danh sách gạch đầu dòng. */
-export function Bullets({ children }: { children: ReactNode[] }) {
+export function Bullets({ items }: { items: ReactNode[] }) {
   return (
     <ul className="grid gap-1.5 pl-5 [list-style:disc] marker:text-brand">
-      {children.map((child, i) => (
+      {items.map((child, i) => (
         <li key={i}>{child}</li>
       ))}
     </ul>

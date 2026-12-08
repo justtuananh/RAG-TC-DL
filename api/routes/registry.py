@@ -11,10 +11,10 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from api.audit import record_audit
-from auth import get_current_user, require_role
+from auth import get_current_user, require_admin
 from core.settings_loader import get_settings
 from db import get_db
-from db.models import AppUser, UserRole
+from db.models import AppUser
 from ingestion.registry_import import CatalogFormatError
 from knowledge import registry
 from retrieval import registry_match
@@ -23,8 +23,6 @@ router = APIRouter(
     prefix="/api/registry", tags=["registry"], dependencies=[Depends(get_current_user)]
 )
 
-_editor = require_role(UserRole.TECHNICIAN, UserRole.ADMIN)
-_approver = require_role(UserRole.APPROVER, UserRole.ADMIN)
 _ENTITY = "catalog_source"
 
 
@@ -60,7 +58,7 @@ def read_source(source_id: int):
 @router.post("/sources", status_code=201)
 async def upload_source(
     file: UploadFile = File(...),
-    user: AppUser = Depends(_editor),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     max_mb = get_settings().registry.max_upload_mb
@@ -95,7 +93,7 @@ def _decide(
 def approve_source(
     source_id: int,
     req: DecisionRequest,
-    user: AppUser = Depends(_approver),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     return _decide(source_id, req, True, user, db)
@@ -105,14 +103,16 @@ def approve_source(
 def reject_source(
     source_id: int,
     req: DecisionRequest,
-    user: AppUser = Depends(_approver),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     return _decide(source_id, req, False, user, db)
 
 
 @router.delete("/sources/{source_id}", status_code=204)
-def delete_source(source_id: int, user: AppUser = Depends(_editor), db: Session = Depends(get_db)):
+def delete_source(
+    source_id: int, user: AppUser = Depends(require_admin), db: Session = Depends(get_db)
+):
     _call(registry.delete_source, source_id)
     record_audit(db, user, "delete", _ENTITY, str(source_id))
 

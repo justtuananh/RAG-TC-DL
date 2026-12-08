@@ -22,8 +22,8 @@ export default function TinhToan() {
 
       <Block title="Tính theo công thức của tài liệu (trong chat)">
         <p>Nêu tên công thức và số liệu kèm đơn vị. Trợ lý tìm công thức đã duyệt khớp tên, đọc số liệu nguyên văn từ câu hỏi và tính bằng bộ tính.</p>
-        <Bullets>
-          {[
+        <Bullets
+          items={[
             <Ask key="a">Tính sai số áp suất chỉnh đặt khi áp suất mở van 4,2 bar, áp suất chỉnh đặt 4 bar</Ask>,
             <>
               Thiếu số liệu: trợ lý hỏi lại đúng đại lượng còn thiếu. Nhập nhầm: <Ask>Nhầm, áp suất mở van là 4,4 bar, tính lại</Ask>
@@ -31,15 +31,15 @@ export default function TinhToan() {
             <>Sai đơn vị hoặc số nằm ngoài miền cho phép: trợ lý nêu lý do, không tính.</>,
             <>Kết quả kèm điều kiện áp dụng của công thức để bạn tự đối chiếu.</>,
           ]}
-        </Bullets>
+        />
         <Note kind="warn">
           Công thức chưa được duyệt không bao giờ được dùng để tính. Nếu trợ lý chỉ đường tới mục Công thức, nghĩa là công thức đó còn đang chờ rà soát.
         </Note>
       </Block>
 
       <Block wide title="Tính thử trên trang Công thức">
-        <Steps>
-          {[
+        <Steps
+          items={[
             <>
               <Ui>Tài liệu</Ui> → chọn tài liệu → tab <Ui>Công thức và phê duyệt</Ui>.
             </>,
@@ -51,7 +51,7 @@ export default function TinhToan() {
               rồi xem kết quả.
             </>,
           ]}
-        </Steps>
+        />
       </Block>
     </>
   );

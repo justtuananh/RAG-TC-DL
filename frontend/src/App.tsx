@@ -5,6 +5,7 @@ import TopBar from "./components/layout/TopBar";
 import ChatTab from "./components/chat/ChatTab";
 import DocsTab from "./components/docs/DocsTab";
 import GuideTab from "./components/guide/GuideTab";
+import AdminTab from "./components/admin/AdminTab";
 import ConfirmDialog from "./components/modals/ConfirmDialog";
 import DocViewerModal from "./components/modals/DocViewerModal";
 import LlmConfigModal from "./components/modals/LlmConfigModal";
@@ -26,6 +27,11 @@ export default function App() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
   const { auth } = state;
+  // Tab Quản trị chỉ cho quản trị: đổi sang người dùng khác (đăng xuất, hết phiên) thì quay về Trò chuyện.
+  const onAdminTabWithoutAdmin = state.tab === "admin" && auth.user?.role !== "admin";
+  useEffect(() => {
+    if (onAdminTabWithoutAdmin) goRef.current("chat");
+  }, [onAdminTabWithoutAdmin]);
 
   // Đăng nhập bắt buộc: đang khôi phục phiên thì để trống (tránh nháy màn hình đăng nhập),
   // chưa có người dùng thì chỉ hiện màn hình đăng nhập.
@@ -71,6 +77,7 @@ export default function App() {
           {state.tab === "chat" && <ChatTab state={state} actions={actions} />}
           {state.tab === "docs" && <DocsTab state={state} actions={actions} />}
           {state.tab === "guide" && <GuideTab state={state} actions={actions} />}
+          {state.tab === "admin" && auth.user?.role === "admin" && <AdminTab currentUserId={auth.user.id} />}
         </div>
       </div>
 

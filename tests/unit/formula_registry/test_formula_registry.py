@@ -500,12 +500,11 @@ def test_approval_oracle_scales_to_small_values(env, expression, expected, passe
     [
         (None, 401, 401),
         (UserRole.VIEWER, 403, 403),
-        (UserRole.TECHNICIAN, 200, 403),
-        (UserRole.APPROVER, 403, 200),
+        (UserRole.ADMIN, 200, 200),
     ],
 )
 def test_write_endpoints_require_role(env, role, edit_status, approve_status, settings_override):
-    """Sửa nháp: kỹ thuật viên; phê duyệt: người duyệt; xem và tính: mọi người đã đăng nhập."""
+    """Sửa nháp và phê duyệt: quản trị; xem và tính: mọi người đã đăng nhập."""
     settings_override({'auth.enabled': True})
     _, registry, draft = env
     url = '/api/formula-drafts/' + draft['id']
@@ -523,7 +522,7 @@ def test_write_endpoints_require_role(env, role, edit_status, approve_status, se
 def test_reviewer_is_the_signed_in_user_not_the_request_body(env):
     _, registry, draft = env
     registry.update(draft['id'], 1, complete_proposal(draft))
-    with TestClient(_app(UserRole.APPROVER)) as client:
+    with TestClient(_app(UserRole.ADMIN)) as client:
         response = client.post(
             '/api/formula-drafts/' + draft['id'] + '/approve',
             json=dict(revision=2, reviewer='Giả mạo', note='Đã đối chiếu', confirmed=True),

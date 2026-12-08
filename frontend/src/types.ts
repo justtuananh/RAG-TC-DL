@@ -1,6 +1,6 @@
 // ── Kiểu dữ liệu dùng chung — port 1:1 từ mockup `design/kiemdinh.html` ──
 
-export type Tab = "chat" | "docs" | "guide";
+export type Tab = "chat" | "docs" | "guide" | "admin";
 
 export interface CiteChip {
   n: string; // "[1]"
@@ -128,7 +128,7 @@ export interface ViewingDoc {
 
 // ── Xác thực / phân quyền (Sprint 1) ──
 // Vai trò khớp enum UserRole ở backend (db/models.py).
-export type UserRole = "viewer" | "technician" | "approver" | "admin";
+export type UserRole = "viewer" | "admin";
 
 export interface AuthUser {
   id: number;

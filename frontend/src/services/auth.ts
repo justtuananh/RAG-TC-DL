@@ -7,14 +7,19 @@ import type { AuthUser, UserRole } from "../types";
 
 export const TOKEN_KEY = "qtkd.auth.token";
 
-/** Vai trò được phép thao tác ghi — khớp ma trận quyền ở backend (§5.6). */
-export const WRITE_ROLES: readonly UserRole[] = ["technician", "admin"];
-
 export const ROLE_LABEL: Record<UserRole, string> = {
   viewer: "Người xem",
-  technician: "Kỹ thuật viên",
-  approver: "Người duyệt",
-  admin: "Quản trị viên",
+  admin: "Quản trị",
+};
+
+/** Thứ tự vai trò từ ít đến nhiều quyền. */
+export const ROLES: readonly UserRole[] = ["viewer", "admin"];
+
+/** Việc từng vai trò được làm - một nguồn cho trang Hướng dẫn và tab Quản trị; khớp require_admin ở backend. */
+export const ROLE_DUTIES: Record<UserRole, string> = {
+  viewer: "Hỏi đáp, xem và tải tài liệu, xem công thức đã duyệt và tính thử.",
+  admin:
+    "Như người xem, thêm: tải lên, xử lý, đổi tên, xoá tài liệu; sửa và duyệt công thức, tóm tắt, danh mục 877; tải bản phê duyệt; tạo tài khoản, đổi vai trò, khoá tài khoản và đặt lại mật khẩu ở tab Quản trị.",
 };
 
 export interface TokenPayload {
@@ -104,8 +109,9 @@ export function expiresWithin(token: string | null | undefined, withinMs: number
   return remaining > 0 && remaining <= withinMs;
 }
 
+/** Mọi thao tác ghi chỉ dành cho quản trị (backend: auth.require_admin). */
 export function canWrite(role: UserRole | null | undefined): boolean {
-  return !!role && WRITE_ROLES.includes(role);
+  return role === "admin";
 }
 
 // ── Tín hiệu 401 toàn cục → mở màn hình đăng nhập ──

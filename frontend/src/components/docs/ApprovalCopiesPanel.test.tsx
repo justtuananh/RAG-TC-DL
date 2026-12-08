@@ -11,7 +11,7 @@ const COPY = {
   media_type: "application/pdf",
   size: 2048,
   uploaded_at: "2026-11-27T08:00:00.000000+00:00",
-  uploaded_by: "approver",
+  uploaded_by: "admin",
 };
 
 let host: HTMLDivElement;
@@ -82,7 +82,7 @@ it("uploads a picked file as multipart and shows it", async () => {
       return new Response(JSON.stringify(COPY), { status: 201 });
     },
   );
-  await render("technician");
+  await render("admin");
   expect(host.textContent).toContain("Chưa có bản phê duyệt nào");
   const file = new File(["%PDF-"], "ban-ky-duyet.pdf", { type: "application/pdf" });
   await pick(file);
@@ -106,7 +106,7 @@ it("deletes a copy only after confirmation", async () => {
   const fetchMock = stubServer(() => [COPY]);
   const confirm = vi.fn(() => false);
   vi.stubGlobal("confirm", confirm);
-  await render("technician");
+  await render("admin");
   const del = host.querySelector<HTMLButtonElement>('[aria-label="Xoá ban-ky-duyet.pdf"]')!;
   await act(async () => del.click());
   expect(fetchMock.mock.calls.some(([, init]) => init?.method === "DELETE")).toBe(false);

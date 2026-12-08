@@ -3,7 +3,7 @@ import type { AppState, Conversation, ConvGroup, Tab } from "../../types";
 import type { Actions } from "../../store/useAppStore";
 import { groupOf } from "../../store/persistence";
 import { COLOR, SHADOW } from "../../theme";
-import { IcBrand, IcChevronLeft, IcChevronRight, IcFile, IcHelp, IcMessage, IcPencil, IcPin, IcPlus, IcSearch, IcTrash } from "../common/icons";
+import { IcBrand, IcChevronLeft, IcChevronRight, IcFile, IcHelp, IcMessage, IcPencil, IcPin, IcPlus, IcSearch, IcShield, IcTrash } from "../common/icons";
 
 const NAV_KEY = "nav_collapsed";
 const COMPACT_VIEWPORT = "(max-width: 767px)";
@@ -21,6 +21,9 @@ const NAV_ITEMS: { tab: Tab; label: string; icon: (size: number) => React.ReactN
   { tab: "docs", label: "Tài liệu", icon: (s) => <IcFile size={s} /> },
   { tab: "guide", label: "Hướng dẫn", icon: (s) => <IcHelp size={s} /> },
 ];
+
+/** Tab Quản trị chỉ dành cho quản trị (backend /api/users cũng chỉ cho quản trị). */
+const ADMIN_NAV_ITEM: (typeof NAV_ITEMS)[number] = { tab: "admin", label: "Quản trị", icon: (s) => <IcShield size={s} /> };
 
 const GROUPS: { key: "pinned" | ConvGroup; label: string; pinned: boolean }[] = [
   { key: "pinned", label: "Đã ghim", pinned: true },
@@ -138,7 +141,7 @@ export default function Sidebar({ state, actions }: { state: AppState; actions: 
 
       {/* điều hướng */}
       <nav style={{ flexShrink: 0, display: "flex", flexDirection: "column", gap: 2, padding: "0 10px 8px" }}>
-        {NAV_ITEMS.map((it) => {
+        {(state.auth?.user?.role === "admin" ? [...NAV_ITEMS, ADMIN_NAV_ITEM] : NAV_ITEMS).map((it) => {
           const active = state.tab === it.tab;
           return (
             <button

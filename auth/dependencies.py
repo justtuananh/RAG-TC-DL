@@ -1,16 +1,16 @@
 """FastAPI dependency functions for authentication and authorization."""
 
 import secrets
-from typing import Optional
+
 from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from core.settings_loader import get_settings
 from db import get_db
 from db.models import AppUser, UserRole
-from .security import decode_access_token, hash_password
 
+from .security import decode_access_token, hash_password
 
 security = HTTPBearer(auto_error=False)
 
@@ -46,7 +46,7 @@ def local_admin(db: Session) -> AppUser:
 
 
 async def get_current_user(
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
+    credentials: HTTPAuthorizationCredentials | None = Depends(security),
     db: Session = Depends(get_db),
 ) -> AppUser:
     """Dependency to extract and validate the current user from JWT token."""
@@ -80,23 +80,11 @@ async def get_current_user(
     return user
 
 
-def require_role(*allowed_roles: UserRole):
-    """
-    Dependency to check user role. Usage:
-
-    @app.get("/admin")
-    async def admin_endpoint(user: AppUser = Depends(require_role(UserRole.ADMIN))):
-        ...
-    """
-
-    async def role_checker(
-        user: AppUser = Depends(get_current_user),
-    ) -> AppUser:
-        if user.role not in allowed_roles:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Tài khoản của bạn không có quyền thực hiện thao tác này.",
-            )
-        return user
-
-    return role_checker
+async def require_admin(user: AppUser = Depends(get_current_user)) -> AppUser:
+    """Mọi thao tác ghi chỉ dành cho quản trị; người xem chỉ đọc."""
+    if user.role != UserRole.ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Tài khoản của bạn không có quyền thực hiện thao tác này.",
+        )
+    return user

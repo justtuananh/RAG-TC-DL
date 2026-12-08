@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { UserRole } from "../../types";
+import { canWrite } from "../../services/auth";
 import { COLOR, RADIUS, SHADOW } from "../../theme";
 import Markdown from "../common/Markdown";
 import { decideSummary, editSummary, generateSummary, getSummary, type DocSummary, type SummaryStatus } from "../../services/summaryApi";
@@ -29,9 +30,6 @@ const STATUS: Record<SummaryStatus, { label: string; tone: keyof typeof tone }> 
   error: { label: "Sinh lỗi", tone: "danger" },
 };
 
-const EDITORS: (UserRole | null)[] = [null, "technician", "admin"];
-const APPROVERS: (UserRole | null)[] = [null, "approver", "admin"];
-
 /** Máy chủ trả giờ UTC không kèm múi giờ ("2026-11-20T10:00:00"). */
 function when(iso: string | null): string {
   if (!iso) return "";
@@ -58,7 +56,7 @@ interface SummaryReviewPanelProps {
 }
 
 /**
- * Bản tóm tắt tài liệu do LLM viết lúc nạp. Kỹ thuật viên sinh lại / sửa, người duyệt phê duyệt
+ * Bản tóm tắt tài liệu do LLM viết lúc nạp. Quản trị sinh lại / sửa rồi phê duyệt
  * hoặc từ chối; chat chỉ dùng bản đã phê duyệt cho câu hỏi "tóm tắt / nói về gì".
  */
 export default function SummaryReviewPanel({ documentId, role, onDirtyChange }: SummaryReviewPanelProps) {
@@ -72,8 +70,9 @@ export default function SummaryReviewPanel({ documentId, role, onDirtyChange }: 
   const [queued, setQueued] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
-  const canEdit = EDITORS.includes(role);
-  const canApprove = APPROVERS.includes(role);
+  // null = máy chủ tắt đăng nhập (mọi người là quản trị cục bộ).
+  const canEdit = role === null || canWrite(role);
+  const canApprove = canEdit;
   const dirty = summary !== null && draft !== summary.text;
 
   useEffect(() => onDirtyChange?.(dirty), [dirty, onDirtyChange]);
@@ -174,8 +173,8 @@ export default function SummaryReviewPanel({ documentId, role, onDirtyChange }: 
           )}
         </div>
         <p className="text-secondary mt-2 mb-0">
-          LLM viết bản tóm tắt từ chính tài liệu khi nạp. Chatbot chỉ dùng bản đã được người duyệt phê duyệt để trả lời câu hỏi "tóm tắt / tài liệu nói về gì";
-          câu hỏi "dùng để làm gì" vẫn trích nguyên văn mục Phạm vi áp dụng.
+          LLM viết bản tóm tắt từ chính tài liệu khi nạp. Chatbot chỉ dùng bản đã được quản trị phê duyệt để trả lời câu hỏi "tóm tắt / tài liệu nói về gì"; câu
+          hỏi "dùng để làm gì" vẫn trích nguyên văn mục Phạm vi áp dụng.
         </p>
       </div>
 

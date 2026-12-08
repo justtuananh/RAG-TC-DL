@@ -20,14 +20,14 @@ export const PARTS: Part[] = [
     title: "Nạp và quản lý tài liệu",
     desc: "Tải lên, xử lý, tóm tắt, danh mục 877",
     icon: <IcFile size={17} />,
-    audience: ["technician", "admin"],
+    audience: ["admin"],
   },
   {
     id: "cong-thuc",
     title: "Công thức và phê duyệt",
     desc: "5 bước hoàn thiện, duyệt, bỏ qua",
     icon: <IcSparkles size={17} />,
-    audience: ["technician", "approver"],
+    audience: ["admin"],
   },
   { id: "cau-hoi", title: "Câu hỏi thường gặp", desc: "Tình huống hay gặp, cách xử lý", icon: <IcHelp size={17} />, audience: ["all"] },
 ];

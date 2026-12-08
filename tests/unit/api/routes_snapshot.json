@@ -64,6 +64,30 @@
   ]
  ],
  [
+  "/api/users",
+  [
+   "GET"
+  ]
+ ],
+ [
+  "/api/users",
+  [
+   "POST"
+  ]
+ ],
+ [
+  "/api/users/{user_id}",
+  [
+   "PATCH"
+  ]
+ ],
+ [
+  "/api/users/{user_id}/password",
+  [
+   "POST"
+  ]
+ ],
+ [
   "/api/chat/stream",
   [
    "POST"

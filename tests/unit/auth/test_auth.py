@@ -48,12 +48,12 @@ class TestJWTToken:
 
     def test_decode_valid_token(self):
         """Test that valid token is decoded correctly."""
-        token = create_access_token(user_id=42, username="testuser", role=UserRole.TECHNICIAN.value)
+        token = create_access_token(user_id=42, username="testuser", role=UserRole.ADMIN.value)
         payload = decode_access_token(token)
         assert payload is not None
         assert payload.user_id == 42
         assert payload.username == "testuser"
-        assert payload.role == UserRole.TECHNICIAN.value
+        assert payload.role == UserRole.ADMIN.value
 
     def test_decode_invalid_token(self):
         """Test that invalid token returns None."""

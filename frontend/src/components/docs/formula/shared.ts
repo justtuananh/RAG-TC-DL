@@ -1,5 +1,6 @@
 import type { FormulaDraft } from "../../../services/formulaApi";
 import type { UserRole } from "../../../types";
+import { canWrite } from "../../../services/auth";
 import { COLOR } from "../../../theme";
 
 export const field =
@@ -43,10 +44,8 @@ export function shortTitle(title: string, fid: string): string {
 }
 
 export type FormulaPermissions = { edit: boolean; approve: boolean };
-// Khớp ma trận quyền backend (formula_registry/api.py): sửa = Kỹ thuật viên/Quản trị, duyệt = Người duyệt/Quản trị.
+// Khớp backend (formula_registry/api.py): sửa và duyệt đều chỉ dành cho quản trị.
 export function permissionsFor(role: UserRole | null | undefined): FormulaPermissions {
-  return {
-    edit: role === "technician" || role === "admin",
-    approve: role === "approver" || role === "admin",
-  };
+  const admin = canWrite(role);
+  return { edit: admin, approve: admin };
 }

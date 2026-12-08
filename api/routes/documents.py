@@ -12,9 +12,9 @@ from sqlalchemy.orm import Session
 
 from api.audit import document_snapshot, record_audit
 from api.schemas import RenameRequest
-from auth import get_current_user, require_role
+from auth import get_current_user, require_admin
 from db import get_db
-from db.models import AppUser, UserRole
+from db.models import AppUser
 from ingestion import jobs as ingestion_jobs
 from knowledge import approval_copies
 
@@ -29,7 +29,7 @@ def list_documents():
 @router.post("/api/documents/upload")
 async def upload_document(
     file: UploadFile = File(...),
-    user: AppUser = Depends(require_role(UserRole.TECHNICIAN, UserRole.ADMIN)),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     data = await file.read()
@@ -51,7 +51,7 @@ async def upload_document(
 @router.post("/api/documents/{file_stem}/process")
 def process_document(
     file_stem: str,
-    user: AppUser = Depends(require_role(UserRole.TECHNICIAN, UserRole.ADMIN)),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     try:
@@ -131,7 +131,7 @@ def document_preview(file_stem: str):
 @router.delete("/api/documents/{file_stem}", status_code=204)
 def delete_document(
     file_stem: str,
-    user: AppUser = Depends(require_role(UserRole.TECHNICIAN, UserRole.ADMIN)),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     before = next((d for d in ingestion_jobs.list_documents() if d["id"] == file_stem), None)
@@ -151,7 +151,7 @@ def delete_document(
 def rename_document(
     file_stem: str,
     req: RenameRequest,
-    user: AppUser = Depends(require_role(UserRole.TECHNICIAN, UserRole.ADMIN)),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     before = next((d for d in ingestion_jobs.list_documents() if d["id"] == file_stem), None)

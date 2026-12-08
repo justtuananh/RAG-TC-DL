@@ -51,13 +51,13 @@ def store(monkeypatch, tmp_path, settings_override):
     )
     session.add_all(
         [
-            AppUser(id=1, username="tech", password_hash="x", role=UserRole.TECHNICIAN),
+            AppUser(id=1, username="tech", password_hash="x", role=UserRole.ADMIN),
             AppUser(
                 id=2,
                 username="duyet",
                 full_name="Người duyệt",
                 password_hash="x",
-                role=UserRole.APPROVER,
+                role=UserRole.ADMIN,
             ),
         ]
     )

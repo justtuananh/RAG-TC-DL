@@ -21,7 +21,7 @@ MODULE_CHECKS = [
         ["hash_password", "verify_password", "create_access_token", "decode_access_token"],
         "password + JWT",
     ),
-    ("auth.dependencies", ["get_current_user", "require_role"], "FastAPI integration"),
+    ("auth.dependencies", ["get_current_user", "require_admin"], "FastAPI integration"),
     ("auth.utils", ["create_audit_log"], "audit logging"),
 ]
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UserRole } from "../../types";
+import { canWrite } from "../../services/auth";
 import { COLOR } from "../../theme";
 import {
   decideRegistrySource,
@@ -47,8 +48,8 @@ interface RegistryPanelProps {
   onClose: () => void;
 }
 
-const canEdit = (role: UserRole | null) => role === null || role === "technician" || role === "admin";
-const canApprove = (role: UserRole | null) => role === null || role === "approver" || role === "admin";
+/** null = máy chủ tắt đăng nhập (mọi người là quản trị cục bộ). */
+const canManage = (role: UserRole | null) => role === null || canWrite(role);
 const errorText = (error: unknown) => (error instanceof Error ? error.message : "Có lỗi xảy ra. Vui lòng thử lại.");
 const formatDate = (value: string | null) => (value ? new Date(value).toLocaleString("vi-VN") : "");
 
@@ -149,7 +150,7 @@ function SourceDetail({ source, role, onChanged }: { source: RegistrySource; rol
           Ghi chú duyệt: {source.review_note}
         </p>
       )}
-      {source.status === "draft" && canApprove(role) && (
+      {source.status === "draft" && canManage(role) && (
         <div className="mt-4 flex flex-col gap-2">
           <label className="text-[14.5px] font-semibold text-secondary" htmlFor={`registry-note-${source.id}`}>
             Ghi chú khi duyệt
@@ -177,7 +178,7 @@ function SourceDetail({ source, role, onChanged }: { source: RegistrySource; rol
           </div>
         </div>
       )}
-      {source.status !== "approved" && canEdit(role) && (
+      {source.status !== "approved" && canManage(role) && (
         <div className="mt-3">
           <button className={danger} disabled={busy} onClick={() => void run(() => deleteRegistrySource(source.id))}>
             Xoá bản này
@@ -281,7 +282,7 @@ export default function RegistryPanel({ role, onClose }: RegistryPanelProps) {
             Danh mục quy trình, năng lực kiểm định, năng lực hiệu chuẩn, chuẩn mẫu. Chatbot chỉ dùng bản đã duyệt.
           </p>
         </div>
-        {canEdit(role) && (
+        {canManage(role) && (
           <>
             <input
               ref={fileInput}

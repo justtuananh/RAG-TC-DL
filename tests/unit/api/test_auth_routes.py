@@ -39,7 +39,7 @@ def session_factory():
 
 @pytest.fixture
 def users(session_factory):
-    """Three accounts, one per role, with known ids."""
+    """Hai tài khoản, mỗi vai trò một, id đã biết."""
     db = session_factory()
     try:
         admin = AppUser(
@@ -49,13 +49,6 @@ def users(session_factory):
             role=UserRole.ADMIN,
             is_active=1,
         )
-        tech = AppUser(
-            username="tech",
-            full_name="Kỹ thuật",
-            password_hash=hash_password(PASSWORD),
-            role=UserRole.TECHNICIAN,
-            is_active=1,
-        )
         viewer = AppUser(
             username="viewer",
             full_name="Người xem",
@@ -63,11 +56,10 @@ def users(session_factory):
             role=UserRole.VIEWER,
             is_active=1,
         )
-        db.add_all([admin, tech, viewer])
+        db.add_all([admin, viewer])
         db.commit()
         return {
             "admin": (admin.id, admin.username),
-            "technician": (tech.id, tech.username),
             "viewer": (viewer.id, viewer.username),
         }
     finally:
@@ -135,7 +127,7 @@ def test_write_routes_reject_invalid_token(client):
     assert resp.status_code == 401
 
 
-def test_technician_upload_records_audit(client, users, session_factory, monkeypatch):
+def test_admin_upload_records_audit(client, users, session_factory, monkeypatch):
     captured: dict = {}
 
     def fake_save_upload(filename, data, uploaded_by=None):
@@ -155,7 +147,7 @@ def test_technician_upload_records_audit(client, users, session_factory, monkeyp
     monkeypatch.setattr(ingestion_jobs, "save_upload", fake_save_upload)
     monkeypatch.setattr(ingestion_jobs, "list_documents", lambda: [doc])
 
-    headers = {"Authorization": f"Bearer {_token(users, 'technician')}"}
+    headers = {"Authorization": f"Bearer {_token(users, 'admin')}"}
     resp = client.post(
         "/api/documents/upload",
         headers=headers,
@@ -164,20 +156,20 @@ def test_technician_upload_records_audit(client, users, session_factory, monkeyp
 
     assert resp.status_code == 200
     assert resp.json()["id"] == "a"
-    assert captured["uploaded_by"] == users["technician"][0]
+    assert captured["uploaded_by"] == users["admin"][0]
 
     rows = _audit_rows(session_factory)
     assert len(rows) == 1
     assert rows[0].action == "upload"
     assert rows[0].entity_type == "document"
     assert rows[0].entity_id == "a"
-    assert rows[0].actor_id == users["technician"][0]
+    assert rows[0].actor_id == users["admin"][0]
     assert rows[0].after["name"] == "a.docx"
 
 
 def test_process_records_audit(client, users, session_factory, monkeypatch):
     monkeypatch.setattr(ingestion_jobs, "start_processing", lambda stem: None)
-    headers = {"Authorization": f"Bearer {_token(users, 'technician')}"}
+    headers = {"Authorization": f"Bearer {_token(users, 'admin')}"}
     resp = client.post("/api/documents/stem/process", headers=headers)
     assert resp.status_code == 200
 
@@ -241,7 +233,7 @@ def test_rename_records_before_and_after(client, users, session_factory, monkeyp
     monkeypatch.setattr(ingestion_jobs, "list_documents", lambda: [before])
     monkeypatch.setattr(ingestion_jobs, "rename_document", lambda stem, name: after)
 
-    headers = {"Authorization": f"Bearer {_token(users, 'technician')}"}
+    headers = {"Authorization": f"Bearer {_token(users, 'admin')}"}
     resp = client.patch("/api/documents/stem", headers=headers, json={"name": "Tên mới"})
     assert resp.status_code == 200
     assert resp.json()["name"] == "Tên mới"
@@ -257,18 +249,18 @@ def test_rename_records_before_and_after(client, users, session_factory, monkeyp
 
 
 def test_login_returns_token_and_me_returns_role(client, users):
-    resp = client.post("/api/auth/login", json={"username": "tech", "password": PASSWORD})
+    resp = client.post("/api/auth/login", json={"username": "viewer", "password": PASSWORD})
     assert resp.status_code == 200
     token = resp.json()["access_token"]
 
     me = client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
     assert me.status_code == 200
-    assert me.json()["username"] == "tech"
-    assert me.json()["role"] == "technician"
+    assert me.json()["username"] == "viewer"
+    assert me.json()["role"] == "viewer"
 
 
 def test_login_rejects_wrong_password(client, users):
-    resp = client.post("/api/auth/login", json={"username": "tech", "password": "nope"})
+    resp = client.post("/api/auth/login", json={"username": "viewer", "password": "nope"})
     assert resp.status_code == 401
 
 
@@ -278,7 +270,7 @@ def test_login_unknown_user(client, users):
 
 
 def test_logout_and_refresh(client, users):
-    headers = {"Authorization": f"Bearer {_token(users, 'technician')}"}
+    headers = {"Authorization": f"Bearer {_token(users, 'admin')}"}
     assert client.post("/api/auth/logout", headers=headers).status_code == 204
 
     refreshed = client.post("/api/auth/refresh", headers=headers)

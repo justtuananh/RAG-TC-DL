@@ -497,7 +497,7 @@ export default function FormulaEditor({
         </button>
         <span className="text-[14px] text-secondary">
           {steps.every((s) => s.done)
-            ? "Đủ 5 bước: lưu lại, rồi người duyệt kiểm tra và bấm Duyệt."
+            ? "Đủ 5 bước: lưu lại, rồi đối chiếu tài liệu gốc và bấm Duyệt."
             : "Lưu được cả khi chưa đủ bước; công thức chỉ duyệt được khi đủ 5 bước."}
         </span>
         {draft.status === "approved" && dirty && (

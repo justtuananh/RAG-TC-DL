@@ -82,41 +82,37 @@ def test_read_requires_login_and_is_empty_before_generation(client):
     )
 
 
-def test_generate_is_for_editors_and_is_queued(client, monkeypatch):
+def test_generate_is_for_admins_and_is_queued(client, monkeypatch):
     assert client.post(f"{URL}/generate", headers=_auth(UserRole.VIEWER)).status_code == 403
-    assert client.post(f"{URL}/generate", headers=_auth(UserRole.APPROVER)).status_code == 403
     queued: list[tuple[str, bool]] = []
     monkeypatch.setattr(doc_summary, "_submit", lambda stem, force: queued.append((stem, force)))
-    resp = client.post(f"{URL}/generate", headers=_auth(UserRole.TECHNICIAN))
+    resp = client.post(f"{URL}/generate", headers=_auth(UserRole.ADMIN))
     assert resp.status_code == 202 and queued == [(STEM, True)]
     assert client.get(URL, headers=_auth(UserRole.VIEWER)).json()["queued"] is True
     # Bấm lại khi đang sinh: gộp thành một lần chạy lại, không chạy song song.
-    assert client.post(f"{URL}/generate", headers=_auth(UserRole.TECHNICIAN)).status_code == 202
+    assert client.post(f"{URL}/generate", headers=_auth(UserRole.ADMIN)).status_code == 202
     assert queued == [(STEM, True)]
 
 
 def test_generate_refuses_documents_that_cannot_be_summarised(client):
-    missing = client.post(
-        "/api/documents/khong_co/summary/generate", headers=_auth(UserRole.TECHNICIAN)
-    )
+    missing = client.post("/api/documents/khong_co/summary/generate", headers=_auth(UserRole.ADMIN))
     assert missing.status_code == 404
     session = client.factory()
     session.get(Document, STEM).ingest_status = IngestStatus.SUPERSEDED
     session.commit()
     session.close()
-    assert client.post(f"{URL}/generate", headers=_auth(UserRole.TECHNICIAN)).status_code == 409
+    assert client.post(f"{URL}/generate", headers=_auth(UserRole.ADMIN)).status_code == 409
 
 
 def test_review_flow_respects_roles_and_writes_audit(client):
     revision = doc_summary.generate(STEM)["revision"]
     body = {"revision": revision, "note": ""}
     assert (
-        client.post(f"{URL}/approve", json=body, headers=_auth(UserRole.TECHNICIAN)).status_code
-        == 403
+        client.post(f"{URL}/approve", json=body, headers=_auth(UserRole.VIEWER)).status_code == 403
     )
 
     edited = client.put(
-        URL, json={"revision": revision, "text": "- Bản sửa."}, headers=_auth(UserRole.TECHNICIAN)
+        URL, json={"revision": revision, "text": "- Bản sửa."}, headers=_auth(UserRole.ADMIN)
     )
     assert edited.status_code == 200 and edited.json()["summary"]["status"] == "draft"
     revision = edited.json()["summary"]["revision"]
@@ -124,16 +120,16 @@ def test_review_flow_respects_roles_and_writes_audit(client):
     stale = client.post(
         f"{URL}/approve",
         json={"revision": revision - 1, "note": ""},
-        headers=_auth(UserRole.APPROVER),
+        headers=_auth(UserRole.ADMIN),
     )
     assert stale.status_code == 409
     no_note = client.post(
-        f"{URL}/reject", json={"revision": revision, "note": ""}, headers=_auth(UserRole.APPROVER)
+        f"{URL}/reject", json={"revision": revision, "note": ""}, headers=_auth(UserRole.ADMIN)
     )
     assert no_note.status_code == 422
 
     approved = client.post(
-        f"{URL}/approve", json={"revision": revision, "note": ""}, headers=_auth(UserRole.APPROVER)
+        f"{URL}/approve", json={"revision": revision, "note": ""}, headers=_auth(UserRole.ADMIN)
     )
     assert approved.status_code == 200 and approved.json()["summary"]["status"] == "approved"
     assert doc_summary.approved_text(STEM) == "- Bản sửa."

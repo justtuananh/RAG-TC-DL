@@ -283,7 +283,7 @@ export function useAppStore(): { state: AppState; actions: Actions } {
 
   /**
    * Cổng kiểm quyền cho thao tác ghi (upload/process/delete/rename). Đăng nhập là bắt buộc
-   * nên luôn có người dùng; vai trò không đủ (viewer/approver) → báo toast, không gọi backend.
+   * nên luôn có người dùng; vai trò không đủ (viewer) → báo toast, không gọi backend.
    */
   const ensureWriteAccess = (): boolean => {
     const user = stateRef.current.auth.user;

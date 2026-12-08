@@ -52,16 +52,12 @@ def _no_audit(monkeypatch):
     monkeypatch.setattr("api.routes.approval_copies.record_audit", lambda *a, **k: None)
 
 
-def test_technician_uploads_and_viewer_sees_the_file(store, as_role):
-    resp = as_role(UserRole.TECHNICIAN).post(
-        URL, files={"file": ("bản ký.pdf", PDF, "application/pdf")}
-    )
+def test_admin_uploads_and_viewer_sees_the_file(store, as_role):
+    resp = as_role(UserRole.ADMIN).post(URL, files={"file": ("bản ký.pdf", PDF, "application/pdf")})
     assert resp.status_code == 201
     copy = resp.json()
     assert (
-        copy["name"] == "bản ký.pdf"
-        and copy["size"] == len(PDF)
-        and copy["uploaded_by"] == "technician"
+        copy["name"] == "bản ký.pdf" and copy["size"] == len(PDF) and copy["uploaded_by"] == "admin"
     )
 
     viewer = as_role(UserRole.VIEWER)
@@ -75,7 +71,7 @@ def test_technician_uploads_and_viewer_sees_the_file(store, as_role):
 
 
 def test_copies_are_stored_outside_the_chatbot_corpus(store, as_role):
-    as_role(UserRole.APPROVER).post(URL, files={"file": ("anh.png", PNG, "image/png")})
+    as_role(UserRole.ADMIN).post(URL, files={"file": ("anh.png", PNG, "image/png")})
     assert list((store / STEM).glob("*.png"))
     assert not list((store.parent / "TC_DL").glob("*.png"))
 
@@ -89,9 +85,7 @@ def test_newest_copy_is_listed_first(store, as_role):
 
 def test_viewer_cannot_upload_or_delete(store, as_role):
     copy = (
-        as_role(UserRole.TECHNICIAN)
-        .post(URL, files={"file": ("a.pdf", PDF, "application/pdf")})
-        .json()
+        as_role(UserRole.ADMIN).post(URL, files={"file": ("a.pdf", PDF, "application/pdf")}).json()
     )
     viewer = as_role(UserRole.VIEWER)
     assert viewer.post(URL, files={"file": ("a.pdf", PDF, "application/pdf")}).status_code == 403
@@ -103,7 +97,7 @@ def test_viewer_cannot_upload_or_delete(store, as_role):
     [("a.docx", b"PK\x03\x04"), ("gia.pdf", b"MZ not a pdf"), ("gia.png", PDF), ("rong.pdf", b"")],
 )
 def test_rejects_wrong_type_or_disguised_file(store, as_role, name, data):
-    resp = as_role(UserRole.TECHNICIAN).post(
+    resp = as_role(UserRole.ADMIN).post(
         URL, files={"file": (name, data, "application/octet-stream")}
     )
     assert resp.status_code == 400
@@ -111,7 +105,7 @@ def test_rejects_wrong_type_or_disguised_file(store, as_role, name, data):
 
 def test_rejects_oversized_file(store, as_role, settings_override):
     settings_override({"ingestion.max_upload_bytes": 10})
-    resp = as_role(UserRole.TECHNICIAN).post(URL, files={"file": ("a.pdf", PDF, "application/pdf")})
+    resp = as_role(UserRole.ADMIN).post(URL, files={"file": ("a.pdf", PDF, "application/pdf")})
     assert resp.status_code == 413
 
 
@@ -136,7 +130,7 @@ def test_path_traversal_in_stem_is_rejected(store):
 
 
 def test_delete_removes_file_and_metadata(store, as_role):
-    client = as_role(UserRole.TECHNICIAN)
+    client = as_role(UserRole.ADMIN)
     copy = client.post(URL, files={"file": ("a.pdf", PDF, "application/pdf")}).json()
     assert client.delete(f"{URL}/{copy['id']}").status_code == 204
     assert client.get(URL).json()["copies"] == []

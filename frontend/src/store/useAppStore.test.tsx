@@ -26,7 +26,7 @@ vi.mock("../services/auth", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../services/auth")>();
   return {
     ...actual,
-    fetchMe: async () => ({ user: { id: 1, username: "ktv", full_name: "KTV", role: "technician" as const }, authEnabled: true }),
+    fetchMe: async () => ({ user: { id: 1, username: "ktv", full_name: "KTV", role: "admin" as const }, authEnabled: true }),
   };
 });
 

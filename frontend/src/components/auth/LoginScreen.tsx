@@ -214,7 +214,7 @@ export default function LoginScreen({ busy, error, notice, onSubmit }: Props) {
           </button>
 
           <p style={{ margin: 0, fontSize: "13px", color: COLOR.textMuted, lineHeight: 1.55 }}>
-            Mọi tài khoản đều tra cứu và trò chuyện được. Chỉ <b>Kỹ thuật viên</b> và <b>Quản trị viên</b> mới tải lên, xử lý, đổi tên hoặc xoá tài liệu.
+            Mọi tài khoản đều tra cứu và trò chuyện được. Chỉ <b>Quản trị</b> mới tải lên, xử lý, đổi tên, xoá tài liệu và duyệt công thức.
           </p>
         </form>
       </section>

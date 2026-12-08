@@ -19,11 +19,11 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: "Công thức hiển thị khác với tài liệu gốc?",
-    a: "Kỹ thuật viên mở công thức → Chỉnh sửa → bước 1, so với tài liệu gốc và sửa trực tiếp. Công thức gốc vẫn được giữ để đối chiếu.",
+    a: "Quản trị mở công thức → Chỉnh sửa → bước 1, so với tài liệu gốc và sửa trực tiếp. Công thức gốc vẫn được giữ để đối chiếu.",
   },
   {
     q: "Nút Duyệt bị mờ, không bấm được?",
-    a: "Công thức chưa đủ 5 bước (xem mục “Cần bổ sung trước khi duyệt”), hoặc chưa tick “Tôi đã đối chiếu công thức với tài liệu gốc”, hoặc tài khoản không có vai trò người duyệt.",
+    a: "Công thức chưa đủ 5 bước (xem mục “Cần bổ sung trước khi duyệt”), hoặc chưa tick “Tôi đã đối chiếu công thức với tài liệu gốc”, hoặc tài khoản không phải quản trị.",
   },
   {
     q: "Tài liệu báo “Lỗi xử lý”?",

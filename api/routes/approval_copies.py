@@ -13,9 +13,9 @@ from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from api.audit import record_audit
-from auth import get_current_user, require_role
+from auth import get_current_user, require_admin
 from db import get_db
-from db.models import AppUser, UserRole
+from db.models import AppUser
 from ingestion import jobs as ingestion_jobs
 from knowledge import approval_copies
 
@@ -23,7 +23,6 @@ router = APIRouter(
     prefix="/api/documents", tags=["approval-copies"], dependencies=[Depends(get_current_user)]
 )
 
-_uploader = require_role(UserRole.TECHNICIAN, UserRole.APPROVER, UserRole.ADMIN)
 _ENTITY = "approval_copy"
 
 
@@ -49,7 +48,7 @@ def list_approval_copies(file_stem: str):
 async def upload_approval_copy(
     file_stem: str,
     file: UploadFile = File(...),
-    user: AppUser = Depends(_uploader),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     _require_document(file_stem)
@@ -79,7 +78,7 @@ def approval_copy_file(file_stem: str, copy_id: str):
 def delete_approval_copy(
     file_stem: str,
     copy_id: str,
-    user: AppUser = Depends(_uploader),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     meta = _call(approval_copies.delete_copy, file_stem, copy_id)

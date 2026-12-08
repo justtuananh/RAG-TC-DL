@@ -11,7 +11,7 @@ GET /api/documents tới khi xong. Chỉ dùng thư viện chuẩn nên chạy �
         --user admin --password-file ~/.qtkd_pw
 
 Mật khẩu tài khoản ứng dụng: nhập khi được hỏi (không hiện trên màn hình), hoặc --password-file / biến môi trường QTKD_PASSWORD.
-Tài khoản cần vai trò technician/admin. Thư mục được duyệt đệ quy lấy .docx/.doc/.pdf.
+Tài khoản cần vai trò admin. Thư mục được duyệt đệ quy lấy .docx/.doc/.pdf.
 """
 
 from __future__ import annotations

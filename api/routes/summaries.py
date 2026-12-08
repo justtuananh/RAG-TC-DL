@@ -10,17 +10,14 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from api.audit import record_audit
-from auth import get_current_user, require_role
+from auth import get_current_user, require_admin
 from db import get_db
-from db.models import AppUser, UserRole
+from db.models import AppUser
 from knowledge import doc_summary
 
 router = APIRouter(
     prefix="/api/documents", tags=["doc-summary"], dependencies=[Depends(get_current_user)]
 )
-
-_editor = require_role(UserRole.TECHNICIAN, UserRole.ADMIN)
-_approver = require_role(UserRole.APPROVER, UserRole.ADMIN)
 
 
 class _Request(BaseModel):
@@ -63,7 +60,7 @@ def read_summary(file_stem: str):
 
 @router.post("/{file_stem}/summary/generate", status_code=202)
 def generate_summary(
-    file_stem: str, user: AppUser = Depends(_editor), db: Session = Depends(get_db)
+    file_stem: str, user: AppUser = Depends(require_admin), db: Session = Depends(get_db)
 ):
     _call(doc_summary.check_can_generate, file_stem)
     doc_summary.queue(file_stem, force=True)  # đang sinh thì chạy lại ngay sau lần hiện tại
@@ -75,7 +72,7 @@ def generate_summary(
 def edit_summary(
     file_stem: str,
     req: EditRequest,
-    user: AppUser = Depends(_editor),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     result = _call(doc_summary.edit, file_stem, req.revision, req.text, _account(user))
@@ -87,7 +84,7 @@ def edit_summary(
 def approve_summary(
     file_stem: str,
     req: DecisionRequest,
-    user: AppUser = Depends(_approver),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     result = _call(doc_summary.decide, file_stem, req.revision, True, req.note, _account(user))
@@ -99,7 +96,7 @@ def approve_summary(
 def reject_summary(
     file_stem: str,
     req: DecisionRequest,
-    user: AppUser = Depends(_approver),
+    user: AppUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
     result = _call(doc_summary.decide, file_stem, req.revision, False, req.note, _account(user))

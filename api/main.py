@@ -36,7 +36,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.routes import approval_copies, auth, chat, documents, registry, summaries, system
+from api.routes import approval_copies, auth, chat, documents, registry, summaries, system, users
 from api.spa import mount_spa
 from core.settings_loader import get_settings
 from core.startup import startup
@@ -44,7 +44,17 @@ from formula_registry import api as formula_review
 from query import intent_model
 from vectorstore import qdrant
 
-_ROUTERS = (system, auth, chat, documents, summaries, approval_copies, registry, formula_review)
+_ROUTERS = (
+    system,
+    auth,
+    users,
+    chat,
+    documents,
+    summaries,
+    approval_copies,
+    registry,
+    formula_review,
+)
 
 
 @asynccontextmanager

@@ -19,6 +19,7 @@ const TAB_LABEL: Record<Tab, string> = {
   chat: "Trò chuyện",
   docs: "Tài liệu",
   guide: "Hướng dẫn",
+  admin: "Quản trị",
 };
 
 const STATUS = {

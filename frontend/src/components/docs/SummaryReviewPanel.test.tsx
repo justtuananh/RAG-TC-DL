@@ -58,12 +58,11 @@ it("shows the draft, its number warnings and only the actions the role allows", 
   expect(buttons()).toEqual([]);
 });
 
-it("lets an approver approve the current revision", async () => {
+it("lets an admin approve the current revision", async () => {
   const approved = { ...DRAFT, status: "approved", revision: 4, reviewed_by: "duyet", reviewed_at: "2026-11-20T11:00:00" };
   const fetcher = vi.fn(async (_url: string, init?: RequestInit) => new Response(JSON.stringify({ summary: init?.method === "POST" ? approved : DRAFT })));
   vi.stubGlobal("fetch", fetcher);
-  await render("approver");
-  expect(buttons()).not.toContain("Sinh lại bằng LLM");
+  await render("admin");
   const approve = [...host.querySelectorAll("button")].find((b) => b.textContent === "Phê duyệt")!;
   await act(async () => approve.click());
   const [url, init] = fetcher.mock.calls[fetcher.mock.calls.length - 1];
@@ -73,12 +72,12 @@ it("lets an approver approve the current revision", async () => {
   expect(buttons()).toContain("Thu hồi phê duyệt");
 });
 
-it("offers generation to a technician when there is no summary yet", async () => {
+it("offers generation to an admin when there is no summary yet", async () => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async () => new Response(JSON.stringify({ summary: null }))),
   );
-  await render("technician");
+  await render("admin");
   expect(host.textContent).toContain("Tài liệu chưa có bản tóm tắt.");
   expect(buttons()).toEqual(["Sinh bản tóm tắt"]);
 });
@@ -93,7 +92,7 @@ it("keeps polling while the server says the document is queued, then shows the r
     ];
     const fetcher = vi.fn(async () => new Response(JSON.stringify(replies.shift() ?? { summary: DRAFT, queued: false })));
     vi.stubGlobal("fetch", fetcher);
-    await render("technician");
+    await render("admin");
     expect(buttons()).toEqual(["Đang sinh…"]);
     await act(async () => vi.advanceTimersByTime(4000));
     expect(buttons()).toEqual(["Đang sinh…"]);
@@ -108,12 +107,12 @@ it("keeps polling while the server says the document is queued, then shows the r
   }
 });
 
-it("lets a technician regenerate a summary whose generation was interrupted", async () => {
+it("lets an admin regenerate a summary whose generation was interrupted", async () => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async () => new Response(JSON.stringify({ summary: { ...DRAFT, status: "generating" }, queued: false }))),
   );
-  await render("technician");
+  await render("admin");
   expect(host.textContent).toContain("Lần sinh trước bị gián đoạn");
   const regenerate = [...host.querySelectorAll("button")].find((b) => b.textContent === "Sinh lại bằng LLM")!;
   expect(regenerate.disabled).toBe(false);
