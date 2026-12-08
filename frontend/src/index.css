@@ -92,6 +92,21 @@
   font-weight: 700;
   color: var(--c-text);
 }
+/* Link trong câu trả lời (vd. "#cong-thuc/..." mở công thức chờ duyệt cho quản trị). */
+.md-answer a {
+  color: var(--c-accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md-answer a:hover {
+  color: var(--c-accent);
+}
+.md-answer a:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
 .md-answer code {
   background: var(--c-accent-soft);
   color: var(--c-accent-dark);

@@ -110,6 +110,8 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
 
         {state.viewingDoc ? (
           <DocViewerPanel
+            // Link công thức khác trong chat mở lại panel đúng tab và công thức đó.
+            key={`${state.viewingDoc.code}:${state.viewingDoc.focusFormula ?? ""}`}
             viewingDoc={state.viewingDoc}
             role={state.auth.user?.role ?? null}
             onBack={actions.closeViewer}

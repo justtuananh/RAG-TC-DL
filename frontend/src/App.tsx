@@ -12,15 +12,25 @@ import LlmConfigModal from "./components/modals/LlmConfigModal";
 import LoginScreen from "./components/auth/LoginScreen";
 import Toast from "./components/common/Toast";
 import { useAppStore } from "./store/useAppStore";
+import { formulaLinkTarget } from "./services/formulaLink";
 
 export default function App() {
   const { state, actions } = useAppStore();
-  // Link "#huong-dan/<phần>" ở bất kỳ màn hình nào mở trang Hướng dẫn đúng phần đó.
+  // Link "#huong-dan/<phần>" ở bất kỳ màn hình nào mở trang Hướng dẫn đúng phần đó;
+  // link "#cong-thuc/<tài liệu>/<công thức>" (chat gửi cho quản trị) mở công thức chờ duyệt.
   const goRef = useRef(actions.go);
   goRef.current = actions.go;
+  const openFormulaRef = useRef(actions.openFormula);
+  openFormulaRef.current = actions.openFormula;
   useEffect(() => {
     const sync = () => {
       if (window.location.hash.startsWith("#huong-dan/")) goRef.current("guide");
+      const formula = formulaLinkTarget(window.location.hash);
+      if (formula) {
+        // Xoá hash để bấm lại cùng link vẫn phát hashchange.
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        openFormulaRef.current(formula.documentId, formula.formulaId);
+      }
     };
     sync();
     window.addEventListener("hashchange", sync);

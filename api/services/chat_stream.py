@@ -13,6 +13,7 @@ import re
 import time
 from collections.abc import Iterator
 from dataclasses import replace
+from urllib.parse import quote
 
 from sqlalchemy.orm import Session
 
@@ -409,7 +410,26 @@ def _faq_events(known: faq.FaqAnswer) -> Iterator[str]:
     yield _sse({"type": "done", "answer": answer, "sources": sources})
 
 
-def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[str]:
+def _pending_formula_answer(message: str) -> str | None:
+    """Quản trị hỏi tính mà công thức phù hợp còn chờ duyệt: chỉ ra từng công thức kèm link mở thẳng nó."""
+    drafts = chat_calc.pending_matches(message)
+    if not drafts:
+        return None
+    lines = []
+    for d in drafts:
+        title = d["proposal"]["title"].replace("[", "(").replace("]", ")")
+        target = quote(d["source"]["document_id"], safe="") + "/" + quote(d["id"], safe="")
+        lines.append(f"- [{title}](#cong-thuc/{target}) - {d['source']['file']}")
+    return (
+        "Chưa có công thức **đã duyệt** cho phép tính này. Công thức phù hợp đang chờ phê duyệt:\n\n"
+        + "\n".join(lines)
+        + "\n\nMở công thức, kiểm tra đủ năm bước rồi bấm **Duyệt**, sau đó hỏi lại để tính."
+    )
+
+
+def chat_stream_events(
+    req: ChatRequest, db: Session | None = None, *, is_admin: bool = False
+) -> Iterator[str]:
     # "độ kín" → "độ kín (độ tụt áp)": tìm kiếm và LLM thấy đúng tên gọi trong tài liệu.
     # Bộ câu hỏi - đáp án được ưu tiên trước mọi nhánh: câu khớp một câu trong bộ trả đúng đáp án đó.
     known = faq.try_faq_answer(req.message)
@@ -458,7 +478,9 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
         )
         return
     if calc is None and is_calculation_request(req.message):
-        yield _sse({"type": "done", "answer": CALCULATION_GUIDE, "sources": []})
+        # Chỉ quản trị duyệt được công thức nên chỉ quản trị thấy công thức nháp và link tới nó.
+        pending = _pending_formula_answer(req.message) if is_admin else None
+        yield _sse({"type": "done", "answer": pending or CALCULATION_GUIDE, "sources": []})
         return
     # Tầng 1: sổ đăng ký danh mục 877. Câu hỏi chung trả lời xong ở đây (nguyên văn, không qua LLM);
     # câu hỏi sâu nhận danh sách tài liệu cần tìm (docs/KIEN_TRUC_DANH_MUC_877.md).

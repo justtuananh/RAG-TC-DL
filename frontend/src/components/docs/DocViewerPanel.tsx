@@ -30,9 +30,10 @@ export default function DocViewerPanel({
   onDownload: () => void;
 }) {
   // Panel tóm tắt / công thức chỉ mount khi mở lần đầu, rồi giữ nguyên (ẩn) để không mất phần đang sửa.
-  const [formulaOpened, setFormulaOpened] = useState(false);
+  // Mở từ link công thức trong chat: vào thẳng tab công thức.
+  const [formulaOpened, setFormulaOpened] = useState(Boolean(viewingDoc.focusFormula));
   const [summaryOpened, setSummaryOpened] = useState(false);
-  const [tab, setTab] = useState<ViewerTab>("document");
+  const [tab, setTab] = useState<ViewerTab>(viewingDoc.focusFormula ? "formulas" : "document");
   // Mỗi panel một cờ "chưa lưu": panel này báo sạch không được xoá cờ của panel kia.
   const [formulaDirty, setFormulaDirty] = useState(false);
   const [summaryDirty, setSummaryDirty] = useState(false);
@@ -135,6 +136,7 @@ export default function DocViewerPanel({
             onDirtyChange={setFormulaDirty}
             key={viewingDoc.code}
             documentId={viewingDoc.code}
+            focusId={viewingDoc.focusFormula}
             isDocx={viewingDoc.ext === "DOCX" || viewingDoc.name.toLowerCase().endsWith(".docx")}
           />
         </div>

@@ -302,3 +302,213 @@ def test_single_value_wrapped_in_a_list_is_unwrapped(monkeypatch):
     )
     out = chat_calc.try_calc(Q, registry=FakeRegistry([_formula()]))
     assert out.kind == "answer" and "200000 Pa" in out.block
+
+
+# --- Công thức nói tới thiết bị bằng mã có chữ và số ("PLT200" / "PLT-200") ---
+
+
+def _mean_formula():
+    return {
+        "id": "F-mean",
+        "revision": 2,
+        "status": "approved",
+        "source": {"file": "QTHC_1.025.docx", "section": "5.3.1", "document_id": "QTHC_1.025"},
+        "proposal": {
+            "title": "Giá trị trung bình số đọc trên takhomet chuẩn x̄c (1) - QTHC 1.025:2009",
+            "expression": "mean(x_ci)",
+            "unit": "r/min",
+            "variables": [
+                {
+                    "key": "x_ci",
+                    "label": "Số đọc của lần đo thứ i trên takhomet chuẩn PLT-200 (i = 1..n)",
+                    "unit": "r/min",
+                    "kind": "series",
+                }
+            ],
+            "conditions": [{"key": "c1", "label": "Hiệu chuẩn theo QTHC 1.025:2009."}],
+        },
+    }
+
+
+def _regression_formula():
+    """Công thức khác cũng nói "giá trị trung bình" (từ chung) nhưng không phải câu được hỏi."""
+    return {
+        "id": "F-reg",
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": "QTKD_1.190.docx", "section": "D", "document_id": "QTKD_1.190"},
+        "proposal": {
+            "title": "Hệ số chặn a của đường hồi quy (D.5) - QTKĐ 1.190",
+            "expression": "ybar - b*xbar",
+            "unit": "1",
+            "variables": [
+                {"key": "ybar", "label": "Giá trị trung bình", "unit": "1"},
+                {"key": "b", "label": "Hệ số góc", "unit": "1"},
+                {"key": "xbar", "label": "Giá trị trung bình", "unit": "1"},
+            ],
+            "conditions": [{"key": "c1", "label": "Phụ lục D."}],
+        },
+    }
+
+
+PLT = (
+    "Khi đo đạc, giá trị hiển thị trên PLT200 lần lượt có giá trị là: 200, 200.2, 200.1, 200.3, "
+    "200.4. Tính giá trị trung bình số đọc trên PLT200"
+)
+
+
+def _ph_mean_formula():
+    """Tên ngắn trùng gần hết từ chung của câu hỏi ("giá trị ... trung bình"): đủ ngưỡng tên nhưng sai thiết bị."""
+    return {
+        "id": "F-ph",
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": "QTKD_1.107.docx", "section": "5", "document_id": "QTKD_1.107"},
+        "proposal": {
+            "title": "Giá trị đo trung bình Ȳ (3) - QTKĐ 1.107:2018",
+            "expression": "mean(y)",
+            "unit": "pH",
+            "variables": [
+                {
+                    "key": "y",
+                    "label": "Giá trị đo thứ i Y_i (đo tối thiểu 05 lần liên tiếp)",
+                    "unit": "pH",
+                    "kind": "series",
+                }
+            ],
+            "conditions": [{"key": "c1", "label": "QTKĐ 1.107."}],
+        },
+    }
+
+
+def test_device_code_without_dash_matches_the_formula_and_ranks_first():
+    cfg = chat_calc.get_settings().calc
+    pool = [_regression_formula(), _ph_mean_formula(), _mean_formula()]
+    assert chat_calc._rank(PLT, pool, cfg)[0]["id"] == "F-mean"
+
+
+def test_document_code_in_the_title_does_not_count_against_a_title_match():
+    cfg = chat_calc.get_settings().calc
+    question = "Tính giá trị trung bình số đọc trên takhomet chuẩn"
+    f = _mean_formula()
+    f["proposal"]["variables"][0]["label"] = "Số đọc lần thứ i"
+    assert chat_calc._rank(question, [f], cfg) == [f]
+
+
+# --- Công thức phù hợp nhưng chưa duyệt: chat chỉ ra để quản trị mở và duyệt ---
+
+
+class PendingRegistry:
+    def __init__(self, pending):
+        self._pending = pending
+
+    def pending(self):
+        return self._pending
+
+
+def test_pending_matches_finds_unapproved_formula_for_a_calculation_request():
+    f = dict(_mean_formula(), status="pending_review")
+    assert chat_calc.pending_matches(PLT, registry=PendingRegistry([f])) == [f]
+
+
+def test_pending_matches_ignores_questions_that_are_not_calculations():
+    reg = PendingRegistry([dict(_mean_formula(), status="pending_review")])
+    assert (
+        chat_calc.pending_matches("Giá trị trung bình số đọc trên PLT200 là gì?", registry=reg)
+        == []
+    )
+    assert (
+        chat_calc.pending_matches("Cách tính giá trị trung bình số đọc trên PLT200", registry=reg)
+        == []
+    )
+
+
+def test_pending_matches_survives_an_unreadable_registry():
+    class Broken:
+        def pending(self):
+            raise OSError("disk")
+
+    assert chat_calc.pending_matches(PLT, registry=Broken()) == []
+
+
+def _auto_draft(context, latex="u_{ai}=\\sqrt{S_{a}^{2}+S_{b}^{2}}", fid="F012"):
+    """Bản nháp tự tạo lúc xử lý tài liệu: tên chung "Fxxx — mục", chưa có nhãn biến."""
+    return {
+        "id": f"id-{fid}",
+        "status": "pending_review",
+        "source": {"fid": fid, "latex": latex, "context": context, "document_id": "QTKD_1.190"},
+        "proposal": {"title": f"{fid} — Đánh giá độ không đảm bảo đo", "variables": []},
+    }
+
+
+UA_CONTEXT = (
+    "Độ không đảm bảo đo kiểu A tại điểm đo thứ i được tính theo công thức:\n\n"
+    "$ u_{ai}=\\sqrt{S_{a}^{2}+S_{b}^{2}} $\n\ntrong đó:\n\nSa là độ lệch chuẩn của a;"
+)
+
+
+def test_auto_draft_is_found_by_the_lead_in_sentence_of_the_document():
+    draft = _auto_draft(UA_CONTEXT)
+    question = "Tính độ không đảm bảo đo kiểu A tại điểm đo thứ i với Sa = 0,2 và Sb = 0,1"
+    [found] = chat_calc.pending_matches(question, registry=PendingRegistry([draft]))
+    assert found["id"] == draft["id"]
+    # Tên hiển thị lấy từ câu dẫn của tài liệu, bỏ đuôi "được tính theo công thức".
+    assert found["proposal"]["title"] == "Độ không đảm bảo đo kiểu A tại điểm đo thứ i"
+
+
+def test_auto_draft_is_not_offered_for_an_unrelated_calculation():
+    draft = _auto_draft(UA_CONTEXT)
+    question = "Tính giá trị trung bình số đọc trên PLT200: 200, 200.2"
+    assert chat_calc.pending_matches(question, registry=PendingRegistry([draft])) == []
+
+
+def test_auto_draft_without_latex_uses_the_line_before_its_placeholder():
+    context = "Hệ số hiệu chính nhiệt độ được tính theo công thức (3):\n\n⟦F020⟧ (3)\n\ntrong đó:"
+    draft = _auto_draft(context, latex="", fid="F020")
+    question = "Tính hệ số hiệu chính nhiệt độ khi t = 25 °C"
+    [found] = chat_calc.pending_matches(question, registry=PendingRegistry([draft]))
+    assert found["proposal"]["title"] == "Hệ số hiệu chính nhiệt độ"
+
+
+def test_auto_draft_name_drops_the_leading_symbol_of_a_definition_line():
+    context = (
+        "a là khối lượng riêng của không khí được tính theo công thức (3):\n\n$ \\rho_{a}=P/T $"
+    )
+    draft = _auto_draft(context, latex="\\rho_{a}=P/T", fid="F003")
+    question = "Tính khối lượng riêng của không khí khi P = 1013 hPa"
+    [found] = chat_calc.pending_matches(question, registry=PendingRegistry([draft]))
+    assert found["proposal"]["title"] == "Khối lượng riêng của không khí"
+
+
+def test_custom_unit_of_the_formula_is_accepted(monkeypatch):
+    """Đơn vị người duyệt gõ tay ("r/min") không có trong bảng UNITS nhưng đúng đơn vị của biến: vẫn nhận."""
+    _llm(
+        monkeypatch,
+        {"F1": {"x_ci": {"value": ["200", "200.2", "200.1", "200.3", "200.4"], "unit": "r/min"}}},
+    )
+    seen = []
+
+    class Reg:
+        def approved(self):
+            return [_mean_formula()]
+
+        def compute(self, fid, revision, inputs, confirmations):
+            seen.append(inputs)
+            return {"status": "ok", "value": "200.2", "unit": "r/min"}
+
+    out = chat_calc.try_calc(PLT, registry=Reg())
+    assert out.kind == "answer" and "200,2 r/min" in out.block
+    assert seen == [
+        {"x_ci": {"value": ["200", "200.2", "200.1", "200.3", "200.4"], "unit": "r/min"}}
+    ]
+
+
+def test_custom_unit_that_differs_from_the_formula_is_dropped(monkeypatch):
+    _llm(monkeypatch, {"F1": {"x_ci": {"value": ["200", "200.2"], "unit": "vòng/giây"}}})
+
+    class Reg:
+        def approved(self):
+            return [_mean_formula()]
+
+    # Không nhận số với đơn vị khác loại: không tính, để luồng chat hướng dẫn như cũ.
+    assert chat_calc.try_calc(PLT, registry=Reg()) is None

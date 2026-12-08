@@ -24,6 +24,7 @@ from decimal import Decimal, InvalidOperation
 
 from core.settings_loader import get_settings
 from formula_lab.engine import UNITS, Invalid
+from formula_registry.analyze import describe
 from formula_registry.store import Registry
 from llm import generator
 from query.numbers import format_decimal
@@ -67,9 +68,23 @@ def _fold(text: str) -> str:
 
 
 def _tokens(text: str, min_len: int = 2) -> set[str]:
-    return {
-        t for t in re.findall(r"[a-z0-9]+", _fold(text)) if len(t) >= min_len and t not in _STOP
-    }
+    """Từ đã bỏ dấu. Mã lẫn chữ và số ("PLT200") cho cả từ nguyên và từng phần ("plt", "200") để khớp
+    cách viết có gạch nối ("PLT-200")."""
+    words = set()
+    for word in re.findall(r"[a-z0-9]+", _fold(text)):
+        words.add(word)
+        words.update(re.findall(r"[a-z]+|[0-9]+", word))
+    return {t for t in words if len(t) >= min_len and t not in _STOP}
+
+
+# Đuôi " - QTKĐ 1.159" / " — QTHC 1.025:2009 (…)" và số thứ tự "(1)", "(D.5)" trong tên công thức: không phải
+# lời mô tả đại lượng, không tính vào tỷ lệ khớp tên.
+_TITLE_SUFFIX = re.compile(r"\s+[-–—]\s+(?:QTK[ĐD]|QTHC|TCVN|ĐLVN|DLVN|A\d)\b.*$", re.IGNORECASE)
+_TITLE_NUMBER = re.compile(r"\((?:[A-Z]\.)?\d+(?:\.\d+)*\)")
+
+
+def _title_words(title: str) -> set[str]:
+    return _tokens(_TITLE_NUMBER.sub(" ", _TITLE_SUFFIX.sub("", title)), min_len=1)
 
 
 def _decimal(raw: object) -> Decimal | None:
@@ -135,8 +150,6 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
     for f in formulas:
         p = f["proposal"]
         variables = p.get("variables") or []
-        if not variables:
-            continue
         per_var = []
         for v in variables:
             label = _tokens(v.get("label", ""))
@@ -145,14 +158,17 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
             if len(key) >= 2 and key in msg:
                 hit = 1.0
             per_var.append(hit)
-        coverage = sum(per_var) / len(per_var)
+        # Bản nháp chưa có biến chỉ khớp được theo tên; công thức đã duyệt luôn có biến.
+        coverage = sum(per_var) / len(per_var) if per_var else 0.0
         # tên công thức so cả chữ đơn ("UCL biểu đồ X" khác "UCL biểu đồ R")
-        title = _tokens(p.get("title", ""), min_len=1)
+        title = _title_words(p.get("title", ""))
         title_hit = len(title & msg_single) / len(title) if title else 0.0
         by_title = title_hit >= cfg.min_title_coverage
         if coverage >= cfg.min_variable_coverage or by_title:
-            scored.append((by_title, coverage, title_hit, len(variables), f))
-    scored.sort(key=lambda x: x[:4], reverse=True)
+            # Ngưỡng tên chỉ để được xét; thứ tự theo tổng mức khớp biến và tên (mã thiết bị như "PLT200" khớp
+            # nhãn biến nên công thức đúng thiết bị đứng trước công thức chỉ trùng từ chung "giá trị trung bình").
+            scored.append((coverage + title_hit, len(variables), f))
+    scored.sort(key=lambda x: x[:2], reverse=True)
     return [f for *_, f in scored[: cfg.max_formulas]]
 
 
@@ -206,7 +222,11 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
             e = got.get(v["key"])
             if not isinstance(e, dict):
                 continue
-            unit = _norm_unit(e.get("unit")) or (v["unit"] if v["unit"] == "1" else None)
+            # Đơn vị gõ tay của biến ("r/min") không có trong bảng UNITS: chỉ nhận khi đúng y hệt đơn vị đó.
+            raw_unit = str(e.get("unit") or "").strip()
+            unit = _norm_unit(raw_unit) or (
+                v["unit"] if v["unit"] == "1" or raw_unit == v["unit"] else None
+            )
             raw = e.get("value")
             if v.get("kind") != "series" and isinstance(raw, list) and len(raw) == 1:
                 raw = raw[0]  # model đôi khi bọc một số trong mảng: "h": {"value": [0.5]}
@@ -438,3 +458,44 @@ def try_calc(
         _, f, missing = partial
         return _ask(f, missing)
     return None
+
+
+# Đuôi "được tính theo công thức (3)" của dòng dẫn: không phải tên đại lượng.
+_LEAD_IN_TAIL = re.compile(
+    r"\s*(?:(?:được|đuợc)\s+)?(?:tính|xác định)\s+(?:theo|bằng)\s+(?:các\s+)?công thức.*$",
+    re.IGNORECASE,
+)
+_LEAD_IN_SYMBOL = re.compile(r"^\S{1,8}\s+là\s+", re.IGNORECASE)
+# Tên tự đặt lúc tạo nháp ("F012 — Đánh giá độ không đảm bảo đo"): chỉ là mã + tên mục.
+_GENERIC_TITLE = re.compile(r"^F\d+\s*[—–-]")
+
+
+def _named(draft: dict) -> dict:
+    """Bản nháp tên chung được đặt tên theo tài liệu (dòng dẫn / định nghĩa vế trái) để khớp câu hỏi."""
+    title = draft["proposal"].get("title", "")
+    if title and not _GENERIC_TITLE.match(title):
+        return draft
+    src = draft.get("source", {})
+    named = describe(src.get("latex") or "", src.get("context") or "", src.get("fid") or "")
+    # "ρa là khối lượng riêng ..." mất ký hiệu công thức khi trích thành "a là ...": bỏ phần ký hiệu.
+    named = _LEAD_IN_SYMBOL.sub("", _LEAD_IN_TAIL.sub("", named))
+    if not named:
+        return draft
+    named = named[0].upper() + named[1:]
+    return {**draft, "proposal": {**draft["proposal"], "title": named}}
+
+
+def pending_matches(message: str, *, registry: Registry | None = None) -> list[dict]:
+    """Bản nháp CHƯA DUYỆT khớp một yêu cầu tính: chat chỉ cho quản trị mở để duyệt, không tính bằng chúng."""
+    cfg = get_settings().calc
+    if not cfg.enabled or not re.search(cfg.intent_pattern, message, re.IGNORECASE):
+        return []
+    if re.search(cfg.explain_pattern, message, re.IGNORECASE):
+        return []
+    try:
+        drafts = (registry or Registry()).pending()
+    except Exception as exc:  # noqa: BLE001 - không đọc được kho công thức thì trả lời như cũ
+        logger.warning("Không đọc được kho công thức: %s", exc)
+        return []
+    # Trả bản đã đặt tên theo tài liệu: tên đó cũng là chữ hiển thị trên link cho quản trị.
+    return _rank(message, [_named(d) for d in drafts], cfg) if drafts else []

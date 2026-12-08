@@ -115,6 +115,8 @@ export interface Actions {
   commitRenameDoc: () => void;
   deleteDoc: (id: string) => void;
   viewDoc: (d: DocItem) => void;
+  /** Link "#cong-thuc/..." trong chat: mở tài liệu ở tab công thức, công thức đó mở sẵn. */
+  openFormula: (documentId: string, formulaId: string) => void;
   openSourceDoc: () => void;
   closeViewer: () => void;
   setDocSearch: (v: string) => void;
@@ -406,6 +408,32 @@ export function useAppStore(): { state: AppState; actions: Actions } {
     window.setTimeout(() => send(q), 30);
   };
 
+  // Mở trang xem một tài liệu; focusFormula: công thức mở sẵn ở tab "Công thức và phê duyệt".
+  const showDoc = (d: Pick<DocItem, "id" | "name"> & Partial<DocItem>, focusFormula?: string) => {
+    // Tệp gốc đã được lưu khi upload; xem nguồn/phê duyệt công thức không phụ thuộc
+    // bước embedding hay trạng thái tìm kiếm (kể cả bản `superseded`).
+    // Hiện tệp gốc ngay (.docx/.doc qua docx-preview, .xlsx/.xls qua trình xem Excel, .pdf);
+    // markdown chỉ tải nền làm phương án dự phòng (định dạng khác hoặc tệp gốc không mở được).
+    set({
+      viewingDoc: {
+        name: d.name,
+        code: d.id,
+        pages: null,
+        blocks: [],
+        fileUrl: documentFileUrl(d.id),
+        previewUrl: documentPreviewUrl(d.id),
+        ext: d.ext,
+        size: d.size,
+        date: d.date,
+        status: d.status,
+        focusFormula,
+      },
+    });
+    fetchDocumentMarkdown(d.id)
+      .then((markdown) => set((st) => (st.viewingDoc?.code === d.id ? { viewingDoc: { ...st.viewingDoc, markdown } } : {})))
+      .catch(() => {});
+  };
+
   const actions: Actions = {
     setFormulaDirty,
     go: (tab) => {
@@ -584,27 +612,13 @@ export function useAppStore(): { state: AppState; actions: Actions } {
     },
     viewDoc: (d) => {
       if (d.id !== stateRef.current.viewingDoc?.code && !mayLeaveFormula()) return;
-      // Tệp gốc đã được lưu khi upload; xem nguồn/phê duyệt công thức không phụ thuộc
-      // bước embedding hay trạng thái tìm kiếm (kể cả bản `superseded`).
-      // Hiện tệp gốc ngay (.docx/.doc qua docx-preview, .xlsx/.xls qua trình xem Excel, .pdf);
-      // markdown chỉ tải nền làm phương án dự phòng (định dạng khác hoặc tệp gốc không mở được).
-      set({
-        viewingDoc: {
-          name: d.name,
-          code: d.id,
-          pages: null,
-          blocks: [],
-          fileUrl: documentFileUrl(d.id),
-          previewUrl: documentPreviewUrl(d.id),
-          ext: d.ext,
-          size: d.size,
-          date: d.date,
-          status: d.status,
-        },
-      });
-      fetchDocumentMarkdown(d.id)
-        .then((markdown) => set((st) => (st.viewingDoc?.code === d.id ? { viewingDoc: { ...st.viewingDoc, markdown } } : {})))
-        .catch(() => {});
+      showDoc(d);
+    },
+    openFormula: (documentId, formulaId) => {
+      if (!mayLeaveFormula()) return;
+      const d = stateRef.current.documents.find((x) => x.id === documentId);
+      set({ tab: "docs" });
+      showDoc(d ?? { id: documentId, name: documentId }, formulaId);
     },
     openSourceDoc: () => {
       if (!mayLeaveFormula()) return;

@@ -268,3 +268,39 @@ it("handles constructor variables and conditions without inherited values", asyn
     { valid: true, constructor: true },
   );
 });
+
+describe("Opening a formula from a chat link", () => {
+  async function mountFocused(drafts: FormulaDraft[], focusId: string) {
+    vi.mocked(api.listFormulaDrafts).mockResolvedValue({ drafts, units: ["m"] });
+    await act(async () => {
+      root.render(<FormulaReviewPanel documentId="test.docx" isDocx focusId={focusId} />);
+    });
+  }
+
+  it("opens the linked draft even when it is not first in the list", async () => {
+    await mountFocused([sample("first"), sample("linked")], "linked");
+    const open = host.querySelector('[aria-expanded="true"]');
+    expect(open?.textContent).toContain("linked");
+    expect(host.querySelectorAll('[aria-expanded="true"]')).toHaveLength(1);
+    expect(button("Chỉnh sửa")).toBeTruthy();
+  });
+
+  it("switches the filter to the linked draft's status", async () => {
+    await mountFocused([sample("first"), sample("done", "approved")], "done");
+    expect((host.querySelector('[aria-label="Lọc trạng thái công thức"]') as HTMLSelectElement).value).toBe("approved");
+    expect(host.querySelector('[aria-expanded="true"]')?.textContent).toContain("done");
+  });
+
+  it("says so when the linked draft no longer exists", async () => {
+    await mountFocused([sample("first")], "gone");
+    expect(host.textContent).toContain("Không tìm thấy công thức được liên kết");
+  });
+});
+
+it("shows a note instead of an empty bullet when no condition has text", async () => {
+  const draft = sample("first");
+  draft.proposal.conditions = [{ key: "applicability", label: "" }];
+  await mount([draft]);
+  expect(host.textContent).toContain("Chưa nêu điều kiện áp dụng.");
+  expect(host.textContent).not.toContain("Điều kiện áp dụng:");
+});

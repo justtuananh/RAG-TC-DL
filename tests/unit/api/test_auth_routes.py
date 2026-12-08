@@ -393,3 +393,24 @@ def test_download_filename(display, suffix, expected):
     from api.routes.documents import download_filename
 
     assert download_filename(display, suffix) == expected
+
+
+@pytest.mark.parametrize("role, is_admin", [("admin", True), ("viewer", False)])
+def test_chat_stream_tells_the_stream_whether_the_user_is_admin(
+    client, users, monkeypatch, role, is_admin
+):
+    """Link mở công thức chờ duyệt chỉ dành cho quản trị: vai trò lấy từ token, không từ client."""
+    from api.routes import chat as chat_route
+
+    seen = []
+
+    def fake_events(req, db, *, is_admin):
+        seen.append(is_admin)
+        yield 'data: {"type": "done", "answer": "", "sources": []}\n\n'
+
+    monkeypatch.setattr(chat_route, "chat_stream_events", fake_events)
+    headers = {"Authorization": f"Bearer {_token(users, role)}"}
+    resp = client.post("/api/chat/stream", json={"message": "Tính", "history": []}, headers=headers)
+
+    assert resp.status_code == 200
+    assert seen == [is_admin]

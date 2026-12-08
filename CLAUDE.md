@@ -189,6 +189,8 @@ A lower layer never imports a higher one;
   Calculation uses the bounded Decimal engine `formula_lab/engine.py`; changing or deleting the source document invalidates its formulas.
   The SQLite store is `paths.formula_registry_db` (`FORMULA_REGISTRY_DB`); back it up together with `TC_DL/`.
   Chat first attempts supported generic arithmetic in `query/basic_calc.py`, then approved registry formulas in `query/chat_calc.py`; unsupported calculations receive `llm.guards.CALCULATION_GUIDE`. Generic arithmetic never approves or executes registry drafts.
+  For an admin (role from the token, `api/routes/chat.py`) the guide is replaced by the matching pending drafts (`chat_calc.pending_matches`, named from the document's lead-in line through `formula_registry.analyze.describe`), each linked as `#cong-thuc/<document_id>/<draft id>`; the React app opens that draft in the document's "Công thức và phê duyệt" tab (`services/formulaLink.ts`, `actions.openFormula`).
+  A variable's custom unit ("r/min") is accepted from the extraction only when it is exactly that unit.
   `formula_registry/analyze.py` suggests a draft from the formula's LaTeX and the document's "trong đó" lines: engine expression (overline → `_tb`, `Δt` → `delta_t`, `\frac{\sum_{i=1}^{N} x_i}{N}` → `mean(x)` with `x` a series), variables, meaning, units and title.
   Drafts are created with it at ingestion, and `POST /api/formula-drafts/{id}/analyze` re-runs it while the reviewer edits; it only suggests, never approves.
   `proposal.latex` holds a reviewer-corrected formula; `source.latex` always stays the verbatim extraction.

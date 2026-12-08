@@ -598,3 +598,18 @@ def test_extraction_fills_meaning_and_units_from_the_parameters_section(tmp_path
         ('rho', 'kg/m3'),
     ]
     assert all(v['label'] for v in p['variables'])
+
+
+def test_pending_lists_only_fresh_drafts_awaiting_review(env):
+    source, registry, draft = env
+    assert [d['id'] for d in registry.pending()] == [draft['id']]
+    assert registry.pending()[0]['source']['document_id'] == 'demo'
+
+    approve(registry, draft)
+    assert registry.pending() == []
+
+
+def test_pending_skips_drafts_whose_source_changed(env):
+    source, registry, draft = env
+    source.write_bytes(source.read_bytes() + b'changed')
+    assert registry.pending() == []

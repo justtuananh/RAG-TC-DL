@@ -149,15 +149,20 @@ export default function FormulaView({
               </>
             )}
           </p>
-          {proposal.conditions.length > 0 && (
+          {/* Bản nháp tự tạo có sẵn một điều kiện rỗng: không vẽ dấu đầu dòng trống. */}
+          {proposal.conditions.some((c) => c.label.trim()) ? (
             <div className="text-secondary">
               Điều kiện áp dụng:
               <ul className="list-disc pl-5">
-                {proposal.conditions.map((c) => (
-                  <li key={c.key}>{c.label}</li>
-                ))}
+                {proposal.conditions
+                  .filter((c) => c.label.trim())
+                  .map((c) => (
+                    <li key={c.key}>{c.label}</li>
+                  ))}
               </ul>
             </div>
+          ) : (
+            <p className="text-secondary">Chưa nêu điều kiện áp dụng.</p>
           )}
         </>
       )}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { dismissFormulaDraft, generateFormulaDrafts, listFormulaDrafts } from "../../services/formulaApi";
 import type { FormulaDraft } from "../../services/formulaApi";
 import { getToken, userFromToken } from "../../services/auth";
@@ -18,11 +18,14 @@ export default function FormulaReviewPanel({
   documentId,
   isDocx,
   role,
+  focusId,
   onDirtyChange,
 }: {
   documentId: string;
   isDocx: boolean;
   role?: UserRole | null;
+  /** Bản nháp mở sẵn khi vào từ link "#cong-thuc/..." trong chat. */
+  focusId?: string;
   onDirtyChange?: (dirty: boolean) => void;
 }) {
   const user = userFromToken(getToken());
@@ -43,6 +46,16 @@ export default function FormulaReviewPanel({
   const [error, setError] = useState("");
   const [dirty, setDirty] = useState(false);
   const [version, setVersion] = useState(0);
+  // Cuộn tới công thức được liên kết đúng một lần, không cuộn lại mỗi lần render khi đang sửa.
+  const scrolledToFocus = useRef(false);
+  const scrollToFocus = useCallback((el: HTMLLIElement | null) => {
+    if (!el || scrolledToFocus.current) return;
+    scrolledToFocus.current = true;
+    // Chỉ cuộn khung chứa danh sách; scrollIntoView cuộn cả trang và đẩy mất thanh đầu trang.
+    let box = el.parentElement;
+    while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+    if (box) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+  }, []);
 
   const reportDirty = useCallback(
     (value: boolean) => {
@@ -79,6 +92,14 @@ export default function FormulaReviewPanel({
         if (!live) return;
         setUnits(data.units);
         show(data.drafts, false);
+        if (!focusId) return;
+        const focus = data.drafts.find((d) => d.id === focusId);
+        if (focus) {
+          setFilter(focus.status);
+          setActiveId(focus.id);
+        } else {
+          setError("Không tìm thấy công thức được liên kết: có thể tài liệu đã được thay bản mới hoặc bị xoá.");
+        }
       })
       .catch((e) => live && setError(e instanceof Error ? e.message : "Không tải được danh sách công thức."))
       .finally(() => live && setLoading(false));
@@ -86,6 +107,7 @@ export default function FormulaReviewPanel({
       live = false;
     };
     // Chỉ tải lại khi đổi tài liệu; `show` đổi theo bộ lọc nhưng không cần gọi lại API.
+    // focusId cố định suốt vòng đời panel (DocsTab dựng lại panel khi mở link khác).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [documentId]);
 
@@ -253,7 +275,7 @@ export default function FormulaReviewPanel({
           const title = shortTitle(d.proposal.title, d.source.fid);
           const ownTitle = title !== section && title !== d.source.fid ? title : "";
           return (
-            <li key={d.id} className={open ? "bg-surface-container-low" : undefined}>
+            <li key={d.id} className={open ? "bg-surface-container-low" : undefined} ref={open && d.id === focusId ? scrollToFocus : undefined}>
               {newGroup && (
                 <div className="flex items-baseline gap-2 border-b border-line bg-surface-container-low px-4 py-1.5 text-[13px] text-secondary">
                   <span className="truncate font-semibold" title={section}>

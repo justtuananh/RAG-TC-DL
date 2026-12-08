@@ -166,15 +166,27 @@ class Registry:
         """Mọi công thức đã duyệt còn nguyên (nguồn chưa đổi) của mọi tài liệu, dạng public.
 
         Dùng cho chat: chỉ công thức người duyệt đã phê duyệt đúng phiên bản hiện tại mới được tính."""
-        with self.connection() as db:
-            records = [json.loads(r[0]) for r in db.execute('SELECT record FROM formulas')]
         return [
             self._public(r)
-            for r in records
+            for r in self._all()
             if r['status'] == 'approved'
             and self._fresh(r)
             and r.get('_approved_digest') == digest([r['source'], r['proposal']])
         ]
+
+    def pending(self):
+        """Mọi bản nháp đang chờ duyệt, nguồn chưa đổi, dạng public.
+
+        Chat dùng để chỉ cho quản trị công thức cần duyệt; không bao giờ dùng để tính."""
+        return [
+            self._public(r)
+            for r in self._all()
+            if r['status'] == 'pending_review' and self._fresh(r)
+        ]
+
+    def _all(self):
+        with self.connection() as db:
+            return [json.loads(r[0]) for r in db.execute('SELECT record FROM formulas')]
 
     def get(self, id):
         with self.connection() as db:

@@ -33,7 +33,9 @@ export default function TinhToan() {
           ]}
         />
         <Note kind="warn">
-          Công thức chưa được duyệt không bao giờ được dùng để tính. Nếu trợ lý chỉ đường tới mục Công thức, nghĩa là công thức đó còn đang chờ rà soát.
+          Công thức chưa được duyệt không bao giờ được dùng để tính. Nếu trợ lý chỉ đường tới mục Công thức, nghĩa là công thức đó còn đang chờ rà soát. Tài
+          khoản quản trị còn thấy danh sách công thức phù hợp đang chờ duyệt, mỗi công thức một link mở thẳng nó ở tab <Ui>Công thức và phê duyệt</Ui>; duyệt
+          xong thì hỏi lại để tính.
         </Note>
       </Block>
 

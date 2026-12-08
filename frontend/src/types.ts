@@ -124,6 +124,7 @@ export interface ViewingDoc {
   status?: DocStatus;
   sectionPath?: string; // có khi mở từ trích dẫn nguồn (openSourceDoc)
   kind?: string; // loại nội dung (đoạn văn/bảng/công thức…), có khi mở từ trích dẫn nguồn
+  focusFormula?: string; // id công thức mở sẵn ở tab "Công thức và phê duyệt" (link trong chat)
 }
 
 // ── Xác thực / phân quyền (Sprint 1) ──

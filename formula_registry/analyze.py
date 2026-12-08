@@ -497,6 +497,18 @@ def _lead_in(before):
     return ''
 
 
+def describe(latex, context, fid=''):
+    """Tên đại lượng mà công thức tính, theo chính tài liệu: dòng dẫn trước công thức hoặc định nghĩa vế trái.
+
+    Công thức chưa chuyển được LaTeX thì lấy dòng dẫn trước chỗ giữ chỗ ``⟦fid⟧``. Không tìm thấy thì ''."""
+    if latex:
+        title = analyze(latex, context)['title']
+        if title:
+            return title
+    at = (context or '').find(f'⟦{fid}⟧') if fid else -1
+    return _lead_in(context[:at]) if at >= 0 else ''
+
+
 def _variables_from_expression(expression):
     tree = ast.parse(expression, mode='eval')
     return sorted(

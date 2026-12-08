@@ -594,3 +594,60 @@ def test_sources_payload_fixes_degree_signs_for_hits_that_skip_the_retriever():
 
     assert "oC" not in source["child_text"]
     assert "20 °C" in source["child_text"]
+
+
+def _pending_formula():
+    return {
+        "id": "abc123",
+        "status": "pending_review",
+        "source": {"file": "QTHC_1.025.docx", "document_id": "QTHC_1.025 (bản 2)"},
+        "proposal": {"title": "Giá trị trung bình [x̄c] (1)"},
+    }
+
+
+def test_admin_gets_a_link_to_the_unapproved_formula(monkeypatch):
+    monkeypatch.setattr("retrieval.retriever.retrieve", lambda *a, **k: [])
+    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [_pending_formula()])
+
+    events = _events(
+        list(
+            chat_stream.chat_stream_events(
+                ChatRequest(message="tính giúp 2 + 3 = ?"), None, is_admin=True
+            )
+        )
+    )
+
+    answer = events[-1]["answer"]
+    assert events[-1]["type"] == "done" and events[-1]["sources"] == []
+    assert "chờ phê duyệt" in answer
+    assert (
+        "[Giá trị trung bình (x̄c) (1)](#cong-thuc/QTHC_1.025%20%28b%E1%BA%A3n%202%29/abc123)"
+        in answer
+    )
+    assert "QTHC_1.025.docx" in answer
+
+
+def test_viewer_gets_the_guide_without_links(monkeypatch):
+    monkeypatch.setattr("retrieval.retriever.retrieve", lambda *a, **k: [])
+    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [_pending_formula()])
+
+    events = _events(
+        list(chat_stream.chat_stream_events(ChatRequest(message="tính giúp 2 + 3 = ?"), None))
+    )
+
+    assert events == [{"type": "done", "answer": CALCULATION_GUIDE, "sources": []}]
+
+
+def test_admin_without_pending_match_gets_the_guide(monkeypatch):
+    monkeypatch.setattr("retrieval.retriever.retrieve", lambda *a, **k: [])
+    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [])
+
+    events = _events(
+        list(
+            chat_stream.chat_stream_events(
+                ChatRequest(message="tính giúp 2 + 3 = ?"), None, is_admin=True
+            )
+        )
+    )
+
+    assert events == [{"type": "done", "answer": CALCULATION_GUIDE, "sources": []}]

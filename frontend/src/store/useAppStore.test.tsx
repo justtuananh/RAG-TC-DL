@@ -103,4 +103,15 @@ describe("useAppStore - tài liệu (live)", () => {
 
     expect(latest.state.toast).toEqual({ message, kind: "error" });
   });
+
+  it("mở công thức từ link trong chat: sang Tài liệu, mở đúng tài liệu và công thức", async () => {
+    await act(async () => latest.actions.openFormula("d1", "f9"));
+    expect(latest.state.tab).toBe("docs");
+    expect(latest.state.viewingDoc).toMatchObject({ code: "d1", name: "d1.docx", ext: "DOCX", focusFormula: "f9" });
+  });
+
+  it("tài liệu chưa có trong danh sách vẫn mở được theo mã", async () => {
+    await act(async () => latest.actions.openFormula("khac", "f1"));
+    expect(latest.state.viewingDoc).toMatchObject({ code: "khac", name: "khac", focusFormula: "f1" });
+  });
 });
