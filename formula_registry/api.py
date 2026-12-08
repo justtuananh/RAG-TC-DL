@@ -101,7 +101,7 @@ class DismissRequest(Request):
 
 @router.post('/formula-drafts/{id}/dismiss')
 def dismiss(id: str, req: DismissRequest, user: AppUser = Depends(require_admin)):
-    """Bỏ qua công thức không cần tính (kỹ thuật viên, người duyệt hoặc quản trị)."""
+    """Bỏ qua công thức không cần tính (quản trị)."""
     return call(Registry().dismiss, id, req.revision, _reviewer(user), req.note)
 
 

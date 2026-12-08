@@ -2,12 +2,56 @@
 
 Luồng trong ứng dụng chính: **Tài liệu → chọn tài liệu → Công thức và phê duyệt**.
 
-1. Ingestion DOCX trích công thức, vị trí và ngữ cảnh; lưu bản nháp trước bước embedding. Tài liệu lỗi embedding vẫn mở được phần rà soát.
-2. Màn hình mặc định chỉ để xem: mỗi công thức một dòng (trạng thái, mã, tên rút gọn, đơn vị); bấm vào để xem công thức, bảng biến (ký hiệu, ý nghĩa, đơn vị) và nguồn. Người xem chỉ thấy công thức đã duyệt; Kỹ thuật viên/Người duyệt/Quản trị mở vào bộ lọc "Chờ duyệt" nếu còn việc.
-3. Kỹ thuật viên/Quản trị bấm **✎ Chỉnh sửa** để sửa tên, biểu thức, đơn vị và biến. Giới hạn giá trị, điều kiện áp dụng và ca đối chứng nằm trong mục **Nâng cao** (tự mở khi chưa có ca đối chứng). Cần ít nhất một ca có đáp án tính độc lập.
-4. Người duyệt/Quản trị tick xác nhận đã đối chiếu rồi **Duyệt**; nhận xét không bắt buộc khi duyệt nhưng bắt buộc khi **Từ chối**.
-5. Công thức đã duyệt có nút **Tính thử**: nhập số liệu/đơn vị và xác nhận điều kiện. Backend kiểm tra rồi tính bằng bộ máy số học giới hạn, trả giá trị, đơn vị, phiên bản và nguồn.
-6. Sửa định nghĩa đã duyệt làm trở lại chờ duyệt; đổi hoặc xóa nguồn chặn tính. Xung đột phiên bản trả HTTP 409 để người dùng tải lại.
+## Ai làm gì
+
+Có hai vai trò:
+- **Người xem** chỉ thấy công thức đã duyệt và dùng chúng để tính.
+- **Quản trị** làm mọi việc ghi: tạo nháp, sửa, bỏ qua, duyệt, từ chối.
+
+Máy chủ kiểm tra quyền ở từng endpoint (`require_admin`), không dựa vào việc giao diện ẩn nút.
+Người duyệt ghi vào hồ sơ là tài khoản đang đăng nhập.
+
+## Từ tài liệu đến công thức đã duyệt
+
+1. Khi xử lý DOCX, hệ thống trích từng công thức kèm vị trí và đoạn văn quanh nó, rồi lưu một bản nháp "Chờ duyệt" trước bước embedding.
+   Tài liệu lỗi embedding vẫn mở được phần rà soát.
+   Không bản nháp nào được tự duyệt hay tự chạy.
+2. Mỗi bản nháp đã được gợi ý sẵn từ LaTeX và các dòng "trong đó" của tài liệu (`formula_registry/analyze.py`): biểu thức tính, biến, ý nghĩa, đơn vị và tên.
+   Gợi ý chỉ để người duyệt sửa, không thay việc đối chiếu.
+3. Màn hình mặc định chỉ để xem: mỗi công thức một dòng; bấm vào để xem công thức, bảng biến và nguồn.
+   Quản trị mở vào bộ lọc "Chờ duyệt" nếu còn việc.
+4. Quản trị bấm **✎ Chỉnh sửa**.
+   Trình sửa có năm bước đánh số, mỗi bước có dấu ✓/○ cho biết đã đủ chưa:
+
+   | Bước | Cần điền | Điều kiện đủ |
+   |---|---|---|
+   | 1. Công thức | Công thức đúng như tài liệu (soạn trực quan) | Không để trống. Đọc sai thì sửa trực tiếp; bản trích gốc `source.latex` vẫn giữ nguyên, bản sửa lưu ở `proposal.latex`. |
+   | 2. Cách tính | Biểu thức tính và đơn vị kết quả | Có cả hai. Thường đã được gợi ý, chỉ cần kiểm tra. |
+   | 3. Đại lượng | Ý nghĩa và đơn vị của từng biến | Có ít nhất một biến, biến nào cũng có ý nghĩa và đơn vị. Đơn vị chọn trong danh sách hoặc gõ tay; đơn vị gõ tay chỉ khớp chính nó, không quy đổi. |
+   | 4. Điều kiện áp dụng | Một câu ngắn: khi nào được dùng công thức | Có ít nhất một điều kiện có nội dung. Người tính phải tick xác nhận điều kiện trước khi tính. |
+   | 5. Ca kiểm tra | Một bộ số liệu và kết quả tự tính tay (hoặc ví dụ trong tài liệu) | Có giá trị cho mọi biến và có đáp án. Bộ tính chạy lại ca này và phải khớp đáp án (sai lệch tương đối `1e-9`). |
+
+   Mục **Nâng cao** (không bắt buộc, đóng sẵn) chứa kiểu đại lượng, số lượng giá trị (chuỗi số đo) và giới hạn tối thiểu/tối đa.
+5. Khi đủ năm bước, quản trị tick xác nhận đã đối chiếu rồi bấm **Duyệt**.
+   Nhận xét không bắt buộc khi duyệt nhưng bắt buộc khi **Từ chối**.
+   Máy chủ kiểm lại đúng các điều kiện của năm bước, nên thiếu bước nào thì không duyệt được.
+6. Công thức chỉ là ký hiệu (không có "=") được gắn nhãn "chỉ là ký hiệu".
+   Bấm ✕ để bỏ qua một công thức không cần tính; menu ⋯ bỏ qua tất cả công thức chỉ là ký hiệu cùng lúc.
+   Bỏ qua được lưu như từ chối với `review.decision = "dismiss"`.
+7. Công thức đã duyệt có nút **Tính thử**: nhập số liệu kèm đơn vị và xác nhận điều kiện.
+   Backend kiểm tra rồi tính bằng bộ máy số học Decimal giới hạn (`formula_lab/engine.py`), trả giá trị, đơn vị, phiên bản và nguồn.
+   Chat cũng chỉ dùng công thức đã duyệt (`query/chat_calc.py`).
+
+## Sửa lại sau khi đã duyệt
+
+- Công thức đã duyệt vẫn sửa được.
+  Lưu thay đổi đưa nó về **Chờ duyệt** và xóa phê duyệt cũ; từ lúc đó không ai tính bằng nó được cho tới khi duyệt lại.
+- Công thức đã bỏ qua hoặc đã từ chối, sửa và lưu lại cũng về Chờ duyệt.
+- Mỗi lần lưu, duyệt, từ chối hay bỏ qua tăng số phiên bản (`revision`) và ghi một dòng vào lịch sử.
+  Hai người cùng sửa một công thức thì người lưu sau nhận HTTP 409 và phải tải lại, không ghi đè lên nhau.
+- Phê duyệt gắn với nội dung: bộ tính chỉ chạy khi nguồn và nội dung công thức vẫn trùng với lúc duyệt.
+- Tài liệu nguồn bị thay bản mới hoặc bị xóa thì công thức của nó **hết hiệu lực** (`stale`), không sửa và không tính được nữa.
+  Bản mới của tài liệu tạo lượt nháp mới để duyệt lại.
 
 Tên hiển thị bỏ tiền tố kiểu "[Chờ chuyên gia]" và đuôi " — QTKĐ x.xxx (…)"; dữ liệu lưu giữ nguyên tên đầy đủ. Gợi ý lúc trích xuất (`warnings`), SHA-256, trích đoạn nguồn và lịch sử nằm trong mục "Chi tiết nguồn và lịch sử"; gợi ý chỉ hiện khi công thức còn chờ duyệt.
 
@@ -21,11 +65,13 @@ Router `formula_registry/api.py` được gắn vào `api/main.py` (`_ROUTERS`).
 | POST | `/documents/{document_id}/formula-drafts/generate` | Tạo bổ sung từ DOCX hiện có, không cần embedding |
 | GET | `/formula-drafts/{id}` | Chi tiết và lỗi kiểm tra |
 | PUT | `/formula-drafts/{id}` | `{revision, proposal}` |
+| POST | `/formula-drafts/{id}/analyze` | `{latex}`: gợi ý lại biểu thức, biến, đơn vị khi người duyệt sửa công thức |
+| POST | `/formula-drafts/{id}/dismiss` | `{revision, note?}`: bỏ qua công thức không cần tính |
 | POST | `/formula-drafts/{id}/approve` | `{revision, note?, confirmed: true}` (nhận xét tùy chọn) |
 | POST | `/formula-drafts/{id}/reject` | `{revision, note, confirmed: false}` (bắt buộc nêu lý do) |
 | POST | `/formula-drafts/{id}/calculate` | `{revision, inputs, confirmations}` |
 
-`proposal` gồm đúng `title`, `expression`, `unit`, `variables`, `conditions`, `test_cases`. Ví dụ một đầu vào: `"a": {"value": "2", "unit": "kPa"}`; chuỗi số đo dùng mảng chuỗi ở `value`. `confirmations` là ánh xạ mã điều kiện sang boolean. `revision` phải là số nguyên của bản ghi vừa đọc. Không được gửi trực tiếp trạng thái/phê duyệt/nguồn để ghi đè. Nháp có thể thiếu nội dung ngữ nghĩa nhưng phải đúng cấu trúc kiểu dữ liệu; sai cấu trúc trả 422 và giữ nguyên bản đã lưu. FE cũng kiểm cấu trúc phản hồi để báo lỗi thay vì trắng trang khi gặp bản ghi hỏng cũ.
+`proposal` gồm `title`, `expression`, `unit`, `variables`, `conditions`, `test_cases` và tùy chọn `latex` (công thức đã sửa). Ví dụ một đầu vào: `"a": {"value": "2", "unit": "kPa"}`; chuỗi số đo dùng mảng chuỗi ở `value`. `confirmations` là ánh xạ mã điều kiện sang boolean. `revision` phải là số nguyên của bản ghi vừa đọc. Không được gửi trực tiếp trạng thái/phê duyệt/nguồn để ghi đè. Nháp có thể thiếu nội dung ngữ nghĩa nhưng phải đúng cấu trúc kiểu dữ liệu; sai cấu trúc trả 422 và giữ nguyên bản đã lưu. FE cũng kiểm cấu trúc phản hồi để báo lỗi thay vì trắng trang khi gặp bản ghi hỏng cũ.
 
 Lỗi: 404 không tìm thấy; 409 sai phiên bản, nguồn hết hiệu lực hoặc chưa được phép tính; 422 dữ liệu/biểu thức/đơn vị/quyết định không hợp lệ. Chỉ phê duyệt khi bộ kiểm tra định nghĩa và ca đối chứng đều qua; phép thử tự động không thay thế việc đối chiếu chuyên môn.
 
@@ -35,7 +81,7 @@ Lỗi: 404 không tìm thấy; 409 sai phiên bản, nguồn hết hiệu lực 
 - Định nghĩa có sẵn trong lab chỉ dùng làm gợi ý khi hash DOCX trùng. Không kế thừa phê duyệt; ca đối chứng vẫn phải được bổ sung. Quy tắc lời văn chỉ lấy từ các mẫu đã định vị, chưa khai thác tự động mọi đoạn văn.
 - Đã tạo 334 ứng viên trên bảy DOCX, tất cả chờ duyệt. Trong đó 57 bản có gợi ý biểu thức và 277 bản chưa có biểu thức; 232 bản thiếu LaTeX trích xuất. Đây là số ứng viên (có cả trích xuất lỗi), không phải 334 công thức chạy được hoặc số công thức duy nhất. Registry lab 47 bộ tính là bản thử nghiệm riêng.
 - PDF chưa hỗ trợ tạo nháp công thức có định vị. Chat chính hướng dẫn đến form; chưa tự ánh xạ công thức trong câu trả lời sang ID đã duyệt.
-- Phân quyền theo tài khoản đăng nhập: tạo/sửa nháp cần vai trò Kỹ thuật viên hoặc Quản trị; phê duyệt/từ chối cần Người duyệt hoặc Quản trị; xem và tính mở cho mọi người.
+- Phân quyền: mọi thao tác ghi (tạo, sửa, gợi ý lại, bỏ qua, duyệt, từ chối) cần vai trò Quản trị; xem và tính mở cho mọi tài khoản đã đăng nhập.
 - Người duyệt ghi vào hồ sơ là tài khoản đang đăng nhập (trường `reviewer` trong body bị bỏ qua). Nhật ký ghi quyết định và phiên bản, không phải chữ ký số.
 
 ## Phát hiện từ lượt audit giữ riêng

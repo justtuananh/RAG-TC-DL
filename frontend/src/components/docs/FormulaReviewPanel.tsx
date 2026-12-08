@@ -10,7 +10,7 @@ import { button, dismissed, field, labels, notice, permissionsFor, shortTitle, s
 
 type Filter = FormulaDraft["status"] | "all";
 
-/** Người sửa/duyệt mở vào việc cần làm (chờ duyệt); còn lại xem công thức đã duyệt. */
+/** Quản trị mở vào việc cần làm (chờ duyệt); người xem thấy công thức đã duyệt. */
 const initialFilter = (drafts: FormulaDraft[], reviewing: boolean): Filter =>
   reviewing && drafts.some((d) => d.status === "pending_review") ? "pending_review" : "approved";
 
