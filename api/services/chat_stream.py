@@ -44,6 +44,7 @@ from query import (
     multi_document,
     object_scope,
     registry_answer,
+    standard_requirement,
     synonyms,
     table_lookup,
     unit_convert,
@@ -416,6 +417,13 @@ def chat_stream_events(req: ChatRequest, db: Session | None = None) -> Iterator[
         yield from _faq_events(known)
         return
     req = req.model_copy(update={"message": synonyms.expand(req.message)})
+    # "Chuẩn mẫu phải có đặc tính đo lường thế nào" cho thiết bị có phạm vi đo + cấp chính xác: phạm vi đo
+    # và giới hạn sai số của chuẩn tính tất định, tỷ số lấy từ bảng phương tiện kiểm định của văn bản.
+    requirement = standard_requirement.try_answer(req.message)
+    if requirement is not None:
+        sources = _build_sources_payload(requirement.hits)
+        yield _sse({"type": "done", "answer": requirement.text, "sources": sources})
+        return
     basic = basic_calc.try_basic_calc(req.message, retriever.retrieve)
     if basic is not None:
         answer, hits = basic

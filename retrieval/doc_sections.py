@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 from core import outline
+from core.settings_loader import get_settings
 from retrieval.normalize import fold
 
 _HEADING_RE = re.compile(r"^(#+)\s*(.+?)\s*$")
@@ -78,6 +80,12 @@ def _clean(lines: list[str]) -> str:
         heading = _HEADING_RE.match(line.strip())
         out.append(f"**{heading.group(2).strip()}**" if heading else line.rstrip())
     return _BLANK_RUN_RE.sub("\n\n", "\n".join(out)).strip()
+
+
+def read_markdown(stem: str) -> str | None:
+    """Markdown của một tài liệu đã xử lý (``paths.markdown_dir``), ``None`` nếu chưa có."""
+    path = Path(get_settings().paths.markdown_dir) / f"{stem}.md"
+    return path.read_text(encoding="utf-8") if path.exists() else None
 
 
 def section_bodies(markdown: str) -> list[SectionBody]:

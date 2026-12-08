@@ -205,6 +205,9 @@ A lower layer never imports a higher one;
   Chat tries catalog → sections → overview before retrieval; each returns `None` to fall back to RAG.
 - `retrieval/doc_tables.py` + `query/limit_clarify.py` - "... có đạt không?" whose limit is looked up in a captioned table ("Bảng C.1: Sai số cho phép ...") asks back for the parameters the question leaves out (other columns, "(Theo ... và ...)" in the limit header, the differing part of the table names) instead of letting the LLM pick a cell.
   Once the parameters narrow it to exactly one row of one simple table, it decides deterministically; a follow-up that only supplies the parameters is joined to the previous question (`limit_clarify:` in settings).
+- `query/standard_requirement.py` - "chuẩn mẫu phải có đặc tính đo lường thế nào" for a device with a range "(0 đến 10) bar" and a "cấp chính xác 2" is answered before any calculation guard, without the LLM.
+  The standard must cover the device range, and its allowed error must be ≤ ratio × the device's allowed error = (Max − Min) × class / 100 (Decimal engine).
+  The ratio (1/4...) is quoted from the "Phương tiện kiểm định" section of the document the question names (clauses conditioned on accuracy are matched to the class); a missing document or several unresolved ratios give no number.
 - `retrieval/hybrid_retriever.filter_noise` keeps an appendix whose real title is content ("Bình định mức - Yêu cầu chung") even when `vectorstore/noise.py` flags its bare or "(Quy định)" path; appendices titled "Mẫu ..." stay filtered.
 - `knowledge/doc_summary.py` - LLM summary written after ingestion (background thread, table `document_summary`, migration 016).
   It stays a draft until an admin approves it in the "Tóm tắt và phê duyệt" tab (`api/routes/summaries.py`); only an approved summary answers "tóm tắt / nói về gì".

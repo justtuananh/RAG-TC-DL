@@ -26,13 +26,16 @@ CALCULATION_GUIDE = (
 #   - có chữ "tính" đi cùng dữ kiện gán giá trị "X = <số>".
 # "Công thức tính sai số?" / "Cách tính ĐKĐBĐ?" là TRA CỨU hợp lệ - không khớp.
 _CALC_IMPERATIVE_RE = re.compile(r"\btính\s+(giúp|hộ|dùm|thử|xem)\b", re.IGNORECASE)
-_CALC_WITH_VALUES_RE = re.compile(r"\btính\b", re.IGNORECASE)
+# "đặc tính" (đặc tính đo lường của chuẩn) là danh từ, không phải động từ "tính".
+_CALC_WITH_VALUES_RE = re.compile(r"(?<!đặc )\btính\b", re.IGNORECASE)
 _ASSIGNED_VALUE_RE = re.compile(r"=\s*\d")
 
 # "Tính ..." đi cùng NHIỀU số liệu cho sẵn nhưng không có dấu "=" ("... 60 s, 12 cSt, 10 cSt. Tính ...").
 # Số hiệu QTKĐ (1.159, 1.062:2016), năm và số lần đo đơn lẻ là tham chiếu tra cứu nên không đếm:
 # chỉ khi còn từ hai số trở lên mới coi là bài toán có dữ kiện.
-_BARE_CALC_VERB_RE = re.compile(r"(?<!công thức )(?<!cách )(?<!các bước )\btính\b", re.IGNORECASE)
+_BARE_CALC_VERB_RE = re.compile(
+    r"(?<!công thức )(?<!cách )(?<!các bước )(?<!đặc )\btính\b", re.IGNORECASE
+)
 _DOCUMENT_CODE_RE = re.compile(r"\b\d\.\d{3}(?:\s*:\s*\d{4})?|:\s*\d{4}\b")
 _VALUE_RE = re.compile(r"(?<![\d.,])\d+(?:[.,]\d+)?(?![\d])")
 _MIN_GIVEN_VALUES = 2

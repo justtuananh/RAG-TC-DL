@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from pathlib import Path
 
 from core.settings_loader import get_settings
 from retrieval import doc_profile, doc_sections, router
@@ -74,11 +73,6 @@ def _header(profile: doc_profile.DocProfile) -> str:
     return f"**{profile.label} - {profile.title}**" if profile.title else f"**{profile.label}**"
 
 
-def _read(stem: str) -> str | None:
-    path = Path(get_settings().paths.markdown_dir) / f"{stem}.md"
-    return path.read_text(encoding="utf-8") if path.exists() else None
-
-
 def _block(intent: str, stem: str, markdown: str, ref: int) -> tuple[str, dict | None] | None:
     """(đoạn trả lời, nguồn) cho một ý định ở một tài liệu; ``None`` = không lấy được, để RAG trả lời."""
     if intent in _SECTION_TITLES:
@@ -115,7 +109,7 @@ def _structural_answer(intents: list[str], stems: list[str]) -> SectionAnswer | 
     hits: list[dict] = []
     for stem in stems:
         profile = doc_profile.profile_for(stem)
-        markdown = _read(stem)
+        markdown = doc_sections.read_markdown(stem)
         if profile is None or markdown is None:
             return None
         texts: list[str] = []
@@ -158,7 +152,7 @@ def _definition_answer(subject: str, stems: list[str]) -> SectionAnswer | None:
     blocks: list[tuple[doc_profile.DocProfile, list[str]]] = []
     hits: list[dict] = []
     for stem in stems:
-        markdown = _read(stem)
+        markdown = doc_sections.read_markdown(stem)
         profile = doc_profile.profile_for(stem)
         if markdown is None or profile is None:
             continue
@@ -214,7 +208,7 @@ def comparison_facts(question: str) -> str | None:
     parts: list[str] = []
     for stem in stems:
         profile = doc_profile.profile_for(stem)
-        markdown = _read(stem)
+        markdown = doc_sections.read_markdown(stem)
         if profile is None or markdown is None:
             return None
         lines = [f"### {profile.label} - {profile.title}".rstrip(" -")]

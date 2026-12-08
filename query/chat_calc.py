@@ -26,6 +26,7 @@ from core.settings_loader import get_settings
 from formula_lab.engine import UNITS, Invalid
 from formula_registry.store import Registry
 from llm import generator
+from query.numbers import format_decimal
 
 logger = logging.getLogger(__name__)
 
@@ -123,12 +124,7 @@ def _norm_unit(raw: object) -> str | None:
     return _UNITS_BY_LOWER.get(u.lower()) if u else None
 
 
-def _fmt(d: Decimal) -> str:
-    """Số kiểu Việt (dấu phẩy thập phân), tối đa 6 chữ số thập phân, không dạng mũ."""
-    if d == d.to_integral_value():
-        return format(d.to_integral_value(), "f")
-    q = Decimal(10) ** (-6 if abs(d) >= 1 else -8)
-    return format(d.quantize(q), "f").rstrip("0").rstrip(".").replace(".", ",")
+_fmt = format_decimal
 
 
 def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:

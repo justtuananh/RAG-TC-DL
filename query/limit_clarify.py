@@ -17,10 +17,9 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from decimal import Decimal
-from pathlib import Path
 
 from core.settings_loader import get_settings
-from retrieval import doc_profile, router
+from retrieval import doc_profile, doc_sections, router
 from retrieval.doc_tables import CaptionedTable, captioned_tables
 from retrieval.normalize import fold
 
@@ -259,11 +258,11 @@ def try_clarify(question: str, previous: tuple[str, str] | None = None) -> Clari
     if len(stems) != 1:
         return None
     stem = next(iter(stems))
-    path = Path(get_settings().paths.markdown_dir) / f"{stem}.md"
     profile = doc_profile.profile_for(stem)
-    if profile is None or not path.exists():
+    markdown = doc_sections.read_markdown(stem)
+    if profile is None or markdown is None:
         return None
-    tables = [t for t in captioned_tables(path.read_text(encoding="utf-8")) if _is_limit(t.caption)]
+    tables = [t for t in captioned_tables(markdown) if _is_limit(t.caption)]
     tables = tables[: cfg.max_tables]
     if not tables:
         return None

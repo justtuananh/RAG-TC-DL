@@ -12,6 +12,7 @@ Nhóm nghìn luôn có đúng 3 chữ số và không bắt đầu bằng 0, nê
 from __future__ import annotations
 
 import re
+from decimal import Decimal
 
 _SPACES = "   "
 _GROUPED = rf"[1-9]\d{{0,2}}(?:(?:[{_SPACES}]\d{{3}})+|(?:\.\d{{3}})+)(?:,\d+)?"
@@ -32,3 +33,11 @@ def normalize(raw: str) -> str:
     if _DOT_GROUPS.fullmatch(body):
         return sign + body.replace(".", "")
     return sign + body
+
+
+def format_decimal(d: Decimal) -> str:
+    """Số kiểu Việt (dấu phẩy thập phân), tối đa 6 chữ số thập phân, không dạng mũ."""
+    if d == d.to_integral_value():
+        return format(d.to_integral_value(), "f")
+    q = Decimal(10) ** (-6 if abs(d) >= 1 else -8)
+    return format(d.quantize(q), "f").rstrip("0").rstrip(".").replace(".", ",")

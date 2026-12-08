@@ -44,6 +44,14 @@ def test_calculation_with_several_given_numbers_is_blocked_without_equals_sign()
     )
 
 
+def test_dac_tinh_is_not_the_verb_tinh():
+    # "đặc tính đo lường" là tra cứu yêu cầu chuẩn, không phải lệnh tính dù câu có nhiều số.
+    assert not guards.is_calculation_request(
+        "Theo ĐLVN 08:2011, để kiểm định được áp kế lò xo có phạm vi đo (0 đến 10) bar, cấp chính "
+        "xác 2 thì chuẩn mẫu được sử dụng phải có đặc tính đo lường như thế nào?"
+    )
+
+
 def test_lookup_about_how_to_calculate_is_not_blocked_by_the_number_rule():
     # Số hiệu QTKĐ, năm và số lần đo đơn lẻ không phải "số liệu cho sẵn".
     assert not guards.is_calculation_request(
