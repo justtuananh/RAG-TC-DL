@@ -1108,3 +1108,65 @@ def test_number_assigned_to_one_symbol_is_not_taken_for_another(monkeypatch, pic
     out = chat_calc.try_calc("Cho δmax=0,2 và sai số nhỏ nhất 0,1. Tính γ", registry=reg)
     assert out.kind == kind
     assert kind == "ask" or "0,1 %" in out.summary
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "x = 0,2 ppm",
+        "x = 0,2 ppm.",
+        "x = 0,2 mbar; y = 1",
+        "x = 5 kgf/cm2",
+        "x = 5 V và tính",
+        "x = 0,2 (ppm)",
+    ],
+)
+def test_assigned_unknown_unit_is_not_taken_as_unitless(text):
+    # Đơn vị ghi nhưng bảng UNITS không biết: không được coi như không ghi đơn vị (mặc định % / 1).
+    got, ambiguous = chat_calc._read_assigned(text, _x_var("%"))
+    assert got == {} and ambiguous == {"x"}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "x = 0,2 và y = 0,1",
+        "x = 0,2 thì tính",
+        "x = 0,2 va tinh gamma",
+        "x = 0,2 thi sao",
+        "x = 0,2 y = 0,1",
+        "x = 0,2 (theo đề bài)",
+        "x = 0,2",
+    ],
+)
+def test_assigned_prose_after_number_is_not_a_unit(text):
+    assert chat_calc._assigned(text, _x_var("%")) == {"x": ("0.2", "%")}
+
+
+def test_assigned_custom_variable_unit_written_verbatim_is_kept():
+    rpm = [{"key": "n", "label": "Tốc độ", "unit": "r/min"}]
+    assert chat_calc._assigned("n = 1500 r/min", rpm) == {"n": ("1500", "r/min")}
+    assert chat_calc._assigned("n = 1500 (r/min)", rpm) == {"n": ("1500", "r/min")}
+    assert chat_calc._assigned("n = 1500 rpm", rpm) == {}
+
+
+@pytest.mark.parametrize(
+    "q, kind",
+    [
+        ("δmax = 0,2 ppm; δmin = 0,1 ppm. Tính γ", "ask"),
+        ("δmax = 0,2 ppm và δmin = 0,1. Tính γ", "ask"),
+        ("δmax = 0,2 %; δmin = 0,1 %. Tính γ", "answer"),
+        ("δmax=0.2;δmin=0.1. Tính γ", "answer"),
+        ("Tính γ khi δmax = 0,2 và δmin = 0,1", "answer"),
+    ],
+)
+def test_unknown_unit_asks_back_instead_of_computing_as_percent(monkeypatch, q, kind):
+    # Model quên đơn vị (unit null) cũng không được tính "0,2 ppm" thành 0,2 %.
+    _gamma_llm(monkeypatch, "0.2", "0.1")
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(q, registry=reg)
+    assert out.kind == kind
+    if kind == "answer":
+        assert "0,1 %" in out.summary
+    else:
+        assert reg.calls == []

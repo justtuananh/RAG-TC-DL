@@ -138,7 +138,8 @@ def _number_tokens(text: str) -> list[str]:
 
 def _dot_style(text: str) -> str:
     """Kiểu dấu chấm của các số trong câu (``query.numbers.dot_style``)."""
-    return dot_style(_number_tokens(normalize_minus(text)))
+    t = normalize_minus(text)
+    return dot_style(_number_tokens(t), t)
 
 
 def _read_number(raw: str, style: str) -> Decimal | None:
@@ -253,6 +254,44 @@ _QUALIFIED = re.compile(
 )
 
 
+# Từ ngay sau số mà bảng UNITS không biết ("0,2 ppm", "5 kgf/cm2", "3 (mbar)"): có dạng đơn vị thì là đơn vị người
+# dùng ghi, không phải lời văn. Chỉ coi là đơn vị khi trông như ký hiệu: không dấu tiếng Việt, ngắn, không phải hư từ
+# không dấu ("0,2 va ...", "0,2 thi ...") và không phải vế trái của phép gán kế tiếp ("x = 0,2 y = 0,3").
+_RHS_TOKEN = re.compile(r"[^\S\r\n]+([^\s;,()?!=:]+)")
+_RHS_PAREN_TOKEN = re.compile(r"[^\S\r\n]*\([^\S\r\n]*([^\s;,()?!=:]+)[^\S\r\n]*\)")
+_UNIT_LIKE = re.compile(r"(?=\D*[A-Za-zµμΩ°%])[A-Za-z0-9µμΩ°%²³·^/._-]{1,12}")
+_UNIT_SYMBOL = re.compile(r"[\d/°µμΩ%²³·^.]")
+_PROSE_WORDS = (
+    _STOP
+    | _RHS_BAD_WORDS
+    | frozenset(
+        "con sau truoc lan nhe nha nhi a ah ok thoi roi nen vay vi di nao ha ta em anh chi tren duoi hon kem "
+        "cung vs and or then with is are if so".split()
+    )
+)
+
+
+def _unit_like(token: str) -> bool:
+    if not _UNIT_LIKE.fullmatch(token):
+        return False
+    return bool(_UNIT_SYMBOL.search(token)) or token.lower() not in _PROSE_WORDS
+
+
+def _written_unit(text: str, pos: int) -> tuple[str, int] | None:
+    """Từ dạng đơn vị (bảng UNITS không biết) ngay sau số ở ``pos``, trần hoặc trong ngoặc: (từ, vị trí sau nó)."""
+    m = _RHS_PAREN_TOKEN.match(text, pos)
+    if m:
+        return (m.group(1), m.end()) if _unit_like(m.group(1)) else None
+    m = _RHS_TOKEN.match(text, pos)
+    if not m:
+        return None
+    token = m.group(1).rstrip(".")
+    after = m.start(1) + len(token)
+    if not token or re.match(r"[^\S\r\n]*[=:]", text[after:]) or not _unit_like(token):
+        return None
+    return token, after
+
+
 def _single_end(text: str, pos: int) -> bool:
     if _RHS_END.match(text, pos):
         return True
@@ -306,6 +345,15 @@ def _scan_assigned(
             paren = _RHS_PAREN_UNIT.match(text, end)
             if paren:
                 unit_raw, end = paren.group(1), paren.end()
+            else:
+                written = _written_unit(text, end)
+                if written:
+                    # Đơn vị ghi tay đúng y hệt đơn vị của biến ("r/min") thì nhận; đơn vị lạ ("ppm") không được coi
+                    # như không ghi đơn vị (mặc định %): mơ hồ, bỏ cả số model trích để hỏi lại.
+                    if written[0] != v["unit"]:
+                        ambiguous.add(v["key"])
+                        continue
+                    unit_raw, end = written
         if not _single_end(text, end) or (style == "ambiguous" and is_ambiguous_dot(raw)):
             # Vế phải không phải một số đơn, hoặc "1.250" không rõ thập phân hay nghìn: mơ hồ, bỏ cả số model trích.
             ambiguous.add(v["key"])
@@ -776,6 +824,10 @@ def try_calc(
         return _ask(f, missing)
     # LLM không trả mục nào cho công thức (khác "mục rỗng": số bị loại vì sai đơn vị, vẫn để luồng hướng dẫn): hỏi lại.
     if cands[0]["id"] not in llm:
+        return _ask(cands[0], cands[0]["proposal"]["variables"])
+    # Mọi số của công thức khớp nhất đều bị bỏ vì mơ hồ ("δmax = 0,2 ppm" đơn vị lạ, dải số): hỏi lại, không để
+    # luồng chat tự tính.
+    if not chain and read[cands[0]["id"]][1]:
         return _ask(cands[0], cands[0]["proposal"]["variables"])
     return None
 
