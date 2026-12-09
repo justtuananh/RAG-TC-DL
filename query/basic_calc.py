@@ -195,6 +195,14 @@ _MEAN_POINT = re.compile(
     r'\b(?:tai(?!\s+(?:cac\s+|moi\s+)?lan\b)|ung voi|tuong ung|cac muc|muc tai|thang|luu luong|oo)\b'
 )
 _MEAN_POINT_PLAIN = re.compile(r'\bo\b')
+# "tại <một số + đơn vị>" ngay trước dấu ":"/"là"/"lần lượt là" mở dãy là điều kiện đo ("3 lần đo tại 20 °C: 10,2;
+# 10,3; 10,1"), không phải điểm đo: bỏ đoạn đó trước khi xét _MEAN_POINT. Số điều kiện không nằm trong dãy (":" và
+# "là" không nối phần tử) nên không bị lấy trung bình. Nhiều điểm ("tại 10, 20 bar: ...") là một dãy thứ hai nên
+# vẫn bị chặn ở bước đếm dãy. Số điều kiện trùng một giá trị trong dãy ("tại 10 bar là: 10, 20, 30 bar") thì dãy
+# có thể là các điểm đo: trả None.
+_MEAN_CONDITION = re.compile(
+    rf'\btai\s+(?P<num>{_NUM})(?:\s*(?:{_MEAN_UNIT})(?![\w/]))?\s*(?::|\b(?:lan luot(?:\s+la)?|la)\b)[\s:(]*$'
+)
 _O_ACCENT = re.compile(r'(?<!\w)ở(?!\w)')
 # Câu hỏi đại lượng khác mà "trung bình" chỉ là bổ ngữ ("sai số trung bình lớn nhất", "sai số của giá trị trung
 # bình so với ..."): không trả trung bình. "hiệu chuẩn" là nghiệp vụ, không phải "hiệu" (hiệu số); "min" sau số là
@@ -315,6 +323,9 @@ def _mean(text, message=''):
         return None
     start, end = _between_mean_and_list(clean, found)
     between = clean[start:end]
+    condition = _MEAN_CONDITION.search(between) if end == found.start() else None
+    if condition:
+        between = between[: condition.start()]
     if _MEAN_POINT.search(between) or (plain and _MEAN_POINT_PLAIN.search(between)):
         return None
     if not _MEAN_START_OK.search(head) or _MEAN_START_WORD.search(head):
@@ -332,6 +343,10 @@ def _mean(text, message=''):
     values, ask = _mean_values([item.group(1) for item in items])
     if ask:
         return ask
+    if condition:
+        point, unsure = _mean_values([condition.group('num')])
+        if unsure or point[0] in values:
+            return None
     counts = {int(c) for c in _MEAN_COUNT.findall(clean)}
     if counts and counts != {len(values)}:
         return _MEAN_COUNT_MISMATCH.format(min(counts - {len(values)}), len(values))

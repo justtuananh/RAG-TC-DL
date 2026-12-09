@@ -442,7 +442,9 @@ def test_mean_list_boundaries_still_compute(q, expected):
         "Sai số trung bình tại các điểm đo là: 10, 20, 30 bar",
         "Sai số trung bình của cân tương ứng 100 g, 200 g là bao nhiêu?",
         "Sai số trung bình của đồng hồ ở lưu lượng 10, 20 L/h?",
-        "Trung bình của 3 lần đo tại 20 °C: 10,1; 10,2; 10,3",
+        "Sai số trung bình tại 10, 20 bar: 0,1; 0,2",
+        "Sai số trung bình tại 10 bar, 20 bar lần lượt là 0,1; 0,2",
+        "Sai số trung bình của áp kế tại 10, 20, 30 bar là: 0,1; 0,2; 0,3",
         "Sai số trung bình các mức 10, 20, 30 bar?",
     ],
 )
@@ -510,3 +512,37 @@ def test_percent_of_branch_leaves_formula_inputs_alone():
     assert try_basic_calc("Cho δmax=0,2 %; δmin=0,1 bar. Tính γ", lambda q: []) is None
     answer, _ = try_basic_calc("7 % của 150 bar là bao nhiêu?", lambda q: [])
     assert "**10,5 bar**" in answer
+
+
+# M21: "tại <một số + đơn vị>" ngay trước ":"/"là"/"lần lượt là" là điều kiện đo, không phải điểm đo. Trung bình chỉ
+# lấy trên dãy sau dấu hiệu, không gồm số điều kiện.
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        # M21
+        ("Nhiệt độ trung bình của 3 lần đo tại 20 °C: 10,2; 10,3; 10,1 là bao nhiêu?", "**10,2**"),
+        ("Trung bình của 3 lần đo tại 20 °C: 10,1; 10,2; 10,3", "**10,2**"),
+        ("Sai số trung bình tại 10 bar là 0,2; 0,1; 0,3", "**0,2**"),
+        ("Sai số trung bình tại 10 bar lần lượt là 0,2; 0,4", "**0,3**"),
+        ("Nhiet do trung binh cua 3 lan do tai 20 °C: 10,2; 10,3; 10,1 la bao nhieu?", "**10,2**"),
+    ],
+)
+def test_mean_with_a_single_measuring_condition_averages_the_list_only(q, expected):
+    out = try_basic_calc(q, lambda q: [])
+    assert out is not None and expected in out[0], out
+    assert "3 giá trị" in out[0] or "2 giá trị" in out[0]
+    assert "20" not in out[0].split("):")[0] and "10 bar" not in out[0]
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Sai số trung bình của áp kế tại 10, 20, 30 bar là bao nhiêu?",  # M3
+        "Sai số trung bình tại 20 °C và 30 °C: 10,2; 10,3",
+        "Sai số trung bình tại 20 °C, ở 30 °C: 10,2; 10,3",
+        "Sai số trung bình tại 10 bar là: 10, 20, 30 bar",
+        "Sai số trung bình tại 20 °C lần lượt là 10 °C; 20 °C; 30 °C",
+    ],
+)
+def test_mean_condition_exemption_does_not_open_measuring_points(q):
+    assert try_basic_calc(q, lambda q: []) is None
