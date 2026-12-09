@@ -62,9 +62,35 @@ class CalcOutcome:
     recheck: bool = False  # lượt "tính sai / tính lại": trả lời tất định, không qua LLM
 
 
+# Chữ Hy Lạp thường → tên. Khoá biến viết bằng tên ("delta_max"), người dùng gõ ký hiệu ("δmax", "ΔP").
+_GREEK = {
+    "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "η": "eta",
+    "θ": "theta", "λ": "lambda", "μ": "mu", "µ": "mu", "ν": "nu", "π": "pi", "ρ": "rho",
+    "σ": "sigma", "τ": "tau", "φ": "phi", "χ": "chi", "ψ": "psi", "ω": "omega",
+}  # fmt: skip
+_GREEK_RE = re.compile("|".join(_GREEK))
+_GREEK_NAME = {v: k for k, v in reversed(list(_GREEK.items()))}
+
+
 def _fold(text: str) -> str:
     t = unicodedata.normalize("NFD", text.lower().replace("đ", "d"))
-    return "".join(c for c in t if unicodedata.category(c) != "Mn")
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return _GREEK_RE.sub(lambda m: _GREEK[m.group()], t)
+
+
+def _key_forms(text: str) -> set[str]:
+    """Các từ [a-z0-9]+ của câu và mọi cặp từ liền kề ghép lại ("δ max" → "deltamax"), để khớp khoá biến
+    dù người dùng gõ liền, cách hoặc có gạch dưới."""
+    words = re.findall(r"[a-z0-9]+", _fold(text))
+    return set(words) | {a + b for a, b in zip(words, words[1:], strict=False)}
+
+
+def _symbol(key: str) -> str:
+    """Khoá bắt đầu bằng tên chữ Hy Lạp thì đổi phần đó thành chữ: delta_max → δ_max."""
+    name = re.match(r"[a-z]+", key)
+    if name and name.group() in _GREEK_NAME:
+        return _GREEK_NAME[name.group()] + key[name.end() :]
+    return key
 
 
 def _tokens(text: str, min_len: int = 2) -> set[str]:
@@ -151,7 +177,7 @@ _ASKED = re.compile(
 
 # Không phải tên đại lượng: lời nhờ, "kết luận", số đếm ("trung bình ba lần đo").
 _ASK_FILLER = frozenset(
-    "giup ho dum toi em minh ra lai nhe ket luan mot hai ba bon nam sau bay tam chin muoi cac nhung".split()
+    "giup ho dum toi em minh ra lai nhe ket luan gia tri mot hai ba bon nam sau bay tam chin muoi cac nhung".split()
 )
 
 
@@ -164,6 +190,7 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
     """Công thức đã duyệt mà câu hỏi nhắc tới các biến của nó (nhãn hoặc ký hiệu)."""
     msg = _tokens(message)
     msg_single = _tokens(message, min_len=1)
+    msg_keys = _key_forms(message)
     asked = _asked_quantity(message)
     scored = []
     for f in formulas:
@@ -181,7 +208,7 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
             label = _tokens(v.get("label", ""))
             hit = len(label & msg) / len(label) if label else 0.0
             key = _fold(v.get("key", "")).replace("_", "")
-            if len(key) >= 2 and key in msg:
+            if len(key) >= 2 and key in msg_keys:
                 hit = 1.0
             per_var.append(hit)
         # Bản nháp chưa có biến chỉ khớp được theo tên; công thức đã duyệt luôn có biến.
@@ -198,13 +225,18 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
     return [f for *_, f in scored[: cfg.max_formulas]]
 
 
+def _shown(key: str) -> str:
+    sym = _symbol(key)
+    return f" (ký hiệu {sym})" if sym != key else ""
+
+
 def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[str, str]]]:
     """{id công thức: {biến: (số, đơn vị chuẩn)}} từ số liệu NGUYÊN VĂN trong câu hỏi."""
     lines = []
     for n, f in enumerate(cands, 1):
         p = f["proposal"]
         vs = "; ".join(
-            f'{v["key"]} = "{v.get("label", "")}" (đơn vị {v["unit"]}'
+            f'{v["key"]}{_shown(v["key"])} = "{v.get("label", "")}" (đơn vị {v["unit"]}'
             + (", danh sách số" if v.get("kind") == "series" else "")
             + ")"
             for v in p["variables"]

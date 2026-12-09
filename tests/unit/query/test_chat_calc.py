@@ -2,6 +2,9 @@
 
 import json
 
+import pytest
+
+from core.settings_loader import get_settings
 from formula_lab.engine import Invalid
 from llm import generator
 from query import chat_calc
@@ -22,6 +25,25 @@ def _formula(fid="F-1", title="Sai số áp suất chỉnh đặt", expression="
                 {"key": "pcd", "label": "Áp suất chỉnh đặt", "unit": "Pa", "min": 0},
             ],
             "conditions": [{"key": "applicability", "label": "Van thuộc phạm vi QTKĐ 1.061."}],
+        },
+    }
+
+
+def _gamma():
+    return {
+        "id": "F037",
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": "QTKD_1.042_2009.docx", "section": "6.3.2.4", "document_id": "D1042"},
+        "proposal": {
+            "title": "Độ lặp lại γ (2)",
+            "expression": "delta_max-delta_min",
+            "unit": "%",
+            "variables": [
+                {"key": "delta_max", "label": "Sai số tương đối lớn nhất", "unit": "%"},
+                {"key": "delta_min", "label": "Sai số tương đối nhỏ nhất", "unit": "%"},
+            ],
+            "conditions": [],
         },
     }
 
@@ -559,3 +581,39 @@ def test_asked_quantity_stops_at_the_second_quantity():
         "tuyet",
         "doi",
     }
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Cho δmax=0.2;δmin=0.1.Tính giá trị γ?",
+        "Tính γ với δ_max = 0,2 % và δ_min = 0,1 %",
+        "δ max = 0.2; δ min = 0.1. Tính độ lặp lại γ",
+    ],
+)
+def test_greek_symbols_select_the_formula(q):
+    f = _gamma()
+    assert chat_calc._rank(q, [f], get_settings().calc) == [f]
+
+
+def test_capital_delta_matches_delta_key():
+    # tên và nhãn cố ý không có trong câu: chỉ khớp được qua khoá delta_p (ΔP) và p_thu (Pthu)
+    f = _formula(title="Hệ số rò rỉ", expression="delta_p/p_thu*100", unit="%")
+    f["proposal"]["variables"] = [
+        {"key": "delta_p", "label": "Độ tụt áp", "unit": "bar"},
+        {"key": "p_thu", "label": "Áp suất thử", "unit": "bar"},
+    ]
+    assert chat_calc._rank("Cho ΔP=0.5 bar, Pthu=10 bar. Tính K", [f], get_settings().calc) == [f]
+
+
+def test_other_greek_letters_do_not_select_the_formula():
+    assert chat_calc._rank("Cho σ=0.2; τ=0.1. Tính γ", [_gamma()], get_settings().calc) == []
+
+
+def test_extract_prompt_shows_the_greek_symbol(monkeypatch):
+    prompts = []
+    monkeypatch.setattr(
+        generator, "chat_once", lambda msgs, **k: prompts.append(msgs[-1]["content"]) or "{}"
+    )
+    chat_calc._extract("Tính độ lặp lại", [_gamma()], get_settings().calc)
+    assert "δ_max" in prompts[0] and "δ_min" in prompts[0]
