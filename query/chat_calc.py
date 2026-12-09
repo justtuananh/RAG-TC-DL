@@ -35,6 +35,7 @@ from query.numbers import (
     normalize_dotted,
     normalize_minus,
 )
+from retrieval import router
 
 logger = logging.getLogger(__name__)
 
@@ -80,6 +81,7 @@ _GREEK_NAME = {v: k for k, v in reversed(list(_GREEK.items()))}
 
 
 def _fold(text: str) -> str:
+    """Bỏ dấu, chữ Hy Lạp thành tên ASCII như khóa biến của bộ tính ("δmax" -> "deltamax" khớp ``delta_max``)."""
     t = unicodedata.normalize("NFD", text.lower().replace("đ", "d"))
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
     return _GREEK_RE.sub(lambda m: _GREEK[m.group()], t)
@@ -98,6 +100,11 @@ def _symbol(key: str) -> str:
     if name and name.group() in _GREEK_NAME:
         return _GREEK_NAME[name.group()] + key[name.end() :]
     return key
+
+
+def _key(name: str) -> str:
+    """Khóa biến so được với ký hiệu: "delta_max", "δmax", "δ max" -> "deltamax"."""
+    return re.sub(r"[^a-z0-9]", "", _fold(name))
 
 
 def _tokens(text: str, min_len: int = 2) -> set[str]:
@@ -384,13 +391,54 @@ _ASKED = re.compile(
 
 # Không phải tên đại lượng: lời nhờ, "kết luận", số đếm ("trung bình ba lần đo").
 _ASK_FILLER = frozenset(
-    "giup ho dum toi em minh ra lai nhe ket luan gia tri mot hai ba bon nam sau bay tam chin muoi cac nhung".split()
+    "giup ho dum toi em minh ra lai nhe ket luan mot hai ba bon nam sau bay tam chin muoi cac nhung".split()
 )
+# "Tính giá trị γ" hỏi chính γ: bỏ cả cụm (chữ "gia" đứng riêng còn trong "gia tốc").
+_VALUE_OF = re.compile(r"\bgia tri\b")
+
+
+# Mã văn bản ("QTKĐ 1.021:2014", "TCVN 6165:2009", "ISO/IEC 17025:2017") không phải số liệu.
+_DOC_CODE = re.compile(
+    r"(?:\b(?:QTK[ĐD]|QTHC|ĐLVN|DLVN|TCVN)(?:\s+ISO/IEC)?|\bISO/IEC)[\s_]*\d+(?:[.:/_-]\d+)*",
+    re.IGNORECASE,
+)
+
+
+def _given_values(message: str) -> int:
+    """Số lượng số liệu trong câu hỏi, không kể mã văn bản."""
+    return len(_NUMBER.findall(_DOC_CODE.sub(" ", message)))
+
+
+def _wants_calc(message: str, cfg) -> bool:
+    """Yêu cầu tính: có động từ tính, hoặc hỏi giá trị ("là bao nhiêu") kèm số liệu cho sẵn."""
+    if re.search(cfg.intent_pattern, message, re.IGNORECASE):
+        return True
+    return bool(
+        re.search(cfg.value_question_pattern, message, re.IGNORECASE)
+        and _given_values(message) >= cfg.min_given_values
+    )
+
+
+def _of_named_documents(message: str, formulas: list[dict]) -> list[dict]:
+    """Câu hỏi nêu mã văn bản (QTKĐ/QTHC 1.021) thì chỉ công thức của văn bản đó được dùng, kể cả khi văn bản đó
+    chưa có công thức nào được duyệt: không mượn công thức cùng tên của văn bản khác (QTHC 1.021 cho QTKĐ 1.021).
+    Chỉ tên thiết bị thì không giới hạn: tên chung ("áp kế píttông chuẩn", "AKKĐ") trỏ cả văn bản anh em
+    (1.159 / 1.160), giới hạn theo tên làm mất công thức đúng (đo trên 241 công thức đã duyệt của chatbotaime)."""
+    try:
+        if not router.names_number(message):
+            return formulas
+        named = router.route_files(message)
+    except Exception as exc:  # noqa: BLE001 - không xác định được tài liệu thì xét mọi công thức như cũ
+        logger.warning("Không xác định được tài liệu câu hỏi nêu: %s", exc)
+        return formulas
+    if not named:
+        return formulas
+    return [f for f in formulas if f["source"].get("document_id") in named]
 
 
 def _asked_quantity(message: str) -> set[str]:
     m = _ASKED.search(_fold(message))
-    return _tokens(m.group(1)) - _ASK_FILLER if m else set()
+    return _tokens(_VALUE_OF.sub(" ", m.group(1))) - _ASK_FILLER if m else set()
 
 
 def _symbol_tokens(text: str) -> set[str]:
@@ -516,12 +564,14 @@ def _extract(
             len(variables) == 1 and "value" in got
         ):  # model bỏ tầng tên biến khi công thức chỉ có một biến
             got = {variables[0]["key"]: got}
+        # Model hay ghi ký hiệu thay cho khóa biến ("δmax" cho delta_max): so theo dạng đã bỏ dấu.
+        got = {_key(k): e for k, e in got.items()}
         keep: dict[str, tuple[str, str]] = {}
         rejected = (
             False  # có số kèm đơn vị model ghi nhưng sai loại: giữ mục (rỗng) để biết đã bị loại
         )
         for v in f["proposal"]["variables"]:
-            e = got.get(v["key"])
+            e = got.get(_key(v["key"]))
             if not isinstance(e, dict):
                 continue
             unit = _resolve_unit(e.get("unit"), v["unit"])
@@ -688,10 +738,12 @@ def try_calc(
     prior: tuple[str, str] | None = None,
     history: list[tuple[str, str]] | None = None,
     registry: Registry | None = None,
+    forced: bool = False,
 ) -> CalcOutcome | None:
     """``history``: các lượt (câu hỏi, câu trả lời) trước, cũ trước mới sau (``prior``: chỉ lượt ngay trước).
     Lượt trước hỏi lại số liệu thì câu này là phần số liệu bổ sung: ghép với câu hỏi trước rồi tính.
-    Câu báo tính sai / sửa số liệu thì tính lại theo câu tính gần nhất, số liệu mới ghi đè."""
+    Câu báo tính sai / sửa số liệu thì tính lại theo câu tính gần nhất, số liệu mới ghi đè.
+    ``forced``: người dùng đã bật chế độ Tính toán, không cần động từ "tính" và câu "thế nào" vẫn được tính."""
     cfg = get_settings().calc
     if not cfg.enabled:
         return None
@@ -707,15 +759,16 @@ def try_calc(
         and not re.search(cfg.intent_pattern, message, re.IGNORECASE)
     ):
         message = f"{turns[-1][0]}\n{message}"
-    if not re.search(cfg.intent_pattern, message, re.IGNORECASE):
+    if not forced and not _wants_calc(message, cfg):
         return None
-    if re.search(cfg.explain_pattern, message, re.IGNORECASE):
+    if not forced and re.search(cfg.explain_pattern, message, re.IGNORECASE):
         return None
     try:
         formulas = (registry or Registry()).approved()
     except Exception as exc:  # noqa: BLE001 - không đọc được kho công thức thì chat như cũ
         logger.warning("Không đọc được kho công thức: %s", exc)
         return None
+    formulas = _of_named_documents(message, formulas) if formulas else []
     cands = _rank(message, formulas, cfg) if formulas else []
     if not cands:
         return None
@@ -834,9 +887,11 @@ def try_calc(
 
 # Đuôi "được tính theo công thức (3)" của dòng dẫn: không phải tên đại lượng.
 _LEAD_IN_TAIL = re.compile(
-    r"\s*(?:(?:được|đuợc)\s+)?(?:tính|xác định)\s+(?:theo|bằng)\s+(?:các\s+)?công thức.*$",
+    r"\s*(?:(?:(?:được|đuợc)\s+)?(?:tính|xác định)\s+)?(?:theo|bằng)\s+(?:các\s+)?(?:công|biểu)\s+thức.*$",
     re.IGNORECASE,
 )
+# "Xác định giá trị trung bình ..." / "Tính độ lệch chuẩn ...": động từ dẫn, không phải tên đại lượng.
+_LEAD_IN_VERB = re.compile(r"^(?:xác định|tính)\s+", re.IGNORECASE)
 _LEAD_IN_SYMBOL = re.compile(r"^\S{1,8}\s+là\s+", re.IGNORECASE)
 # Tên tự đặt lúc tạo nháp ("F012 — Đánh giá độ không đảm bảo đo"): chỉ là mã + tên mục.
 _GENERIC_TITLE = re.compile(r"^F\d+\s*[—–-]")
@@ -848,21 +903,30 @@ def _named(draft: dict) -> dict:
     if title and not _GENERIC_TITLE.match(title):
         return draft
     src = draft.get("source", {})
-    named = describe(src.get("latex") or "", src.get("context") or "", src.get("fid") or "")
-    # "ρa là khối lượng riêng ..." mất ký hiệu công thức khi trích thành "a là ...": bỏ phần ký hiệu.
-    named = _LEAD_IN_SYMBOL.sub("", _LEAD_IN_TAIL.sub("", named))
+    named = _lead_in_name(
+        describe(src.get("latex") or "", src.get("context") or "", src.get("fid") or "")
+    )
     if not named:
         return draft
-    named = named[0].upper() + named[1:]
     return {**draft, "proposal": {**draft["proposal"], "title": named}}
 
 
-def pending_matches(message: str, *, registry: Registry | None = None) -> list[dict]:
-    """Bản nháp CHƯA DUYỆT khớp một yêu cầu tính: chat chỉ cho quản trị mở để duyệt, không tính bằng chúng."""
+def _lead_in_name(text: str) -> str:
+    """Tên đại lượng từ dòng dẫn của tài liệu: bỏ động từ dẫn, đuôi "theo công thức / biểu thức sau" và ký hiệu
+    ("ρa là khối lượng riêng ..." mất ký hiệu công thức khi trích thành "a là ...")."""
+    name = _LEAD_IN_VERB.sub("", _LEAD_IN_SYMBOL.sub("", _LEAD_IN_TAIL.sub("", text.strip())))
+    return name[0].upper() + name[1:] if name else ""
+
+
+def pending_matches(
+    message: str, *, registry: Registry | None = None, forced: bool = False
+) -> list[dict]:
+    """Bản nháp CHƯA DUYỆT khớp một yêu cầu tính: chat chỉ cho quản trị mở để duyệt, không tính bằng chúng.
+    ``forced``: chế độ Tính toán, như ``try_calc``."""
     cfg = get_settings().calc
-    if not cfg.enabled or not re.search(cfg.intent_pattern, message, re.IGNORECASE):
+    if not cfg.enabled or not (forced or _wants_calc(message, cfg)):
         return []
-    if re.search(cfg.explain_pattern, message, re.IGNORECASE):
+    if not forced and re.search(cfg.explain_pattern, message, re.IGNORECASE):
         return []
     try:
         drafts = (registry or Registry()).pending()
@@ -870,4 +934,5 @@ def pending_matches(message: str, *, registry: Registry | None = None) -> list[d
         logger.warning("Không đọc được kho công thức: %s", exc)
         return []
     # Trả bản đã đặt tên theo tài liệu: tên đó cũng là chữ hiển thị trên link cho quản trị.
+    drafts = _of_named_documents(message, drafts) if drafts else []
     return _rank(message, [_named(d) for d in drafts], cfg) if drafts else []

@@ -45,3 +45,40 @@ describe("ChatTab", () => {
     expect(render(true)).toContain("Nguồn của câu trả lời");
   });
 });
+
+describe("ChatTab - chế độ Tính toán", () => {
+  function renderChat(calcMode: boolean, messages: AppState["messages"] = []): string {
+    const state = {
+      tab: "chat",
+      input: "",
+      proc: null,
+      activeCite: "1",
+      pulse: 0,
+      pinIndex: -1,
+      sourceW: 430,
+      sourceOpen: false,
+      messages,
+      liveSources: [],
+      examples: [],
+      streaming: false,
+      calcMode,
+    } as unknown as AppState;
+    const actions = new Proxy({}, { get: () => () => undefined }) as unknown as Actions;
+    return renderToStaticMarkup(<ChatTab state={state} actions={actions} />);
+  }
+
+  it("nút Tính toán phản ánh trạng thái và đổi gợi ý ô nhập", () => {
+    const off = renderChat(false);
+    expect(off).toContain('aria-pressed="false"');
+    expect(off).toContain("Nhập câu hỏi của bạn…");
+    const on = renderChat(true);
+    expect(on).toContain('aria-pressed="true"');
+    expect(on).toContain("δmax = 0,2; δmin = 0,1. Tính γ");
+  });
+
+  it("câu hỏi gửi ở chế độ Tính toán có nhãn", () => {
+    const html = renderChat(false, [{ role: "user", text: "Tính γ", mode: "calc" }]);
+    expect(html).toContain("Câu hỏi gửi ở chế độ Tính toán");
+    expect(renderChat(false, [{ role: "user", text: "Tính γ" }])).not.toContain("Câu hỏi gửi ở chế độ Tính toán");
+  });
+});

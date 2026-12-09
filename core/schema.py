@@ -292,6 +292,9 @@ class CalcSettings(_Section):
     min_title_coverage: Annotated[float, Field(ge=0, le=1)] = 0.75
     # hỏi cách tính / công thức là gì: để RAG trích tài liệu, không hỏi lại số liệu
     explain_pattern: str = r"cách tính|công thức|như thế nào|thế nào|là gì|ý nghĩa|tại sao|vì sao"
+    # "X là bao nhiêu khi thu được 10,2; 10,3; ...": hỏi giá trị kèm ít nhất min_given_values số liệu cũng là câu tính
+    value_question_pattern: str = r"\b(bao nhiêu|bằng mấy)\b"
+    min_given_values: Positive = 2
     # "sai rồi / nhầm / tính lại với ...": ghép với câu tính trước, số liệu mới ghi đè, bộ tính tính lại
     recheck_pattern: str = r"\b(sai(?!\s+số)|nhầm|tính lại|sửa lại|sửa thành|đổi thành|thay bằng)\b"
     num_predict: Positive = 300

@@ -290,6 +290,22 @@ export const IcSend = (p: IconProps) => (
   </Svg>
 );
 
+/** Máy tính bỏ túi — nút chế độ Tính toán của khung hỏi đáp */
+export const IcCalculator = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="4" y="2" width="16" height="20" rx="2" />
+    <line x1="8" y1="6" x2="16" y2="6" />
+    <line x1="16" y1="14" x2="16" y2="18" />
+    <path d="M16 10h.01" />
+    <path d="M12 10h.01" />
+    <path d="M8 10h.01" />
+    <path d="M12 14h.01" />
+    <path d="M8 14h.01" />
+    <path d="M12 18h.01" />
+    <path d="M8 18h.01" />
+  </Svg>
+);
+
 /** Danh sách dạng bảng — dùng cho công cụ chuyển kiểu xem (bảng/thẻ) */
 export const IcList = (p: IconProps) => (
   <Svg {...p}>

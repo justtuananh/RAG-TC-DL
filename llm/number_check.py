@@ -5,6 +5,8 @@ biểu thức được kiểm, đều tách biệt khỏi số hiệu mục ("6.
 - ``a ± b``: cả cụm phải xuất hiện liền nhau trong ngữ cảnh (sau chuẩn hóa);
 - ``số + đơn vị``: số phải xuất hiện trong ngữ cảnh (số viết bằng chữ như "ba lần" nằm ngoài
   phạm vi, nên đơn vị "lần" không được kiểm).
+``arithmetic`` bắt phép tính model tự làm ("= \\frac{52}{5} = 10,4"): số đứng cạnh phép toán mà không có trong
+nguồn/câu hỏi. Chat không bao giờ để model tính, chỉ bộ tính Decimal với công thức đã duyệt.
 Chỉ là hàm thuần trên chuỗi, không import tầng khác.
 """
 
@@ -60,3 +62,29 @@ def unsupported(answer: str, context: str) -> list[str]:
             bad.append(re.sub(r"\s+", " ", m.group(0)).strip())
     seen: set[str] = set()
     return [b for b in bad if not (b in seen or seen.add(b))]
+
+
+_FRAC = re.compile(r"\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
+_OPS = "=+×*/÷−"
+# Số là toán hạng / kết quả: ngay sau hoặc ngay trước một phép toán (dấu "-" không tính: khoảng "(-40 đến ...)").
+_OPERAND = re.compile(
+    rf"(?:(?<=[{_OPS}])|(?<=[{_OPS}] ))(?<![\d.])({_NUM})(?![\d.])"
+    rf"|(?<![\d.])({_NUM})(?![\d.])(?= ?[{_OPS}])"
+)
+
+
+def _numbers(text: str) -> set[str]:
+    return {_canon(m) for m in re.findall(rf"(?<![\d.]){_NUM}", _clean(text))}
+
+
+def arithmetic(answer: str, context: str) -> list[str]:
+    """Số trong phép tính của ``answer`` (toán hạng hoặc kết quả) KHÔNG có trong ``context`` (rỗng = ổn)."""
+    body = _FRAC.sub(r"(\1)/(\2)", _CITATION.sub("", answer))
+    body = re.sub(r"\s+", " ", re.sub(r"[()\[\]]", " ", _clean(body)))
+    known = _numbers(_FRAC.sub(r"(\1)/(\2)", context))
+    out: list[str] = []
+    for m in _OPERAND.finditer(body):
+        num = _canon(m.group(1) or m.group(2))
+        if num not in known and num not in out:
+            out.append(num)
+    return out

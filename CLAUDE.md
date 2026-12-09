@@ -145,6 +145,8 @@ A lower layer never imports a higher one;
   `error`. Câu hỏi nêu tên chung của nhiều loại thiết bị ("áp kế pít tông" → kiểu H3000 /
   tiêu chuẩn) được nhận diện ở `query/device_ambiguity.py`: câu trả lời liệt kê từng loại và
   trả lời riêng từng QTKĐ thay vì chọn một loại làm câu chung.
+  Request có `mode`: `"auto"` (mặc định) như trên; `"calc"` là nút **Tính toán** ở khung hỏi đáp (`_calc_mode_events`): chỉ đi qua yêu cầu chuẩn → phép tính cơ bản → quy đổi đơn vị → công thức đã duyệt (`try_calc(forced=True)`, không cần động từ "tính"), không có nhánh trả lời bằng tài liệu; không khớp công thức thì trả `CALC_MODE_NO_FORMULA` (quản trị thấy link công thức chờ duyệt).
+  Trạng thái nút lưu theo từng hội thoại (`Conversation.calcMode`), câu hỏi gửi ở chế độ này mang `Message.mode = "calc"`.
   Ngữ cảnh LLM của một mục dài (`retrieval.context_builder.window`) dựng từ
   khối trọn quanh MỌI đoạn con khớp của mục trong pool rerank (`anchor_texts`, theo thứ hạng
   RRF): mỗi đoạn neo kéo công thức nó nói tới và danh sách "trong đó" của công thức (mô hình
@@ -189,6 +191,9 @@ A lower layer never imports a higher one;
   Calculation uses the bounded Decimal engine `formula_lab/engine.py`; changing or deleting the source document invalidates its formulas.
   The SQLite store is `paths.formula_registry_db` (`FORMULA_REGISTRY_DB`); back it up together with `TC_DL/`.
   Chat first attempts supported generic arithmetic in `query/basic_calc.py`, then approved registry formulas in `query/chat_calc.py`; unsupported calculations receive `llm.guards.CALCULATION_GUIDE`. Generic arithmetic never approves or executes registry drafts.
+  A calculation request is a calculation verb (`calc.intent_pattern`) or a value question ("là bao nhiêu") with at least `calc.min_given_values` numbers that are not document codes.
+  A question that names a QTKĐ/QTHC number uses only that document's formulas (approved and pending), never a same-named formula of another document; a device name alone does not restrict them (generic names point at sibling documents such as 1.159 / 1.160).
+  If the LLM still writes arithmetic whose numbers are not in the sources or the question (`llm.number_check.arithmetic`, the 7B summed 10.2 + ... + 10.1 to 52), the answer is replaced by the calculation guide (admin: pending formula links).
   For an admin (role from the token, `api/routes/chat.py`) the guide is replaced by the matching pending drafts (`chat_calc.pending_matches`, named from the document's lead-in line through `formula_registry.analyze.describe`), each linked as `#cong-thuc/<document_id>/<draft id>`; the React app opens that draft in the document's "Công thức và phê duyệt" tab (`services/formulaLink.ts`, `actions.openFormula`).
   A variable's custom unit ("r/min") is accepted from the extraction only when it is exactly that unit.
   `formula_registry/analyze.py` suggests a draft from the formula's LaTeX and the document's "trong đó" lines: engine expression (overline → `_tb`, `Δt` → `delta_t`, `\frac{\sum_{i=1}^{N} x_i}{N}` → `mean(x)` with `x` a series), variables, meaning, units and title.

@@ -141,6 +141,8 @@ calc:                                     # tính trong chat bằng công thức
   min_variable_coverage: 0.6              # tỷ lệ từ nhãn biến phải có trong câu hỏi để chọn công thức
   min_title_coverage: 0.75                # hoặc: tỷ lệ từ của tên công thức có trong câu hỏi ("Tính hệ số biến thiên" -> hỏi lại số liệu)
   explain_pattern: 'cách tính|công thức|như thế nào|thế nào|là gì|ý nghĩa|tại sao|vì sao'   # hỏi cách tính: để RAG trả lời, không hỏi số liệu
+  value_question_pattern: '\b(bao nhiêu|bằng mấy)\b'   # "X là bao nhiêu khi thu được 10,2; 10,3..." kèm số liệu cũng là câu tính
+  min_given_values: 2                     # số liệu tối thiểu trong câu (không tính mã văn bản QTKĐ/TCVN...)
   recheck_pattern: '\b(sai(?!\s+số)|nhầm|tính lại|sửa lại|sửa thành|đổi thành|thay bằng)\b'   # báo tính sai / sửa số liệu: tính lại theo câu tính trước, số mới ghi đè
   num_predict: 300
   timeout_s: 60

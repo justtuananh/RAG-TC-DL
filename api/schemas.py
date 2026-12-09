@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel
 
 
@@ -13,6 +15,8 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     message: str
     history: list[ChatMessage] = []
+    # "calc": người dùng bật nút Tính toán, câu hỏi chỉ đi qua bộ tính (không trả lời bằng tài liệu).
+    mode: Literal["auto", "calc"] = "auto"
 
 
 class RenameRequest(BaseModel):
