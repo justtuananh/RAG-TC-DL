@@ -191,6 +191,12 @@ _ASSIGN = re.compile(
 
 
 def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]:
+    return _read_assigned(message, variables)[0]
+
+
+def _read_assigned(
+    message: str, variables: list[dict]
+) -> tuple[dict[str, tuple[str, str]], set[str]]:
     """ "Ký hiệu = số [đơn vị]" trong câu hỏi, đọc tất định: vế trái là đoạn từ dấu ; , . xuống dòng gần nhất
     tới dấu = hay :; khớp khoá biến bằng từ cuối hoặc hai từ cuối ghép lại ("δ max" → "deltamax")."""
     by_form = {_fold(v["key"]).replace("_", ""): v for v in variables if v.get("kind") != "series"}
@@ -214,7 +220,7 @@ def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]
             ):
                 ambiguous.add(v["key"])
             out[v["key"]] = got
-    return {k: x for k, x in out.items() if k not in ambiguous}
+    return {k: x for k, x in out.items() if k not in ambiguous}, ambiguous
 
 
 _fmt = format_decimal
@@ -498,14 +504,23 @@ def try_calc(
             extracted = llm = _extract_lines(chain, cands, cfg)
         else:
             # "ký hiệu = số" đọc tất định, thắng số model trích; LLM chỉ lo công thức còn thiếu biến.
-            assigned = {f["id"]: _assigned(message, f["proposal"]["variables"]) for f in cands}
+            read = {f["id"]: _read_assigned(message, f["proposal"]["variables"]) for f in cands}
+            assigned = {fid: got for fid, (got, _) in read.items()}
             todo = [
                 f
                 for f in cands
                 if any(v["key"] not in assigned[f["id"]] for v in f["proposal"]["variables"])
             ]
             llm = _extract(message, todo, cfg) if todo else {}
-            extracted = {f["id"]: {**llm.get(f["id"], {}), **assigned[f["id"]]} for f in cands}
+            # Biến bị gán hai giá trị khác nhau là mơ hồ: bỏ cả số model trích để hỏi lại.
+            extracted = {
+                f["id"]: {
+                    k: x
+                    for k, x in {**llm.get(f["id"], {}), **assigned[f["id"]]}.items()
+                    if k not in read[f["id"]][1]
+                }
+                for f in cands
+            }
     except Exception as exc:  # noqa: BLE001
         logger.warning("Không trích được số liệu để tính: %s", exc)
         return None

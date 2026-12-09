@@ -760,7 +760,6 @@ def _llm_banned(monkeypatch):
         "Cho δmax = 0,2 – 0,3; δmin = 0,1. Tính γ",
         "Cho δmax = 0,2 ÷ 0,3; δmin = 0,1. Tính γ",
         "Cho δmax = 0,2 − 0,05; δmin = 0,1. Tính γ",
-        "Cho lần 1: δmax=0.2; lần 2: δmax=0.3; δmin=0.1. Tính γ",
     ],
 )
 def test_range_expression_or_repeated_symbol_is_not_computed(monkeypatch, q):
@@ -802,3 +801,19 @@ def test_assigned_reads_unicode_minus_and_keeps_dash_range_out():
 def test_assigned_same_symbol_twice_same_value_is_kept():
     assert chat_calc._assigned("x = 0,2; x = 0.2", _x_var()) == {"x": ("0.2", "1")}
     assert chat_calc._assigned("x = 0,2; x = 0,3", _x_var()) == {}
+
+
+@pytest.mark.parametrize("pick", ["0.2", "0.3"])
+def test_symbol_assigned_two_values_asks_even_when_llm_picks_one(monkeypatch, pick):
+    _llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta_max": {"value": pick, "unit": None},
+                "delta_min": {"value": "0.1", "unit": None},
+            }
+        },
+    )
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc("Cho lần 1: δmax=0.2; lần 2: δmax=0.3; δmin=0.1. Tính γ", registry=reg)
+    assert out.kind == "ask" and reg.calls == []
