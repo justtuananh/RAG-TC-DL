@@ -217,8 +217,7 @@ _MEAN_ASK_FILLER = re.compile(
 )
 _MEAN_QUESTION = re.compile(r'\b(?:bao nhieu|la gi|bang may)\b')
 _MEAN_CLAUSE = re.compile(r'[.?!](?!\d)|\n')
-_MEAN_COUNT = re.compile(r'\b(\d+)\s+lan\s+(?:do|doc)\b')
-_MEAN_COUNT_MISMATCH = 'Câu hỏi nêu {} lần đo nhưng có {} giá trị. Vui lòng kiểm tra lại.'
+_MEAN_COUNT_MISMATCH = 'Câu hỏi nêu {} {} nhưng có {} giá trị. Vui lòng kiểm tra lại.'
 # Câu hỏi giới hạn, so sánh, tra cứu vị trí hay độ phân tán không phải "tính trung bình của dãy số này".
 _MEAN_EXCLUDED = re.compile(
     r'\b(?:cho phep|gioi han|chenh lech|so sanh|phu luc|trang|thang do|do lech|phuong sai)\b|σ'
@@ -242,6 +241,101 @@ _MEAN_START_WORD = re.compile(
     r'\b(?:khoang|xap xi|tam|chung|gan|tren|duoi|hon|tu|den|toi|toi da|toi thieu|it nhat|vuot)\s*$'
 )
 _MEAN_END_WORD = re.compile(r'[,;]?\s*(?:v\.?\s*v\b|vv\b|etc\b|va\b|hoac\b|den\b|toi\b|tro\b)')
+# Từ đứng ngay sau số cuối (chỉ cách bằng khoảng trắng) mà giống đơn vị/bậc số nhưng không thuộc _MEAN_UNIT
+# ("10,4 K", "10,4 nghìn", "10,4 độ", "10 Hz"): không biết giá trị thật hay đơn vị chung của dãy. Từ ngắn (≤ 3
+# chữ) bị coi là đơn vị trừ các hư từ tiếng Việt thường gặp sau dãy; từ dài hơn chỉ khi là đơn vị/bậc số đã biết.
+_MEAN_TRAILING_WORD = re.compile(r'[^\S\n]+(?P<w>[^\W\d_]+(?:\s+tram)?)')
+_MEAN_TRAILING_OK = frozenset(
+    'la va thi nhe co con cho khi cua tai o oo roi sau hay voi nay ma the ve vay deu'.split()
+)
+_MEAN_TRAILING_UNIT = re.compile(
+    r'(?:nghin|ngan|trieu|ty|ti|tram|chuc|dong|kelvin|volt|watt|ampe|newton|giay|phut|gio|ngay|lit|met|gam'
+    r'|kilo|kilogam|ohm|phan tram)'
+)
+# "trung bình" kèm định ngữ là một loại trung bình khác (bình phương, nhân, điều hòa, có trọng số, trượt...): trung
+# bình cộng sẽ sai. Định ngữ nhiều chữ không mơ hồ thì chặn ở bất kỳ đâu trong câu; "nhân"/"cắt" chỉ khi đứng ngay
+# sau "trung bình (cộng)".
+_MEAN_KIND = re.compile(
+    r'\b(?:trung binh|binh quan)(?:\s+cong)?\s+(?:nhan|cat|chan|le|log)\b'
+    r'|\b(?:binh phuong|dieu hoa|trong so|truot|di dong|hinh hoc|toan phuong|quan phuong|can bac|luy thua'
+    r'|gia quyen|logarit|lu?y tien|tich luy)\b'
+)
+# Câu chỉ lấy một phần dãy (đầu, cuối, loại bỏ, bỏ qua, trừ, không kể...): trung bình cả dãy sai.
+_MEAN_SELECT = re.compile(
+    r'\b(?:dau|cuoi|loai|bo qua|bo di|bo gia tri|tru|ngoai tru|khong ke|khong tinh|chi lay|chi tinh|lay ra'
+    r'|gan nhat|sau cung|truoc do|tiep theo|thu (?:\d+|nhat|hai|ba|tu|nam))\b'
+)
+# Số lượng người dùng nêu ("5 lần đo", "năm lần đo", "3 giá trị"). Số đếm bằng chữ so trên chữ còn dấu ("sáu" khác
+# "sau"); câu hoàn toàn không dấu thì bỏ "sau" vì trùng "sau" (phía sau).
+_COUNT_DIGITS = {
+    'hai': 2,
+    'ba': 3,
+    'bốn': 4,
+    'tư': 4,
+    'năm': 5,
+    'lăm': 5,
+    'sáu': 6,
+    'bảy': 7,
+    'tám': 8,
+    'chín': 9,
+}
+_COUNT_NOUNS = {
+    'lần đo': 'lần đo',
+    'lần đọc': 'lần đọc',
+    'giá trị': 'giá trị',
+    'số': 'số',
+    'kết quả': 'kết quả',
+    'phép đo': 'phép đo',
+}
+
+
+def _count_pattern(fold):
+    f = _fold if fold else (lambda s: s)
+    unit = '|'.join(
+        f(w) for w in _COUNT_DIGITS if not (fold and w == 'sáu') and w not in ('tư', 'lăm')
+    )
+    tail = '|'.join(
+        ['một', 'mốt', *_COUNT_DIGITS] if not fold else ['mot', *(_fold(w) for w in _COUNT_DIGITS)]
+    )
+    ten = f('mười|mươi')
+    words = rf'(?:(?:{unit})\s+)?(?:{ten})(?:\s+(?:{tail}))?|{unit}'
+    nouns = '|'.join(re.escape(f(n)) for n in _COUNT_NOUNS)
+    return re.compile(rf'(?<![\w.,])(?P<n>\d+|{words})\s+(?P<noun>{nouns})\b')
+
+
+_MEAN_COUNT = _count_pattern(fold=True)
+_MEAN_COUNT_ACCENT = _count_pattern(fold=False)
+_COUNT_WORD = {f(w): v for w, v in _COUNT_DIGITS.items() for f in (str, _fold)}
+_COUNT_WORD.update({'một': 1, 'mốt': 1, 'mot': 1})
+
+
+def _count_value(raw):
+    """Giá trị của số đếm ("5", "năm", "mười hai", "hai mươi mốt"); None nếu không đọc được."""
+    if raw.isdigit():
+        return int(raw)
+    words = raw.split()
+    tens = next((i for i, w in enumerate(words) if _fold(w) == 'muoi'), None)
+    if tens is None:
+        return _COUNT_WORD.get(words[0])
+    head = _COUNT_WORD.get(words[0], 0) if tens else 1
+    tail = _COUNT_WORD.get(words[tens + 1], 0) if tens + 1 < len(words) else 0
+    return head * 10 + tail
+
+
+def _stated_counts(clean, raw, plain):
+    """{số lượng: danh từ} người dùng nêu trong câu."""
+    found = {}
+    for m in _MEAN_COUNT.finditer(clean):
+        if m.group('n').isdigit():
+            found[int(m.group('n'))] = m.group('noun')
+    words = _MEAN_COUNT if plain else _MEAN_COUNT_ACCENT
+    for m in words.finditer(clean if plain else unicodedata.normalize('NFC', raw)):
+        if not m.group('n').isdigit():
+            found[_count_value(m.group('n'))] = m.group('noun')
+    nouns = {_fold(k): v for k, v in _COUNT_NOUNS.items()}
+    return {n: nouns.get(_fold(noun), noun) for n, noun in found.items() if n}
+
+
 _AMBIGUOUS_DOTS = (
     'Chưa rõ dấu chấm trong {} là dấu thập phân hay dấu ngăn nghìn. '
     'Vui lòng viết lại, ví dụ 1400 hoặc 1,4.'
@@ -311,7 +405,7 @@ def _mean(text, message=''):
     excluded = _MEAN_EXCLUDED_PLAIN if plain else _MEAN_EXCLUDED_ACCENT
     if excluded.search(text if plain else raw):
         return None
-    if _asks_other_quantity(text):
+    if _asks_other_quantity(text) or _MEAN_KIND.search(text) or _MEAN_SELECT.search(text):
         return None
     clean = _DOCUMENT_CODE.sub(' ', text)
     lists = list(_MEAN_LIST.finditer(clean))
@@ -333,6 +427,23 @@ def _mean(text, message=''):
     if not _MEAN_END_OK.match(clean, found.end()) or _MEAN_END_WORD.match(clean, found.end()):
         return None
     items = list(re.finditer(_MEAN_ITEM, found.group(0)))
+    # Trong dãy ngăn bằng ',' hoặc ';', "200 300" có thể là hai số thiếu dấu ngăn hoặc 200300: không đoán.
+    if re.search(r'[,;]\s', found.group(0)) and any(
+        re.search(r'\s', item.group(1)) for item in items
+    ):
+        return None
+    trailing = _MEAN_TRAILING_WORD.match(clean, found.end())
+    if trailing and not items[-1].group(2):
+        word = trailing.group('w')
+        first = word.split()[0]
+        if (
+            _MEAN_TRAILING_UNIT.fullmatch(word)
+            or _MEAN_TRAILING_UNIT.fullmatch(first)
+            or (len(first) <= 3 and first not in _MEAN_TRAILING_OK)
+        ):
+            if any(item.group(2) for item in items):
+                return 'Không tính được trung bình: các giá trị không cùng đơn vị.'
+            return None
     for item in items:
         start, end = found.start() + item.start(), found.start() + item.end()
         before = clean[:start]
@@ -347,9 +458,10 @@ def _mean(text, message=''):
         point, unsure = _mean_values([condition.group('num')])
         if unsure or point[0] in values:
             return None
-    counts = {int(c) for c in _MEAN_COUNT.findall(clean)}
-    if counts and counts != {len(values)}:
-        return _MEAN_COUNT_MISMATCH.format(min(counts - {len(values)}), len(values))
+    counts = _stated_counts(clean, raw, plain)
+    if counts and set(counts) != {len(values)}:
+        n = min(set(counts) - {len(values)})
+        return _MEAN_COUNT_MISMATCH.format(n, counts[n], len(values))
     units = {item.group(2) for item in items if item.group(2)}
     if len(units) > 1:
         return 'Không tính được trung bình: các giá trị không cùng đơn vị.'

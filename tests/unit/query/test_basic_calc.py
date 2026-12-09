@@ -546,3 +546,135 @@ def test_mean_with_a_single_measuring_condition_averages_the_list_only(q, expect
 )
 def test_mean_condition_exemption_does_not_open_measuring_points(q):
     assert try_basic_calc(q, lambda q: []) is None
+
+
+# Review #2: "trung bình" kèm định ngữ là loại trung bình khác; trung bình cộng sẽ là số sai.
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Tính trung bình bình phương các giá trị: 1; 2; 3",
+        "Tính trung bình nhân của các giá trị: 1; 2; 4",
+        "Tính trung bình có trọng số của các giá trị: 10; 20; 30",
+        "Tính trung bình trượt của các giá trị: 10; 20; 30; 40",
+        "Tính trung bình điều hòa của các giá trị: 1; 2; 4",
+        "Tính trung bình hình học của các giá trị: 1; 2; 4",
+        "Tính trung bình toàn phương của các giá trị: 1; 2; 3",
+        "Tính trung bình căn quân phương của các giá trị: 1; 2; 3",
+        "Tính trung bình cộng có trọng số của các giá trị: 10; 20; 30",
+        "Tính bình quân gia quyền của các giá trị: 10; 20; 30",
+        "Tinh trung binh nhan cua cac gia tri: 1; 2; 4",
+    ],
+)
+def test_other_kinds_of_mean_are_left_to_rag(q):
+    assert try_basic_calc(q, lambda q: []) is None
+
+
+# Review #2: câu chỉ lấy một phần dãy; trung bình cả dãy là số sai.
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Tính giá trị trung bình của hai lần đo cuối: 10,2; 10,3; 10,4",
+        "Giá trị trung bình của 3 giá trị đầu trong các lần đo: 10,2; 10,3; 10,4; 10,8 là bao nhiêu?",
+        "Tính giá trị trung bình sau khi loại bỏ giá trị thô 12,5 của các giá trị đo được: 10,2; 10,3; 12,5",
+        "Tính trung bình các giá trị, bỏ qua giá trị lớn: 10,2; 10,3; 12,5",
+        "Tính trung bình các giá trị ngoại trừ 12,5: 10,2; 10,3; 12,5",
+        "Tính trung bình các giá trị không kể 12,5: 10,2; 10,3; 12,5",
+        "Tinh gia tri trung binh cua hai lan do cuoi: 10,2; 10,3; 10,4",
+    ],
+)
+def test_mean_of_a_selection_is_left_to_rag(q):
+    assert try_basic_calc(q, lambda q: []) is None
+
+
+# Review #2: số lượng nêu bằng chữ hoặc "n giá trị/số" khác số giá trị thì hỏi lại.
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        (
+            "Tính trung bình năm lần đo: 10.2, 10.3, 10.4, 10.2",
+            "Câu hỏi nêu 5 lần đo nhưng có 4 giá trị. Vui lòng kiểm tra lại.",
+        ),
+        (
+            "Tính trung bình 3 giá trị: 10,2; 10,3",
+            "Câu hỏi nêu 3 giá trị nhưng có 2 giá trị. Vui lòng kiểm tra lại.",
+        ),
+        (
+            "Tính trung bình 3 số: 10,2; 10,3",
+            "Câu hỏi nêu 3 số nhưng có 2 giá trị. Vui lòng kiểm tra lại.",
+        ),
+        (
+            "Tính trung bình mười lần đo: 1; 2; 3",
+            "Câu hỏi nêu 10 lần đo nhưng có 3 giá trị. Vui lòng kiểm tra lại.",
+        ),
+        (
+            "Tính trung bình mười hai lần đo: 1; 2; 3",
+            "Câu hỏi nêu 12 lần đo nhưng có 3 giá trị. Vui lòng kiểm tra lại.",
+        ),
+        (
+            "Tính trung bình hai mươi mốt lần đo: 1; 2; 3",
+            "Câu hỏi nêu 21 lần đo nhưng có 3 giá trị. Vui lòng kiểm tra lại.",
+        ),
+        (
+            "Tinh trung binh nam lan do: 10.2, 10.3, 10.4, 10.2",
+            "Câu hỏi nêu 5 lần đo nhưng có 4 giá trị. Vui lòng kiểm tra lại.",
+        ),
+    ],
+)
+def test_spelled_out_or_value_count_mismatch_asks(q, expected):
+    assert try_basic_calc(q, lambda q: []) == (expected, [])
+
+
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        ("Tính trung bình năm lần đo: 10.2, 10.3, 10.4, 10.2, 10.1", "**10,24**"),
+        ("Tính trung bình 2 giá trị: 10,2; 10,3", "**10,25**"),
+        ("Tính trung bình ba lần đo: 10,2; 10,3; 10,4", "**10,3**"),
+        ("Các giá trị đo được sau lần đo thứ hai không tính. Trung bình của 10,2; 10,3", None),
+    ],
+)
+def test_spelled_out_count_that_matches_still_computes(q, expected):
+    out = try_basic_calc(q, lambda q: [])
+    if expected is None:
+        assert out is None or "giá trị" in out[0]
+    else:
+        assert expected in out[0]
+
+
+# Review #3: đơn vị lạ sau số cuối, hoặc số nhóm nghìn bằng khoảng trắng trong dãy ',' / ';'.
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Tính trung bình cộng các giá trị đo được: 10,2; 10,3; 10,4 nghìn",
+        "Tính trung bình các giá trị: 10, 200 300, 400",
+        "Tính trung bình các giá trị: 10; 200 300; 400",
+        "Tính trung bình các giá trị: 10,2; 10,3; 10,4 K",
+        "Tính trung bình các giá trị: 10; 20; 30 Hz",
+        "Tính trung bình các giá trị: 10; 20; 30 độ",
+        "Tính trung bình các giá trị: 10; 20; 30 triệu",
+        "Tính trung bình các giá trị: 10; 20; 30 phần trăm",
+    ],
+)
+def test_mean_with_unknown_unit_or_space_grouping_is_left_alone(q):
+    assert try_basic_calc(q, lambda q: []) is None
+
+
+def test_mean_with_a_known_and_an_unknown_unit_is_refused():
+    q = "Tính trung bình cộng các giá trị đo được: 10,2 °C; 10,3; 10,4 K"
+    answer, refs = try_basic_calc(q, lambda q: [])
+    assert "không cùng đơn vị" in answer and "10,3 °C" not in answer and refs == []
+
+
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        (SCREEN_Q, "**10,24**"),
+        ("Nhiệt độ trung bình của 3 lần đo tại 20 °C: 10,2; 10,3; 10,1 là bao nhiêu?", "**10,2**"),
+        ("Trung bình của 10,2; 10,3 thì bằng bao nhiêu?", "**10,25**"),
+        ("Trung bình của 10,2; 10,3 nhé", "**10,25**"),
+        ("Trung bình của 1 400 và 1 500", "**1450**"),
+    ],
+)
+def test_review_fixes_keep_plain_means(q, expected):
+    out = try_basic_calc(q, lambda q: [])
+    assert out is not None and expected in out[0], out
