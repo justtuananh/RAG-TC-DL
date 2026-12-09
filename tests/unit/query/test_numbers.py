@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from query.numbers import NUMBER, normalize
+from query.numbers import NUMBER, normalize, normalize_minus
 
 
 @pytest.mark.parametrize(
@@ -45,3 +45,20 @@ def test_number_pattern_keeps_whole_number(text, expected):
 )
 def test_normalize_gives_decimal_text(raw, expected):
     assert normalize(raw) == expected
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("δ = −0,15", "δ = -0,15"),
+        ("δ = –0,15", "δ = -0,15"),
+        ("(–2) và —3", "(-2) và -3"),
+        ("x: −1,5; −2,5", "x: -1,5; -2,5"),
+        ("0,2 – 0,3", "0,2 – 0,3"),
+        ("5 – 10", "5 – 10"),
+        ("10–20", "10–20"),
+        ("abc—5", "abc—5"),
+    ],
+)
+def test_normalize_minus(text, expected):
+    assert normalize_minus(text) == expected

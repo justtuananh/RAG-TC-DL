@@ -745,3 +745,60 @@ def test_assigned_reads_sign_and_vietnamese_numbers():
 def test_assigned_ignores_false_positive_left_hand_sides():
     assert chat_calc._assigned("Theo QTKĐ 1.061:2021 hãy tính", _x_var()) == {}
     assert chat_calc._assigned("lần 2: 0,5", _x_var()) == {}
+
+
+def _llm_banned(monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("down")
+
+    monkeypatch.setattr(generator, "chat_once", boom)
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Cho δmax = 0,2 – 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 ÷ 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 − 0,05; δmin = 0,1. Tính γ",
+        "Cho lần 1: δmax=0.2; lần 2: δmax=0.3; δmin=0.1. Tính γ",
+    ],
+)
+def test_range_expression_or_repeated_symbol_is_not_computed(monkeypatch, q):
+    _llm_banned(monkeypatch)
+    out = chat_calc.try_calc(q, registry=GammaRegistry([_gamma()]))
+    assert out is None or out.kind != "answer"
+
+
+@pytest.mark.parametrize(
+    "q, vals",
+    [
+        ("Tính γ khi δmax = −0,1 và δmin = −0,3", ("-0.1", "-0.3")),
+        ("Tính γ khi δmax = −0,15 % và δmin = −0,35 %", ("-0.15", "-0.35")),
+    ],
+)
+def test_unicode_minus_keeps_the_sign(monkeypatch, q, vals):
+    _llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta_max": {"value": vals[0], "unit": None},
+                "delta_min": {"value": vals[1], "unit": None},
+            }
+        },
+    )
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(q, registry=reg)
+    assert out.kind == "answer" and "0,2 %" in out.summary and "-0,2 %" not in out.summary
+    assert reg.calls[0][2]["delta_max"]["value"] == vals[0]
+
+
+def test_assigned_reads_unicode_minus_and_keeps_dash_range_out():
+    assert chat_calc._assigned("x = −0,15", _x_var()) == {"x": ("-0.15", "1")}
+    assert chat_calc._assigned("x = –0,15", _x_var()) == {"x": ("-0.15", "1")}
+    assert chat_calc._assigned("x = 0,2 – 0,3", _x_var()) == {}
+    assert chat_calc._assigned("x = 0,2 — 0,3", _x_var()) == {}
+
+
+def test_assigned_same_symbol_twice_same_value_is_kept():
+    assert chat_calc._assigned("x = 0,2; x = 0.2", _x_var()) == {"x": ("0.2", "1")}
+    assert chat_calc._assigned("x = 0,2; x = 0,3", _x_var()) == {}

@@ -23,6 +23,17 @@ NUMBER = rf"(?<![\d.,])(?:{_GROUPED}|{_PLAIN})(?!\d)"
 _DOT_GROUPS = re.compile(r"[1-9]\d{0,2}(?:\.\d{3})+")
 
 
+# Gạch ngang dài ("–", "—") làm dấu âm chỉ khi dính liền chữ số và đứng sau đầu chuỗi, khoảng trắng hoặc `=:;(,`;
+# "5 – 10" (có cách) là dải số nên giữ nguyên.
+_DASH_MINUS = re.compile(r"(?<![^\s=:;(,])[–—](?=\d)")
+
+
+def normalize_minus(text: str) -> str:
+    """Đưa dấu trừ Unicode về "-" để các bộ đọc số không mất dấu âm: "−" (U+2212) luôn đổi; "–"/"—" chỉ đổi
+    khi là dấu âm ("= –0,15", "(–2)"), không đổi khi là dải số ("0,2 – 0,3")."""
+    return _DASH_MINUS.sub("-", text.replace("\u2212", "-"))
+
+
 def normalize(raw: str) -> str:
     """Đưa số đã khớp ``NUMBER`` (có thể kèm dấu +/-) về dạng chuỗi thập phân: ``"1.400,5"`` -> ``"1400.5"``."""
     sign = raw[0] if raw[:1] in "+-" else ""

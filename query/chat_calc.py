@@ -27,7 +27,7 @@ from formula_lab.engine import UNITS, Invalid
 from formula_registry.analyze import describe
 from formula_registry.store import Registry
 from llm import generator
-from query.numbers import NUMBER, format_decimal, normalize
+from query.numbers import NUMBER, format_decimal, normalize, normalize_minus
 
 logger = logging.getLogger(__name__)
 
@@ -123,7 +123,9 @@ def _decimal(raw: object) -> Decimal | None:
 
 def _message_numbers(message: str) -> set[Decimal]:
     """Các số NGUYÊN VĂN trong câu hỏi, so theo giá trị ("0.3" khớp "0,30"), giữ dấu âm."""
-    return {d for d in (_decimal(n) for n in _NUMBER.findall(message)) if d is not None}
+    return {
+        d for d in (_decimal(n) for n in _NUMBER.findall(normalize_minus(message))) if d is not None
+    }
 
 
 def _same_quantity(value: Decimal, unit: str, message: str) -> tuple[str, str] | None:
@@ -133,7 +135,7 @@ def _same_quantity(value: Decimal, unit: str, message: str) -> tuple[str, str] |
     if target is None:
         return None
     found = []
-    for raw, raw_unit in _QTY.findall(message):
+    for raw, raw_unit in _QTY.findall(normalize_minus(message)):
         u = _norm_unit(raw_unit)
         d = _decimal(raw)
         if u is None or d is None or UNITS[u][0] != target[0]:
@@ -183,7 +185,7 @@ def _resolve_unit(given: object, var_unit: str) -> str | None:
 
 
 _ASSIGN = re.compile(
-    rf"([^;,.\n=:]*?)\s*[=:]\s*([+-]?{NUMBER})(?!\s*[/^×*±+\-]|\s*x\s*\d|[.,]?\d)(?:\s*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/]))?",
+    rf"([^;,.\n=:]*?)\s*[=:]\s*([+-]?{NUMBER})(?!\s*[/^×*±+\-–—−÷]|\s*x\s*\d|[.,]?\d)(?:\s*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/]))?",
     re.IGNORECASE,
 )
 
@@ -193,7 +195,8 @@ def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]
     tới dấu = hay :; khớp khoá biến bằng từ cuối hoặc hai từ cuối ghép lại ("δ max" → "deltamax")."""
     by_form = {_fold(v["key"]).replace("_", ""): v for v in variables if v.get("kind") != "series"}
     out: dict[str, tuple[str, str]] = {}
-    for m in _ASSIGN.finditer(message):
+    ambiguous: set[str] = set()
+    for m in _ASSIGN.finditer(normalize_minus(message)):
         words = re.findall(r"[a-z0-9]+", _fold(m.group(1)))
         forms = [words[-1]] if words else []
         if len(words) >= 2:
@@ -203,8 +206,15 @@ def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]
             continue
         unit = _resolve_unit(m.group(3), v["unit"])
         if unit:
-            out[v["key"]] = (normalize(m.group(2)), unit)
-    return out
+            got = (normalize(m.group(2)), unit)
+            # Cùng ký hiệu gán hai lần với hai giá trị khác nhau: mơ hồ, bỏ để hỏi lại (cùng giá trị thì giữ).
+            if v["key"] in out and (Decimal(out[v["key"]][0]), out[v["key"]][1]) != (
+                Decimal(got[0]),
+                got[1],
+            ):
+                ambiguous.add(v["key"])
+            out[v["key"]] = got
+    return {k: x for k, x in out.items() if k not in ambiguous}
 
 
 _fmt = format_decimal
