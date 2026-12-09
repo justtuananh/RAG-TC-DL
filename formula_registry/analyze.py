@@ -51,8 +51,8 @@ _GREEK = {
     'Psi': 'Ψ',
     'Omega': 'Ω',
 }
-_GREEK_NAME = {v: k.lower().removeprefix('var') for k, v in _GREEK.items()}
-_GREEK_NAME.update({'∆': 'delta', 'µ': 'mu'})
+GREEK_NAME = {v: k.lower().removeprefix('var') for k, v in _GREEK.items()}
+GREEK_NAME.update({'∆': 'delta', 'µ': 'mu'})
 _TIMES = {'\\times', '\\cdot', '×', '·', '∙', '*'}
 _MINUS = {'-', '−', '–'}
 _SKIP = {
@@ -114,9 +114,9 @@ def _text(tokens):
         if t in ('{', '}') or t in ('\\text', '\\mathrm', '\\rm', '\\mathit'):
             continue
         if t.startswith('\\') and t[1:] in _GREEK:
-            out.append(_GREEK_NAME[_GREEK[t[1:]]])
-        elif t in _GREEK_NAME:
-            out.append(_GREEK_NAME[t])
+            out.append(GREEK_NAME[_GREEK[t[1:]]])
+        elif t in GREEK_NAME:
+            out.append(GREEK_NAME[t])
         elif re.fullmatch(r'[A-Za-z0-9]+', t):
             out.append(t)
         elif t in (',', '.'):
@@ -235,7 +235,7 @@ class _Parser:
             or tok in _BAR
             or bool(re.fullmatch(r'[A-Za-z]+|\d+(?:[.,]\d+)?', tok))
             or (tok.startswith('\\') and tok[1:] in _GREEK)
-            or tok in _GREEK_NAME
+            or tok in GREEK_NAME
         )
 
     def power(self):
@@ -308,9 +308,9 @@ class _Parser:
                 raise _Unsupported('gạch trên trên cả biểu thức')
             sym.bar = True
         elif tok.startswith('\\') and tok[1:] in _GREEK:
-            sym = _Symbol(_GREEK_NAME[_GREEK[tok[1:]]])
-        elif tok in _GREEK_NAME:
-            sym = _Symbol(_GREEK_NAME[tok])
+            sym = _Symbol(GREEK_NAME[_GREEK[tok[1:]]])
+        elif tok in GREEK_NAME:
+            sym = _Symbol(GREEK_NAME[tok])
         elif re.fullmatch(r'[A-Za-z]+', tok):  # một chữ, hoặc một từ viết liền ("driftvalue")
             sym = _Symbol(tok)
         else:
@@ -455,7 +455,7 @@ def definitions(context, siblings=None):
                 match = _symbol_match(sym_text.strip('$'))
             else:
                 match = re.sub(r'[\s_{}]', '', sym_text).lower()
-                for g, name in _GREEK_NAME.items():
+                for g, name in GREEK_NAME.items():
                     match = match.replace(g.lower(), name)
             if not match or not re.fullmatch(r'[a-z0-9]+', match):
                 continue

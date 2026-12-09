@@ -47,6 +47,10 @@ def _llm(monkeypatch, payload):
 
 
 Q = "Van an toàn có áp suất chỉnh đặt Pcd = 40 bar, áp suất mở van Pm = 42 bar. Tính sai số áp suất chỉnh đặt."
+# Cùng số liệu nhưng không viết "ký hiệu = số": số liệu chỉ đọc được qua model.
+Q_PROSE = (
+    "Van an toàn có áp suất chỉnh đặt 40 bar, áp suất mở van 42 bar. Tính sai số áp suất chỉnh đặt."
+)
 
 
 def test_no_calculation_intent_returns_none(monkeypatch):
@@ -81,7 +85,7 @@ def test_value_not_in_question_is_discarded_then_asks(monkeypatch):
         monkeypatch,
         {"F1": {"pm": {"value": "99", "unit": "bar"}, "pcd": {"value": "40", "unit": "bar"}}},
     )
-    out = chat_calc.try_calc(Q, registry=FakeRegistry([_formula()]))
+    out = chat_calc.try_calc(Q_PROSE, registry=FakeRegistry([_formula()]))
     assert (
         out.kind == "ask"
         and "Áp suất mở van" in out.text
@@ -114,7 +118,7 @@ def test_llm_failure_means_fallback(monkeypatch):
         raise RuntimeError("down")
 
     monkeypatch.setattr(generator, "chat_once", boom)
-    assert chat_calc.try_calc(Q, registry=FakeRegistry([_formula()])) is None
+    assert chat_calc.try_calc(Q_PROSE, registry=FakeRegistry([_formula()])) is None
 
 
 def test_unrelated_formula_is_not_selected(monkeypatch):
@@ -558,4 +562,117 @@ def test_asked_quantity_stops_at_the_second_quantity():
         "so",
         "tuyet",
         "doi",
+    }
+
+
+# --- Ký hiệu Hy Lạp và "giá trị <ký hiệu>" (QTKĐ 1.042, độ lặp lại γ) ---
+
+
+def _repeatability_formula():
+    return {
+        "id": "F-gamma",
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": "QTKD_1.042-2009.docx", "section": "6.3.2.4 Xử lý số liệu"},
+        "proposal": {
+            "title": "Độ lặp lại γ (2) - QTKĐ 1.042",
+            "expression": "delta_max - delta_min",
+            "unit": "%",
+            "variables": [
+                {
+                    "key": "delta_max",
+                    "label": "δmax - sai số tương đối lớn nhất khi kiểm tra ở cùng một lưu lượng",
+                    "unit": "%",
+                },
+                {
+                    "key": "delta_min",
+                    "label": "δmin - sai số tương đối nhỏ nhất khi kiểm tra ở cùng một lưu lượng",
+                    "unit": "%",
+                },
+            ],
+            "conditions": [],
+        },
+    }
+
+
+GAMMA = "Cho δmax=0.2;δmin=0.1.Tính giá trị γ?"
+
+
+def test_greek_symbols_match_variable_keys_and_title():
+    assert {"deltamax", "deltamin", "gamma"} <= chat_calc._tokens(GAMMA)
+    assert chat_calc._asked_quantity(GAMMA) == {"gamma"}
+
+
+def test_value_of_a_greek_symbol_is_computed_with_the_approved_formula(monkeypatch):
+    _llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta_max": {"value": "0.2", "unit": "%"},
+                "delta_min": {"value": "0.1", "unit": "%"},
+            }
+        },
+    )
+
+    class Reg:
+        calls = []
+
+        def approved(self):
+            return [_repeatability_formula()]
+
+        def compute(self, fid, revision, inputs, confirmations):
+            self.calls.append(inputs)
+            return {"status": "ok", "value": "0.1", "unit": "%"}
+
+    reg = Reg()
+    out = chat_calc.try_calc(GAMMA, registry=reg)
+    assert out is not None and out.kind == "answer"
+    assert reg.calls == [
+        {"delta_max": {"value": "0.2", "unit": "%"}, "delta_min": {"value": "0.1", "unit": "%"}}
+    ]
+
+
+def test_value_of_phrase_is_dropped_but_gia_toc_is_kept():
+    assert chat_calc._asked_quantity("Tính giá trị trung bình của 3 lần đo") == {"trung", "binh"}
+    assert chat_calc._asked_quantity("Tính gia tốc khi v = 2 m/s") == {"gia", "toc"}
+
+
+def test_model_answering_with_the_symbol_instead_of_the_key_is_accepted(monkeypatch):
+    """qwen2.5:7b trả {"δmax": ...} thay vì {"delta_max": ...} (đo trên máy chatbotaime)."""
+    _llm(
+        monkeypatch,
+        {"F1": {"δmax": {"value": 0.2, "unit": "%"}, "δmin": {"value": 0.1, "unit": "%"}}},
+    )
+    cfg = chat_calc.get_settings().calc
+    got = chat_calc._extract(GAMMA, [_repeatability_formula()], cfg)
+    assert got == {"F-gamma": {"delta_max": ("0.2", "%"), "delta_min": ("0.1", "%")}}
+
+
+def test_symbol_assignments_are_read_without_the_model(monkeypatch):
+    """ "δmax=0.2" ghi rõ ký hiệu và số: không cần LLM (7B nhầm sang số "1.042" trong tên công thức)."""
+
+    def boom(*a, **k):
+        raise AssertionError("không được gọi LLM")
+
+    monkeypatch.setattr(generator, "chat_once", boom)
+    cfg = chat_calc.get_settings().calc
+    got = chat_calc._extract("Cho δmax=0,2;δmin=0.1.Tính γ?", [_repeatability_formula()], cfg)
+    assert got == {"F-gamma": {"delta_max": ("0.2", "%"), "delta_min": ("0.1", "%")}}
+
+
+def test_symbol_assignment_keeps_the_unit_written_in_the_question(monkeypatch):
+    _llm(monkeypatch, {})
+    cfg = chat_calc.get_settings().calc
+    got = chat_calc._extract(
+        "Pm = 42 bar, Pcd=40 kPa. Tính sai số áp suất chỉnh đặt", [_formula()], cfg
+    )
+    assert got == {"F-1": {"pm": ("42", "bar"), "pcd": ("40", "kPa")}}
+
+
+def test_assignment_followed_by_an_unknown_word_is_left_to_the_model():
+    variables = _formula()["proposal"]["variables"]
+    assert chat_calc._assigned("Pm = 42 vòng/giây, Pcd = 40 khi thử", variables) == {}
+    assert chat_calc._assigned("Pm=42; Pcd = 40.", variables) == {
+        "pm": ("42", "Pa"),
+        "pcd": ("40", "Pa"),
     }

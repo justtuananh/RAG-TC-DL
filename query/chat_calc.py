@@ -24,7 +24,7 @@ from decimal import Decimal, InvalidOperation
 
 from core.settings_loader import get_settings
 from formula_lab.engine import UNITS, Invalid
-from formula_registry.analyze import describe
+from formula_registry.analyze import GREEK_NAME, describe
 from formula_registry.store import Registry
 from llm import generator
 from query.numbers import format_decimal
@@ -63,8 +63,14 @@ class CalcOutcome:
 
 
 def _fold(text: str) -> str:
+    """Bỏ dấu, chữ Hy Lạp thành tên ASCII như khóa biến của bộ tính ("δmax" -> "deltamax" khớp ``delta_max``)."""
     t = unicodedata.normalize("NFD", text.lower().replace("đ", "d"))
-    return "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return "".join(GREEK_NAME.get(c, c) for c in t if unicodedata.category(c) != "Mn")
+
+
+def _key(name: str) -> str:
+    """Khóa biến so được với ký hiệu: "delta_max", "δmax", "δ max" -> "deltamax"."""
+    return re.sub(r"[^a-z0-9]", "", _fold(name))
 
 
 def _tokens(text: str, min_len: int = 2) -> set[str]:
@@ -153,11 +159,13 @@ _ASKED = re.compile(
 _ASK_FILLER = frozenset(
     "giup ho dum toi em minh ra lai nhe ket luan mot hai ba bon nam sau bay tam chin muoi cac nhung".split()
 )
+# "Tính giá trị γ" hỏi chính γ: bỏ cả cụm (chữ "gia" đứng riêng còn trong "gia tốc").
+_VALUE_OF = re.compile(r"\bgia tri\b")
 
 
 def _asked_quantity(message: str) -> set[str]:
     m = _ASKED.search(_fold(message))
-    return _tokens(m.group(1)) - _ASK_FILLER if m else set()
+    return _tokens(_VALUE_OF.sub(" ", m.group(1))) - _ASK_FILLER if m else set()
 
 
 def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
@@ -180,7 +188,7 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
         for v in variables:
             label = _tokens(v.get("label", ""))
             hit = len(label & msg) / len(label) if label else 0.0
-            key = _fold(v.get("key", "")).replace("_", "")
+            key = _key(v.get("key", ""))
             if len(key) >= 2 and key in msg:
                 hit = 1.0
             per_var.append(hit)
@@ -198,8 +206,54 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
     return [f for *_, f in scored[: cfg.max_formulas]]
 
 
+# "δmax=0,2", "Pm = 42 bar": ký hiệu gán số, đơn vị (nếu có) đứng ngay sau. Không đơn vị thì sau số phải là dấu câu
+# hoặc hết câu; "x = 5 vòng/giây", "δ = 0,2 khi ..." để model đọc.
+_ASSIGN = re.compile(
+    rf"(?<!\w)([^\W\d_]\w{{0,11}})\s*=\s*(-?\d+(?:[.,]\d+)?)(?!\d)"
+    rf"(?:\s*({_UNIT_ALT})(?![A-Za-zÀ-ỹ/])|(?!\s*[^\s.,;:!?)]))",
+    re.IGNORECASE,
+)
+
+
+def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]:
+    """Biến được gán số rõ ràng bằng khóa hoặc ký hiệu đầu nhãn ("δmax - sai số ..."). Không đơn vị thì dùng đơn
+    vị của biến trong công thức đã duyệt (kết quả nêu lại số kèm đơn vị để người dùng đối chiếu)."""
+    by_name: dict[str, dict] = {}
+    for v in variables:
+        if v.get("kind") == "series":
+            continue
+        symbol = (
+            v.get("label", "").split(" - ", 1)[0].strip() if " - " in v.get("label", "") else ""
+        )
+        for name in (v["key"], symbol):
+            if name and len(name) <= 12 and _key(name):
+                by_name[_key(name)] = v
+    out: dict[str, tuple[str, str]] = {}
+    for symbol, number, unit in _ASSIGN.findall(message):
+        v = by_name.get(_key(symbol))
+        d = _decimal(number)
+        if v is None or d is None:
+            continue
+        u = _norm_unit(unit) if unit else v["unit"]
+        if u:
+            out[v["key"]] = (format(d, "f"), u)
+    return out
+
+
 def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[str, str]]]:
-    """{id công thức: {biến: (số, đơn vị chuẩn)}} từ số liệu NGUYÊN VĂN trong câu hỏi."""
+    """{id công thức: {biến: (số, đơn vị chuẩn)}} từ số liệu NGUYÊN VĂN trong câu hỏi. Cặp "ký hiệu = số" đọc tất
+    định và thắng số model trích; đủ mọi biến của một công thức thì không gọi model."""
+    assigned = {f["id"]: _assigned(message, f["proposal"]["variables"]) for f in cands}
+    if any(len(assigned[f["id"]]) == len(f["proposal"]["variables"]) for f in cands):
+        return assigned
+    by_model = _extract_by_model(message, cands, cfg)
+    return {f["id"]: by_model.get(f["id"], {}) | assigned[f["id"]] for f in cands}
+
+
+def _extract_by_model(
+    message: str, cands: list[dict], cfg
+) -> dict[str, dict[str, tuple[str, str]]]:
+    """Model đọc số liệu (JSON); mỗi số phải có NGUYÊN VĂN trong câu hỏi."""
     lines = []
     for n, f in enumerate(cands, 1):
         p = f["proposal"]
@@ -243,9 +297,11 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
             len(variables) == 1 and "value" in got
         ):  # model bỏ tầng tên biến khi công thức chỉ có một biến
             got = {variables[0]["key"]: got}
+        # Model hay ghi ký hiệu thay cho khóa biến ("δmax" cho delta_max): so theo dạng đã bỏ dấu.
+        got = {_key(k): e for k, e in got.items()}
         keep: dict[str, tuple[str, str]] = {}
         for v in f["proposal"]["variables"]:
-            e = got.get(v["key"])
+            e = got.get(_key(v["key"]))
             if not isinstance(e, dict):
                 continue
             # Đơn vị gõ tay của biến ("r/min") không có trong bảng UNITS: chỉ nhận khi đúng y hệt đơn vị đó.
