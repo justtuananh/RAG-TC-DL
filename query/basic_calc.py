@@ -157,10 +157,11 @@ def _difference(text):
 
 
 _MEAN_WORD = re.compile(r'\b(?:trung binh|binh quan)\b')
-# Số hiệu tài liệu không phải số liệu: "1.021:2014", ":2014", "QTKĐ 1.021". Số d.ddd đứng một mình ("1.400")
-# là số kiểu Việt có dấu chấm ngăn nghìn nên được giữ lại.
+# Số hiệu tài liệu không phải số liệu: "mã:năm" ("1.021:2014", "6165:2009") và mã sau tên loại văn bản
+# ("QTKĐ 1.021"). Số d.ddd đứng một mình ("1.400") là số kiểu Việt có dấu chấm ngăn nghìn nên được giữ lại.
 _DOCUMENT_CODE = re.compile(
-    r'\b\d\.\d{3}\s*:\s*\d{4}|:\s*\d{4}\b|\b(?:qtkd|qthc|dlvn|tcvn|iso)\s*\d\.\d{3}'
+    r'\b\d+(?:\.\d+)*\s*:\s*\d{4}\b'
+    r'|\b(?:qtkd|qthc|dlvn|tcvn|iso)\s*\d+(?:[.\-]\d+)*(?:\s*:\s*\d{4}\b)?'
 )
 _MEAN_UNIT = '|'.join(
     re.escape(u) for u in sorted(_UNITS, key=len, reverse=True) if u not in ('1', 'delta_degc')
@@ -177,10 +178,10 @@ def _mean(text):
     if len(lists) != 1:
         return None
     items = re.findall(_MEAN_ITEM, lists[0].group(0))
-    units = {unit for _, unit in items}
+    units = {unit for _, unit in items if unit}
     if len(units) > 1:
         return 'Không tính được trung bình: các giá trị không cùng đơn vị.'
-    unit = f' {_UNITS[units.pop()]}' if units != {''} else ''
+    unit = f' {_UNITS[units.pop()]}' if units else ''
     values = [number(normalize(raw)) for raw, _ in items]
     mean = expression('mean(x)', {'x': values}).quantize(_ROUND)
     total = sum(values, Decimal(0))
