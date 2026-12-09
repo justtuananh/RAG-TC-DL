@@ -737,7 +737,9 @@ def test_assigned_reads_sign_and_vietnamese_numbers():
     pa = [{"key": "pm", "label": "Áp suất", "unit": "Pa"}]
     assert chat_calc._assigned("Pm = -3 bar", pa) == {"pm": ("-3", "bar")}
     assert chat_calc._assigned("x = 1 400", _x_var()) == {"x": ("1400", "1")}
-    assert chat_calc._assigned("x = 1.400", _x_var()) == {"x": ("1400", "1")}
+    # "1.400" một nhóm, không có bằng chứng dấu chấm thập phân: mơ hồ (ruling F-I2), không đọc thành 1400.
+    assert chat_calc._assigned("x = 1.400", _x_var()) == {}
+    assert chat_calc._assigned("x = 1.400.000", _x_var()) == {"x": ("1400000", "1")}
     assert chat_calc._assigned("x = 0,2.", _x_var()) == {"x": ("0.2", "1")}
     assert chat_calc._assigned("x=0.1.Tính", _x_var()) == {"x": ("0.1", "1")}
 
@@ -865,3 +867,234 @@ def test_one_assignment_per_line_computes_without_llm(monkeypatch, q):
     reg = GammaRegistry([_gamma()])
     out = chat_calc.try_calc(q, registry=reg)
     assert out.kind == "answer" and "0,1 %" in out.block
+
+
+# --- Duyệt toàn nhánh lần cuối (final-rulings.md) ---
+
+
+def _gamma_llm(monkeypatch, dmax, dmin):
+    _llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta_max": {"value": dmax, "unit": None},
+                "delta_min": {"value": dmin, "unit": None},
+            }
+        },
+    )
+
+
+@pytest.mark.parametrize(
+    "q, result",
+    [
+        # G2: "0.125" cho biết dấu chấm là thập phân, nên "1.250" là 1,25.
+        ("Cho δmax=1.250;δmin=0.125.Tính giá trị γ?", "1,125 %"),
+        ("Cho δmax=1.25;δmin=0.125. Tính γ", "1,125 %"),
+        ("Cho δmax=10.250;δmin=10.2. Tính γ", "0,05 %"),
+    ],
+)
+def test_dot_decimal_evidence_reads_three_digit_fraction_as_decimal(monkeypatch, q, result):
+    _no_llm(monkeypatch)
+    out = chat_calc.try_calc(q, registry=GammaRegistry([_gamma()]))
+    assert out.kind == "answer" and result in out.summary
+
+
+@pytest.mark.parametrize(
+    "q, picks",
+    [
+        ("Cho δmax=2.125;δmin=1.375.Tính γ", ("2.125", "1.375")),  # G2b
+        ("Cho δmax = 1.250; δmin = 1.125. Tính γ", ("1.250", "1.125")),
+        ("Tính γ với sai số tương đối lớn nhất 1.250 và nhỏ nhất 1.125", ("1.250", "1.125")),
+        ("Tính γ với sai số tương đối lớn nhất 1.250 và nhỏ nhất 1.125", ("1250", "1125")),
+    ],
+)
+def test_ambiguous_dot_asks_instead_of_guessing(monkeypatch, q, picks):
+    _gamma_llm(monkeypatch, *picks)
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(q, registry=reg)
+    assert out.kind == "ask" and reg.calls == []
+
+
+@pytest.mark.parametrize(
+    "q, picks",
+    [
+        ("Cho δmax = - 0,2; δmin = - 0,5. Tính γ", ("-0.2", "-0.5")),  # G3
+        ("Cho δmax = - 0,2; δmin = - 0,5. Tính γ", ("0.2", "0.5")),  # G3b: model bỏ dấu
+        ("Cho δmax = – 0,1; δmin = – 0,4. Tính γ", ("-0.1", "-0.4")),  # G4
+        ("Cho δmax = — 0,1; δmin = − 0,4. Tính γ", ("0.1", "0.4")),
+        ("Cho δmax: - 0,1; δmin: - 0,4. Tính γ", ("-0.1", "-0.4")),
+    ],
+)
+def test_spaced_minus_keeps_the_sign(monkeypatch, q, picks):
+    _gamma_llm(monkeypatch, *picks)
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(q, registry=reg)
+    assert out.kind == "answer" and "0,3 %" in out.summary and "-0,3" not in out.summary
+
+
+@pytest.mark.parametrize(
+    "q, picks",
+    [
+        ("Cho δmax = 2e-3; δmin = 1e-3. Tính γ", ("2e-3", "1e-3")),  # G5
+        ("Cho δmax = 2e-3; δmin = 1e-3. Tính γ", ("2", "1")),
+        ("Cho δmax = 2 e-3; δmin = 1 e-3. Tính γ", ("2", "1")),
+        ("Cho δmax = 0,2 ~ 0,3; δmin = 0,1. Tính γ", ("0.2", "0.1")),  # G6
+        ("Cho δmax = 0,2 đến 0,3; δmin = 0,1. Tính γ", ("0.2", "0.1")),  # G7
+        ("Cho δmax = 0,2 tới 0,3; δmin = 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax <= 0,2; δmin >= 0,1. Tính γ", ("0.2", "0.1")),  # G9
+        ("Cho δmax ≤ 0,2; δmin ≥ 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax ≈ 0,2; δmin = 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax ~= 0,2; δmin = 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax = 0,2 · 10⁻¹; δmin = 0,01. Tính γ", ("0.2", "0.01")),  # G12
+        ("Cho δmax = 0,2·10^-1; δmin = 0,01. Tính γ", ("0.2", "0.01")),
+        ("Cho δmax = 0,2 hoặc 0,25; δmin = 0,1. Tính γ", ("0.2", "0.1")),  # G13
+        ("Cho δmax = 0,2 trở lên; δmin = 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax = 0,2 nhân 2; δmin = 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax = 0,2 x 2; δmin = 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax = 0,2 %FS; δmin = 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax = 0,2...; δmin = 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax = 0,2 (±0,05); δmin = 0,1. Tính γ", ("0.2", "0.1")),
+        ("Cho δmax = 1,5.10-1; δmin = 0,1. Tính γ", ("1.5", "0.1")),
+    ],
+)
+def test_right_hand_side_that_is_not_a_single_number_asks(monkeypatch, q, picks):
+    _gamma_llm(monkeypatch, *picks)
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(q, registry=reg)
+    assert (out is None or out.kind != "answer") and reg.calls == []
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Cho δmax = 0,2 (%); δmin = 0,1 (%). Tính γ",
+        "Tính γ khi δmax = 0,2 %, δmin = 0,1 % (đo 3 lần, lấy trung bình)",
+        "Tính γ với δ max = 0,30% , δ min = 0,20% , rồi kết luận",
+        "δmax = 0,3 và δmin = 0,2! Tính γ",
+        "Cho (δmax = 0,3) và (δmin = 0,2). Tính γ",
+    ],
+)
+def test_single_numbers_with_ordinary_endings_still_compute(monkeypatch, q):
+    _no_llm(monkeypatch)
+    out = chat_calc.try_calc(q, registry=GammaRegistry([_gamma()]))
+    assert out.kind == "answer" and "0,1 %" in out.summary
+
+
+CUSTOMER_Q = "Cho δmax=0.2;δmin=0.1.Tính giá trị γ?"
+
+
+def test_recheck_with_a_range_asks(monkeypatch):
+    _llm_by_line(
+        monkeypatch,
+        {"0,25": {"F1": {"delta_max": {"value": "0.25", "unit": None}}}},
+    )
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(
+        "Sai rồi, δmax = 0,25 – 0,3", history=[(CUSTOMER_Q, "γ = 0,1 %")], registry=reg
+    )
+    assert out.kind == "ask" and "delta_max" in out.text and reg.calls == []
+
+
+@pytest.mark.parametrize("pick", ["-0.3", "0.3"])
+def test_recheck_with_a_spaced_minus_keeps_the_sign(monkeypatch, pick):
+    _llm_by_line(monkeypatch, {"0,3": {"F1": {"delta_max": {"value": pick, "unit": None}}}})
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(
+        "Nhầm, δmax = - 0,3", history=[(CUSTOMER_Q, "γ = 0,1 %")], registry=reg
+    )
+    assert out.kind == "answer" and out.recheck and "-0,4 %" in out.summary
+
+
+def test_recheck_assignment_beats_the_model(monkeypatch):
+    _llm_by_line(monkeypatch, {"0,3": {"F1": {"delta_max": {"value": "0.2", "unit": None}}}})
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(
+        "Sai rồi, δmax = 0,3", history=[(CUSTOMER_Q, "γ = 0,1 %")], registry=reg
+    )
+    assert out.kind == "answer" and "0,2 %" in out.summary
+
+
+def test_recheck_dot_reading_uses_the_whole_chain(monkeypatch):
+    _no_llm(monkeypatch)
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(
+        "Sửa lại δmax = 1.250", history=[(CUSTOMER_Q, "γ = 0,1 %")], registry=reg
+    )
+    assert out.kind == "answer" and "1,15 %" in out.summary
+
+
+def _pressure_drop():
+    return {
+        "id": "F-TA",
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": "QTKD_1.062_2009.docx", "section": "6.4"},
+        "proposal": {
+            "title": "Độ tụt áp",
+            "expression": "p1-p2",
+            "unit": "bar",
+            "variables": [
+                {"key": "p1", "label": "Áp suất đầu", "unit": "bar"},
+                {"key": "p2", "label": "Áp suất cuối", "unit": "bar"},
+            ],
+            "conditions": [],
+        },
+    }
+
+
+class DropRegistry(FakeRegistry):
+    def compute(self, fid, revision, inputs, confirmations):
+        self.calls.append((fid, revision, inputs, confirmations))
+        a, b = Decimal(inputs["p1"]["value"]), Decimal(inputs["p2"]["value"])
+        return {"status": "ok", "value": str(a - b), "unit": "bar"}
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Tính ΔP khi P1 = 10 bar, P2 = 9,5 bar",  # G31
+        "Tính độ tụt áp ΔP khi p1 = 10 bar, p2 = 9,5 bar",  # G32
+    ],
+)
+def test_symbol_after_or_instead_of_the_name_finds_the_formula(monkeypatch, q):
+    _no_llm(monkeypatch)
+    out = chat_calc.try_calc(q, registry=DropRegistry([_pressure_drop()]))
+    assert out.kind == "answer" and "0,5 bar" in out.summary
+
+
+def test_key_with_greek_name_matches_the_asked_symbol():
+    f = _formula(title="Hệ số rò rỉ", expression="delta_p/p_thu*100", unit="%")
+    f["proposal"]["variables"] = [
+        {"key": "delta_p", "label": "Độ tụt áp", "unit": "bar"},
+        {"key": "p_thu", "label": "Áp suất thử", "unit": "bar"},
+    ]
+    got = chat_calc._rank("Tính ΔP với ΔP = 0,5 bar, Pthu = 10 bar", [f], get_settings().calc)
+    assert got == [f]
+
+
+def test_asked_symbol_of_another_quantity_still_filters():
+    # Công thức có ký hiệu Hy Lạp riêng (δ) mà câu hỏi tính γ: không chọn công thức tính đại lượng khác.
+    f = _formula(title="Sai số trung bình", expression="(delta_max+delta_min)/2", unit="%")
+    f["proposal"]["variables"] = [
+        {"key": "delta_max", "label": "Sai số tương đối lớn nhất", "unit": "%"},
+        {"key": "delta_min", "label": "Sai số tương đối nhỏ nhất", "unit": "%"},
+    ]
+    assert chat_calc._rank("Tính γ khi δmax = 0,2; δmin = 0,1", [f], get_settings().calc) == []
+
+
+def test_mean_modifier_question_reaches_the_gamma_formula(monkeypatch):
+    # I1: basic_calc không trả trung bình; chat_calc tính γ bằng công thức đã duyệt.
+    _llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta_max": {"value": "0.2", "unit": "%"},
+                "delta_min": {"value": "0.1", "unit": "%"},
+            }
+        },
+    )
+    out = chat_calc.try_calc(
+        "Tính γ, biết sai số trung bình lớn nhất và nhỏ nhất lần lượt là 0,2 và 0,1 %",
+        registry=GammaRegistry([_gamma()]),
+    )
+    assert out.kind == "answer" and "0,1 %" in out.summary

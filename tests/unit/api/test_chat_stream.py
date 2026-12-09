@@ -750,3 +750,36 @@ def test_greek_question_without_approved_formula_still_guides(monkeypatch):
     monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([]))
     events = _events(chat_stream.chat_stream_events(ChatRequest(message=GREEK_Q), None))
     assert events[-1]["answer"] == CALCULATION_GUIDE
+
+
+def test_mean_modifier_question_reaches_the_approved_gamma_formula(monkeypatch):
+    """I1: "sai số trung bình lớn nhất/nhỏ nhất" là bổ ngữ; basic_calc không trả trung bình 0,15 %."""
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([_gamma()]))
+    monkeypatch.setattr(
+        "llm.generator.chat_once",
+        lambda *a, **k: json.dumps(
+            {
+                "F1": {
+                    "delta_max": {"value": "0.2", "unit": "%"},
+                    "delta_min": {"value": "0.1", "unit": "%"},
+                }
+            }
+        ),
+    )
+    monkeypatch.setattr(
+        chat_stream.retriever,
+        "retrieve_pinned",
+        lambda query, stems, *a, **k: [_hit("D1042", "γ = δmax − δmin")],
+    )
+    monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
+    contexts: list[str] = []
+
+    def llm(messages, *a, **k):
+        contexts.append("\n".join(m["content"] for m in messages))
+        return iter(["γ = 0,1 % [1]"])
+
+    monkeypatch.setattr(chat_stream.generator, "stream_ollama", llm)
+    question = "Tính γ, biết sai số trung bình lớn nhất và nhỏ nhất lần lượt là 0,2 và 0,1 %"
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=question), None))
+    assert "Trung bình cộng" not in events[-1]["answer"] and "0,15" not in events[-1]["answer"]
+    assert "KẾT QUẢ TÍNH" in contexts[0] and "0,1 %" in contexts[0]
