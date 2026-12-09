@@ -183,7 +183,7 @@ def _resolve_unit(given: object, var_unit: str) -> str | None:
 
 
 _ASSIGN = re.compile(
-    rf"([^;,.\n=:]*?)\s*[=:]\s*([+-]?{NUMBER})(?:\s*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/]))?",
+    rf"([^;,.\n=:]*?)\s*[=:]\s*([+-]?{NUMBER})(?!\s*[/^×*±+\-]|\s*x\s*\d|[.,]?\d)(?:\s*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/]))?",
     re.IGNORECASE,
 )
 

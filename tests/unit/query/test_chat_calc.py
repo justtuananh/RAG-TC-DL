@@ -703,3 +703,45 @@ def test_key_inside_letter_digit_token_still_ranks(monkeypatch):
     f["proposal"]["variables"] = [{"key": "pm", "label": "Đại lượng", "unit": "Pa"}]
     got = chat_calc._rank("Pm100 là 5, tính.", [f], get_settings().calc)
     assert [x["id"] for x in got] == ["F-1"]
+
+
+def _x_var(unit="1"):
+    return [{"key": "x", "label": "Đại lượng x", "unit": unit}]
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["x = 1/2", "x = 5 × 10^-3", "x = 0,2 ± 0,1", "x = 0,1-0,2", "x = 0,1 - 0,2", "x = 2 x 3"],
+)
+def test_assigned_skips_compound_right_hand_side(text):
+    assert chat_calc._assigned(text, _x_var()) == {}
+
+
+def test_compound_value_goes_to_llm_not_silently_wrong(monkeypatch):
+    _llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta_max": {"value": "0.2", "unit": None},
+                "delta_min": {"value": "0.1", "unit": None},
+            }
+        },
+    )
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc("δmax = 0,1-0,2; δmin = 0,1. Tính γ", registry=reg)
+    assert reg.calls == [] or reg.calls[0][2]["delta_max"]["value"] != "0.1"
+    assert out is None or out.kind in ("ask", "answer")
+
+
+def test_assigned_reads_sign_and_vietnamese_numbers():
+    pa = [{"key": "pm", "label": "Áp suất", "unit": "Pa"}]
+    assert chat_calc._assigned("Pm = -3 bar", pa) == {"pm": ("-3", "bar")}
+    assert chat_calc._assigned("x = 1 400", _x_var()) == {"x": ("1400", "1")}
+    assert chat_calc._assigned("x = 1.400", _x_var()) == {"x": ("1400", "1")}
+    assert chat_calc._assigned("x = 0,2.", _x_var()) == {"x": ("0.2", "1")}
+    assert chat_calc._assigned("x=0.1.Tính", _x_var()) == {"x": ("0.1", "1")}
+
+
+def test_assigned_ignores_false_positive_left_hand_sides():
+    assert chat_calc._assigned("Theo QTKĐ 1.061:2021 hãy tính", _x_var()) == {}
+    assert chat_calc._assigned("lần 2: 0,5", _x_var()) == {}
