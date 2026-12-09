@@ -8,7 +8,7 @@ Offline RAG chatbot for **looking up and citing** Vietnamese metrology calibrati
 procedures (QTKĐ — Quy trình Kiểm định) from the documents in `TC_DL/`. Users ask in
 Vietnamese; the bot answers with exact passages + formulas + source citations (file,
 section). The chat runs **fully offline** — every model is local, no cloud API calls.
-General differences, relative errors, user-supplied percentages and unit conversions run deterministically in `query/basic_calc.py` using the Decimal engine. Compliance limits must be extracted from retrieved sources and cited; missing sources mean no compliance verdict. Document formula execution still uses the reviewed-formula flow (`formula_registry/`): a human approves each formula before it can be used.
+General differences, arithmetic means, relative errors, user-supplied percentages and unit conversions run deterministically in `query/basic_calc.py` using the Decimal engine. Compliance limits must be extracted from retrieved sources and cited; missing sources mean no compliance verdict. Document formula execution still uses the reviewed-formula flow (`formula_registry/`): a human approves each formula before it can be used.
 Target prod hardware is a single RTX 5060 8GB box; it must
 scale from the current handful of files to thousands of procedures.
 

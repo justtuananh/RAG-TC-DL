@@ -657,6 +657,252 @@ def test_admin_without_pending_match_gets_the_guide(monkeypatch):
     assert events == [{"type": "done", "answer": CALCULATION_GUIDE, "sources": []}]
 
 
+SCREEN_Q = (
+    "Theo QTKĐ 1.021:2014, giá trị nhiệt độ chuẩn trung bình là bao nhiêu khi lần lượt thu được "
+    "các giá trị tại các lần đo khác nhau là: 10.2, 10.3, 10.4, 10.2, 10.1?"
+)
+GREEK_Q = "Cho δmax=0.2;δmin=0.1.Tính giá trị γ?"
+
+
+def _gamma() -> dict:
+    return {
+        "id": "F037",
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": "QTKD_1.042_2009.docx", "section": "6.3.2.4", "document_id": "D1042"},
+        "proposal": {
+            "title": "Độ lặp lại γ (2)",
+            "expression": "delta_max-delta_min",
+            "unit": "%",
+            "variables": [
+                {"key": "delta_max", "label": "Sai số tương đối lớn nhất", "unit": "%"},
+                {"key": "delta_min", "label": "Sai số tương đối nhỏ nhất", "unit": "%"},
+            ],
+            "conditions": [],
+        },
+    }
+
+
+class GammaRegistry:
+    def __init__(self, formulas):
+        self.formulas = formulas
+
+    def approved(self):
+        return self.formulas
+
+    def pending(self):
+        return []
+
+    def compute(self, fid, revision, inputs, confirmations):
+        from decimal import Decimal
+
+        value = Decimal(inputs["delta_max"]["value"]) - Decimal(inputs["delta_min"]["value"])
+        return {"status": "ok", "value": str(value), "unit": "%"}
+
+
+def _forbid_model(monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Phép tính tất định không gọi mô hình.")
+
+    monkeypatch.setattr("llm.generator.chat_once", forbidden)
+    monkeypatch.setattr("llm.generator.stream_ollama", forbidden)
+
+
+def test_mean_question_is_answered_without_the_model(monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Trung bình cộng không gọi truy hồi hay mô hình.")
+
+    monkeypatch.setattr("retrieval.retriever.retrieve", forbidden)
+    monkeypatch.setattr("llm.generator.stream_ollama", forbidden)
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=SCREEN_Q), None))
+    assert len(events) == 1 and events[0]["type"] == "done"
+    assert "**10,24**" in events[0]["answer"] and "10,4 " not in events[0]["answer"]
+
+
+def _temperature_mean() -> dict:
+    return {
+        "id": "F-k",
+        "revision": 1,
+        "status": "approved",
+        "source": {
+            "file": "QTKĐ_1.021_2014_3.docx",
+            "section": "5.3",
+            "document_id": "QTKĐ_1.021_2014_3",
+        },
+        "proposal": {
+            "title": "Giá trị nhiệt độ chuẩn trung bình t̄c (3) - QTKĐ 1.021",
+            "expression": "mean(t_ci)",
+            "unit": "°C",
+            "variables": [
+                {
+                    "key": "t_ci",
+                    "label": "tci - giá trị nhiệt độ chuẩn tại lần đo thứ i",
+                    "unit": "°C",
+                    "kind": "series",
+                }
+            ],
+            "conditions": [],
+        },
+    }
+
+
+class MeanRegistry:
+    def __init__(self, formulas):
+        self.formulas, self.calls = formulas, []
+
+    def approved(self):
+        return self.formulas
+
+    def pending(self):
+        return []
+
+    def compute(self, fid, revision, inputs, confirmations):
+        self.calls.append(fid)
+        return {"status": "ok", "value": "10.24", "unit": "°C"}
+
+
+def test_approved_mean_formula_of_the_named_document_wins_over_basic_calc(monkeypatch):
+    """Không patch basic_calc: câu trung bình nêu QTKĐ 1.021 đi qua công thức đã duyệt của văn bản đó."""
+    registry = MeanRegistry([_temperature_mean()])
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: registry)
+    monkeypatch.setattr(
+        chat_stream.chat_calc.router,
+        "route_files",
+        lambda q: frozenset({"QTKĐ_1.021_2014_3"}),
+    )
+    monkeypatch.setattr(
+        "llm.generator.chat_once",
+        lambda *a, **k: json.dumps(
+            {"F1": {"t_ci": {"value": ["10.2", "10.3", "10.4", "10.2", "10.1"], "unit": "°C"}}}
+        ),
+    )
+
+    def whole_corpus(*args, **kwargs):
+        raise AssertionError("Kết quả tính tìm nguồn trong tài liệu của công thức.")
+
+    monkeypatch.setattr(chat_stream.retriever, "retrieve", whole_corpus)
+    monkeypatch.setattr(
+        chat_stream.retriever,
+        "retrieve_pinned",
+        lambda query, stems, *a, **k: [
+            _hit("QTKĐ_1.021_2014_3", "Giá trị trung bình t̄c = Σ tci / n")
+        ],
+    )
+    monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
+    contexts: list[str] = []
+
+    def llm(messages, *a, **k):
+        contexts.append("\n".join(m["content"] for m in messages))
+        return iter(["t̄c = 10,24 °C [1]"])
+
+    monkeypatch.setattr(chat_stream.generator, "stream_ollama", llm)
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=SCREEN_Q), None))
+
+    assert registry.calls == ["F-k"]
+    assert "KẾT QUẢ TÍNH" in contexts[0] and "10,24" in contexts[0]
+    assert "10,24" in events[-1]["answer"] and "Trung bình cộng" not in events[-1]["answer"]
+    assert [s["file_stem"] for s in events[-1]["sources"]] == ["QTKĐ_1.021_2014_3"]
+
+
+def test_mean_question_without_approved_formula_falls_back_to_basic_calc(monkeypatch):
+    _forbid_model(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: MeanRegistry([]))
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Trung bình cộng không gọi truy hồi.")
+
+    monkeypatch.setattr("retrieval.retriever.retrieve", forbidden)
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=SCREEN_Q), None))
+
+    assert len(events) == 1 and events[0]["type"] == "done"
+    assert "**10,24**" in events[0]["answer"] and "#cong-thuc/" not in events[0]["answer"]
+
+
+def test_admin_gets_the_basic_mean_and_the_pending_formula_link(monkeypatch):
+    _forbid_model(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: MeanRegistry([]))
+    monkeypatch.setattr(
+        chat_stream.chat_calc, "pending_matches", lambda m, **k: [_pending_formula()]
+    )
+
+    events = _events(
+        chat_stream.chat_stream_events(ChatRequest(message=SCREEN_Q), None, is_admin=True)
+    )
+
+    answer = events[-1]["answer"]
+    assert "**10,24**" in answer and "chờ phê duyệt" in answer and "#cong-thuc/" in answer
+
+
+def test_greek_question_reaches_the_approved_formula(monkeypatch):
+    _forbid_model(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([_gamma()]))
+
+    def whole_corpus(*args, **kwargs):
+        raise AssertionError("Kết quả tính tìm nguồn trong tài liệu của công thức.")
+
+    monkeypatch.setattr(chat_stream.retriever, "retrieve", whole_corpus)
+    monkeypatch.setattr(
+        chat_stream.retriever,
+        "retrieve_pinned",
+        lambda query, stems, *a, **k: [_hit("D1042", "γ = δmax − δmin")],
+    )
+    monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
+    prompts: list[str] = []
+    contexts: list[str] = []
+
+    def llm(messages, *a, **k):
+        prompts.append(messages[-1]["content"])
+        contexts.append("\n".join(m["content"] for m in messages))
+        return iter(["γ = 0,1 % [1]"])
+
+    monkeypatch.setattr(chat_stream.generator, "stream_ollama", llm)
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=GREEK_Q), None))
+    assert events[-1]["answer"] != CALCULATION_GUIDE
+    # Khối kết quả nằm trong ngữ cảnh; bản tóm tắt đã xác minh nằm ở lượt người dùng cuối.
+    assert "KẾT QUẢ TÍNH" in contexts[0] and "0,1 %" in contexts[0]
+    assert "Bộ tính đã tính sẵn" in prompts[0] and "0,1 %" in prompts[0]
+
+
+def test_greek_question_without_approved_formula_still_guides(monkeypatch):
+    _forbid_model(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([]))
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=GREEK_Q), None))
+    assert events[-1]["answer"] == CALCULATION_GUIDE
+
+
+def test_mean_modifier_question_reaches_the_approved_gamma_formula(monkeypatch):
+    """I1: "sai số trung bình lớn nhất/nhỏ nhất" là bổ ngữ; basic_calc không trả trung bình 0,15 %."""
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([_gamma()]))
+    monkeypatch.setattr(
+        "llm.generator.chat_once",
+        lambda *a, **k: json.dumps(
+            {
+                "F1": {
+                    "delta_max": {"value": "0.2", "unit": "%"},
+                    "delta_min": {"value": "0.1", "unit": "%"},
+                }
+            }
+        ),
+    )
+    monkeypatch.setattr(
+        chat_stream.retriever,
+        "retrieve_pinned",
+        lambda query, stems, *a, **k: [_hit("D1042", "γ = δmax − δmin")],
+    )
+    monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
+    contexts: list[str] = []
+
+    def llm(messages, *a, **k):
+        contexts.append("\n".join(m["content"] for m in messages))
+        return iter(["γ = 0,1 % [1]"])
+
+    monkeypatch.setattr(chat_stream.generator, "stream_ollama", llm)
+    question = "Tính γ, biết sai số trung bình lớn nhất và nhỏ nhất lần lượt là 0,2 và 0,1 %"
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=question), None))
+    assert "Trung bình cộng" not in events[-1]["answer"] and "0,15" not in events[-1]["answer"]
+    assert "KẾT QUẢ TÍNH" in contexts[0] and "0,1 %" in contexts[0]
+
+
 # --- Chế độ Tính toán: chỉ bộ tính, không tra tài liệu ---
 
 
@@ -744,8 +990,26 @@ def test_calc_mode_admin_gets_the_pending_formula_link(monkeypatch):
     req = ChatRequest(message="Giá trị trung bình của 1; 2; 3", mode="calc")
     events = _events(chat_stream.chat_stream_events(req, None, is_admin=True))
 
+    # Không công thức đã duyệt: bộ tính cơ bản trả trung bình, quản trị thấy thêm link công thức chờ duyệt.
+    answer = events[-1]["answer"]
     assert seen == [True]
-    assert "chờ phê duyệt" in events[-1]["answer"] and "#cong-thuc/" in events[-1]["answer"]
+    assert "**2**" in answer
+    assert "chờ phê duyệt" in answer and "#cong-thuc/" in answer
+    assert answer.index("**2**") < answer.index("chờ phê duyệt")
+
+
+def test_calc_mode_viewer_gets_the_basic_mean_without_links(monkeypatch):
+    _forbid_document_answers(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "try_calc", lambda *a, **k: None)
+    monkeypatch.setattr(
+        chat_stream.chat_calc, "pending_matches", lambda m, **k: [_pending_formula()]
+    )
+
+    req = ChatRequest(message="Giá trị trung bình của 1; 2; 3", mode="calc")
+    events = _events(chat_stream.chat_stream_events(req, None))
+
+    assert len(events) == 1 and "**2**" in events[0]["answer"]
+    assert "#cong-thuc/" not in events[0]["answer"]
 
 
 # --- Lưới an toàn: model tự tính (QTKĐ 1.021:2014, 10,2 + ... + 10,1 = 52) thì không đưa ra kết quả ---
@@ -755,6 +1019,10 @@ MODEL_SUM = "Giá trị trung bình: $\\overline{t_c} = \\frac{10.2+10.3+10.4+10
 
 
 def _model_computes(monkeypatch):
+    # Câu trung bình không có công thức đã duyệt thì basic_calc trả lời trước khi tới model
+    # (test_mean_question_without_approved_formula_falls_back_to_basic_calc): tắt nó để thử riêng
+    # lưới an toàn phía sau cho trường hợp model vẫn tự tính.
+    monkeypatch.setattr(chat_stream.basic_calc, "try_basic_calc", lambda *a, **k: None)
     monkeypatch.setattr(chat_stream.chat_calc, "try_calc", lambda *a, **k: None)
     monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
     monkeypatch.setattr(

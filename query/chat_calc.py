@@ -27,7 +27,14 @@ from formula_lab.engine import UNITS, Invalid
 from formula_registry.analyze import GREEK_NAME, describe
 from formula_registry.store import Registry
 from llm import generator
-from query.numbers import format_decimal
+from query.numbers import (
+    NUMBER,
+    dot_style,
+    format_decimal,
+    is_ambiguous_dot,
+    normalize_dotted,
+    normalize_minus,
+)
 from retrieval import router
 
 logger = logging.getLogger(__name__)
@@ -37,7 +44,7 @@ _UNITS_BY_LOWER = {k.lower(): k for k in UNITS} | {
     k: v for k, v in _UNIT_ALIASES.items() if v in UNITS
 }
 _UNIT_ALT = "|".join(re.escape(u) for u in sorted(_UNITS_BY_LOWER, key=len, reverse=True))
-_QTY = re.compile(rf"(?<![\w.,])(-?\d+(?:[.,]\d+)?)\s*({_UNIT_ALT})(?![A-Za-zÀ-ỹ/])", re.IGNORECASE)
+_QTY = re.compile(rf"(?<![\w.,])(-?{NUMBER})\s*({_UNIT_ALT})(?![A-Za-zÀ-ỹ/])", re.IGNORECASE)
 _NUMBER = re.compile(r"(?<![\w.,])-?\d+(?:[.,]\d+)?")
 # Câu trả lời "hỏi lại số liệu" của chính module này: lượt sau chỉ gửi số liệu thì ghép với câu hỏi trước.
 ASK_PREFIX = "Chưa đủ số liệu để tính theo công thức"
@@ -63,10 +70,37 @@ class CalcOutcome:
     recheck: bool = False  # lượt "tính sai / tính lại": trả lời tất định, không qua LLM
 
 
+# Chữ Hy Lạp → tên, cùng bảng với bộ phân tích công thức (``analyze.GREEK_NAME``: Δ/∆, µ/μ, κ, ξ, ζ...) để chat và
+# khoá biến khớp nhau. Khoá biến viết bằng tên ("delta_max"), người dùng gõ ký hiệu ("δmax", "ΔP", "∆P"). Thêm dạng
+# chữ biến thể (ϕ ϵ ϑ ϱ ς) và π.
+_GREEK = {g.lower(): name for g, name in GREEK_NAME.items()} | {
+    "ϕ": "phi", "ϵ": "epsilon", "ϑ": "theta", "ϱ": "rho", "ς": "sigma", "π": "pi",
+}  # fmt: skip
+_GREEK_RE = re.compile("|".join(map(re.escape, _GREEK)))
+# Tên → chữ thường chuẩn (delta → δ, mu → μ): chữ đầu tiên của bảng cho mỗi tên.
+_GREEK_NAME = {n: g for g, n in reversed(list(_GREEK.items()))}
+
+
 def _fold(text: str) -> str:
     """Bỏ dấu, chữ Hy Lạp thành tên ASCII như khóa biến của bộ tính ("δmax" -> "deltamax" khớp ``delta_max``)."""
     t = unicodedata.normalize("NFD", text.lower().replace("đ", "d"))
-    return "".join(GREEK_NAME.get(c, c) for c in t if unicodedata.category(c) != "Mn")
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return _GREEK_RE.sub(lambda m: _GREEK[m.group()], t)
+
+
+def _key_forms(text: str) -> set[str]:
+    """Các từ [a-z0-9]+ của câu và mọi cặp từ liền kề ghép lại ("δ max" → "deltamax"), để khớp khoá biến
+    dù người dùng gõ liền, cách hoặc có gạch dưới."""
+    words = re.findall(r"[a-z0-9]+", _fold(text))
+    return set(words) | {a + b for a, b in zip(words, words[1:], strict=False)}
+
+
+def _symbol(key: str) -> str:
+    """Khoá bắt đầu bằng tên chữ Hy Lạp thì đổi phần đó thành chữ: delta_max → δ_max."""
+    name = re.match(r"[a-z]+", key)
+    if name and name.group() in _GREEK_NAME:
+        return _GREEK_NAME[name.group()] + key[name.end() :]
+    return key
 
 
 def _key(name: str) -> str:
@@ -102,21 +136,61 @@ def _decimal(raw: object) -> Decimal | None:
     return d if d.is_finite() else None
 
 
-def _message_numbers(message: str) -> set[Decimal]:
-    """Các số NGUYÊN VĂN trong câu hỏi, so theo giá trị ("0.3" khớp "0,30"), giữ dấu âm."""
-    return {d for d in (_decimal(n) for n in _NUMBER.findall(message)) if d is not None}
+# Số đứng riêng trong câu (không dính vào chữ như "Pm100", "V2.1"), kèm dấu; đọc theo mẫu chung ``NUMBER``.
+_NUMBER_TOKEN = re.compile(rf"(?<![\w.,])[+-]?{NUMBER}")
 
 
-def _same_quantity(value: Decimal, unit: str, message: str) -> tuple[str, str] | None:
+def _number_tokens(text: str) -> list[str]:
+    return _NUMBER_TOKEN.findall(text)
+
+
+def _dot_style(text: str) -> str:
+    """Kiểu dấu chấm của các số trong câu (``query.numbers.dot_style``)."""
+    t = normalize_minus(text)
+    return dot_style(_number_tokens(t), t)
+
+
+def _read_number(raw: str, style: str) -> Decimal | None:
+    """Số trong câu theo kiểu dấu chấm của câu; "1.250" khi kiểu dấu chấm mơ hồ thì không đọc (None)."""
+    if style == "ambiguous" and is_ambiguous_dot(raw):
+        return None
+    return _decimal(normalize_dotted(raw, style))
+
+
+# Gạch ngang cách số bằng khoảng trắng mà không đứng sau chữ số ("lớn nhất là - 0,1", gạch đầu dòng "- 0,2"): không
+# rõ là dấu âm hay gạch đầu dòng. normalize_minus chỉ nối dấu âm sau `=`, `:`, `(`; các chỗ khác số đó không vào tập
+# số nguyên văn, để model trích (thường bỏ dấu) thì hỏi lại thay vì tính trên số đã đổi dấu.
+_UNCLEAR_SIGN = re.compile(r"(?:^|(?<=[^\d\s.,]))[^\S\r\n]*[-–—][^\S\r\n]+$", re.MULTILINE)
+
+
+def _message_numbers(message: str, style: str | None = None) -> set[Decimal]:
+    """Các số NGUYÊN VĂN trong câu hỏi, so theo giá trị ("0.3" khớp "0,30"), giữ dấu âm. Đọc như bộ đọc tất định:
+    "1 400" là 1400, "1.400.000" là 1400000; "1.250" khi kiểu dấu chấm mơ hồ thì không có trong tập (model trích
+    số đó thì hỏi lại)."""
+    text = normalize_minus(message)
+    style = style or _dot_style(text)
+    numbers = set()
+    for m in _NUMBER_TOKEN.finditer(text):
+        d = _read_number(m.group(), style)
+        if d is not None and not _UNCLEAR_SIGN.search(text, 0, m.start()):
+            numbers.add(d)
+    return numbers
+
+
+def _same_quantity(
+    value: Decimal, unit: str, message: str, style: str | None = None
+) -> tuple[str, str] | None:
     """Model đã tự đổi đơn vị ("4.903325 kPa" -> 4903.325 Pa): tìm lại đúng một đại lượng trong câu hỏi có cùng
     giá trị sau quy đổi và trả về số + đơn vị NGUYÊN VĂN của nó (bộ tính tự quy đổi)."""
     target = UNITS.get(unit)
     if target is None:
         return None
     found = []
-    for raw, raw_unit in _QTY.findall(message):
+    text = normalize_minus(message)
+    style = style or _dot_style(text)
+    for raw, raw_unit in _QTY.findall(text):
         u = _norm_unit(raw_unit)
-        d = _decimal(raw)
+        d = _read_number(raw, style)
         if u is None or d is None or UNITS[u][0] != target[0]:
             continue
         if abs(d * Decimal(UNITS[u][1]) - value * Decimal(target[1])) <= abs(
@@ -144,6 +218,222 @@ def _norm_unit(raw: object) -> str | None:
         return None
     u = raw.strip()
     return _UNITS_BY_LOWER.get(u.lower()) if u else None
+
+
+# Biến không thứ nguyên (% hoặc 1): câu hỏi không ghi đơn vị thì nhận chính đơn vị của biến. Biến có thứ nguyên
+# (Pa, bar, °C...) không bao giờ được đoán đơn vị.
+_UNITLESS_DEFAULT = frozenset({"1", "%"})
+
+
+def _resolve_unit(given: object, var_unit: str) -> str | None:
+    unit = _norm_unit(given)
+    if unit:
+        return unit
+    # Đơn vị gõ tay của biến ("r/min") không có trong bảng UNITS: chỉ nhận khi đúng y hệt đơn vị đó.
+    if str(given or "").strip() == var_unit:
+        return var_unit
+    if not str(given or "").strip() and var_unit in _UNITLESS_DEFAULT:
+        return var_unit
+    return None
+
+
+_ASSIGN = re.compile(
+    rf"([^;,.\n=:]*?)\s*[=:]\s*([+-]?{NUMBER})(?:[^\S\r\n]*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/]))?",
+    re.IGNORECASE,
+)
+# Vế phải là một số đơn chỉ khi sau số (và đơn vị) là: hết câu, xuống dòng, ")", "?", "!", dấu chấm không theo sau
+# bởi chữ số hay dấu chấm, "," hoặc ";" rồi một từ/hết dòng, "(" rồi một từ (lời chú thích), hoặc khoảng trắng rồi một
+# từ không thuộc _RHS_BAD_WORDS. Mọi thứ khác (dải số "0,2 – 0,3" / "0,2 ~ 0,3" / "0,2 đến 0,3", phép tính "1/2",
+# "0,2 · 10⁻¹", số mũ "2e-3", danh sách "0,2, 0,3", "0,2...", "0,2 %FS") làm biến đó mơ hồ: bỏ cả số model trích
+# để hỏi lại. Chỉ xét trong cùng dòng: gạch đầu dòng "- δmin = ..." của dòng sau không phải toán tử.
+_RHS_PAREN_UNIT = re.compile(rf"[^\S\r\n]*\([^\S\r\n]*({_UNIT_ALT}|%)[^\S\r\n]*\)", re.IGNORECASE)
+_RHS_END = re.compile(
+    r"[^\S\r\n]*(?:$|[\r\n)?!]|\.(?![.\d])|[,;](?=[^\S\r\n]*(?:[^\W\d_]|\(|[\r\n]|$))|\((?=[^\W\d_]))"
+)
+_RHS_WORD = re.compile(r"[^\S\r\n]+([^\W\d_]+)")
+_RHS_BAD_WORDS = frozenset("den toi hoac tro x nhan chia cong tru e".split())
+# Vế trái là phép so sánh ("δmax <= 0,2", "δmin ≥ 0,1", "δ ≈ 0,2") hoặc vế phải là cận/xấp xỉ ("δmax = khoảng
+# 0,2", "δmax: < 0,2"): số đó không phải giá trị của biến, biến mơ hồ.
+_COMPARE = re.compile(rf"([^;,.\n=:<>≤≥≈~≠!]*?)[^\S\r\n]*[<>≤≥≈~≠!]=?[^\S\r\n]*[+-]?{NUMBER}")
+_QUALIFIED = re.compile(
+    r"([^;,.\n=:]*?)\s*[=:][^\S\r\n]*(?:[<>≤≥≈~±]|(?:khoảng|xấp xỉ|chừng|cỡ|tối đa|tối thiểu|dưới|trên"
+    r"|không quá|nhỏ hơn|lớn hơn|gần)\b)",
+    re.IGNORECASE,
+)
+
+
+# Từ ngay sau số mà bảng UNITS không biết ("0,2 ppm", "5 kgf/cm2", "3 (mbar)"): có dạng đơn vị thì là đơn vị người
+# dùng ghi, không phải lời văn. Chỉ coi là đơn vị khi trông như ký hiệu: không dấu tiếng Việt, ngắn, không phải hư từ
+# không dấu ("0,2 va ...", "0,2 thi ...") và không phải vế trái của phép gán kế tiếp ("x = 0,2 y = 0,3").
+_RHS_TOKEN = re.compile(r"[^\S\r\n]+([^\s;,()?!=:]+)")
+_RHS_PAREN_TOKEN = re.compile(r"[^\S\r\n]*\([^\S\r\n]*([^\s;,()?!=:]+)[^\S\r\n]*\)")
+_UNIT_LIKE = re.compile(r"(?=\D*[A-Za-zµμΩ°%])[A-Za-z0-9µμΩ°%²³·^/._-]{1,12}")
+_UNIT_SYMBOL = re.compile(r"[\d/°µμΩ%²³·^.]")
+_PROSE_WORDS = (
+    _STOP
+    | _RHS_BAD_WORDS
+    | frozenset(
+        "con sau truoc lan nhe nha nhi a ah ok thoi roi nen vay vi di nao ha ta em anh chi tren duoi hon kem "
+        "cung vs and or then with is are if so".split()
+    )
+)
+
+
+def _unit_like(token: str) -> bool:
+    if not _UNIT_LIKE.fullmatch(token):
+        return False
+    return bool(_UNIT_SYMBOL.search(token)) or token.lower() not in _PROSE_WORDS
+
+
+def _written_unit(text: str, pos: int) -> tuple[str, int] | None:
+    """Từ dạng đơn vị (bảng UNITS không biết) ngay sau số ở ``pos``, trần hoặc trong ngoặc: (từ, vị trí sau nó)."""
+    m = _RHS_PAREN_TOKEN.match(text, pos)
+    if m:
+        return (m.group(1), m.end()) if _unit_like(m.group(1)) else None
+    m = _RHS_TOKEN.match(text, pos)
+    if not m:
+        return None
+    token = m.group(1).rstrip(".")
+    after = m.start(1) + len(token)
+    if not token or re.match(r"[^\S\r\n]*[=:]", text[after:]) or not _unit_like(token):
+        return None
+    return token, after
+
+
+def _single_end(text: str, pos: int) -> bool:
+    if _RHS_END.match(text, pos):
+        return True
+    word = _RHS_WORD.match(text, pos)
+    return bool(word) and _fold(word.group(1)) not in _RHS_BAD_WORDS
+
+
+# Hết vế của một phép gán: ";", xuống dòng, hết câu (". ? !") hoặc dấu gán / so sánh của phép gán kế tiếp
+# ("δmax = 0,2 và δmin = 0,1": số 0,1 thuộc δmin).
+_CLAUSE_END = re.compile(r"[;\r\n=:<>≤≥≈?!]|\.(?!\d)")
+# Lời chú thích trong ngoặc mở đầu bằng chữ ("(đo 3 lần, lấy trung bình)").
+_NOTE = re.compile(r"\((?=[^\W\d_])[^()\r\n]*\)")
+
+
+def _another_number(text: str, pos: int, others: set[str] = frozenset()) -> bool:
+    """Còn một số khác trong cùng vế sau giá trị vừa đọc ("δmax = 0,2 hay 0,3", "0,2 với 0,3", "0,2 or 0,3",
+    "0,2 rồi sau đó 0,3"): không biết số nào là giá trị, biến mơ hồ, bất kể từ nối là gì. Ngoại lệ duy nhất: chữ
+    giữa hai số gọi tên một biến KHÁC của công thức (``others``: "δmax = 0,2 và sai số nhỏ nhất 0,1"), số sau thuộc
+    biến đó. Trong lời chú thích trong ngoặc, số đếm theo sau bởi một từ không phải đơn vị ("đo 3 lần") không tính;
+    mã văn bản cũng không."""
+    end = _CLAUSE_END.search(text, pos)
+    clause = _DOC_CODE.sub(" ", text[pos : end.start() if end else len(text)])
+
+    def note(m: re.Match) -> str:
+        body = m.group()
+        for n in reversed(list(_NUMBER_TOKEN.finditer(body))):
+            word = re.match(r"[^\S\r\n]+([^\W\d_]+)", body[n.end() :])
+            if word and _norm_unit(word.group(1)) is None:
+                body = body[: n.start()] + " " * len(n.group()) + body[n.end() :]
+        return body
+
+    nxt = _NUMBER_TOKEN.search(_NOTE.sub(note, clause))
+    if not nxt:
+        return False
+    between = clause[: nxt.start()]
+    return not ((_tokens(between, min_len=1) | _key_forms(between)) & others)
+
+
+def _naming_forms(v: dict) -> set[str]:
+    """Các dạng (đã bỏ dấu) gọi tên một biến: từ của nhãn, khoá, ký hiệu đầu nhãn."""
+    forms = _tokens(v.get("label") or "", min_len=1) | {_fold(v["key"]).replace("_", "")}
+    head = _label_head(v)
+    return forms | {head} if head else forms
+
+
+def _label_head(v: dict) -> str | None:
+    """Ký hiệu ở đầu nhãn biến ("δmax - Sai số tương đối lớn nhất" → "deltamax"): dạng người dùng gõ cho biến có
+    khoá khác ký hiệu ("dmax")."""
+    head = re.split(r"\s+[-–—]\s+", v.get("label") or "", maxsplit=1)
+    if len(head) < 2 or not 0 < len(head[0].strip()) <= 12:
+        return None
+    return _key(head[0]) or None
+
+
+def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]:
+    return _read_assigned(message, variables)[0]
+
+
+def _read_assigned(
+    message: str, variables: list[dict], style: str | None = None
+) -> tuple[dict[str, tuple[str, str]], set[str]]:
+    """ "Ký hiệu = số [đơn vị]" trong câu hỏi, đọc tất định: vế trái là đoạn từ dấu ; , . xuống dòng gần nhất
+    tới dấu = hay :; khớp khoá biến bằng từ cuối hoặc hai từ cuối ghép lại ("δ max" → "deltamax").
+
+    Trả (giá trị đọc được, khoá mơ hồ). ``style``: kiểu dấu chấm (``query.numbers.dot_style``), mặc định tính
+    trên chính câu này."""
+    return _scan_assigned(message, variables, style)[:2]
+
+
+def _scan_assigned(
+    message: str, variables: list[dict], style: str | None = None
+) -> tuple[dict[str, tuple[str, str]], set[str], list[tuple[int, int]]]:
+    """Như ``_read_assigned``, kèm vị trí (trên câu đã chuẩn hoá dấu trừ) các phép gán đã đọc được."""
+    singles = [v for v in variables if v.get("kind") != "series"]
+    by_form = {h: v for v in singles if (h := _label_head(v))}
+    by_form |= {_fold(v["key"]).replace("_", ""): v for v in singles}
+    out: dict[str, tuple[str, str]] = {}
+    ambiguous: set[str] = set()
+    spans: list[tuple[int, int]] = []
+    text = normalize_minus(message)
+    style = style or _dot_style(text)
+
+    def variable(left: str) -> dict | None:
+        words = re.findall(r"[a-z0-9]+", _fold(left))
+        forms = [words[-1]] if words else []
+        if len(words) >= 2:
+            forms.append(words[-2] + words[-1])
+        return next((by_form[f] for f in forms if f in by_form), None)
+
+    for m in (*_COMPARE.finditer(text), *_QUALIFIED.finditer(text)):
+        v = variable(m.group(1))
+        if v is not None:
+            ambiguous.add(v["key"])
+    for m in _ASSIGN.finditer(text):
+        v = variable(m.group(1))
+        if v is None:
+            continue
+        raw, unit_raw, end = m.group(2), m.group(3), m.end()
+        if unit_raw is None:
+            paren = _RHS_PAREN_UNIT.match(text, end)
+            if paren:
+                unit_raw, end = paren.group(1), paren.end()
+            else:
+                written = _written_unit(text, end)
+                if written:
+                    # Đơn vị ghi tay đúng y hệt đơn vị của biến ("r/min") thì nhận; đơn vị lạ ("ppm") không được coi
+                    # như không ghi đơn vị (mặc định %): mơ hồ, bỏ cả số model trích để hỏi lại.
+                    if written[0] != v["unit"]:
+                        ambiguous.add(v["key"])
+                        continue
+                    unit_raw, end = written
+        others = set().union(*(_naming_forms(w) for w in variables if w is not v)) - _naming_forms(
+            v
+        )
+        if (
+            not _single_end(text, end)
+            or _another_number(text, end, others)
+            or (style == "ambiguous" and is_ambiguous_dot(raw))
+        ):
+            # Vế phải không phải một số đơn, hoặc "1.250" không rõ thập phân hay nghìn: mơ hồ, bỏ cả số model trích.
+            ambiguous.add(v["key"])
+            continue
+        unit = _resolve_unit(unit_raw, v["unit"])
+        if unit:
+            got = (normalize_dotted(raw, style), unit)
+            # Cùng ký hiệu gán hai lần với hai giá trị khác nhau: mơ hồ, bỏ để hỏi lại (cùng giá trị thì giữ).
+            if v["key"] in out and (Decimal(out[v["key"]][0]), out[v["key"]][1]) != (
+                Decimal(got[0]),
+                got[1],
+            ):
+                ambiguous.add(v["key"])
+            out[v["key"]] = got
+            spans.append((m.start(2), end))
+    return {k: x for k, x in out.items() if k not in ambiguous}, ambiguous, spans
 
 
 _fmt = format_decimal
@@ -208,28 +498,58 @@ def _asked_quantity(message: str) -> set[str]:
     return _tokens(_VALUE_OF.sub(" ", m.group(1))) - _ASK_FILLER if m else set()
 
 
+def _symbol_tokens(text: str) -> set[str]:
+    """Từ (đã bỏ dấu) của các chữ viết bằng ký hiệu Hy Lạp trong câu: "ΔP" → "deltap"."""
+    return {
+        t
+        for w in re.findall(r"\w+", text)
+        if _GREEK_RE.search(w.lower())
+        for t in re.findall(r"[a-z0-9]+", _fold(w))
+    }
+
+
+def _names_symbol(proposal: dict) -> bool:
+    """Công thức tự gọi tên bằng ký hiệu Hy Lạp (trong tên, nhãn hoặc khoá biến "delta_max")."""
+    texts = [proposal.get("title", "")] + [
+        v.get("label", "") for v in proposal.get("variables") or []
+    ]
+    return any(_GREEK_RE.search(t.lower()) for t in texts) or any(
+        _symbol(v.get("key", "")) != v.get("key", "") for v in proposal.get("variables") or []
+    )
+
+
 def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
     """Công thức đã duyệt mà câu hỏi nhắc tới các biến của nó (nhãn hoặc ký hiệu)."""
     msg = _tokens(message)
     msg_single = _tokens(message, min_len=1)
+    msg_keys = _key_forms(message)
     asked = _asked_quantity(message)
+    symbols = _symbol_tokens(message)
     scored = []
     for f in formulas:
         p = f["proposal"]
         variables = p.get("variables") or []
         # Câu hỏi nêu đại lượng cần tính ("độ lệch chuẩn"): công thức phải nói tới đúng đại lượng đó trong tên
         # hoặc nhãn biến. Chỉ trùng nhãn biến ("số đọc") thì công thức tính đại lượng khác (trung bình).
-        named = _tokens(p.get("title", "")) | {
-            t for v in variables for t in _tokens(v.get("label", "") + " " + v.get("key", ""))
-        }
-        if asked - named:
+        names = [p.get("title", "")] + [
+            v.get("label", "") + " " + v.get("key", "") for v in variables
+        ]
+        # _key_forms: khoá "delta_p" cho cả "deltap" (người dùng gõ "ΔP").
+        named = set().union(*(_tokens(x) | _key_forms(x) for x in names))
+        missing = asked - named
+        # Ký hiệu Hy Lạp người dùng thêm ("Tính ΔP", "Tính độ tụt áp ΔP") mà công thức không gọi tên bằng ký hiệu nào:
+        # không dùng để loại. Công thức có ký hiệu riêng (γ, δ...) thì ký hiệu được hỏi vẫn phải khớp.
+        if missing and not _names_symbol(p):
+            missing -= symbols
+        if missing:
             continue
         per_var = []
         for v in variables:
             label = _tokens(v.get("label", ""))
             hit = len(label & msg) / len(label) if label else 0.0
-            key = _key(v.get("key", ""))
-            if len(key) >= 2 and key in msg:
+            key = _fold(v.get("key", "")).replace("_", "")
+            head = _label_head(v)
+            if any(len(k) >= 2 and (k in msg or k in msg_keys) for k in (key, head) if k):
                 hit = 1.0
             per_var.append(hit)
         # Bản nháp chưa có biến chỉ khớp được theo tên; công thức đã duyệt luôn có biến.
@@ -246,59 +566,24 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
     return [f for *_, f in scored[: cfg.max_formulas]]
 
 
-# "δmax=0,2", "Pm = 42 bar": ký hiệu gán số, đơn vị (nếu có) đứng ngay sau. Không đơn vị thì sau số phải là dấu câu
-# hoặc hết câu; "x = 5 vòng/giây", "δ = 0,2 khi ..." để model đọc.
-_ASSIGN = re.compile(
-    rf"(?<!\w)([^\W\d_]\w{{0,11}})\s*=\s*(-?\d+(?:[.,]\d+)?)(?!\d)"
-    rf"(?:\s*({_UNIT_ALT})(?![A-Za-zÀ-ỹ/])|(?!\s*[^\s.,;:!?)]))",
-    re.IGNORECASE,
-)
+def _shown(key: str) -> str:
+    sym = _symbol(key)
+    return f" (ký hiệu {sym})" if sym != key else ""
 
 
-def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]:
-    """Biến được gán số rõ ràng bằng khóa hoặc ký hiệu đầu nhãn ("δmax - sai số ..."). Không đơn vị thì dùng đơn
-    vị của biến trong công thức đã duyệt (kết quả nêu lại số kèm đơn vị để người dùng đối chiếu)."""
-    by_name: dict[str, dict] = {}
-    for v in variables:
-        if v.get("kind") == "series":
-            continue
-        symbol = (
-            v.get("label", "").split(" - ", 1)[0].strip() if " - " in v.get("label", "") else ""
-        )
-        for name in (v["key"], symbol):
-            if name and len(name) <= 12 and _key(name):
-                by_name[_key(name)] = v
-    out: dict[str, tuple[str, str]] = {}
-    for symbol, number, unit in _ASSIGN.findall(message):
-        v = by_name.get(_key(symbol))
-        d = _decimal(number)
-        if v is None or d is None:
-            continue
-        u = _norm_unit(unit) if unit else v["unit"]
-        if u:
-            out[v["key"]] = (format(d, "f"), u)
-    return out
-
-
-def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[str, str]]]:
-    """{id công thức: {biến: (số, đơn vị chuẩn)}} từ số liệu NGUYÊN VĂN trong câu hỏi. Cặp "ký hiệu = số" đọc tất
-    định và thắng số model trích; đủ mọi biến của một công thức thì không gọi model."""
-    assigned = {f["id"]: _assigned(message, f["proposal"]["variables"]) for f in cands}
-    if any(len(assigned[f["id"]]) == len(f["proposal"]["variables"]) for f in cands):
-        return assigned
-    by_model = _extract_by_model(message, cands, cfg)
-    return {f["id"]: by_model.get(f["id"], {}) | assigned[f["id"]] for f in cands}
-
-
-def _extract_by_model(
-    message: str, cands: list[dict], cfg
+def _extract(
+    message: str, cands: list[dict], cfg, style: str | None = None, verbatim: str | None = None
 ) -> dict[str, dict[str, tuple[str, str]]]:
-    """Model đọc số liệu (JSON); mỗi số phải có NGUYÊN VĂN trong câu hỏi."""
+    """{id công thức: {biến: (số, đơn vị chuẩn)}} từ số liệu NGUYÊN VĂN trong câu hỏi.
+
+    ``verbatim``: đoạn chữ để kiểm số model trích (mặc định chính câu hỏi); ``_unassigned_text`` bỏ các số người
+    dùng đã gán cho ký hiệu khác."""
+    verbatim = message if verbatim is None else verbatim
     lines = []
     for n, f in enumerate(cands, 1):
         p = f["proposal"]
         vs = "; ".join(
-            f'{v["key"]} = "{v.get("label", "")}" (đơn vị {v["unit"]}'
+            f'{v["key"]}{_shown(v["key"])} = "{v.get("label", "")}" (đơn vị {v["unit"]}'
             + (", danh sách số" if v.get("kind") == "series" else "")
             + ")"
             for v in p["variables"]
@@ -326,7 +611,7 @@ def _extract_by_model(
         data = json.loads(raw)
     except json.JSONDecodeError:
         return {}
-    msg_numbers = _message_numbers(message)
+    msg_numbers = _message_numbers(verbatim, style)
     out: dict[str, dict[str, tuple[str, str]]] = {}
     for n, f in enumerate(cands, 1):
         got = data.get(f"F{n}") if isinstance(data, dict) else None
@@ -340,15 +625,18 @@ def _extract_by_model(
         # Model hay ghi ký hiệu thay cho khóa biến ("δmax" cho delta_max): so theo dạng đã bỏ dấu.
         got = {_key(k): e for k, e in got.items()}
         keep: dict[str, tuple[str, str]] = {}
+        rejected = (
+            False  # có số kèm đơn vị model ghi nhưng sai loại: giữ mục (rỗng) để biết đã bị loại
+        )
         for v in f["proposal"]["variables"]:
             e = got.get(_key(v["key"]))
+            if e is None and _label_head(v):
+                e = got.get(_label_head(v))
             if not isinstance(e, dict):
                 continue
-            # Đơn vị gõ tay của biến ("r/min") không có trong bảng UNITS: chỉ nhận khi đúng y hệt đơn vị đó.
-            raw_unit = str(e.get("unit") or "").strip()
-            unit = _norm_unit(raw_unit) or (
-                v["unit"] if v["unit"] == "1" or raw_unit == v["unit"] else None
-            )
+            given = e.get("unit")
+            unit = _resolve_unit(given, v["unit"])
+            rejected = rejected or (unit is None and bool(str(given or "").strip()))
             raw = e.get("value")
             if v.get("kind") != "series" and isinstance(raw, list) and len(raw) == 1:
                 raw = raw[0]  # model đôi khi bọc một số trong mảng: "h": {"value": [0.5]}
@@ -358,15 +646,59 @@ def _extract_by_model(
                 )
                 values = [_verbatim(x, msg_numbers) for x in items if str(x).strip()]
                 value = values if values and None not in values else None
+                # Danh sách số thường viết trần ("200, 200.2, 200.1"): nhận đơn vị model ghi khi nó ghi cạnh một số
+                # trong danh sách, hoặc đúng đơn vị của chính biến; đơn vị khác không ghi trong câu thì không.
+                written = value is not None and (
+                    str(given or "").strip() == v["unit"]
+                    or any(_unit_written(x, given, verbatim, style) for x in value)
+                )
             else:
                 value = _verbatim(raw, msg_numbers)
+                written = value is not None and _unit_written(value, given, verbatim, style)
                 d = _decimal(raw)
                 if value is None and unit and d is not None:
-                    value, unit = _same_quantity(d, unit, message) or (None, unit)
+                    # Đại lượng tìm lại trong câu mang chính đơn vị ghi cạnh số đó.
+                    value, unit = _same_quantity(d, unit, verbatim, style) or (None, unit)
+                    written = value is not None
+            if value is not None and unit and not written:
+                # Đơn vị model ghi mà câu hỏi không ghi cạnh số đó ("Pcd = 40" → model "40 bar"): không nhận; chỉ
+                # biến không thứ nguyên (% / 1) mới lấy đơn vị mặc định, biến có thứ nguyên thì thiếu → hỏi lại.
+                unit = _resolve_unit(None, v["unit"])
             if value is not None and unit:
                 keep[v["key"]] = (value, unit)
-        out[f["id"]] = keep
+        if keep or rejected:
+            out[f["id"]] = keep
     return out
+
+
+_UNIT_AFTER = re.compile(rf"[^\S\r\n]*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/])", re.IGNORECASE)
+
+
+def _unit_written(value: str, given: object, text: str, style: str | None = None) -> bool:
+    """Đơn vị model ghi (``given``) có được viết ngay cạnh số ``value`` trong câu ("40 bar", "40 (bar)",
+    "300 r/min"). Model không ghi đơn vị thì không có gì phải kiểm."""
+    raw_given = str(given or "").strip()
+    if not raw_given:
+        return True
+    target = _norm_unit(raw_given) or raw_given
+    d = _decimal(value)
+    if d is None:
+        return False
+    t = normalize_minus(text)
+    style = style or _dot_style(t)
+    for m in _NUMBER_TOKEN.finditer(t):
+        n = _read_number(m.group(), style)
+        if n is None or abs(n) != abs(d):
+            continue
+        qty = _UNIT_AFTER.match(t, m.end())
+        paren = _RHS_PAREN_UNIT.match(t, m.end())
+        found = (qty and qty.group(1)) or (paren and paren.group(1))
+        if found and (_norm_unit(found) or found) == target:
+            return True
+        hand = _written_unit(t, m.end())
+        if hand and hand[0] == raw_given:
+            return True
+    return False
 
 
 def _constraint(v: dict) -> str:
@@ -446,22 +778,61 @@ def _same_kind(unit: str, var_unit: str) -> bool:
     return UNITS.get(unit, ("?",))[0] == UNITS.get(var_unit, ("!",))[0]
 
 
+def _unassigned_text(message: str, spans: list[tuple[int, int]]) -> str:
+    """Câu hỏi (đã chuẩn hoá dấu trừ) với vế phải các phép gán đã đọc được thay bằng khoảng trắng: số người dùng gán
+    cho một ký hiệu ("δmax=0,2") không được model lấy cho biến khác ("sai số nhỏ nhất" → 0,2)."""
+    text = list(normalize_minus(message))
+    for a, b in spans:
+        text[a:b] = " " * (b - a)
+    return "".join(text)
+
+
 def _extract_lines(
     lines: list[str], cands: list[dict], cfg
 ) -> dict[str, dict[str, tuple[str, str]]]:
-    """Trích từng dòng theo thứ tự; dòng sau ghi đè đại lượng dòng trước (câu sửa số liệu). Giá trị ở dòng
-    sửa mà khác loại đơn vị với biến ("phải là 4903325 Pa" cho biến chiều cao) bị bỏ: đó là kết quả người dùng
-    tự nêu, không phải số liệu đầu vào."""
+    """Trích từng dòng theo thứ tự; dòng sau ghi đè đại lượng dòng trước (câu sửa số liệu).
+
+    Mỗi dòng đọc "ký hiệu = số" tất định như câu hỏi đơn (``_read_assigned``): số tất định thắng số model trích,
+    khoá mơ hồ trong dòng đó ("δmax = 0,25 – 0,3") bị bỏ cả giá trị dòng trước để hỏi lại. Kiểu dấu chấm tính trên
+    cả chuỗi. Giá trị ở dòng sửa mà khác loại đơn vị với biến ("phải là 4903325 Pa" cho biến chiều cao) bị bỏ: đó là
+    kết quả người dùng tự nêu, không phải số liệu đầu vào."""
     units = {f["id"]: {v["key"]: v["unit"] for v in f["proposal"]["variables"]} for f in cands}
+    style = _dot_style("\n".join(lines))
     out: dict[str, dict[str, tuple[str, str]]] = {}
     for n, line in enumerate(lines):
         if not _NUMBER.search(line):
             continue
-        for fid, vals in _extract(line, cands, cfg).items():
-            for key, (value, unit) in vals.items():
+        scan = {f["id"]: _scan_assigned(line, f["proposal"]["variables"], style) for f in cands}
+        # Model chỉ cần khi còn biến chưa có số, hoặc (dòng sửa) còn số ngoài các phép gán đã đọc.
+        consumed = {i for got in scan.values() for a, b in got[2] for i in range(a, b)}
+        leftover = any(
+            m.start() not in consumed for m in _NUMBER_TOKEN.finditer(normalize_minus(line))
+        )
+        todo = [
+            f
+            for f in cands
+            if (n and leftover)
+            or any(
+                v["key"] not in scan[f["id"]][0]
+                and (n == 0 or v["key"] not in out.get(f["id"], {}))
+                for v in f["proposal"]["variables"]
+            )
+        ]
+        spans = [span for got in scan.values() for span in got[2]]
+        llm = _extract(line, todo, cfg, style, _unassigned_text(line, spans)) if todo else {}
+        for f in cands:
+            fid = f["id"]
+            got, ambiguous, _ = scan[fid]
+            for key, (value, unit) in {**llm.get(fid, {}), **got}.items():
+                if key in ambiguous:
+                    continue
                 if n and not isinstance(value, list) and not _same_kind(unit, units[fid][key]):
                     continue
                 out.setdefault(fid, {})[key] = (value, unit)
+            for key in ambiguous & set(out.get(fid, {})):
+                del out[fid][key]
+            if fid in out and not out[fid]:
+                del out[fid]
     return out
 
 
@@ -508,7 +879,33 @@ def try_calc(
     if not _NUMBER.search(message):  # chỉ nêu tên công thức: hỏi đủ số liệu của công thức khớp nhất
         return _ask(cands[0], cands[0]["proposal"]["variables"])
     try:
-        extracted = _extract_lines(chain, cands, cfg) if chain else _extract(message, cands, cfg)
+        if chain:
+            extracted = llm = _extract_lines(chain, cands, cfg)
+        else:
+            # "ký hiệu = số" đọc tất định, thắng số model trích; LLM chỉ lo công thức còn thiếu biến.
+            scan = {f["id"]: _scan_assigned(message, f["proposal"]["variables"]) for f in cands}
+            read = {fid: (got, ambiguous) for fid, (got, ambiguous, _) in scan.items()}
+            assigned = {fid: got for fid, (got, _) in read.items()}
+            spans = [span for got in scan.values() for span in got[2]]
+            todo = [
+                f
+                for f in cands
+                if any(v["key"] not in assigned[f["id"]] for v in f["proposal"]["variables"])
+            ]
+            llm = (
+                _extract(message, todo, cfg, verbatim=_unassigned_text(message, spans))
+                if todo
+                else {}
+            )
+            # Biến bị gán hai giá trị khác nhau là mơ hồ: bỏ cả số model trích để hỏi lại.
+            extracted = {
+                f["id"]: {
+                    k: x
+                    for k, x in {**llm.get(f["id"], {}), **assigned[f["id"]]}.items()
+                    if k not in read[f["id"]][1]
+                }
+                for f in cands
+            }
     except Exception as exc:  # noqa: BLE001
         logger.warning("Không trích được số liệu để tính: %s", exc)
         return None
@@ -582,6 +979,13 @@ def try_calc(
     if partial is not None:
         _, f, missing = partial
         return _ask(f, missing)
+    # LLM không trả mục nào cho công thức (khác "mục rỗng": số bị loại vì sai đơn vị, vẫn để luồng hướng dẫn): hỏi lại.
+    if cands[0]["id"] not in llm:
+        return _ask(cands[0], cands[0]["proposal"]["variables"])
+    # Mọi số của công thức khớp nhất đều bị bỏ vì mơ hồ ("δmax = 0,2 ppm" đơn vị lạ, dải số): hỏi lại, không để
+    # luồng chat tự tính.
+    if not chain and read[cands[0]["id"]][1]:
+        return _ask(cands[0], cands[0]["proposal"]["variables"])
     return None
 
 
