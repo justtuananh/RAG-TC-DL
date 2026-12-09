@@ -24,7 +24,7 @@ from decimal import Decimal, InvalidOperation
 
 from core.settings_loader import get_settings
 from formula_lab.engine import UNITS, Invalid
-from formula_registry.analyze import describe
+from formula_registry.analyze import GREEK_NAME, describe
 from formula_registry.store import Registry
 from llm import generator
 from query.numbers import (
@@ -70,14 +70,15 @@ class CalcOutcome:
     recheck: bool = False  # lượt "tính sai / tính lại": trả lời tất định, không qua LLM
 
 
-# Chữ Hy Lạp thường → tên. Khoá biến viết bằng tên ("delta_max"), người dùng gõ ký hiệu ("δmax", "ΔP").
-_GREEK = {
-    "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "η": "eta",
-    "θ": "theta", "λ": "lambda", "μ": "mu", "µ": "mu", "ν": "nu", "π": "pi", "ρ": "rho",
-    "σ": "sigma", "τ": "tau", "φ": "phi", "χ": "chi", "ψ": "psi", "ω": "omega",
+# Chữ Hy Lạp → tên, cùng bảng với bộ phân tích công thức (``analyze.GREEK_NAME``: Δ/∆, µ/μ, κ, ξ, ζ...) để chat và
+# khoá biến khớp nhau. Khoá biến viết bằng tên ("delta_max"), người dùng gõ ký hiệu ("δmax", "ΔP", "∆P"). Thêm dạng
+# chữ biến thể (ϕ ϵ ϑ ϱ ς) và π.
+_GREEK = {g.lower(): name for g, name in GREEK_NAME.items()} | {
+    "ϕ": "phi", "ϵ": "epsilon", "ϑ": "theta", "ϱ": "rho", "ς": "sigma", "π": "pi",
 }  # fmt: skip
-_GREEK_RE = re.compile("|".join(_GREEK))
-_GREEK_NAME = {v: k for k, v in reversed(list(_GREEK.items()))}
+_GREEK_RE = re.compile("|".join(map(re.escape, _GREEK)))
+# Tên → chữ thường chuẩn (delta → δ, mu → μ): chữ đầu tiên của bảng cho mỗi tên.
+_GREEK_NAME = {n: g for g, n in reversed(list(_GREEK.items()))}
 
 
 def _fold(text: str) -> str:
@@ -306,6 +307,53 @@ def _single_end(text: str, pos: int) -> bool:
     return bool(word) and _fold(word.group(1)) not in _RHS_BAD_WORDS
 
 
+# Hết vế của một phép gán: ";", xuống dòng, hết câu (". ? !") hoặc dấu gán / so sánh của phép gán kế tiếp
+# ("δmax = 0,2 và δmin = 0,1": số 0,1 thuộc δmin).
+_CLAUSE_END = re.compile(r"[;\r\n=:<>≤≥≈?!]|\.(?!\d)")
+# Lời chú thích trong ngoặc mở đầu bằng chữ ("(đo 3 lần, lấy trung bình)").
+_NOTE = re.compile(r"\((?=[^\W\d_])[^()\r\n]*\)")
+
+
+def _another_number(text: str, pos: int, others: set[str] = frozenset()) -> bool:
+    """Còn một số khác trong cùng vế sau giá trị vừa đọc ("δmax = 0,2 hay 0,3", "0,2 với 0,3", "0,2 or 0,3",
+    "0,2 rồi sau đó 0,3"): không biết số nào là giá trị, biến mơ hồ, bất kể từ nối là gì. Ngoại lệ duy nhất: chữ
+    giữa hai số gọi tên một biến KHÁC của công thức (``others``: "δmax = 0,2 và sai số nhỏ nhất 0,1"), số sau thuộc
+    biến đó. Trong lời chú thích trong ngoặc, số đếm theo sau bởi một từ không phải đơn vị ("đo 3 lần") không tính;
+    mã văn bản cũng không."""
+    end = _CLAUSE_END.search(text, pos)
+    clause = _DOC_CODE.sub(" ", text[pos : end.start() if end else len(text)])
+
+    def note(m: re.Match) -> str:
+        body = m.group()
+        for n in reversed(list(_NUMBER_TOKEN.finditer(body))):
+            word = re.match(r"[^\S\r\n]+([^\W\d_]+)", body[n.end() :])
+            if word and _norm_unit(word.group(1)) is None:
+                body = body[: n.start()] + " " * len(n.group()) + body[n.end() :]
+        return body
+
+    nxt = _NUMBER_TOKEN.search(_NOTE.sub(note, clause))
+    if not nxt:
+        return False
+    between = clause[: nxt.start()]
+    return not ((_tokens(between, min_len=1) | _key_forms(between)) & others)
+
+
+def _naming_forms(v: dict) -> set[str]:
+    """Các dạng (đã bỏ dấu) gọi tên một biến: từ của nhãn, khoá, ký hiệu đầu nhãn."""
+    forms = _tokens(v.get("label") or "", min_len=1) | {_fold(v["key"]).replace("_", "")}
+    head = _label_head(v)
+    return forms | {head} if head else forms
+
+
+def _label_head(v: dict) -> str | None:
+    """Ký hiệu ở đầu nhãn biến ("δmax - Sai số tương đối lớn nhất" → "deltamax"): dạng người dùng gõ cho biến có
+    khoá khác ký hiệu ("dmax")."""
+    head = re.split(r"\s+[-–—]\s+", v.get("label") or "", maxsplit=1)
+    if len(head) < 2 or not 0 < len(head[0].strip()) <= 12:
+        return None
+    return _key(head[0]) or None
+
+
 def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]:
     return _read_assigned(message, variables)[0]
 
@@ -325,7 +373,9 @@ def _scan_assigned(
     message: str, variables: list[dict], style: str | None = None
 ) -> tuple[dict[str, tuple[str, str]], set[str], list[tuple[int, int]]]:
     """Như ``_read_assigned``, kèm vị trí (trên câu đã chuẩn hoá dấu trừ) các phép gán đã đọc được."""
-    by_form = {_fold(v["key"]).replace("_", ""): v for v in variables if v.get("kind") != "series"}
+    singles = [v for v in variables if v.get("kind") != "series"]
+    by_form = {h: v for v in singles if (h := _label_head(v))}
+    by_form |= {_fold(v["key"]).replace("_", ""): v for v in singles}
     out: dict[str, tuple[str, str]] = {}
     ambiguous: set[str] = set()
     spans: list[tuple[int, int]] = []
@@ -361,7 +411,14 @@ def _scan_assigned(
                         ambiguous.add(v["key"])
                         continue
                     unit_raw, end = written
-        if not _single_end(text, end) or (style == "ambiguous" and is_ambiguous_dot(raw)):
+        others = set().union(*(_naming_forms(w) for w in variables if w is not v)) - _naming_forms(
+            v
+        )
+        if (
+            not _single_end(text, end)
+            or _another_number(text, end, others)
+            or (style == "ambiguous" and is_ambiguous_dot(raw))
+        ):
             # Vế phải không phải một số đơn, hoặc "1.250" không rõ thập phân hay nghìn: mơ hồ, bỏ cả số model trích.
             ambiguous.add(v["key"])
             continue
@@ -491,7 +548,8 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
             label = _tokens(v.get("label", ""))
             hit = len(label & msg) / len(label) if label else 0.0
             key = _fold(v.get("key", "")).replace("_", "")
-            if len(key) >= 2 and (key in msg or key in msg_keys):
+            head = _label_head(v)
+            if any(len(k) >= 2 and (k in msg or k in msg_keys) for k in (key, head) if k):
                 hit = 1.0
             per_var.append(hit)
         # Bản nháp chưa có biến chỉ khớp được theo tên; công thức đã duyệt luôn có biến.
@@ -572,10 +630,13 @@ def _extract(
         )
         for v in f["proposal"]["variables"]:
             e = got.get(_key(v["key"]))
+            if e is None and _label_head(v):
+                e = got.get(_label_head(v))
             if not isinstance(e, dict):
                 continue
-            unit = _resolve_unit(e.get("unit"), v["unit"])
-            rejected = rejected or (unit is None and bool(str(e.get("unit") or "").strip()))
+            given = e.get("unit")
+            unit = _resolve_unit(given, v["unit"])
+            rejected = rejected or (unit is None and bool(str(given or "").strip()))
             raw = e.get("value")
             if v.get("kind") != "series" and isinstance(raw, list) and len(raw) == 1:
                 raw = raw[0]  # model đôi khi bọc một số trong mảng: "h": {"value": [0.5]}
@@ -585,16 +646,59 @@ def _extract(
                 )
                 values = [_verbatim(x, msg_numbers) for x in items if str(x).strip()]
                 value = values if values and None not in values else None
+                # Danh sách số thường viết trần ("200, 200.2, 200.1"): nhận đơn vị model ghi khi nó ghi cạnh một số
+                # trong danh sách, hoặc đúng đơn vị của chính biến; đơn vị khác không ghi trong câu thì không.
+                written = value is not None and (
+                    str(given or "").strip() == v["unit"]
+                    or any(_unit_written(x, given, verbatim, style) for x in value)
+                )
             else:
                 value = _verbatim(raw, msg_numbers)
+                written = value is not None and _unit_written(value, given, verbatim, style)
                 d = _decimal(raw)
                 if value is None and unit and d is not None:
+                    # Đại lượng tìm lại trong câu mang chính đơn vị ghi cạnh số đó.
                     value, unit = _same_quantity(d, unit, verbatim, style) or (None, unit)
+                    written = value is not None
+            if value is not None and unit and not written:
+                # Đơn vị model ghi mà câu hỏi không ghi cạnh số đó ("Pcd = 40" → model "40 bar"): không nhận; chỉ
+                # biến không thứ nguyên (% / 1) mới lấy đơn vị mặc định, biến có thứ nguyên thì thiếu → hỏi lại.
+                unit = _resolve_unit(None, v["unit"])
             if value is not None and unit:
                 keep[v["key"]] = (value, unit)
         if keep or rejected:
             out[f["id"]] = keep
     return out
+
+
+_UNIT_AFTER = re.compile(rf"[^\S\r\n]*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/])", re.IGNORECASE)
+
+
+def _unit_written(value: str, given: object, text: str, style: str | None = None) -> bool:
+    """Đơn vị model ghi (``given``) có được viết ngay cạnh số ``value`` trong câu ("40 bar", "40 (bar)",
+    "300 r/min"). Model không ghi đơn vị thì không có gì phải kiểm."""
+    raw_given = str(given or "").strip()
+    if not raw_given:
+        return True
+    target = _norm_unit(raw_given) or raw_given
+    d = _decimal(value)
+    if d is None:
+        return False
+    t = normalize_minus(text)
+    style = style or _dot_style(t)
+    for m in _NUMBER_TOKEN.finditer(t):
+        n = _read_number(m.group(), style)
+        if n is None or abs(n) != abs(d):
+            continue
+        qty = _UNIT_AFTER.match(t, m.end())
+        paren = _RHS_PAREN_UNIT.match(t, m.end())
+        found = (qty and qty.group(1)) or (paren and paren.group(1))
+        if found and (_norm_unit(found) or found) == target:
+            return True
+        hand = _written_unit(t, m.end())
+        if hand and hand[0] == raw_given:
+            return True
+    return False
 
 
 def _constraint(v: dict) -> str:

@@ -1439,3 +1439,180 @@ def test_device_name_alone_does_not_restrict_formulas(monkeypatch):
         "Giá trị nhiệt độ chuẩn trung bình là bao nhiêu khi đo được 10.2, 10.3, 10.4, 10.2, 10.1?"
     )
     assert chat_calc.try_calc(question, registry=reg).kind == "answer"
+
+
+# --- Duyệt độc lập (review PR #11): số thứ hai trong vế, bảng Hy Lạp, ký hiệu đầu nhãn, đơn vị model ghi ---
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Cho δmax = 0,2 hay 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 và 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 hay là 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 với 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 or 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 rồi sau đó 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 hay có lẽ 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 hay sai số 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 (hoặc 0,3); δmin = 0,1. Tính γ",
+    ],
+)
+@pytest.mark.parametrize("pick", ["0.2", "0.3"])
+def test_second_number_in_the_same_clause_asks(monkeypatch, q, pick):
+    _gamma_llm(monkeypatch, pick, "0.1")
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(q, registry=reg)
+    assert out.kind == "ask" and "delta_max" in out.text and reg.calls == []
+
+
+@pytest.mark.parametrize("pick", ["0.3", "0.4"])
+def test_recheck_with_a_second_number_asks(monkeypatch, pick):
+    _llm_by_line(monkeypatch, {"0,3": {"F1": {"delta_max": {"value": pick, "unit": None}}}})
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(
+        "Sai rồi, δmax = 0,3 hay 0,4", history=[(CUSTOMER_Q, "γ = 0,1 %")], registry=reg
+    )
+    assert out.kind == "ask" and "delta_max" in out.text and reg.calls == []
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Cho δmax=0.2;δmin=0.1.Tính giá trị γ?",
+        "δmax = 0,2 %; δmin = 0,1 %. Tính γ",
+        "δmax = 0,2 và δmin = 0,1. Tính γ",
+        "δmax = 0,2 với δmin = 0,1. Tính γ",
+        "- δmax = 0,2\n- δmin = 0,1. Tính γ?",
+        "Theo QTKĐ 1.042:2009 cho δmax = 0,2 (đo 3 lần); δmin = 0,1. Tính γ",
+    ],
+)
+def test_next_number_of_another_assignment_still_computes(monkeypatch, q):
+    _no_llm(monkeypatch)
+    out = chat_calc.try_calc(q, registry=GammaRegistry([_gamma()]))
+    assert out.kind == "answer" and "0,1 %" in out.summary
+
+
+def test_assigned_second_number_named_for_another_variable_is_not_ambiguous():
+    got, ambiguous = chat_calc._read_assigned(
+        "Cho δmax=0,2 và sai số nhỏ nhất 0,1", _gamma()["proposal"]["variables"]
+    )
+    assert got == {"delta_max": ("0.2", "%")} and ambiguous == set()
+
+
+def _greek_pair(a, b):
+    f = _gamma()
+    f["proposal"]["title"] = "Hiệu κ ξ"
+    f["proposal"]["expression"] = f"{a}-{b}"
+    f["proposal"]["variables"] = [
+        {"key": a, "label": "Đại lượng thứ nhất", "unit": "%"},
+        {"key": b, "label": "Đại lượng thứ hai", "unit": "%"},
+    ]
+    return f
+
+
+class PairRegistry(GammaRegistry):
+    def compute(self, fid, revision, inputs, confirmations):
+        self.calls.append((fid, revision, inputs, confirmations))
+        a, b = (Decimal(x["value"]) for x in inputs.values())
+        return {"status": "ok", "value": str(a - b), "unit": "%"}
+
+
+def test_greek_table_follows_the_formula_analyzer():
+    from formula_registry.analyze import GREEK_NAME
+
+    for g, name in GREEK_NAME.items():
+        assert chat_calc._fold(g) == name
+    assert chat_calc._key("∆P") == "deltap" and chat_calc._key("ΔP") == "deltap"
+    assert chat_calc._key("µ") == chat_calc._key("μ") == "mu"
+    assert chat_calc._symbol("delta_p") == "δ_p" and chat_calc._symbol("mu_x") == "μ_x"
+
+
+def test_kappa_and_xi_assignments_compute(monkeypatch):
+    _no_llm(monkeypatch)
+    reg = PairRegistry([_greek_pair("kappa", "xi")])
+    out = chat_calc.try_calc("Cho κ=0.2; ξ=0.1. Tính hiệu κ ξ", registry=reg)
+    assert out.kind == "answer" and "0,1 %" in out.summary
+    assert reg.calls[0][2] == {
+        "kappa": {"value": "0.2", "unit": "%"},
+        "xi": {"value": "0.1", "unit": "%"},
+    }
+
+
+def _gamma_dkeys():
+    f = _gamma()
+    f["proposal"]["expression"] = "dmax-dmin"
+    f["proposal"]["variables"] = [
+        {"key": "dmax", "label": "δmax - Sai số tương đối lớn nhất", "unit": "%"},
+        {"key": "dmin", "label": "δmin - Sai số tương đối nhỏ nhất", "unit": "%"},
+    ]
+    return f
+
+
+def test_symbol_at_the_head_of_the_label_is_read(monkeypatch):
+    _llm(monkeypatch, {})
+    reg = PairRegistry([_gamma_dkeys()])
+    out = chat_calc.try_calc("Cho δmax=0.2;δmin=0.1. Tính độ lặp lại γ", registry=reg)
+    assert out.kind == "answer" and "0,1 %" in out.summary
+    assert reg.calls[0][2] == {
+        "dmax": {"value": "0.2", "unit": "%"},
+        "dmin": {"value": "0.1", "unit": "%"},
+    }
+
+
+def test_label_head_symbol_ranks_the_formula():
+    got = chat_calc._rank("Cho δmax=0.2;δmin=0.1. Tính γ", [_gamma_dkeys()], get_settings().calc)
+    assert [f["id"] for f in got] == ["F037"]
+
+
+def test_unit_the_model_adds_to_a_bare_pressure_is_not_accepted(monkeypatch):
+    _llm(monkeypatch, {"F1": {"pcd": {"value": "40", "unit": "bar"}}})
+    reg = FakeRegistry([_formula()])
+    out = chat_calc.try_calc("Pm = 42 bar; Pcd = 40. Tính sai số áp suất chỉnh đặt", registry=reg)
+    assert out.kind == "ask" and "pcd" in out.text and reg.calls == []
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Áp suất mở van 42 bar, áp suất chỉnh đặt 40 bar. Tính sai số áp suất chỉnh đặt",
+        "Áp suất mở van 42 (bar), áp suất chỉnh đặt 40 (bar). Tính sai số áp suất chỉnh đặt",
+    ],
+)
+def test_unit_the_model_reads_next_to_the_number_is_accepted(monkeypatch, q):
+    _llm(
+        monkeypatch,
+        {"F1": {"pm": {"value": "42", "unit": "bar"}, "pcd": {"value": "40", "unit": "bar"}}},
+    )
+    reg = FakeRegistry([_formula()])
+    out = chat_calc.try_calc(q, registry=reg)
+    assert out.kind == "answer" and "200000 Pa" in out.block
+
+
+def test_unit_written_next_to_another_number_does_not_count(monkeypatch):
+    _llm(
+        monkeypatch,
+        {"F1": {"pm": {"value": "42", "unit": "bar"}, "pcd": {"value": "40", "unit": "bar"}}},
+    )
+    reg = FakeRegistry([_formula()])
+    out = chat_calc.try_calc(
+        "Áp suất mở van 42 bar, áp suất chỉnh đặt 40. Tính sai số áp suất chỉnh đặt", registry=reg
+    )
+    assert out.kind == "ask" and reg.calls == []
+
+
+def test_percent_variable_ignores_an_unwritten_model_unit(monkeypatch):
+    _llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta_max": {"value": "0.2", "unit": "%"},
+                "delta_min": {"value": "0.1", "unit": "%"},
+            }
+        },
+    )
+    out = chat_calc.try_calc(
+        "Tính độ lặp lại với sai số tương đối lớn nhất 0.2, nhỏ nhất 0.1",
+        registry=GammaRegistry([_gamma()]),
+    )
+    assert out.kind == "answer" and "0,1 %" in out.block
