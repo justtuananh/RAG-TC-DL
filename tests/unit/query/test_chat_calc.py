@@ -676,3 +676,28 @@ def test_assignment_followed_by_an_unknown_word_is_left_to_the_model():
         "pm": ("42", "Pa"),
         "pcd": ("40", "Pa"),
     }
+
+
+# --- Chế độ Tính toán (nút trên khung hỏi đáp): người dùng đã chọn tính, không cần động từ "tính" ---
+
+
+class _GammaRegistry:
+    def approved(self):
+        return [_repeatability_formula()]
+
+    def compute(self, fid, revision, inputs, confirmations):
+        return {"status": "ok", "value": "0.1", "unit": "%"}
+
+
+def test_forced_calc_needs_no_calculation_verb():
+    question = "δmax = 0,2; δmin = 0,1. γ bằng bao nhiêu?"
+    assert chat_calc.try_calc(question, registry=_GammaRegistry()) is None
+    out = chat_calc.try_calc(question, registry=_GammaRegistry(), forced=True)
+    assert out is not None and out.kind == "answer"
+
+
+def test_forced_calc_does_not_leave_how_questions_to_rag():
+    question = "Độ lặp lại γ tính thế nào với δmax = 0,2 và δmin = 0,1?"
+    assert chat_calc.try_calc(question, registry=_GammaRegistry()) is None
+    out = chat_calc.try_calc(question, registry=_GammaRegistry(), forced=True)
+    assert out is not None and out.kind == "answer"

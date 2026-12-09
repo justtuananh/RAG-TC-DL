@@ -431,10 +431,12 @@ def try_calc(
     prior: tuple[str, str] | None = None,
     history: list[tuple[str, str]] | None = None,
     registry: Registry | None = None,
+    forced: bool = False,
 ) -> CalcOutcome | None:
     """``history``: các lượt (câu hỏi, câu trả lời) trước, cũ trước mới sau (``prior``: chỉ lượt ngay trước).
     Lượt trước hỏi lại số liệu thì câu này là phần số liệu bổ sung: ghép với câu hỏi trước rồi tính.
-    Câu báo tính sai / sửa số liệu thì tính lại theo câu tính gần nhất, số liệu mới ghi đè."""
+    Câu báo tính sai / sửa số liệu thì tính lại theo câu tính gần nhất, số liệu mới ghi đè.
+    ``forced``: người dùng đã bật chế độ Tính toán, không cần động từ "tính" và câu "thế nào" vẫn được tính."""
     cfg = get_settings().calc
     if not cfg.enabled:
         return None
@@ -450,9 +452,9 @@ def try_calc(
         and not re.search(cfg.intent_pattern, message, re.IGNORECASE)
     ):
         message = f"{turns[-1][0]}\n{message}"
-    if not re.search(cfg.intent_pattern, message, re.IGNORECASE):
+    if not forced and not re.search(cfg.intent_pattern, message, re.IGNORECASE):
         return None
-    if re.search(cfg.explain_pattern, message, re.IGNORECASE):
+    if not forced and re.search(cfg.explain_pattern, message, re.IGNORECASE):
         return None
     try:
         formulas = (registry or Registry()).approved()

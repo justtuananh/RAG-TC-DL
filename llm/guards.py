@@ -19,6 +19,14 @@ CALCULATION_GUIDE = (
     "Công thức chưa được duyệt cần hoàn tất bước rà soát trước khi tính."
 )
 
+# Chế độ Tính toán mà không công thức đã duyệt nào khớp: nói rõ, không trả lời bằng nội dung tài liệu.
+CALC_MODE_NO_FORMULA = (
+    "Chưa có công thức **đã duyệt** khớp câu hỏi này nên chưa tính được. "
+    "Hãy nêu đại lượng cần tính và số liệu kèm ký hiệu, ví dụ: *δmax = 0,2 %; δmin = 0,1 %. Tính γ*. "
+    "Công thức chưa được duyệt cần quản trị viên hoàn tất bước rà soát trong "
+    "**Tài liệu → chọn tài liệu → Công thức và phê duyệt** trước khi tính."
+)
+
 # Yêu cầu TÍNH TOÁN tường minh với số liệu cho sẵn - hệ là lookup-only nên từ
 # chối TẤT ĐỊNH trước khi gọi LLM (đo Q126: 7b lúc từ chối lúc thay số tính
 # Δ=2 bar tuỳ phương sai prompt; quy tắc 5 không đủ chắc). Mẫu giữ HẸP:

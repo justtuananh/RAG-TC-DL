@@ -651,3 +651,87 @@ def test_admin_without_pending_match_gets_the_guide(monkeypatch):
     )
 
     assert events == [{"type": "done", "answer": CALCULATION_GUIDE, "sources": []}]
+
+
+# --- Chế độ Tính toán: chỉ bộ tính, không tra tài liệu ---
+
+
+def test_chat_request_mode_defaults_to_auto_and_is_validated():
+    from pydantic import ValidationError
+
+    assert ChatRequest(message="x").mode == "auto"
+    assert ChatRequest(message="x", mode="calc").mode == "calc"
+    with pytest.raises(ValidationError):
+        ChatRequest(message="x", mode="tinh")
+
+
+def _forbid_document_answers(monkeypatch):
+    def forbidden(*a, **k):
+        raise AssertionError("Chế độ Tính toán không trả lời bằng tài liệu.")
+
+    monkeypatch.setattr(chat_stream.faq, "try_faq_answer", forbidden)
+    monkeypatch.setattr(chat_stream, "_registry_plan", forbidden)
+    monkeypatch.setattr(chat_stream.doc_catalog, "try_catalog_answer", forbidden)
+    monkeypatch.setattr(chat_stream.doc_sections, "try_section_answer", forbidden)
+    monkeypatch.setattr(chat_stream.doc_overview, "try_document_answer", forbidden)
+    monkeypatch.setattr(chat_stream.retriever, "retrieve", forbidden)
+
+
+def test_calc_mode_computes_without_document_branches(monkeypatch):
+    from query.chat_calc import CalcOutcome
+
+    _forbid_document_answers(monkeypatch)
+    seen = []
+    outcome = CalcOutcome(
+        "answer",
+        block="KẾT QUẢ TÍNH: γ = 0,1 %",
+        summary="• Độ lặp lại γ → kết quả = 0,1 %",
+        results=[{"formula": {"source": {"document_id": "QTKD_1.042"}}}],
+        question="δmax = 0,2; δmin = 0,1. γ?",
+    )
+
+    def try_calc(message, **kwargs):
+        seen.append(kwargs.get("forced"))
+        return outcome
+
+    monkeypatch.setattr(chat_stream.chat_calc, "try_calc", try_calc)
+    monkeypatch.setattr(
+        chat_stream.retriever,
+        "retrieve_pinned",
+        lambda q, stems, *a, **k: [_hit("QTKD_1.042", "γ = δmax − δmin")],
+    )
+    monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
+    monkeypatch.setattr(
+        chat_stream.generator, "stream_ollama", lambda messages, *a, **k: iter(["γ = 0,1 % [1]"])
+    )
+
+    req = ChatRequest(message="δmax = 0,2; δmin = 0,1. γ?", mode="calc")
+    events = _events(chat_stream.chat_stream_events(req, None))
+
+    assert seen == [True]
+    assert events[-1]["type"] == "done" and "0,1 %" in events[-1]["answer"]
+    assert [s["file_stem"] for s in events[-1]["sources"]] == ["QTKD_1.042"]
+
+
+def test_calc_mode_without_an_approved_formula_says_so(monkeypatch):
+    from llm.guards import CALC_MODE_NO_FORMULA
+
+    _forbid_document_answers(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "try_calc", lambda *a, **k: None)
+    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [])
+
+    req = ChatRequest(message="Độ lặp lại của đồng hồ xăng dầu", mode="calc")
+    events = _events(chat_stream.chat_stream_events(req, None))
+
+    assert events == [{"type": "done", "answer": CALC_MODE_NO_FORMULA, "sources": []}]
+
+
+def test_calc_mode_admin_gets_the_pending_formula_link(monkeypatch):
+    _forbid_document_answers(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "try_calc", lambda *a, **k: None)
+    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [_pending_formula()])
+
+    req = ChatRequest(message="Giá trị trung bình của 1; 2; 3", mode="calc")
+    events = _events(chat_stream.chat_stream_events(req, None, is_admin=True))
+
+    assert "chờ phê duyệt" in events[-1]["answer"] and "#cong-thuc/" in events[-1]["answer"]
