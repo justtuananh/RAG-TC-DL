@@ -8,6 +8,21 @@ export default function TinhToan() {
         tài liệu (chỉ công thức đã được duyệt).
       </SectionHead>
 
+      <Block title="Nút Tính toán ở khung hỏi đáp">
+        <p>
+          Bấm <Ui>Tính toán</Ui> cạnh ô nhập câu hỏi khi bạn muốn trợ lý tính. Khi nút đang bật, câu hỏi chỉ đi qua bộ tính (phép tính chung và công thức đã
+          duyệt), không cần chữ &ldquo;tính&rdquo; trong câu và không trả lời bằng nội dung tài liệu.
+        </p>
+        <Bullets
+          items={[
+            <Ask key="a">δmax = 0,2; δmin = 0,1. γ bằng bao nhiêu?</Ask>,
+            <>Nút giữ trạng thái theo từng hội thoại; hội thoại mới bắt đầu ở chế độ thường. Câu hỏi gửi khi nút bật có nhãn Tính toán.</>,
+            <>Không có công thức đã duyệt nào khớp: trợ lý nói rõ để bạn nêu lại đại lượng cần tính, hoặc chờ công thức được duyệt.</>,
+            <>Tắt nút thì trợ lý trả lời như bình thường và vẫn tự nhận câu bắt đầu bằng &ldquo;Tính ...&rdquo;.</>,
+          ]}
+        />
+      </Block>
+
       <Block title="Phép tính chung trong chat">
         <Table
           head={["Loại", "Ví dụ câu hỏi"]}
@@ -21,7 +36,10 @@ export default function TinhToan() {
       </Block>
 
       <Block title="Tính theo công thức của tài liệu (trong chat)">
-        <p>Nêu tên công thức và số liệu kèm đơn vị. Trợ lý tìm công thức đã duyệt khớp tên, đọc số liệu nguyên văn từ câu hỏi và tính bằng bộ tính.</p>
+        <p>
+          Nêu tên công thức hoặc ký hiệu đại lượng và số liệu kèm đơn vị (ví dụ <Ask>δmax = 0,2 %; δmin = 0,1 %. Tính γ</Ask>). Trợ lý tìm công thức đã duyệt
+          khớp, đọc số liệu nguyên văn từ câu hỏi và tính bằng bộ tính.
+        </p>
         <Bullets
           items={[
             <Ask key="a">Tính sai số áp suất chỉnh đặt khi áp suất mở van 4,2 bar, áp suất chỉnh đặt 4 bar</Ask>,

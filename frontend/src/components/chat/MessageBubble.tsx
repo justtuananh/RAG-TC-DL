@@ -3,7 +3,7 @@ import type { Actions } from "../../store/useAppStore";
 import Markdown from "../common/Markdown";
 import { StepList } from "./ProcessSteps";
 import { COLOR } from "../../theme";
-import { IcBrand, IcCheck, IcCopy, IcRefresh, IcThumbDown, IcThumbUp } from "../common/icons";
+import { IcBrand, IcCalculator, IcCheck, IcCopy, IcRefresh, IcThumbDown, IcThumbUp } from "../common/icons";
 
 interface Props {
   message: Message;
@@ -33,9 +33,21 @@ export default function MessageBubble({ message, index, isLast, proc, steps, act
             color: COLOR.textOnDark,
             fontSize: "16px",
             lineHeight: 1.55,
+            // giữ xuống dòng người dùng gõ (Shift + Enter), chuỗi dài không có khoảng trắng vẫn gãy dòng
+            whiteSpace: "pre-wrap",
+            overflowWrap: "anywhere",
             boxShadow: `0 2px 5px ${COLOR.brandShadowSoft}`,
           }}
         >
+          {message.mode === "calc" && (
+            <span
+              title="Câu hỏi gửi ở chế độ Tính toán"
+              style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 3, fontSize: "12px", fontWeight: 600, opacity: 0.85 }}
+            >
+              <IcCalculator size={13} />
+              Tính toán
+            </span>
+          )}
           {message.text}
         </div>
       </div>

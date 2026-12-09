@@ -1,4 +1,4 @@
-import type { BackendSource, DocItem } from "../types";
+import type { BackendSource, ChatMode, DocItem } from "../types";
 import { AuthError, authFetch } from "./auth";
 
 // ── Client gọi backend RAG thật (package api/, FastAPI + SSE) ──
@@ -17,12 +17,16 @@ export interface HistoryTurn {
   content: string;
 }
 
-/** SSE generator: POST {message, history} → yield từng event đã parse. */
-export async function* streamChat(message: string, history: HistoryTurn[], signal?: AbortSignal): AsyncGenerator<SseEvent> {
+/** SSE generator: POST {message, history, mode} → yield từng event đã parse. */
+export async function* streamChat(
+  message: string,
+  history: HistoryTurn[],
+  { mode = "auto", signal }: { mode?: ChatMode; signal?: AbortSignal } = {},
+): AsyncGenerator<SseEvent> {
   const response = await authFetch("/api/chat/stream", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message, history }),
+    body: JSON.stringify({ message, history, mode }),
     signal,
   });
 

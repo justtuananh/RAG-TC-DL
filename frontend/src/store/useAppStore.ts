@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer, useRef } from "react";
-import type { AppState, BackendSource, CiteChip, Conversation, DocItem, Message, Proc, ToastKind } from "../types";
+import type { AppState, BackendSource, ChatMode, CiteChip, Conversation, DocItem, Message, Proc, ToastKind } from "../types";
 import { SAMPLES } from "./seed";
 import { TIMING, ZOOM } from "../services/mockEngine";
 import {
@@ -75,6 +75,7 @@ function makeInitialState(): AppState {
     examples: SAMPLES,
     liveSources: [],
     streaming: false,
+    calcMode: false,
     auth: {
       user: null,
       enabled: true,
@@ -90,7 +91,8 @@ export interface Actions {
   go: (tab: AppState["tab"]) => void;
   setFormulaDirty: (dirty: boolean) => void;
   setInput: (v: string) => void;
-  send: (text?: string) => void;
+  send: (text?: string, mode?: ChatMode) => void;
+  toggleCalcMode: () => void;
   regenerate: () => void;
   copyAnswer: (text: string) => void;
   exportChat: (format: ExportFormat) => Promise<void>;
@@ -297,7 +299,7 @@ export function useAppStore(): { state: AppState; actions: Actions } {
     return true;
   };
 
-  const runLive = async (q: string, prior: Message[]) => {
+  const runLive = async (q: string, prior: Message[], mode: ChatMode) => {
     const hist = toHistory(prior);
     const ac = new AbortController();
     abortRef.current = ac;
@@ -309,7 +311,7 @@ export function useAppStore(): { state: AppState; actions: Actions } {
     let idle: number | undefined;
     const advance = (step: number, extra?: Partial<Proc>) => set((s) => (s.proc ? { proc: { ...s.proc, ...extra, step: Math.max(s.proc.step, step) } } : {}));
     try {
-      for await (const ev of streamChat(q, hist, ac.signal)) {
+      for await (const ev of streamChat(q, hist, { mode, signal: ac.signal })) {
         if (ev.type === "status") {
           // chỉ là thông báo của backend; pha do sources/delta/done quyết định
         } else if (ev.type === "sources") {
@@ -363,6 +365,7 @@ export function useAppStore(): { state: AppState; actions: Actions } {
                 messages: next,
                 liveSources: srcs,
                 activeCite: cite,
+                calcMode: s.calcMode,
               };
               convs = [conv, ...convs];
             } else {
@@ -386,12 +389,15 @@ export function useAppStore(): { state: AppState; actions: Actions } {
     }
   };
 
-  const send = (text?: string) => {
+  // mode: chế độ của câu hỏi (mặc định theo nút Tính toán; tạo lại câu trả lời dùng chế độ của câu hỏi gốc).
+  const send = (text?: string, mode?: ChatMode) => {
     const t = (typeof text === "string" ? text : stateRef.current.input).trim();
     if (!t || stateRef.current.streaming) return;
+    const m: ChatMode = mode ?? (stateRef.current.calcMode ? "calc" : "auto");
     const prior = stateRef.current.messages; // các lượt TRƯỚC — để LLM nhớ ngữ cảnh
+    const question: Message = m === "calc" ? { role: "user", text: t, mode: m } : { role: "user", text: t };
     set((s) => ({
-      messages: [...s.messages, { role: "user", text: t }, { role: "bot", markdown: "", streaming: true }],
+      messages: [...s.messages, question, { role: "bot", markdown: "", streaming: true }],
       input: "",
       proc: { step: 0 },
       streaming: true,
@@ -399,13 +405,13 @@ export function useAppStore(): { state: AppState; actions: Actions } {
       sourceOpen: false,
       pinIndex: s.messages.length,
     }));
-    void runLive(t, prior);
+    void runLive(t, prior, m);
   };
 
-  const resetAndSend = (q: string, base: AppState["messages"], extra?: Partial<AppState>) => {
+  const resetAndSend = (q: string, base: AppState["messages"], extra?: Partial<AppState>, mode?: ChatMode) => {
     abortRef.current?.abort();
     set({ messages: base, proc: null, streaming: false, liveSources: [], sourceOpen: false, input: "", ...extra });
-    window.setTimeout(() => send(q), 30);
+    window.setTimeout(() => send(q, mode), 30);
   };
 
   // Mở trang xem một tài liệu; focusFormula: công thức mở sẵn ở tab "Công thức và phê duyệt".
@@ -442,13 +448,19 @@ export function useAppStore(): { state: AppState; actions: Actions } {
     },
     setInput: (v) => set({ input: v }),
     send,
+    toggleCalcMode: () =>
+      set((s) => {
+        const calcMode = !s.calcMode;
+        const id = s.activeConvId;
+        return { calcMode, conversations: id ? s.conversations.map((c) => (c.id === id ? { ...c, calcMode } : c)) : s.conversations };
+      }),
     regenerate: () => {
       const msgs = stateRef.current.messages;
       let i = msgs.length - 1;
       while (i >= 0 && msgs[i].role !== "user") i--;
       if (i < 0) return;
       const q = msgs[i].text || "";
-      resetAndSend(q, msgs.slice(0, i));
+      resetAndSend(q, msgs.slice(0, i), undefined, msgs[i].mode ?? "auto");
       showToast("Đang tạo lại câu trả lời…");
     },
     copyAnswer: (text) => {
@@ -492,7 +504,18 @@ export function useAppStore(): { state: AppState; actions: Actions } {
     newChat: () => {
       if (!mayLeaveFormula()) return;
       abortRef.current?.abort();
-      set({ tab: "chat", messages: [], proc: null, input: "", activeConvId: null, pinIndex: -1, streaming: false, liveSources: [], sourceOpen: false });
+      set({
+        tab: "chat",
+        messages: [],
+        proc: null,
+        input: "",
+        activeConvId: null,
+        pinIndex: -1,
+        streaming: false,
+        liveSources: [],
+        sourceOpen: false,
+        calcMode: false,
+      });
       showToast("Đã tạo hội thoại mới");
     },
     openCite: (id) => {
@@ -515,6 +538,7 @@ export function useAppStore(): { state: AppState; actions: Actions } {
         sourceOpen: false,
         activeConvId: conv.id,
         pinIndex: stored.messages.length ? 0 : -1,
+        calcMode: stored.calcMode ?? false,
       });
       showToast("Đã mở: " + conv.title);
     },

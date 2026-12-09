@@ -15,7 +15,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: "Vì sao trợ lý không tính giúp tôi?",
-    a: "Công thức cần dùng chưa được duyệt, hoặc câu hỏi chưa nêu đủ tên công thức và số liệu kèm đơn vị. Xem phần Tính toán; công thức chưa duyệt cần được rà soát trong tab Công thức và phê duyệt.",
+    a: "Công thức cần dùng chưa được duyệt, hoặc câu hỏi chưa nêu đủ tên công thức (hoặc ký hiệu) và số liệu kèm đơn vị. Bật nút Tính toán cạnh ô nhập để trợ lý chắc chắn coi câu hỏi là phép tính. Xem phần Tính toán; công thức chưa duyệt cần được rà soát trong tab Công thức và phê duyệt.",
   },
   {
     q: "Công thức hiển thị khác với tài liệu gốc?",

@@ -145,6 +145,8 @@ A lower layer never imports a higher one;
   `error`. Câu hỏi nêu tên chung của nhiều loại thiết bị ("áp kế pít tông" → kiểu H3000 /
   tiêu chuẩn) được nhận diện ở `query/device_ambiguity.py`: câu trả lời liệt kê từng loại và
   trả lời riêng từng QTKĐ thay vì chọn một loại làm câu chung.
+  Request có `mode`: `"auto"` (mặc định) như trên; `"calc"` là nút **Tính toán** ở khung hỏi đáp (`_calc_mode_events`): chỉ đi qua yêu cầu chuẩn → phép tính cơ bản → quy đổi đơn vị → công thức đã duyệt (`try_calc(forced=True)`, không cần động từ "tính"), không có nhánh trả lời bằng tài liệu; không khớp công thức thì trả `CALC_MODE_NO_FORMULA` (quản trị thấy link công thức chờ duyệt).
+  Trạng thái nút lưu theo từng hội thoại (`Conversation.calcMode`), câu hỏi gửi ở chế độ này mang `Message.mode = "calc"`.
   Ngữ cảnh LLM của một mục dài (`retrieval.context_builder.window`) dựng từ
   khối trọn quanh MỌI đoạn con khớp của mục trong pool rerank (`anchor_texts`, theo thứ hạng
   RRF): mỗi đoạn neo kéo công thức nó nói tới và danh sách "trong đó" của công thức (mô hình

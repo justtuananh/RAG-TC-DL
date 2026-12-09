@@ -8,9 +8,13 @@ export interface CiteChip {
   code: string; // file_stem
 }
 
+/** Chế độ trả lời gửi lên /api/chat/stream: "calc" = nút Tính toán, chỉ đi qua bộ tính. */
+export type ChatMode = "auto" | "calc";
+
 export interface Message {
   role: "user" | "bot";
   text?: string; // user
+  mode?: ChatMode; // user: chế độ lúc gửi (nhãn trên bong bóng, tạo lại câu trả lời cùng chế độ)
   // ── chế độ LIVE (backend thật) ──
   markdown?: string; // câu trả lời markdown (đã fixLatex)
   summary?: string; // dòng tóm tắt tổng hợp
@@ -77,6 +81,7 @@ export interface Conversation {
   messages: Message[];
   liveSources: BackendSource[];
   activeCite: string;
+  calcMode?: boolean; // nút Tính toán của hội thoại này (thiếu ở hội thoại cũ = tắt)
 }
 
 export type DocExt = "PDF" | "DOCX" | "DOC" | "XLSX" | "XLS"; // khớp `ext` backend trả (.doc/.xls cũ vẫn là tài liệu nguồn)
@@ -203,4 +208,5 @@ export interface AppState {
   examples: string[]; // câu hỏi mẫu từ /api/examples (fallback SAMPLES)
   liveSources: BackendSource[]; // nguồn của câu trả lời hiện tại
   streaming: boolean; // đang nhận câu trả lời từ backend
+  calcMode: boolean; // nút Tính toán của hội thoại đang mở
 }

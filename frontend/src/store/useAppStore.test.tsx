@@ -14,6 +14,9 @@ const mocks = vi.hoisted(() => ({
   pingHealth: vi.fn(),
   deleteDocument: vi.fn(),
   uploadDocument: vi.fn(),
+  streamChat: vi.fn(),
+  // Mở tài liệu tải Markdown nền: không mock thì jsdom gọi mạng thật (ECONNREFUSED :3000).
+  fetchDocumentMarkdown: vi.fn(),
 }));
 
 vi.mock("../services/liveApi", async (importOriginal) => {
@@ -57,6 +60,10 @@ describe("useAppStore - tài liệu (live)", () => {
     mocks.pingHealth.mockReset().mockResolvedValue(true);
     mocks.deleteDocument.mockReset().mockResolvedValue(undefined);
     mocks.uploadDocument.mockReset();
+    mocks.fetchDocumentMarkdown.mockReset().mockResolvedValue("");
+    mocks.streamChat.mockReset().mockImplementation(async function* () {
+      yield { type: "done", answer: "γ = 0,1 %", sources: [] };
+    });
     mocks.fetchDocuments.mockResolvedValue([doc({ id: "d1", status: "ready" })]);
 
     await act(async () => {
@@ -113,5 +120,57 @@ describe("useAppStore - tài liệu (live)", () => {
   it("tài liệu chưa có trong danh sách vẫn mở được theo mã", async () => {
     await act(async () => latest.actions.openFormula("khac", "f1"));
     expect(latest.state.viewingDoc).toMatchObject({ code: "khac", name: "khac", focusFormula: "f1" });
+  });
+
+  it("chế độ Tính toán: gửi mode calc, gắn nhãn câu hỏi và lưu theo hội thoại", async () => {
+    expect(latest.state.calcMode).toBe(false);
+    await act(async () => latest.actions.toggleCalcMode());
+    expect(latest.state.calcMode).toBe(true);
+
+    await act(async () => {
+      latest.actions.send("δmax = 0,2; δmin = 0,1. Tính γ");
+      await flush();
+    });
+
+    expect(mocks.streamChat.mock.calls[0][2]).toMatchObject({ mode: "calc" });
+    expect(latest.state.messages[0]).toMatchObject({ role: "user", mode: "calc" });
+    const conv = latest.state.conversations.find((c) => c.id === latest.state.activeConvId)!;
+    expect(conv.calcMode).toBe(true);
+
+    await act(async () => latest.actions.newChat());
+    expect(latest.state.calcMode).toBe(false);
+
+    await act(async () => latest.actions.openConv(conv));
+    expect(latest.state.calcMode).toBe(true);
+
+    await act(async () => latest.actions.toggleCalcMode());
+    expect(latest.state.calcMode).toBe(false);
+    expect(latest.state.conversations.find((c) => c.id === conv.id)!.calcMode).toBe(false);
+  });
+
+  it("hội thoại cũ chưa có chế độ mở ra là tắt; tạo lại câu trả lời giữ chế độ của câu hỏi", async () => {
+    const old = {
+      id: "c_old",
+      title: "Cũ",
+      snippet: "",
+      pinned: false,
+      createdAt: "2026-01-01",
+      updatedAt: "2026-01-01",
+      messages: [
+        { role: "user" as const, text: "Tính γ", mode: "calc" as const },
+        { role: "bot" as const, markdown: "x" },
+      ],
+      liveSources: [],
+      activeCite: "1",
+    };
+    await act(async () => latest.actions.toggleCalcMode());
+    await act(async () => latest.actions.openConv(old));
+    expect(latest.state.calcMode).toBe(false);
+
+    await act(async () => {
+      latest.actions.regenerate();
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    expect(mocks.streamChat.mock.calls[mocks.streamChat.mock.calls.length - 1][2]).toMatchObject({ mode: "calc" });
   });
 });

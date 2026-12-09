@@ -68,6 +68,21 @@ describe("liveApi - mọi route dữ liệu có xác thực", () => {
     expect((init.headers as Headers).get("Authorization")).toBe("Bearer header.payload.sig");
   });
 
+  it("streamChat gửi chế độ trả lời (mặc định auto, chế độ Tính toán là calc)", async () => {
+    const spy = mockFetch(async () => new Response("\n", { status: 200, headers: { "Content-Type": "text/event-stream" } }));
+    vi.stubGlobal("fetch", spy);
+
+    for await (const _ev of streamChat("câu hỏi", [])) {
+      /* không có event */
+    }
+    for await (const _ev of streamChat("δmax = 0,2; δmin = 0,1. Tính γ", [], { mode: "calc" })) {
+      /* không có event */
+    }
+
+    const bodies = spy.mock.calls.map((c) => JSON.parse(String((c[1] as RequestInit).body)));
+    expect(bodies.map((b) => b.mode)).toEqual(["auto", "calc"]);
+  });
+
   it("deleteDocument gắn Authorization: Bearer", async () => {
     localStorage.setItem(TOKEN_KEY, "header.payload.sig");
     const spy = mockFetch(async () => new Response(null, { status: 204 }));
