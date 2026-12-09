@@ -4,7 +4,14 @@ import re
 
 import pytest
 
-from query.numbers import NUMBER, dot_style, normalize, normalize_dotted, normalize_minus
+from query.numbers import (
+    NUMBER,
+    date_tokens,
+    dot_style,
+    normalize,
+    normalize_dotted,
+    normalize_minus,
+)
 
 
 @pytest.mark.parametrize(
@@ -102,6 +109,52 @@ def test_normalize_minus_joins_spaced_sign_after_assignment(text, expected):
 )
 def test_dot_style(raws, expected):
     assert dot_style(raws) == expected
+
+
+def _style(text):
+    return dot_style(re.findall(NUMBER, text), text)
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        # Ngày có ngữ cảnh không phải bằng chứng thập phân: "1.400" vẫn mơ hồ.
+        ("Ngày 9.12 đo được 1.400 bar", "ambiguous"),
+        ("ngày 09.12 áp suất 1.400 kPa", "ambiguous"),
+        ("Kiểm định 9.12.2026, áp suất 1.400 bar", "ambiguous"),
+        ("Hôm 9.12/2026 đo 1.400 bar", "ambiguous"),
+        ("9.12 năm 2026 đo 1.400 bar", "ambiguous"),
+        ("ngày 9.12 đo 2.5 bar", "decimal"),  # bằng chứng thật khác vẫn tính
+        ("ngày 9.12", "none"),
+        # Không có ngữ cảnh ngày: giữ hành vi cũ.
+        ("9.12 và 1.400", "decimal"),
+        ("10.25 bar", "decimal"),
+        ("20.1, 20.3", "decimal"),
+        ("ngày 9.12 đo 9.12 bar và 1.400 bar", "decimal"),  # chỉ bỏ đúng số lần là ngày
+        ("ngày 32.12 đo 1.400 bar", "decimal"),  # ngày không hợp lệ
+        ("ngày 9.13 đo 1.400 bar", "decimal"),  # tháng không hợp lệ
+    ],
+)
+def test_dot_style_ignores_dates(text, expected):
+    assert _style(text) == expected
+
+
+def test_dot_style_without_text_unchanged():
+    assert dot_style(["9.12", "1.400"]) == "decimal"
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("ngày 9.12", ["9.12"]),
+        ("9.12.2026", ["9.12"]),
+        ("NGÀY 1.1 và 31.12.2025", ["1.1", "31.12"]),
+        ("9.12 bar", []),
+        ("19.12.20261", []),
+    ],
+)
+def test_date_tokens(text, expected):
+    assert date_tokens(text) == expected
 
 
 @pytest.mark.parametrize(

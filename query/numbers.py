@@ -54,15 +54,43 @@ def is_ambiguous_dot(raw: str) -> bool:
     return bool(_DOT_THOUSANDS_LIKE.fullmatch(raw))
 
 
-def dot_style(raws) -> str:
+# Ngày viết bằng dấu chấm ("9.12", "09.12", "9.12.2026"): ngày 1-31, tháng 1-12. Chỉ coi là ngày khi có ngữ cảnh
+# ngày tháng: đứng sau "ngày", hoặc theo sau là năm (".2026", "/2026", " năm 2026"). "9.12" trơ trọi vẫn có thể là
+# số thập phân nên giữ nguyên.
+_DAY_MONTH = r"(?<![\d.,])(?:0?[1-9]|[12]\d|3[01])\.(?:0?[1-9]|1[0-2])(?![\d,])"
+_DATE_AFTER_WORD = re.compile(rf"\bng[àa]y[^\S\r\n]*({_DAY_MONTH})", re.IGNORECASE)
+_DATE_BEFORE_YEAR = re.compile(
+    rf"({_DAY_MONTH})(?=[./]\d{{4}}(?!\d)|\s+n[ăa]m\s+\d{{4}}(?!\d))", re.IGNORECASE
+)
+
+
+def date_tokens(text: str) -> list[str]:
+    """Các số dạng ngày ("9.12") có ngữ cảnh ngày tháng trong câu, đúng như ``NUMBER`` khớp."""
+    spans = {
+        m.span(1): m.group(1)
+        for p in (_DATE_AFTER_WORD, _DATE_BEFORE_YEAR)
+        for m in p.finditer(text)
+    }
+    return [v for _, v in sorted(spans.items())]
+
+
+def dot_style(raws, text: str | None = None) -> str:
     """Kiểu dấu chấm của các số người dùng viết (mỗi phần tử là một số đã khớp ``NUMBER``, có thể kèm dấu).
 
     - "decimal": có số một dấu chấm không thể là nhóm nghìn (phần sau dấu chấm khác 3 chữ số, phần nguyên là
       "0" hay dài hơn 3 chữ số: "0.125", "10.2"), nên mọi số một dấu chấm đều là thập phân;
     - "ambiguous": mọi số một dấu chấm đều đúng dạng nhóm nghìn ("1.250"), không phân biệt được;
     - "none": không có số một dấu chấm. Số nhiều nhóm ("1.400.000") luôn là ngăn nghìn, không phải bằng chứng.
+
+    ``text``: câu chứa các số; nếu có, số là ngày ("ngày 9.12", "9.12.2026") không tính là bằng chứng.
     """
-    dotted = [r for r in raws if is_one_dot(r)]
+    dates = date_tokens(text) if text else []
+    dotted = []
+    for r in raws:
+        if r in dates:
+            dates.remove(r)
+        elif is_one_dot(r):
+            dotted.append(r)
     if not dotted:
         return "none"
     return "ambiguous" if all(is_ambiguous_dot(r) for r in dotted) else "decimal"
