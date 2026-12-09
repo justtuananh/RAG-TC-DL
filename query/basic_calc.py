@@ -180,7 +180,7 @@ _MEAN_EXCLUDED = re.compile(
 # Các từ này trùng chữ khác khi bỏ dấu ("bảng"/"bằng", "mỗi"/"mới", "điểm"/"diễm"), nên so trên chữ còn dấu;
 # chỉ khi câu hoàn toàn không có dấu mới so trên chữ đã bỏ dấu.
 _MEAN_EXCLUDED_ACCENT = re.compile(r'\b(?:mục|điều|bảng|khoản|chương|điểm|mỗi)\b')
-_MEAN_EXCLUDED_PLAIN = re.compile(r'\b(?:muc|dieu|bang|khoan|chuong|diem|moi)\b')
+_MEAN_EXCLUDED_PLAIN = re.compile(r'\b(?:muc|dieu|bang(?! bao)|khoan|chuong|diem|moi)\b')
 
 # Phần tử là một phần của biểu thức, độ không đảm bảo hay dải số: không đọc thành số đơn.
 _MEAN_AFTER_BAD = re.compile(r'\s*(?:±|/|\^|×|\*|÷|x\s*\d|[-–—]\s*\d)')
