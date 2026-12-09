@@ -353,3 +353,71 @@ def test_non_mean_questions_are_left_to_rag(q):
 )
 def test_mean_table_question_is_left_to_rag(q):
     assert try_basic_calc(q, lambda q: []) is None
+
+
+# Một số trong dãy kèm thứ làm nó không còn là giá trị đơn (độ không đảm bảo, số mũ, lũy thừa, phân số, phép nhân,
+# xấp xỉ, cận trên/dưới, "...", "v.v.", dải số): trả None cho cả câu. Dấu xấp xỉ trước một giá trị ("≈ 10,2",
+# "~10", "khoảng 10") cũng trả None: giá trị đó không chắc là số người dùng muốn đưa vào phép tính.
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Trung bình cộng của 10,2 +/- 0,1; 10,3 +/- 0,1",
+        "Trung bình cộng của 10,2+/-0,1; 10,3+/-0,1",
+        "Trung bình cộng của 10,2 +- 0,1; 10,3 +- 0,1",
+        "Trung bình cộng của 10,2+-0,1; 10,3+-0,1",
+        "Trung bình cộng của 10,2±0,1; 10,3±0,1",
+        "Trung bình của 10,2; 10,3 ± 0,1",
+        "Trung bình của 10,2; 10,3 +/- 0,1",
+        "Trung bình của 1e3, 2e3",
+        "Trung bình của 1E3, 2E3, 3E3",
+        "Trung bình của 1,5e-3, 2,5e-3",
+        "Trung bình của 10, 20, 3e2",
+        "Trung bình của 10, 20 %FS",
+        "Trung bình của 10 bar%, 20 bar%, 30 bar%",
+        "Trung bình của 1,2 x10^3; 1,3 x10^3",
+        "Trung bình của 1,2·10³; 1,3·10³; 1,4·10³",
+        "Trung bình của 1,2 ×10^-2; 1,3 ×10^-2",
+        "Trung bình của 10, 20, 30²",
+        "Trung bình của 10², 20, 30",
+        "Trung bình của 5, 7, 2½",
+        "Trung bình của ½, 5, 7",
+        "Trung bình của 10,2; 10,4; 10,6 · 2",
+        "Trung bình của 10,2 · 3; 10,4; 10,6",
+        "Trung bình của ~10, 20, 30",
+        "Trung bình của 10, 20, ~30",
+        "Trung bình của ≈ 10,2; 10,3; 10,4",
+        "Trung bình của 10,2; ≈10,3; 10,4",
+        "Trung bình của khoảng 10, 20, 30",
+        "Trung bình của < 0,5; 0,6; 0,7",
+        "Trung bình của 0,5; 0,6; > 0,7",
+        "Trung bình của ≤ 0,5; 0,6; 0,7",
+        "Trung bình của 0,5; 0,6 ≥ 0,4",
+        "Trung bình của 10,2(1); 10,3(1); 10,4(1)",
+        "Trung bình của 10,2; 10,3; 10,4(2)",
+        "Trung bình của 10,2; 10,3; ...",
+        "Trung bình của 10,2; 10,3...",
+        "Trung bình của 10,2, 10,3, …",
+        "Trung bình của 10,2; 10,3; v.v.",
+        "Trung bình của 10,2, 10,3 v.v. là bao nhiêu?",
+        "Trung bình của 10, 20 đến 30",
+        "Trung bình của từ 5 đến 10, 20, 30",
+        "Trung bình của 10, 20 hoặc 30",
+        "Trung bình của 10, 20 và nhiều giá trị khác",
+        "Trung bình của 10,2; 10,3.5",
+    ],
+)
+def test_mean_with_a_value_that_is_not_a_plain_number_is_left_alone(q):
+    assert try_basic_calc(q, lambda q: []) is None
+
+
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        ("Trung bình của 10,2; 10,3. Kết quả?", "**10,25**"),
+        ("Trung bình của (10,2; 10,3)", "**10,25**"),
+        ("Trung bình của 10,2; 10,3, đơn vị là °C", "**10,25**"),
+        ("Trung bình của 10,2 °C, 10,3 °C?", "**10,25 °C**"),
+    ],
+)
+def test_mean_list_boundaries_still_compute(q, expected):
+    assert expected in try_basic_calc(q, lambda q: [])[0]

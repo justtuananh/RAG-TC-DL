@@ -185,6 +185,17 @@ _MEAN_EXCLUDED_PLAIN = re.compile(r'\b(?:muc|dieu|bang(?! bao)|khoan|chuong|diem
 # Phần tử là một phần của biểu thức, độ không đảm bảo hay dải số: không đọc thành số đơn.
 _MEAN_AFTER_BAD = re.compile(r'\s*(?:±|/|\^|×|\*|÷|x\s*\d|[-–—]\s*\d)')
 _MEAN_BEFORE_BAD = re.compile(r'(?:±|/|\^|×|\*|÷|\d\s*x|\d\s*[-–—])\s*$')
+# Dãy phải đứng riêng, không dính vào ký hiệu nào khác. Trước số đầu chỉ được là đầu câu, một từ cách bằng khoảng
+# trắng, ':' hoặc '('; sau số cuối (kể cả đơn vị) chỉ được là hết câu, '?', '!', ')', dấu chấm hết câu, hoặc dấu
+# phẩy/chấm phẩy/khoảng trắng rồi một từ. Như vậy "+/- 0,1", "1e3", "30²", "2½", "· 2", "~10", "≈ 10,2", "< 0,5",
+# "10,4(2)", "...", "10,3.5" hay một phần tử không đọc được ở đầu/cuối dãy (dãy bắt đầu sau ',' hoặc ';') đều bị chặn.
+_MEAN_START_OK = re.compile(r'(?:^|[^\W\d_]\s+|[:(]\s*)$')
+_MEAN_END_OK = re.compile(r'\s*(?:$|[?!)]|\.(?![.\d])|[,;]?\s+(?=[^\W\d_]))')
+# Từ xấp xỉ/cận ngay trước dãy và từ báo dãy chưa hết hoặc là dải số ngay sau dãy: giá trị không còn là số đơn.
+_MEAN_START_WORD = re.compile(
+    r'\b(?:khoang|xap xi|tam|chung|gan|tren|duoi|hon|tu|den|toi|toi da|toi thieu|it nhat|vuot)\s*$'
+)
+_MEAN_END_WORD = re.compile(r'[,;]?\s*(?:v\.?\s*v\b|vv\b|etc\b|va\b|hoac\b|den\b|toi\b|tro\b)')
 _ONE_DOT = re.compile(r'[+-]?(\d+)\.(\d+)')
 _AMBIGUOUS_DOTS = (
     'Chưa rõ dấu chấm trong {} là dấu thập phân hay dấu ngăn nghìn. '
@@ -212,8 +223,8 @@ def _mean(text, message=''):
     """Trung bình cộng của dãy số người dùng liệt kê khi ý định rõ; None nếu không chắc hoặc sai ngữ cảnh.
 
     Cần đủ ba điều kiện: có từ "trung bình/bình quân", ngay trước dãy có dấu hiệu "đây là các giá trị",
-    và câu không hỏi giới hạn, so sánh hay vị trí trong tài liệu. Dãy có ±, /, ^, ×, dải số hay có nhiều dãy
-    thì trả None để RAG xử lý; dấu chấm không phân biệt được thập phân/nghìn thì hỏi lại.
+    và câu không hỏi giới hạn, so sánh hay vị trí trong tài liệu. Dãy có ±, +/-, /, ^, ×, số mũ, dấu xấp xỉ
+    hay cận, "...", dải số hay có nhiều dãy thì trả None để RAG xử lý; dấu chấm không phân biệt được thập phân/nghìn thì hỏi lại.
     """
     text = normalize_minus(text)
     if not _MEAN_WORD.search(text) or _MEAN_EXCLUDED.search(text):
@@ -228,6 +239,11 @@ def _mean(text, message=''):
         return None
     found = lists[0]
     if not _MEAN_LEAD.search(clean[max(0, found.start() - _MEAN_LEAD_CHARS) : found.start()]):
+        return None
+    head = clean[: found.start()]
+    if not _MEAN_START_OK.search(head) or _MEAN_START_WORD.search(head):
+        return None
+    if not _MEAN_END_OK.match(clean, found.end()) or _MEAN_END_WORD.match(clean, found.end()):
         return None
     items = list(re.finditer(_MEAN_ITEM, found.group(0)))
     for item in items:
