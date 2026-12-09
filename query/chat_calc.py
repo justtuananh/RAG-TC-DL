@@ -185,9 +185,11 @@ def _resolve_unit(given: object, var_unit: str) -> str | None:
 
 
 _ASSIGN = re.compile(
-    rf"([^;,.\n=:]*?)\s*[=:]\s*([+-]?{NUMBER})(?!\s*[/^×*±+\-–—−÷]|\s*x\s*\d|[.,]?\d)(?:\s*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/]))?",
+    rf"([^;,.\n=:]*?)\s*[=:]\s*([+-]?{NUMBER})(?:\s*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/]))?",
     re.IGNORECASE,
 )
+# Sau số vế phải còn toán tử, dải số hay chữ số: vế phải không phải một số đơn ("0,2 – 0,3", "1/2", "0,1-0,2").
+_NOT_SINGLE = re.compile(r"\s*[/^×*±+\-–—−÷]|\s*x\s*\d|[.,]?\d", re.IGNORECASE)
 
 
 def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]:
@@ -202,13 +204,18 @@ def _read_assigned(
     by_form = {_fold(v["key"]).replace("_", ""): v for v in variables if v.get("kind") != "series"}
     out: dict[str, tuple[str, str]] = {}
     ambiguous: set[str] = set()
-    for m in _ASSIGN.finditer(normalize_minus(message)):
+    text = normalize_minus(message)
+    for m in _ASSIGN.finditer(text):
         words = re.findall(r"[a-z0-9]+", _fold(m.group(1)))
         forms = [words[-1]] if words else []
         if len(words) >= 2:
             forms.append(words[-2] + words[-1])
         v = next((by_form[f] for f in forms if f in by_form), None)
         if v is None:
+            continue
+        if _NOT_SINGLE.match(text, m.end(2)):
+            # Vế phải bắt đầu bằng số nhưng không phải số đơn: mơ hồ, bỏ cả số model trích để hỏi lại.
+            ambiguous.add(v["key"])
             continue
         unit = _resolve_unit(m.group(3), v["unit"])
         if unit:

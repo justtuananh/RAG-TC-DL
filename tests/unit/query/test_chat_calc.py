@@ -817,3 +817,35 @@ def test_symbol_assigned_two_values_asks_even_when_llm_picks_one(monkeypatch, pi
     reg = GammaRegistry([_gamma()])
     out = chat_calc.try_calc("Cho lần 1: δmax=0.2; lần 2: δmax=0.3; δmin=0.1. Tính γ", registry=reg)
     assert out.kind == "ask" and reg.calls == []
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Cho δmax = 0,2 – 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 ÷ 0,3; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 − 0,05; δmin = 0,1. Tính γ",
+        "Cho δmax = 0,2 – hãy tính; δmin = 0,1. Tính γ",
+    ],
+)
+def test_compound_right_hand_side_asks_even_when_llm_returns_leading_number(monkeypatch, q):
+    _llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta_max": {"value": "0.2", "unit": None},
+                "delta_min": {"value": "0.1", "unit": None},
+            }
+        },
+    )
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(q, registry=reg)
+    assert out.kind == "ask" and reg.calls == []
+
+
+def test_customer_sentence_still_reads_deterministically_after_guard_change(monkeypatch):
+    _no_llm(monkeypatch)
+    out = chat_calc.try_calc(
+        "Cho δmax=0.2;δmin=0.1.Tính giá trị γ?", registry=GammaRegistry([_gamma()])
+    )
+    assert out.kind == "answer" and "0,1 %" in out.block
