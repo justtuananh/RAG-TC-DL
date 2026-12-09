@@ -1,6 +1,7 @@
 """Tính trong chat bằng công thức đã duyệt."""
 
 import json
+from decimal import Decimal
 
 import pytest
 
@@ -69,6 +70,10 @@ def _llm(monkeypatch, payload):
 
 
 Q = "Van an toàn có áp suất chỉnh đặt Pcd = 40 bar, áp suất mở van Pm = 42 bar. Tính sai số áp suất chỉnh đặt."
+# Cùng số liệu nhưng không có dấu "=": phải đi qua LLM trích số.
+Q_TEXT = (
+    "Van an toàn có áp suất chỉnh đặt 40 bar, áp suất mở van 42 bar. Tính sai số áp suất chỉnh đặt."
+)
 
 
 def test_no_calculation_intent_returns_none(monkeypatch):
@@ -103,7 +108,7 @@ def test_value_not_in_question_is_discarded_then_asks(monkeypatch):
         monkeypatch,
         {"F1": {"pm": {"value": "99", "unit": "bar"}, "pcd": {"value": "40", "unit": "bar"}}},
     )
-    out = chat_calc.try_calc(Q, registry=FakeRegistry([_formula()]))
+    out = chat_calc.try_calc(Q_TEXT, registry=FakeRegistry([_formula()]))
     assert (
         out.kind == "ask"
         and "Áp suất mở van" in out.text
@@ -136,7 +141,7 @@ def test_llm_failure_means_fallback(monkeypatch):
         raise RuntimeError("down")
 
     monkeypatch.setattr(generator, "chat_once", boom)
-    assert chat_calc.try_calc(Q, registry=FakeRegistry([_formula()])) is None
+    assert chat_calc.try_calc(Q_TEXT, registry=FakeRegistry([_formula()])) is None
 
 
 def test_unrelated_formula_is_not_selected(monkeypatch):
@@ -617,3 +622,84 @@ def test_extract_prompt_shows_the_greek_symbol(monkeypatch):
     )
     chat_calc._extract("Tính độ lặp lại", [_gamma()], get_settings().calc)
     assert "δ_max" in prompts[0] and "δ_min" in prompts[0]
+
+
+class GammaRegistry(FakeRegistry):
+    def compute(self, fid, revision, inputs, confirmations):
+        self.calls.append((fid, revision, inputs, confirmations))
+        a, b = Decimal(inputs["delta_max"]["value"]), Decimal(inputs["delta_min"]["value"])
+        return {"status": "ok", "value": str(a - b), "unit": "%"}
+
+
+def _no_llm(monkeypatch):
+    def fail(*a, **k):
+        raise AssertionError("đủ 'ký hiệu = số' thì không gọi LLM")
+
+    monkeypatch.setattr(generator, "chat_once", fail)
+
+
+def test_assigned_symbols_compute_without_llm(monkeypatch):
+    _no_llm(monkeypatch)
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc("Cho δmax=0.2;δmin=0.1.Tính giá trị γ?", registry=reg)
+    assert out.kind == "answer" and "0,1 %" in out.block
+    assert reg.calls[0][2] == {
+        "delta_max": {"value": "0.2", "unit": "%"},
+        "delta_min": {"value": "0.1", "unit": "%"},
+    }
+
+
+def test_assigned_symbols_with_decimal_comma_and_unit(monkeypatch):
+    _no_llm(monkeypatch)
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc("δ_max = 0,2 %; δ_min = 0,1 %. Tính γ", registry=reg)
+    assert out.kind == "answer" and reg.calls[0][2]["delta_max"]["value"] == "0.2"
+
+
+def test_percent_variable_takes_its_unit_when_the_question_has_none(monkeypatch):
+    _llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta_max": {"value": "0.2", "unit": None},
+                "delta_min": {"value": "0.1", "unit": None},
+            }
+        },
+    )
+    out = chat_calc.try_calc(
+        "Tính độ lặp lại với sai số tương đối lớn nhất 0.2, nhỏ nhất 0.1",
+        registry=GammaRegistry([_gamma()]),
+    )
+    assert out.kind == "answer" and "0,1 %" in out.block
+
+
+def test_pressure_without_unit_asks_instead_of_guessing(monkeypatch):
+    _llm(
+        monkeypatch,
+        {"F1": {"pm": {"value": "42", "unit": None}, "pcd": {"value": "40", "unit": None}}},
+    )
+    reg = FakeRegistry([_formula()])
+    out = chat_calc.try_calc("Pcd = 40, Pm = 42. Tính sai số áp suất chỉnh đặt", registry=reg)
+    assert out.kind == "ask" and reg.calls == []
+
+
+def test_matched_formula_with_no_usable_values_asks(monkeypatch):
+    _llm(monkeypatch, {})
+    out = chat_calc.try_calc("Tính độ lặp lại γ với 0.2 và 0.1", registry=GammaRegistry([_gamma()]))
+    assert out.kind == "ask"
+
+
+def test_llm_failure_does_not_matter_when_all_values_are_assigned(monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("down")
+
+    monkeypatch.setattr(generator, "chat_once", boom)
+    out = chat_calc.try_calc(Q, registry=FakeRegistry([_formula()]))
+    assert out.kind == "answer"
+
+
+def test_key_inside_letter_digit_token_still_ranks(monkeypatch):
+    f = _formula(title="Công thức X", expression="pm")
+    f["proposal"]["variables"] = [{"key": "pm", "label": "Đại lượng", "unit": "Pa"}]
+    got = chat_calc._rank("Pm100 là 5, tính.", [f], get_settings().calc)
+    assert [x["id"] for x in got] == ["F-1"]

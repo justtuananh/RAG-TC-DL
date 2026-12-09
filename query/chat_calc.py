@@ -27,7 +27,7 @@ from formula_lab.engine import UNITS, Invalid
 from formula_registry.analyze import describe
 from formula_registry.store import Registry
 from llm import generator
-from query.numbers import format_decimal
+from query.numbers import NUMBER, format_decimal, normalize
 
 logger = logging.getLogger(__name__)
 
@@ -165,6 +165,48 @@ def _norm_unit(raw: object) -> str | None:
     return _UNITS_BY_LOWER.get(u.lower()) if u else None
 
 
+# Biến không thứ nguyên (% hoặc 1): câu hỏi không ghi đơn vị thì nhận chính đơn vị của biến. Biến có thứ nguyên
+# (Pa, bar, °C...) không bao giờ được đoán đơn vị.
+_UNITLESS_DEFAULT = frozenset({"1", "%"})
+
+
+def _resolve_unit(given: object, var_unit: str) -> str | None:
+    unit = _norm_unit(given)
+    if unit:
+        return unit
+    # Đơn vị gõ tay của biến ("r/min") không có trong bảng UNITS: chỉ nhận khi đúng y hệt đơn vị đó.
+    if str(given or "").strip() == var_unit:
+        return var_unit
+    if not str(given or "").strip() and var_unit in _UNITLESS_DEFAULT:
+        return var_unit
+    return None
+
+
+_ASSIGN = re.compile(
+    rf"([^;,.\n=:]*?)\s*[=:]\s*([+-]?{NUMBER})(?:\s*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/]))?",
+    re.IGNORECASE,
+)
+
+
+def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]:
+    """ "Ký hiệu = số [đơn vị]" trong câu hỏi, đọc tất định: vế trái là đoạn từ dấu ; , . xuống dòng gần nhất
+    tới dấu = hay :; khớp khoá biến bằng từ cuối hoặc hai từ cuối ghép lại ("δ max" → "deltamax")."""
+    by_form = {_fold(v["key"]).replace("_", ""): v for v in variables if v.get("kind") != "series"}
+    out: dict[str, tuple[str, str]] = {}
+    for m in _ASSIGN.finditer(message):
+        words = re.findall(r"[a-z0-9]+", _fold(m.group(1)))
+        forms = [words[-1]] if words else []
+        if len(words) >= 2:
+            forms.append(words[-2] + words[-1])
+        v = next((by_form[f] for f in forms if f in by_form), None)
+        if v is None:
+            continue
+        unit = _resolve_unit(m.group(3), v["unit"])
+        if unit:
+            out[v["key"]] = (normalize(m.group(2)), unit)
+    return out
+
+
 _fmt = format_decimal
 
 
@@ -208,7 +250,7 @@ def _rank(message: str, formulas: list[dict], cfg) -> list[dict]:
             label = _tokens(v.get("label", ""))
             hit = len(label & msg) / len(label) if label else 0.0
             key = _fold(v.get("key", "")).replace("_", "")
-            if len(key) >= 2 and key in msg_keys:
+            if len(key) >= 2 and (key in msg or key in msg_keys):
                 hit = 1.0
             per_var.append(hit)
         # Bản nháp chưa có biến chỉ khớp được theo tên; công thức đã duyệt luôn có biến.
@@ -276,15 +318,15 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
         ):  # model bỏ tầng tên biến khi công thức chỉ có một biến
             got = {variables[0]["key"]: got}
         keep: dict[str, tuple[str, str]] = {}
+        rejected = (
+            False  # có số kèm đơn vị model ghi nhưng sai loại: giữ mục (rỗng) để biết đã bị loại
+        )
         for v in f["proposal"]["variables"]:
             e = got.get(v["key"])
             if not isinstance(e, dict):
                 continue
-            # Đơn vị gõ tay của biến ("r/min") không có trong bảng UNITS: chỉ nhận khi đúng y hệt đơn vị đó.
-            raw_unit = str(e.get("unit") or "").strip()
-            unit = _norm_unit(raw_unit) or (
-                v["unit"] if v["unit"] == "1" or raw_unit == v["unit"] else None
-            )
+            unit = _resolve_unit(e.get("unit"), v["unit"])
+            rejected = rejected or (unit is None and bool(str(e.get("unit") or "").strip()))
             raw = e.get("value")
             if v.get("kind") != "series" and isinstance(raw, list) and len(raw) == 1:
                 raw = raw[0]  # model đôi khi bọc một số trong mảng: "h": {"value": [0.5]}
@@ -301,7 +343,8 @@ def _extract(message: str, cands: list[dict], cfg) -> dict[str, dict[str, tuple[
                     value, unit = _same_quantity(d, unit, message) or (None, unit)
             if value is not None and unit:
                 keep[v["key"]] = (value, unit)
-        out[f["id"]] = keep
+        if keep or rejected:
+            out[f["id"]] = keep
     return out
 
 
@@ -441,7 +484,18 @@ def try_calc(
     if not _NUMBER.search(message):  # chỉ nêu tên công thức: hỏi đủ số liệu của công thức khớp nhất
         return _ask(cands[0], cands[0]["proposal"]["variables"])
     try:
-        extracted = _extract_lines(chain, cands, cfg) if chain else _extract(message, cands, cfg)
+        if chain:
+            extracted = llm = _extract_lines(chain, cands, cfg)
+        else:
+            # "ký hiệu = số" đọc tất định, thắng số model trích; LLM chỉ lo công thức còn thiếu biến.
+            assigned = {f["id"]: _assigned(message, f["proposal"]["variables"]) for f in cands}
+            todo = [
+                f
+                for f in cands
+                if any(v["key"] not in assigned[f["id"]] for v in f["proposal"]["variables"])
+            ]
+            llm = _extract(message, todo, cfg) if todo else {}
+            extracted = {f["id"]: {**llm.get(f["id"], {}), **assigned[f["id"]]} for f in cands}
     except Exception as exc:  # noqa: BLE001
         logger.warning("Không trích được số liệu để tính: %s", exc)
         return None
@@ -515,6 +569,9 @@ def try_calc(
     if partial is not None:
         _, f, missing = partial
         return _ask(f, missing)
+    # LLM không trả mục nào cho công thức (khác "mục rỗng": số bị loại vì sai đơn vị, vẫn để luồng hướng dẫn): hỏi lại.
+    if cands[0]["id"] not in llm:
+        return _ask(cands[0], cands[0]["proposal"]["variables"])
     return None
 
 
