@@ -849,3 +849,19 @@ def test_customer_sentence_still_reads_deterministically_after_guard_change(monk
         "Cho δmax=0.2;δmin=0.1.Tính giá trị γ?", registry=GammaRegistry([_gamma()])
     )
     assert out.kind == "answer" and "0,1 %" in out.block
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "- δmax = 0,2\n- δmin = 0,1. Tính γ?",
+        "+ δmax = 0,2\n+ δmin = 0,1. Tính γ?",
+        "– δmax = 0,2\n– δmin = 0,1. Tính γ?",
+        "1) δmax = 0,2;\n2) δmin = 0,1. Tính γ?",
+    ],
+)
+def test_one_assignment_per_line_computes_without_llm(monkeypatch, q):
+    _no_llm(monkeypatch)
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc(q, registry=reg)
+    assert out.kind == "answer" and "0,1 %" in out.block

@@ -188,8 +188,8 @@ _ASSIGN = re.compile(
     rf"([^;,.\n=:]*?)\s*[=:]\s*([+-]?{NUMBER})(?:\s*({_UNIT_ALT}|%)(?![A-Za-zÀ-ỹ/]))?",
     re.IGNORECASE,
 )
-# Sau số vế phải còn toán tử, dải số hay chữ số: vế phải không phải một số đơn ("0,2 – 0,3", "1/2", "0,1-0,2").
-_NOT_SINGLE = re.compile(r"\s*[/^×*±+\-–—−÷]|\s*x\s*\d|[.,]?\d", re.IGNORECASE)
+# Chỉ xét trong cùng dòng (gạch đầu dòng "- δmin = ..." của dòng sau không phải toán tử). Sau số vế phải còn toán tử, dải số hay chữ số: vế phải không phải một số đơn ("0,2 – 0,3", "1/2", "0,1-0,2").
+_NOT_SINGLE = re.compile(r"[^\S\r\n]*[/^×*±+\-–—−÷]|[^\S\r\n]*x[^\S\r\n]*\d|[.,]?\d", re.IGNORECASE)
 
 
 def _assigned(message: str, variables: list[dict]) -> dict[str, tuple[str, str]]:
