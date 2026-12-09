@@ -169,13 +169,19 @@ _MEAN_UNIT = '|'.join(
 _MEAN_ITEM = rf'({_NUM})(?:\s*({_MEAN_UNIT})(?![\w/]))?'
 _MEAN_LIST = re.compile(rf'{_MEAN_ITEM}(?:(?:\s*;\s*|,\s+|\s+va\s+){_MEAN_ITEM})+')
 # Ngay trước dãy phải có dấu hiệu "đây là các giá trị", cách đầu dãy tối đa _MEAN_LEAD_CHARS ký tự.
-_MEAN_LEAD = re.compile(r':|\b(?:cua|gom|la|lan luot|cac gia tri|lan do|so doc|ket qua)\b')
+_MEAN_LEAD = re.compile(
+    r':|\b(?:cua|gom|la|lan luot|cac gia tri|lan do|so doc|ket qua|do duoc|thu duoc|doc duoc|cac so)\b'
+)
 _MEAN_LEAD_CHARS = 30
 # Câu hỏi giới hạn, so sánh, tra cứu vị trí hay độ phân tán không phải "tính trung bình của dãy số này".
 _MEAN_EXCLUDED = re.compile(
-    r'\b(?:cho phep|gioi han|chenh lech|so sanh|muc|dieu|bang|phu luc|trang|khoan|chuong|thang do'
-    r'|do lech|phuong sai|diem|moi)\b|σ'
+    r'\b(?:cho phep|gioi han|chenh lech|so sanh|phu luc|trang|thang do|do lech|phuong sai)\b|σ'
 )
+# Các từ này trùng chữ khác khi bỏ dấu ("bảng"/"bằng", "mỗi"/"mới", "điểm"/"diễm"), nên so trên chữ còn dấu;
+# chỉ khi câu hoàn toàn không có dấu mới so trên chữ đã bỏ dấu.
+_MEAN_EXCLUDED_ACCENT = re.compile(r'\b(?:mục|điều|bảng|khoản|chương|điểm|mỗi)\b')
+_MEAN_EXCLUDED_PLAIN = re.compile(r'\b(?:muc|dieu|bang|khoan|chuong|diem|moi)\b')
+
 # Phần tử là một phần của biểu thức, độ không đảm bảo hay dải số: không đọc thành số đơn.
 _MEAN_AFTER_BAD = re.compile(r'\s*(?:±|/|\^|×|\*|÷|x\s*\d|[-–—]\s*\d)')
 _MEAN_BEFORE_BAD = re.compile(r'(?:±|/|\^|×|\*|÷|\d\s*x|\d\s*[-–—])\s*$')
@@ -202,7 +208,7 @@ def _mean_values(raws):
     return [number(normalize(r)) for r in fixed], None
 
 
-def _mean(text):
+def _mean(text, message=''):
     """Trung bình cộng của dãy số người dùng liệt kê khi ý định rõ; None nếu không chắc hoặc sai ngữ cảnh.
 
     Cần đủ ba điều kiện: có từ "trung bình/bình quân", ngay trước dãy có dấu hiệu "đây là các giá trị",
@@ -211,6 +217,10 @@ def _mean(text):
     """
     text = normalize_minus(text)
     if not _MEAN_WORD.search(text) or _MEAN_EXCLUDED.search(text):
+        return None
+    raw = message.lower()
+    excluded = _MEAN_EXCLUDED_PLAIN if _fold(raw) == raw else _MEAN_EXCLUDED_ACCENT
+    if excluded.search(raw if excluded is _MEAN_EXCLUDED_ACCENT else text):
         return None
     clean = _DOCUMENT_CODE.sub(' ', text)
     lists = list(_MEAN_LIST.finditer(clean))
@@ -262,7 +272,7 @@ def _try_basic_calc(message, retrieve):
     difference = _difference(text)
     if difference:
         return difference, []
-    mean = _mean(text)
+    mean = _mean(text, message)
     if mean:
         return mean, []
     quantities = [

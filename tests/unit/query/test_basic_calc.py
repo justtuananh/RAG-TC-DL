@@ -230,6 +230,9 @@ def test_mean_of_the_reported_question():
         ("Tính trung bình cộng của 10,2; 10,3; 10,4", "**10,3**"),
         ("Giá trị bình quân của 5 lần đo: 20.1, 20.3 và 20.2 là bao nhiêu?", "**20,2**"),
         ("Nhiệt độ trung bình của các giá trị 10,2 °C, 10,3 °C là bao nhiêu?", "**10,25 °C**"),
+        ("Nhiệt độ trung bình khi đo được 10,2 °C, 10,3 °C là bao nhiêu?", "**10,25 °C**"),
+        ("Giá trị trung bình của 10,2; 10,3; 10,4 bằng bao nhiêu?", "**10,3**"),
+        ("Gia tri trung binh cua 10,2; 10,3; 10,4 bang bao nhieu?", "**10,3**"),
         ("Trung bình của 1, 2 và 2 là bao nhiêu?", "**1,6667**"),
         ("Theo QTKĐ 1.021:2014, trung bình của 10.2, 10.3 là bao nhiêu?", "**10,25**"),
         ("Trung bình của -0,2; 0,4 là bao nhiêu?", "**0,1**"),
@@ -338,4 +341,15 @@ def test_mean_with_operators_ranges_or_no_marker_is_left_alone(q):
     ],
 )
 def test_non_mean_questions_are_left_to_rag(q):
+    assert try_basic_calc(q, lambda q: []) is None
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Giá trị trung bình của 10,2; 10,3; 10,4 trong bảng nào?",
+        "Gia tri trung binh cua 10,2; 10,3 trong bang nao?",
+    ],
+)
+def test_mean_table_question_is_left_to_rag(q):
     assert try_basic_calc(q, lambda q: []) is None
