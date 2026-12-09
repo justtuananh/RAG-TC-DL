@@ -235,6 +235,7 @@ def test_mean_of_the_reported_question():
         ("Trung bình của -0,2; 0,4 là bao nhiêu?", "**0,1**"),
         ("Trung bình của 1.400; 1.500 là bao nhiêu?", "**1450**"),
         ("Các giá trị đo là: 1000, 1200, 1300. Trung bình là bao nhiêu?", "**1166,6667**"),
+        ("Lần 2: 1000, 1200, 1300. Trung bình là bao nhiêu?", "**1166,6667**"),
         ("Theo TCVN 6165:2009, trung bình của 10, 20 là bao nhiêu?", "**15**"),
         ("Áp suất trung bình tại 0, 10, 20 bar là bao nhiêu?", "**10 bar**"),
         ("Trung bình của 10 bar, 20, 30 bar là bao nhiêu?", "**20 bar**"),
