@@ -26,12 +26,53 @@ _DOT_GROUPS = re.compile(r"[1-9]\d{0,2}(?:\.\d{3})+")
 # Gạch ngang dài ("–", "—") làm dấu âm chỉ khi dính liền chữ số và đứng sau đầu chuỗi, khoảng trắng hoặc `=:;(,`;
 # "5 – 10" (có cách) là dải số nên giữ nguyên.
 _DASH_MINUS = re.compile(r"(?<![^\s=:;(,])[–—](?=\d)")
+# Dấu trừ cách chữ số bằng khoảng trắng ngang ("δmax = - 0,2", "x: – 0,1", "( - 2)") là dấu âm chỉ khi đứng ngay sau
+# `=`, `:` hoặc `(`. Không vượt dòng: gạch đầu dòng "- 10,2" ở đầu dòng giữ nguyên; sau chữ số là phép trừ/dải số.
+_SPACED_MINUS = re.compile(r"([=:(][^\S\r\n]*)[-–—][^\S\r\n]+(?=\d)")
 
 
 def normalize_minus(text: str) -> str:
-    """Đưa dấu trừ Unicode về "-" để các bộ đọc số không mất dấu âm: "−" (U+2212) luôn đổi; "–"/"—" chỉ đổi
-    khi là dấu âm ("= –0,15", "(–2)"), không đổi khi là dải số ("0,2 – 0,3")."""
-    return _DASH_MINUS.sub("-", text.replace("\u2212", "-"))
+    """Đưa dấu trừ về "-" để các bộ đọc số không mất dấu âm: "−" (U+2212) luôn đổi; "–"/"—" chỉ đổi khi là dấu
+    âm ("= –0,15", "(–2)"), không đổi khi là dải số ("0,2 – 0,3"); dấu trừ có cách sau `=`, `:`, `(` được nối
+    vào số ("= - 0,2" → "= -0,2")."""
+    text = _SPACED_MINUS.sub(r"\1-", text.replace("\u2212", "-"))
+    return _DASH_MINUS.sub("-", text)
+
+
+_ONE_DOT = re.compile(r"[+-]?\d+\.\d+")
+# Một nhóm nghìn kiểu Việt ("1.250"): có thể là 1250 hoặc 1,25.
+_DOT_THOUSANDS_LIKE = re.compile(r"[+-]?[1-9]\d{0,2}\.\d{3}")
+
+
+def is_one_dot(raw: str) -> bool:
+    """Số có đúng một dấu chấm và không có dấu phẩy ("1.250", "0.125", "10.2")."""
+    return bool(_ONE_DOT.fullmatch(raw))
+
+
+def is_ambiguous_dot(raw: str) -> bool:
+    """Số một dấu chấm đọc được cả thành nhóm nghìn lẫn thập phân ("1.250")."""
+    return bool(_DOT_THOUSANDS_LIKE.fullmatch(raw))
+
+
+def dot_style(raws) -> str:
+    """Kiểu dấu chấm của các số người dùng viết (mỗi phần tử là một số đã khớp ``NUMBER``, có thể kèm dấu).
+
+    - "decimal": có số một dấu chấm không thể là nhóm nghìn (phần sau dấu chấm khác 3 chữ số, phần nguyên là
+      "0" hay dài hơn 3 chữ số: "0.125", "10.2"), nên mọi số một dấu chấm đều là thập phân;
+    - "ambiguous": mọi số một dấu chấm đều đúng dạng nhóm nghìn ("1.250"), không phân biệt được;
+    - "none": không có số một dấu chấm. Số nhiều nhóm ("1.400.000") luôn là ngăn nghìn, không phải bằng chứng.
+    """
+    dotted = [r for r in raws if is_one_dot(r)]
+    if not dotted:
+        return "none"
+    return "ambiguous" if all(is_ambiguous_dot(r) for r in dotted) else "decimal"
+
+
+def normalize_dotted(raw: str, style: str) -> str:
+    """``normalize`` theo kiểu dấu chấm của cả câu: kiểu "decimal" đọc số một dấu chấm là thập phân."""
+    if style == "decimal" and is_one_dot(raw):
+        raw = raw.replace(".", ",")
+    return normalize(raw)
 
 
 def normalize(raw: str) -> str:

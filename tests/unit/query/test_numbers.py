@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from query.numbers import NUMBER, normalize, normalize_minus
+from query.numbers import NUMBER, dot_style, normalize, normalize_dotted, normalize_minus
 
 
 @pytest.mark.parametrize(
@@ -62,3 +62,57 @@ def test_normalize_gives_decimal_text(raw, expected):
 )
 def test_normalize_minus(text, expected):
     assert normalize_minus(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("δmax = - 0,2; δmin = - 0,5", "δmax = -0,2; δmin = -0,5"),
+        ("δmax = – 0,1", "δmax = -0,1"),
+        ("δmax =  —  0,1", "δmax =  -0,1"),
+        ("x: - 1,5", "x: -1,5"),
+        ("( - 2)", "( -2)"),
+        ("x = − 0,3", "x = -0,3"),
+        # Gạch đầu dòng ở đầu dòng, dải số và phép trừ sau chữ số giữ nguyên; không nối qua dòng.
+        ("là:\n- 10,2\n- 10,3", "là:\n- 10,2\n- 10,3"),
+        ("0,25 – 0,3", "0,25 – 0,3"),
+        ("5 - 3", "5 - 3"),
+        ("x =\n- 3", "x =\n- 3"),
+        ("Nhầm, δmax = - 0,3", "Nhầm, δmax = -0,3"),
+    ],
+)
+def test_normalize_minus_joins_spaced_sign_after_assignment(text, expected):
+    assert normalize_minus(text) == expected
+
+
+@pytest.mark.parametrize(
+    "raws, expected",
+    [
+        (["1.250", "0.125"], "decimal"),  # "0." là bằng chứng dấu chấm thập phân
+        (["1.250"], "ambiguous"),
+        (["2.125", "1.375"], "ambiguous"),
+        (["10.2", "10.3"], "decimal"),
+        (["1234.567"], "decimal"),
+        (["-0.125"], "decimal"),
+        (["1.400.000"], "none"),  # nhiều nhóm luôn là ngăn nghìn, không phải bằng chứng
+        (["1.400.000", "1.250"], "ambiguous"),
+        (["1,5", "2"], "none"),
+        ([], "none"),
+    ],
+)
+def test_dot_style(raws, expected):
+    assert dot_style(raws) == expected
+
+
+@pytest.mark.parametrize(
+    "raw, style, expected",
+    [
+        ("1.250", "decimal", "1.250"),
+        ("1.250", "none", "1250"),
+        ("1.400.000", "decimal", "1400000"),
+        ("-0.125", "decimal", "-0.125"),
+        ("1,5", "decimal", "1.5"),
+    ],
+)
+def test_normalize_dotted(raw, style, expected):
+    assert normalize_dotted(raw, style) == expected
