@@ -156,6 +156,38 @@ def _difference(text):
     return f'Chênh lệch giữa {_fmt(a)}{unit} và {_fmt(b)}{unit}: **{_fmt(result)}{unit}**.'
 
 
+_MEAN_WORD = re.compile(r'\b(?:trung binh|binh quan)\b')
+# Giống llm.guards._DOCUMENT_CODE_RE (chép lại, query không import llm.guards): "1.021:2014" không phải số liệu.
+_DOCUMENT_CODE = re.compile(r'\b\d\.\d{3}(?:\s*:\s*\d{4})?|:\s*\d{4}\b')
+_MEAN_UNIT = '|'.join(
+    re.escape(u) for u in sorted(_UNITS, key=len, reverse=True) if u not in ('1', 'delta_degc')
+)
+_MEAN_ITEM = rf'({_NUM})(?:\s*({_MEAN_UNIT})(?![\w/]))?'
+_MEAN_LIST = re.compile(rf'{_MEAN_ITEM}(?:(?:\s*;\s*|,\s+|\s+va\s+){_MEAN_ITEM})+')
+
+
+def _mean(text):
+    """Trung bình cộng của dãy số người dùng liệt kê; None nếu không hỏi trung bình hoặc không có đúng một dãy."""
+    if not _MEAN_WORD.search(text):
+        return None
+    lists = list(_MEAN_LIST.finditer(_DOCUMENT_CODE.sub(' ', text)))
+    if len(lists) != 1:
+        return None
+    items = re.findall(_MEAN_ITEM, lists[0].group(0))
+    units = {unit for _, unit in items}
+    if len(units) > 1:
+        return 'Không tính được trung bình: các giá trị không cùng đơn vị.'
+    unit = f' {_UNITS[units.pop()]}' if units != {''} else ''
+    values = [number(normalize(raw)) for raw, _ in items]
+    mean = expression('mean(x)', {'x': values}).quantize(_ROUND)
+    total = sum(values, Decimal(0))
+    shown = '; '.join(_fmt(v) for v in values)
+    return (
+        f'Trung bình cộng của {len(values)} giá trị ({shown}): **{_fmt(mean)}{unit}**.\n\n'
+        f'x̄ = (x₁ + … + xₙ) / n = {_fmt(total)}{unit} / {len(values)}.'
+    )
+
+
 def try_basic_calc(message, retrieve):
     try:
         return _try_basic_calc(message, retrieve)
@@ -175,6 +207,9 @@ def _try_basic_calc(message, retrieve):
     difference = _difference(text)
     if difference:
         return difference, []
+    mean = _mean(text)
+    if mean:
+        return mean, []
     quantities = [
         (number(normalize(m[1])), _UNITS[m[2].lower()], m.start()) for m in _QTY.finditer(message)
     ]

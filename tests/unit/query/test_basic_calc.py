@@ -1,3 +1,5 @@
+import pytest
+
 from query.basic_calc import try_basic_calc
 
 
@@ -209,3 +211,45 @@ def test_difference_keeps_units_and_is_absolute():
 
 def test_difference_with_mismatched_units_is_not_guessed():
     assert try_basic_calc('Chênh lệch giữa 5 bar và 3 L là bao nhiêu?', lambda q: []) is None
+
+
+SCREEN_Q = (
+    "Theo QTKĐ 1.021:2014, giá trị nhiệt độ chuẩn trung bình là bao nhiêu khi lần lượt thu được "
+    "các giá trị tại các lần đo khác nhau là: 10.2, 10.3, 10.4, 10.2, 10.1?"
+)
+
+
+def test_mean_of_the_reported_question():
+    answer, refs = try_basic_calc(SCREEN_Q, lambda q: [])
+    assert "**10,24**" in answer and "51,2 / 5" in answer and refs == []
+
+
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        ("Tính trung bình cộng của 10,2; 10,3; 10,4", "**10,3**"),
+        ("Giá trị bình quân của 5 lần đo: 20.1, 20.3 và 20.2 là bao nhiêu?", "**20,2**"),
+        ("Nhiệt độ trung bình khi đo được 10,2 °C, 10,3 °C là bao nhiêu?", "**10,25 °C**"),
+        ("Trung bình của 1, 2 và 2 là bao nhiêu?", "**1,6667**"),
+        ("Theo QTKĐ 1.021:2014, trung bình của 10.2, 10.3 là bao nhiêu?", "**10,25**"),
+        ("Trung bình của -0,2; 0,4 là bao nhiêu?", "**0,1**"),
+    ],
+)
+def test_mean_variants(q, expected):
+    assert expected in try_basic_calc(q, lambda q: [])[0]
+
+
+def test_mean_with_mixed_units_is_refused():
+    answer, _ = try_basic_calc("Trung bình của 10 bar, 1 MPa là bao nhiêu?", lambda q: [])
+    assert "không cùng đơn vị" in answer
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Công thức tính nhiệt độ chuẩn trung bình là gì?",
+        "Nhiệt độ trung bình 10,2 °C có đạt không?",
+    ],
+)
+def test_mean_without_a_list_is_left_to_rag(q):
+    assert try_basic_calc(q, lambda q: []) is None
