@@ -411,9 +411,10 @@ def _faq_events(known: faq.FaqAnswer) -> Iterator[str]:
     yield _sse({"type": "done", "answer": answer, "sources": sources})
 
 
-def _pending_formula_answer(message: str) -> str | None:
-    """Quản trị hỏi tính mà công thức phù hợp còn chờ duyệt: chỉ ra từng công thức kèm link mở thẳng nó."""
-    drafts = chat_calc.pending_matches(message)
+def _pending_formula_answer(message: str, *, forced: bool = False) -> str | None:
+    """Quản trị hỏi tính mà công thức phù hợp còn chờ duyệt: chỉ ra từng công thức kèm link mở thẳng nó.
+    ``forced``: đã biết là câu tính (chế độ Tính toán, hoặc model đã tự tính)."""
+    drafts = chat_calc.pending_matches(message, forced=forced)
     if not drafts:
         return None
     lines = []
@@ -506,7 +507,7 @@ def chat_stream_events(
                 text, hits = _registry_direct(registry_plan, text, hits)
             yield _sse({"type": "done", "answer": text, "sources": _build_sources_payload(hits)})
             return
-    yield from _rag_events(req, db, calc, registry_plan)
+    yield from _rag_events(req, db, calc, registry_plan, is_admin=is_admin)
 
 
 def _calc_reply(calc: chat_calc.CalcOutcome | None) -> dict | None:
@@ -548,14 +549,14 @@ def _calc_mode_events(req: ChatRequest, db: Session | None, *, is_admin: bool) -
         return
     calc = chat_calc.try_calc(req.message, history=[tuple(t) for t in turns], forced=True)
     if calc is None:
-        pending = _pending_formula_answer(req.message) if is_admin else None
+        pending = _pending_formula_answer(req.message, forced=True) if is_admin else None
         yield _sse({"type": "done", "answer": pending or CALC_MODE_NO_FORMULA, "sources": []})
         return
     reply = _calc_reply(calc)
     if reply is not None:
         yield _sse(reply)
         return
-    yield from _rag_events(req, db, calc, None)
+    yield from _rag_events(req, db, calc, None, is_admin=is_admin)
 
 
 def _rag_events(
@@ -563,6 +564,8 @@ def _rag_events(
     db: Session | None,
     calc: chat_calc.CalcOutcome | None,
     registry_plan: registry_answer.RegistryPlan | None,
+    *,
+    is_admin: bool = False,
 ) -> Iterator[str]:
     """Tìm nguồn, dựng ngữ cảnh và để LLM diễn đạt (kèm khối KẾT QUẢ TÍNH khi đã tính bằng công thức đã duyệt)."""
     prior = _history_to_prior(req.history)
@@ -727,6 +730,16 @@ def _rag_events(
             body = quoted
     allowed_extra = req.message + "\n" + "\n".join(u for u, _ in prior)
     calc_answer = calc is not None and calc.kind == "answer"
+    computed = (
+        [] if calc_answer else number_check.arithmetic(body, context_str + "\n" + allowed_extra)
+    )
+    if computed:
+        # Model tự tính dù prompt cấm (7B cộng 10,2 + ... + 10,1 thành 52): không đưa kết quả đó ra.
+        # Chỉ bộ tính Decimal với công thức đã duyệt được tính; quản trị thấy công thức chờ duyệt.
+        logger.warning("Câu trả lời có phép tính của model, số không có trong nguồn: %s", computed)
+        pending = _pending_formula_answer(req.message, forced=True) if is_admin else None
+        yield _sse({"type": "done", "answer": pending or CALCULATION_GUIDE, "sources": []})
+        return
     body, bad_numbers = _verify_numbers(
         body, messages, context_str, allowed_extra, annotate=not calc_answer
     )

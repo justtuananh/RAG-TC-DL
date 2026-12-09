@@ -607,7 +607,9 @@ def _pending_formula():
 
 def test_admin_gets_a_link_to_the_unapproved_formula(monkeypatch):
     monkeypatch.setattr("retrieval.retriever.retrieve", lambda *a, **k: [])
-    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [_pending_formula()])
+    monkeypatch.setattr(
+        chat_stream.chat_calc, "pending_matches", lambda m, **k: [_pending_formula()]
+    )
 
     events = _events(
         list(
@@ -629,7 +631,9 @@ def test_admin_gets_a_link_to_the_unapproved_formula(monkeypatch):
 
 def test_viewer_gets_the_guide_without_links(monkeypatch):
     monkeypatch.setattr("retrieval.retriever.retrieve", lambda *a, **k: [])
-    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [_pending_formula()])
+    monkeypatch.setattr(
+        chat_stream.chat_calc, "pending_matches", lambda m, **k: [_pending_formula()]
+    )
 
     events = _events(
         list(chat_stream.chat_stream_events(ChatRequest(message="tính giúp 2 + 3 = ?"), None))
@@ -640,7 +644,7 @@ def test_viewer_gets_the_guide_without_links(monkeypatch):
 
 def test_admin_without_pending_match_gets_the_guide(monkeypatch):
     monkeypatch.setattr("retrieval.retriever.retrieve", lambda *a, **k: [])
-    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [])
+    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m, **k: [])
 
     events = _events(
         list(
@@ -718,7 +722,7 @@ def test_calc_mode_without_an_approved_formula_says_so(monkeypatch):
 
     _forbid_document_answers(monkeypatch)
     monkeypatch.setattr(chat_stream.chat_calc, "try_calc", lambda *a, **k: None)
-    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [])
+    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m, **k: [])
 
     req = ChatRequest(message="Độ lặp lại của đồng hồ xăng dầu", mode="calc")
     events = _events(chat_stream.chat_stream_events(req, None))
@@ -729,9 +733,60 @@ def test_calc_mode_without_an_approved_formula_says_so(monkeypatch):
 def test_calc_mode_admin_gets_the_pending_formula_link(monkeypatch):
     _forbid_document_answers(monkeypatch)
     monkeypatch.setattr(chat_stream.chat_calc, "try_calc", lambda *a, **k: None)
-    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", lambda m: [_pending_formula()])
+    seen = []
+
+    def pending(message, **kwargs):
+        seen.append(kwargs.get("forced"))
+        return [_pending_formula()]
+
+    monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", pending)
 
     req = ChatRequest(message="Giá trị trung bình của 1; 2; 3", mode="calc")
     events = _events(chat_stream.chat_stream_events(req, None, is_admin=True))
 
+    assert seen == [True]
     assert "chờ phê duyệt" in events[-1]["answer"] and "#cong-thuc/" in events[-1]["answer"]
+
+
+# --- Lưới an toàn: model tự tính (QTKĐ 1.021:2014, 10,2 + ... + 10,1 = 52) thì không đưa ra kết quả ---
+
+Q_MEAN = "Theo QTKĐ 1.021:2014, nhiệt độ trung bình là bao nhiêu khi đo được 10.2, 10.3, 10.4, 10.2, 10.1?"
+MODEL_SUM = "Giá trị trung bình: $\\overline{t_c} = \\frac{10.2+10.3+10.4+10.2+10.1}{5} = \\frac{52}{5} = 10.4$ [1]"
+
+
+def _model_computes(monkeypatch):
+    monkeypatch.setattr(chat_stream.chat_calc, "try_calc", lambda *a, **k: None)
+    monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
+    monkeypatch.setattr(
+        "retrieval.retriever.retrieve",
+        lambda *a, **k: [
+            _hit("QTKD_1.021", "Giá trị trung bình $\\overline{t_c} = \\frac{\\sum t_{ci}}{n}$")
+        ],
+    )
+    monkeypatch.setattr("llm.generator.stream_ollama", lambda messages: iter([MODEL_SUM]))
+
+
+def test_model_computation_is_replaced_by_the_calculation_guide(monkeypatch):
+    _model_computes(monkeypatch)
+    monkeypatch.setattr(
+        chat_stream.chat_calc, "pending_matches", lambda m, **k: [_pending_formula()]
+    )
+
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=Q_MEAN), None))
+
+    assert events[-1]["type"] == "done"
+    assert events[-1]["answer"] == CALCULATION_GUIDE
+    assert "52" not in events[-1]["answer"]
+
+
+def test_admin_sees_the_pending_formula_instead_of_the_model_computation(monkeypatch):
+    _model_computes(monkeypatch)
+    monkeypatch.setattr(
+        chat_stream.chat_calc, "pending_matches", lambda m, **k: [_pending_formula()]
+    )
+
+    events = _events(
+        chat_stream.chat_stream_events(ChatRequest(message=Q_MEAN), None, is_admin=True)
+    )
+
+    assert "chờ phê duyệt" in events[-1]["answer"] and "52" not in events[-1]["answer"]

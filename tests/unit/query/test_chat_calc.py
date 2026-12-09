@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from formula_lab.engine import Invalid
 from llm import generator
 from query import chat_calc
@@ -24,6 +26,13 @@ def _formula(fid="F-1", title="Sai số áp suất chỉnh đặt", expression="
             "conditions": [{"key": "applicability", "label": "Van thuộc phạm vi QTKĐ 1.061."}],
         },
     }
+
+
+@pytest.fixture(autouse=True)
+def _no_named_document(monkeypatch):
+    """Router thật đọc Postgres/Qdrant: mặc định câu hỏi không nêu tài liệu nào."""
+    monkeypatch.setattr(chat_calc.router, "names_number", lambda q: True)
+    monkeypatch.setattr(chat_calc.router, "route_files", lambda q: frozenset())
 
 
 class FakeRegistry:
@@ -690,7 +699,7 @@ class _GammaRegistry:
 
 
 def test_forced_calc_needs_no_calculation_verb():
-    question = "δmax = 0,2; δmin = 0,1. γ bằng bao nhiêu?"
+    question = "δmax = 0,2; δmin = 0,1. Còn γ?"
     assert chat_calc.try_calc(question, registry=_GammaRegistry()) is None
     out = chat_calc.try_calc(question, registry=_GammaRegistry(), forced=True)
     assert out is not None and out.kind == "answer"
@@ -701,3 +710,132 @@ def test_forced_calc_does_not_leave_how_questions_to_rag():
     assert chat_calc.try_calc(question, registry=_GammaRegistry()) is None
     out = chat_calc.try_calc(question, registry=_GammaRegistry(), forced=True)
     assert out is not None and out.kind == "answer"
+
+
+# --- Câu "X là bao nhiêu khi [số liệu]" và tài liệu câu hỏi nêu (QTKĐ 1.021:2014, máy chatbotaime) ---
+
+
+def _temperature_mean(fid, document_id, title_doc):
+    return {
+        "id": fid,
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": f"{document_id}.docx", "section": "5.3", "document_id": document_id},
+        "proposal": {
+            "title": f"Giá trị nhiệt độ chuẩn trung bình t̄c (3) - {title_doc}",
+            "expression": "mean(t_ci)",
+            "unit": "°C",
+            "variables": [
+                {
+                    "key": "t_ci",
+                    "label": "tci - giá trị nhiệt độ chuẩn tại lần đo thứ i",
+                    "unit": "°C",
+                    "kind": "series",
+                }
+            ],
+            "conditions": [],
+        },
+    }
+
+
+Q1021 = (
+    "Theo QTKĐ 1.021:2014, giá trị nhiệt độ chuẩn trung bình là bao nhiêu khi lần lượt thu được "
+    "các giá trị tại các lần đo khác nhau là: 10.2, 10.3, 10.4, 10.2, 10.1?"
+)
+SERIES = {"F1": {"t_ci": {"value": ["10.2", "10.3", "10.4", "10.2", "10.1"], "unit": "°C"}}}
+
+
+class _MeanRegistry:
+    def __init__(self, formulas):
+        self.formulas, self.calls = formulas, []
+
+    def approved(self):
+        return self.formulas
+
+    def pending(self):
+        return self.formulas
+
+    def compute(self, fid, revision, inputs, confirmations):
+        self.calls.append(fid)
+        return {"status": "ok", "value": "10.24", "unit": "°C"}
+
+
+def test_value_question_with_given_data_is_a_calculation(monkeypatch):
+    _llm(monkeypatch, SERIES)
+    reg = _MeanRegistry([_temperature_mean("F-k", "QTKĐ_1.021_2014_3", "QTKĐ 1.021")])
+    out = chat_calc.try_calc(Q1021, registry=reg)
+    assert out is not None and out.kind == "answer" and reg.calls == ["F-k"]
+
+
+def test_value_question_without_data_is_not_a_calculation():
+    reg = _MeanRegistry([_temperature_mean("F-k", "QTKĐ_1.021_2014_3", "QTKĐ 1.021")])
+    question = "Theo QTKĐ 1.021:2014, giá trị nhiệt độ chuẩn trung bình là bao nhiêu lần đo?"
+    assert chat_calc.try_calc(question, registry=reg) is None
+
+
+def test_document_codes_are_not_given_values():
+    assert (
+        chat_calc._given_values("Theo QTKĐ 1.021:2014 và TCVN 6165:2009, chu kỳ là bao nhiêu?") == 0
+    )
+    assert chat_calc._given_values(Q1021) == 5
+
+
+def test_only_formulas_of_the_named_document_are_used(monkeypatch):
+    _llm(monkeypatch, SERIES)
+    monkeypatch.setattr(chat_calc.router, "route_files", lambda q: frozenset({"QTKĐ_1.021_2014_3"}))
+    other = _temperature_mean("F-hc", "QTHC_1.021_2020_3_2", "QTHC 1.021")
+    named = _temperature_mean("F-k", "QTKĐ_1.021_2014_3", "QTKĐ 1.021")
+    reg = _MeanRegistry([other, named])
+    out = chat_calc.try_calc(Q1021, registry=reg)
+    assert out.kind == "answer" and reg.calls == ["F-k"]
+
+
+def test_named_document_without_approved_formula_does_not_borrow_another(monkeypatch):
+    monkeypatch.setattr(chat_calc.router, "route_files", lambda q: frozenset({"QTKĐ_1.021_2014_3"}))
+    reg = _MeanRegistry([_temperature_mean("F-hc", "QTHC_1.021_2020_3_2", "QTHC 1.021")])
+    assert chat_calc.try_calc(Q1021, registry=reg) is None
+    assert chat_calc.pending_matches(Q1021, registry=reg) == []
+
+
+def test_lead_in_name_keeps_only_the_quantity():
+    name = chat_calc._lead_in_name
+    assert (
+        name("Xác định giá trị trung bình số đọc nhiệt độ chuẩn theo biểu thức sau")
+        == "Giá trị trung bình số đọc nhiệt độ chuẩn"
+    )
+    assert name("Sai số được tính theo công thức (2)") == "Sai số"
+    assert name("ρa là khối lượng riêng của không khí") == "Khối lượng riêng của không khí"
+    assert name("Tính độ lệch chuẩn theo các công thức sau đây:") == "Độ lệch chuẩn"
+
+
+def test_pending_mean_of_the_named_document_matches_a_value_question(monkeypatch):
+    monkeypatch.setattr(chat_calc.router, "route_files", lambda q: frozenset({"QTKĐ_1.021_2014_3"}))
+    draft = {
+        "id": "F003",
+        "status": "pending_review",
+        "source": {"file": "QTKĐ_1.021_2014_3.docx", "document_id": "QTKĐ_1.021_2014_3"},
+        "proposal": {
+            "title": "F003 — 5 Tiến hành kiểm định > 5.3 Kiểm tra đo lường",
+            "variables": [],
+        },
+    }
+    monkeypatch.setattr(
+        chat_calc,
+        "describe",
+        lambda *a: "Xác định giá trị trung bình số đọc nhiệt độ chuẩn theo biểu thức sau",
+    )
+    got = chat_calc.pending_matches(Q1021, registry=_MeanRegistry([draft]))
+    assert [d["id"] for d in got] == ["F003"]
+    assert got[0]["proposal"]["title"] == "Giá trị trung bình số đọc nhiệt độ chuẩn"
+
+
+def test_device_name_alone_does_not_restrict_formulas(monkeypatch):
+    """Tên thiết bị chung trỏ cả văn bản anh em: chỉ mã văn bản mới giới hạn công thức."""
+    _llm(monkeypatch, SERIES)
+    monkeypatch.setattr(chat_calc.router, "names_number", lambda q: False)
+    monkeypatch.setattr(chat_calc.router, "route_files", lambda q: frozenset({"QTKD_1.160"}))
+    reg = _MeanRegistry([_temperature_mean("F-k", "QTKĐ_1.021_2014_3", "QTKĐ 1.021")])
+    question = (
+        "Giá trị nhiệt độ chuẩn trung bình là bao nhiêu khi đo được 10.2, 10.3, 10.4, 10.2, 10.1?"
+    )
+    assert chat_calc.try_calc(question, registry=reg).kind == "answer"
