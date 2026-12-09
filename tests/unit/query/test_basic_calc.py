@@ -229,15 +229,14 @@ def test_mean_of_the_reported_question():
     [
         ("Tính trung bình cộng của 10,2; 10,3; 10,4", "**10,3**"),
         ("Giá trị bình quân của 5 lần đo: 20.1, 20.3 và 20.2 là bao nhiêu?", "**20,2**"),
-        ("Nhiệt độ trung bình khi đo được 10,2 °C, 10,3 °C là bao nhiêu?", "**10,25 °C**"),
+        ("Nhiệt độ trung bình của các giá trị 10,2 °C, 10,3 °C là bao nhiêu?", "**10,25 °C**"),
         ("Trung bình của 1, 2 và 2 là bao nhiêu?", "**1,6667**"),
         ("Theo QTKĐ 1.021:2014, trung bình của 10.2, 10.3 là bao nhiêu?", "**10,25**"),
         ("Trung bình của -0,2; 0,4 là bao nhiêu?", "**0,1**"),
-        ("Trung bình của 1.400; 1.500 là bao nhiêu?", "**1450**"),
         ("Các giá trị đo là: 1000, 1200, 1300. Trung bình là bao nhiêu?", "**1166,6667**"),
         ("Lần 2: 1000, 1200, 1300. Trung bình là bao nhiêu?", "**1166,6667**"),
         ("Theo TCVN 6165:2009, trung bình của 10, 20 là bao nhiêu?", "**15**"),
-        ("Áp suất trung bình tại 0, 10, 20 bar là bao nhiêu?", "**10 bar**"),
+        ("Áp suất trung bình của 0, 10, 20 bar là bao nhiêu?", "**10 bar**"),
         ("Trung bình của 10 bar, 20, 30 bar là bao nhiêu?", "**20 bar**"),
         ("Theo QTKĐ 1.021, trung bình của 10.2, 10.3 là bao nhiêu?", "**10,25**"),
         ("Theo QTKĐ 1.021 : 2014, trung bình của 10.2, 10.3 là bao nhiêu?", "**10,25**"),
@@ -260,4 +259,83 @@ def test_mean_with_mixed_units_is_refused():
     ],
 )
 def test_mean_without_a_list_is_left_to_rag(q):
+    assert try_basic_calc(q, lambda q: []) is None
+
+
+def test_mean_with_ambiguous_dots_asks_back():
+    answer, refs = try_basic_calc("Trung bình của 1.400; 1.500 là bao nhiêu?", lambda q: [])
+    assert answer == (
+        "Chưa rõ dấu chấm trong 1.400; 1.500 là dấu thập phân hay dấu ngăn nghìn. "
+        "Vui lòng viết lại, ví dụ 1400 hoặc 1,4."
+    )
+    assert refs == []
+
+
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        ("Trung bình cộng của −1,5; −2,5 và 1", "**-1**"),
+        ("Trung bình cộng của –1,5; –2,5 và 1", "**-1**"),
+        ("Năm 2023: 1000, 1200, 1100. Trung bình là bao nhiêu?", "**1100**"),
+        ("Lần 1.5: 1000, 1200, 1100. Trung bình là bao nhiêu?", "**1100**"),
+        ("Mẫu 1234: 1000, 1200, 1100. Trung bình là bao nhiêu?", "**1100**"),
+        ("Trung bình của 10.25, 10.300, 10.4", "**10,3167**"),
+        ("Trung bình của 1.400.000; 1.500.000", "**1450000**"),
+        ("Trung bình của 10 bar, 20, 30", "**20 bar**"),
+    ],
+)
+def test_mean_keeps_every_value(q, expected):
+    assert expected in try_basic_calc(q, lambda q: [])[0]
+
+
+@pytest.mark.parametrize(
+    "q, wrong",
+    [
+        ("Trung bình của dải 5 – 10 bar và 6, 7, 8", "7,75"),
+        ("Trung bình của 20.125, 20.250, 20.375 °C", "20250"),
+        ("Trung bình của 10.25, 10.300, 10.4", "3440"),
+        ("Trung bình của 5, 7, 1/2", "4,3333"),
+        ("Trung bình của 5, 7, 2^3", "4,6667"),
+        ("Trung bình của 10,5 ± 0,1; 10,6 ± 0,1", "5,35"),
+        ("Trung bình của 3 lần đo, mỗi lần 10, 20 s", "**15 s**"),
+        ("Chênh lệch giữa giá trị trung bình 10,24 và 10,4 là bao nhiêu?", "10,32"),
+    ],
+)
+def test_mean_never_gives_a_silently_wrong_number(q, wrong):
+    out = try_basic_calc(q, lambda q: [])
+    assert out is None or wrong not in out[0]
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Trung bình của dải 5 – 10 bar và 6, 7, 8",
+        "Trung bình của 5, 7, 1/2",
+        "Trung bình của 5, 7, 2^3",
+        "Trung bình của 10,5 ± 0,1; 10,6 ± 0,1",
+        "Trung bình của 3 lần đo, mỗi lần 10, 20 s",
+        "Trung bình của 5, 7, 3-4, 9",
+        "Trung bình của 10,2 × 3; 10,4",
+        "Trung bình 10,2; 10,3",
+    ],
+)
+def test_mean_with_operators_ranges_or_no_marker_is_left_alone(q):
+    assert try_basic_calc(q, lambda q: []) is None
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Theo QTKĐ 1.021, ở các điểm 0, 50, 100 °C thì sai số trung bình cho phép là bao nhiêu?",
+        "Nhiệt độ trung bình ngày của các tháng 1, 2, 3 được ghi ở mục nào?",
+        "Sai số trung bình cho phép tại 20, 40, 60 % thang đo là bao nhiêu?",
+        "Áp kế cấp chính xác trung bình 1, 1,5 và 2,5 dùng chuẩn nào?",
+        "Độ lệch chuẩn σ của 10.2, 10.3, 10.4 so với trung bình là bao nhiêu?",
+        "Giá trị trung bình x̄ trong công thức (3), mục 6.2 và 6.3, nghĩa là gì?",
+        "Kiểm tra tại các điểm 20 %, 50 % và 80 % thang đo, lấy giá trị trung bình của 3 lần đo phải không?",
+        "Δ trung bình của các điểm 1, 2, 3?",
+        "Chênh lệch giữa giá trị trung bình 10,24 và 10,4 là bao nhiêu?",
+    ],
+)
+def test_non_mean_questions_are_left_to_rag(q):
     assert try_basic_calc(q, lambda q: []) is None

@@ -11,7 +11,7 @@ import unicodedata
 from decimal import Decimal
 
 from formula_lab.engine import UNITS, Invalid, expression, number
-from query.numbers import NUMBER, normalize
+from query.numbers import NUMBER, normalize, normalize_minus
 
 _NUM = rf"[+-]?{NUMBER}"
 _UNITS = {u.lower(): u for u in UNITS}
@@ -157,32 +157,83 @@ def _difference(text):
 
 
 _MEAN_WORD = re.compile(r'\b(?:trung binh|binh quan)\b')
-# Số hiệu tài liệu không phải số liệu: "mã:năm" ("1.021:2014", "6165:2009") và mã sau tên loại văn bản
-# ("QTKĐ 1.021"). Số d.ddd đứng một mình ("1.400") là số kiểu Việt có dấu chấm ngăn nghìn nên được giữ lại.
+# Số hiệu tài liệu không phải số liệu: "1.021:2014" (không có cách quanh dấu ':') và mã sau tên loại văn bản
+# ("QTKĐ 1.021", "TCVN 6165:2009", "ISO/IEC 17025:2017"). "Năm 2023: 1000" hay "Lần 1.5: 1000" giữ nguyên số.
 _DOCUMENT_CODE = re.compile(
-    r'\b(?:\d+\.\d+|\d{4,})\s*:\s*\d{4}\b'
-    r'|\b(?:qtkd|qthc|dlvn|tcvn|iso)\s*\d+(?:[.\-]\d+)*(?:\s*:\s*\d{4}\b)?'
+    r'\b\d\.\d{3}:\d{4}\b'
+    r'|\b(?:qtkd|qthc|dlvn|tcvn|iso(?:/iec)?)\s*\d+(?:[.\-]\d+)*(?:\s*:\s*\d{4}\b)?'
 )
 _MEAN_UNIT = '|'.join(
     re.escape(u) for u in sorted(_UNITS, key=len, reverse=True) if u not in ('1', 'delta_degc')
 )
 _MEAN_ITEM = rf'({_NUM})(?:\s*({_MEAN_UNIT})(?![\w/]))?'
 _MEAN_LIST = re.compile(rf'{_MEAN_ITEM}(?:(?:\s*;\s*|,\s+|\s+va\s+){_MEAN_ITEM})+')
+# Ngay trước dãy phải có dấu hiệu "đây là các giá trị", cách đầu dãy tối đa _MEAN_LEAD_CHARS ký tự.
+_MEAN_LEAD = re.compile(r':|\b(?:cua|gom|la|lan luot|cac gia tri|lan do|so doc|ket qua)\b')
+_MEAN_LEAD_CHARS = 30
+# Câu hỏi giới hạn, so sánh, tra cứu vị trí hay độ phân tán không phải "tính trung bình của dãy số này".
+_MEAN_EXCLUDED = re.compile(
+    r'\b(?:cho phep|gioi han|chenh lech|so sanh|muc|dieu|bang|phu luc|trang|khoan|chuong|thang do'
+    r'|do lech|phuong sai|diem|moi)\b|σ'
+)
+# Phần tử là một phần của biểu thức, độ không đảm bảo hay dải số: không đọc thành số đơn.
+_MEAN_AFTER_BAD = re.compile(r'\s*(?:±|/|\^|×|\*|÷|x\s*\d|[-–—]\s*\d)')
+_MEAN_BEFORE_BAD = re.compile(r'(?:±|/|\^|×|\*|÷|\d\s*x|\d\s*[-–—])\s*$')
+_ONE_DOT = re.compile(r'[+-]?(\d+)\.(\d+)')
+_AMBIGUOUS_DOTS = (
+    'Chưa rõ dấu chấm trong {} là dấu thập phân hay dấu ngăn nghìn. '
+    'Vui lòng viết lại, ví dụ 1400 hoặc 1,4.'
+)
+
+
+def _mean_values(raws):
+    """Đọc số trong dãy; dấu chấm đơn là thập phân nếu có số nào không giống nhóm nghìn, ngược lại là mơ hồ.
+
+    Trả (danh sách số đã đọc, None) hoặc (None, câu hỏi lại).
+    """
+    dotted = [i for i, r in enumerate(raws) if _ONE_DOT.fullmatch(r)]
+    decimal = any(
+        len(m[2]) != 3 or m[1].startswith('0') or len(m[1]) > 3
+        for m in (_ONE_DOT.fullmatch(raws[i]) for i in dotted)
+    )
+    if dotted and not decimal:
+        return None, _AMBIGUOUS_DOTS.format('; '.join(raws[i] for i in dotted))
+    fixed = [r.replace('.', ',') if i in dotted else r for i, r in enumerate(raws)]
+    return [number(normalize(r)) for r in fixed], None
 
 
 def _mean(text):
-    """Trung bình cộng của dãy số người dùng liệt kê; None nếu không hỏi trung bình hoặc không có đúng một dãy."""
-    if not _MEAN_WORD.search(text):
+    """Trung bình cộng của dãy số người dùng liệt kê khi ý định rõ; None nếu không chắc hoặc sai ngữ cảnh.
+
+    Cần đủ ba điều kiện: có từ "trung bình/bình quân", ngay trước dãy có dấu hiệu "đây là các giá trị",
+    và câu không hỏi giới hạn, so sánh hay vị trí trong tài liệu. Dãy có ±, /, ^, ×, dải số hay có nhiều dãy
+    thì trả None để RAG xử lý; dấu chấm không phân biệt được thập phân/nghìn thì hỏi lại.
+    """
+    text = normalize_minus(text)
+    if not _MEAN_WORD.search(text) or _MEAN_EXCLUDED.search(text):
         return None
-    lists = list(_MEAN_LIST.finditer(_DOCUMENT_CODE.sub(' ', text)))
+    clean = _DOCUMENT_CODE.sub(' ', text)
+    lists = list(_MEAN_LIST.finditer(clean))
     if len(lists) != 1:
         return None
-    items = re.findall(_MEAN_ITEM, lists[0].group(0))
-    units = {unit for _, unit in items if unit}
+    found = lists[0]
+    if not _MEAN_LEAD.search(clean[max(0, found.start() - _MEAN_LEAD_CHARS) : found.start()]):
+        return None
+    items = list(re.finditer(_MEAN_ITEM, found.group(0)))
+    for item in items:
+        start, end = found.start() + item.start(), found.start() + item.end()
+        before = clean[:start]
+        if _MEAN_AFTER_BAD.match(clean, end) or _MEAN_BEFORE_BAD.search(before):
+            return None
+        if item.group(1)[0] in '+-' and re.search(r'\d\s*$', before):
+            return None
+    values, ask = _mean_values([item.group(1) for item in items])
+    if ask:
+        return ask
+    units = {item.group(2) for item in items if item.group(2)}
     if len(units) > 1:
         return 'Không tính được trung bình: các giá trị không cùng đơn vị.'
     unit = f' {_UNITS[units.pop()]}' if units else ''
-    values = [number(normalize(raw)) for raw, _ in items]
     mean = expression('mean(x)', {'x': values}).quantize(_ROUND)
     total = sum(values, Decimal(0))
     shown = '; '.join(_fmt(v) for v in values)
