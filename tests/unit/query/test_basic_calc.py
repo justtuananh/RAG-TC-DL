@@ -503,3 +503,10 @@ def test_stated_count_differs_from_the_values_asks(q, n, k):
 def test_bullet_list_is_never_read_as_negative():
     out = try_basic_calc("Giá trị trung bình của các lần đo là:\n- 10,2\n- 10,3", lambda q: [])
     assert out is None or ("**10,25**" in out[0] and "-10" not in out[0])
+
+
+def test_percent_of_branch_leaves_formula_inputs_alone():
+    # G18: hai "ký hiệu = số" là số liệu công thức γ, không phải "0,2 % của 0,1 bar".
+    assert try_basic_calc("Cho δmax=0,2 %; δmin=0,1 bar. Tính γ", lambda q: []) is None
+    answer, _ = try_basic_calc("7 % của 150 bar là bao nhiêu?", lambda q: [])
+    assert "**10,5 bar**" in answer

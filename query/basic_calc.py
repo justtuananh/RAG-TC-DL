@@ -348,6 +348,9 @@ def _mean(text, message=''):
     )
 
 
+_SYMBOL_ASSIGN = re.compile(rf'(?<![\w.,])[^\W\d_]\w*\s*[=:]\s*{_NUM}')
+
+
 def try_basic_calc(message, retrieve):
     try:
         return _try_basic_calc(message, retrieve)
@@ -435,6 +438,9 @@ def _try_basic_calc(message, retrieve):
     if (
         tolerance
         and len(quantities) == 1
+        # Hai "ký hiệu = số" trở lên ("δmax = 0,2 %; δmin = 0,1 bar. Tính γ") là số liệu của một công thức,
+        # không phải "x % của y": để công thức đã duyệt xử lý.
+        and len(_SYMBOL_ASSIGN.findall(text)) < 2
         and ('sai so tuyet doi' in text or 'tinh' in text or percent_of)
     ):
         val, unit, _ = quantities[0]

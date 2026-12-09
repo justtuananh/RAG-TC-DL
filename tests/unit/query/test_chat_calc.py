@@ -1098,3 +1098,13 @@ def test_mean_modifier_question_reaches_the_gamma_formula(monkeypatch):
         registry=GammaRegistry([_gamma()]),
     )
     assert out.kind == "answer" and "0,1 %" in out.summary
+
+
+@pytest.mark.parametrize("pick, kind", [("0.2", "ask"), ("0.1", "answer")])
+def test_number_assigned_to_one_symbol_is_not_taken_for_another(monkeypatch, pick, kind):
+    # G29: "0,2" người dùng gán cho δmax; model lấy nó cho δmin thì bỏ và hỏi lại.
+    _gamma_llm(monkeypatch, "0.3", pick)
+    reg = GammaRegistry([_gamma()])
+    out = chat_calc.try_calc("Cho δmax=0,2 và sai số nhỏ nhất 0,1. Tính γ", registry=reg)
+    assert out.kind == kind
+    assert kind == "ask" or "0,1 %" in out.summary

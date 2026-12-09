@@ -418,9 +418,13 @@ def _shown(key: str) -> str:
 
 
 def _extract(
-    message: str, cands: list[dict], cfg, style: str | None = None
+    message: str, cands: list[dict], cfg, style: str | None = None, verbatim: str | None = None
 ) -> dict[str, dict[str, tuple[str, str]]]:
-    """{id công thức: {biến: (số, đơn vị chuẩn)}} từ số liệu NGUYÊN VĂN trong câu hỏi."""
+    """{id công thức: {biến: (số, đơn vị chuẩn)}} từ số liệu NGUYÊN VĂN trong câu hỏi.
+
+    ``verbatim``: đoạn chữ để kiểm số model trích (mặc định chính câu hỏi); ``_unassigned_text`` bỏ các số người
+    dùng đã gán cho ký hiệu khác."""
+    verbatim = message if verbatim is None else verbatim
     lines = []
     for n, f in enumerate(cands, 1):
         p = f["proposal"]
@@ -453,7 +457,7 @@ def _extract(
         data = json.loads(raw)
     except json.JSONDecodeError:
         return {}
-    msg_numbers = _message_numbers(message, style)
+    msg_numbers = _message_numbers(verbatim, style)
     out: dict[str, dict[str, tuple[str, str]]] = {}
     for n, f in enumerate(cands, 1):
         got = data.get(f"F{n}") if isinstance(data, dict) else None
@@ -487,7 +491,7 @@ def _extract(
                 value = _verbatim(raw, msg_numbers)
                 d = _decimal(raw)
                 if value is None and unit and d is not None:
-                    value, unit = _same_quantity(d, unit, message, style) or (None, unit)
+                    value, unit = _same_quantity(d, unit, verbatim, style) or (None, unit)
             if value is not None and unit:
                 keep[v["key"]] = (value, unit)
         if keep or rejected:
@@ -572,6 +576,15 @@ def _same_kind(unit: str, var_unit: str) -> bool:
     return UNITS.get(unit, ("?",))[0] == UNITS.get(var_unit, ("!",))[0]
 
 
+def _unassigned_text(message: str, spans: list[tuple[int, int]]) -> str:
+    """Câu hỏi (đã chuẩn hoá dấu trừ) với vế phải các phép gán đã đọc được thay bằng khoảng trắng: số người dùng gán
+    cho một ký hiệu ("δmax=0,2") không được model lấy cho biến khác ("sai số nhỏ nhất" → 0,2)."""
+    text = list(normalize_minus(message))
+    for a, b in spans:
+        text[a:b] = " " * (b - a)
+    return "".join(text)
+
+
 def _extract_lines(
     lines: list[str], cands: list[dict], cfg
 ) -> dict[str, dict[str, tuple[str, str]]]:
@@ -603,7 +616,8 @@ def _extract_lines(
                 for v in f["proposal"]["variables"]
             )
         ]
-        llm = _extract(line, todo, cfg, style) if todo else {}
+        spans = [span for got in scan.values() for span in got[2]]
+        llm = _extract(line, todo, cfg, style, _unassigned_text(line, spans)) if todo else {}
         for f in cands:
             fid = f["id"]
             got, ambiguous, _ = scan[fid]
@@ -664,14 +678,20 @@ def try_calc(
             extracted = llm = _extract_lines(chain, cands, cfg)
         else:
             # "ký hiệu = số" đọc tất định, thắng số model trích; LLM chỉ lo công thức còn thiếu biến.
-            read = {f["id"]: _read_assigned(message, f["proposal"]["variables"]) for f in cands}
+            scan = {f["id"]: _scan_assigned(message, f["proposal"]["variables"]) for f in cands}
+            read = {fid: (got, ambiguous) for fid, (got, ambiguous, _) in scan.items()}
             assigned = {fid: got for fid, (got, _) in read.items()}
+            spans = [span for got in scan.values() for span in got[2]]
             todo = [
                 f
                 for f in cands
                 if any(v["key"] not in assigned[f["id"]] for v in f["proposal"]["variables"])
             ]
-            llm = _extract(message, todo, cfg) if todo else {}
+            llm = (
+                _extract(message, todo, cfg, verbatim=_unassigned_text(message, spans))
+                if todo
+                else {}
+            )
             # Biến bị gán hai giá trị khác nhau là mơ hồ: bỏ cả số model trích để hỏi lại.
             extracted = {
                 f["id"]: {
