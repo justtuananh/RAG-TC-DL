@@ -228,7 +228,8 @@ def test_mean_of_the_reported_question():
     "q, expected",
     [
         ("Tính trung bình cộng của 10,2; 10,3; 10,4", "**10,3**"),
-        ("Giá trị bình quân của 5 lần đo: 20.1, 20.3 và 20.2 là bao nhiêu?", "**20,2**"),
+        # m2: số lần đo nêu trong câu phải bằng số giá trị (trước đây "5 lần đo" với 3 giá trị).
+        ("Giá trị bình quân của 3 lần đo: 20.1, 20.3 và 20.2 là bao nhiêu?", "**20,2**"),
         ("Nhiệt độ trung bình của các giá trị 10,2 °C, 10,3 °C là bao nhiêu?", "**10,25 °C**"),
         ("Nhiệt độ trung bình khi đo được 10,2 °C, 10,3 °C là bao nhiêu?", "**10,25 °C**"),
         ("Giá trị trung bình của 10,2; 10,3; 10,4 bằng bao nhiêu?", "**10,3**"),
@@ -421,3 +422,84 @@ def test_mean_with_a_value_that_is_not_a_plain_number_is_left_alone(q):
 )
 def test_mean_list_boundaries_still_compute(q, expected):
     assert expected in try_basic_calc(q, lambda q: [])[0]
+
+
+# --- Duyệt toàn nhánh lần cuối (final-rulings.md) ---
+
+
+# F-C1: dãy là các điểm đo / mức tải / điểm thang của thiết bị, không phải các giá trị cần lấy trung bình.
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Sai số trung bình của áp kế tại 10, 20, 30 bar là bao nhiêu?",  # M3
+        "Hệ số hiệu chính trung bình của nhiệt kế ở 0 °C và 100 °C là bao nhiêu?",  # M4
+        "Độ không đảm bảo đo trung bình của cân ở các mức tải 100 g, 200 g, 500 g?",  # M5
+        "Lưu lượng trung bình của đồng hồ ở các lưu lượng 10, 20, 40 L/h là bao nhiêu?",  # M22
+        "Độ lặp lại trung bình của áp kế tại 25 %, 50 %, 75 % thang là bao nhiêu",  # M27
+        "Giá trị trung bình của sai số ở 0 bar, 5 bar và 10 bar là bao nhiêu?",  # M29
+        "Sai số trung bình của nhiệt kế ứng với 0 °C, 50 °C, 100 °C?",
+        "Sai so trung binh cua ap ke tai 10, 20, 30 bar la bao nhieu?",
+        "Sai số trung bình tại các điểm đo là: 10, 20, 30 bar",
+        "Sai số trung bình của cân tương ứng 100 g, 200 g là bao nhiêu?",
+        "Sai số trung bình của đồng hồ ở lưu lượng 10, 20 L/h?",
+        "Trung bình của 3 lần đo tại 20 °C: 10,1; 10,2; 10,3",
+        "Sai số trung bình các mức 10, 20, 30 bar?",
+    ],
+)
+def test_mean_of_measuring_points_is_left_to_rag(q):
+    assert try_basic_calc(q, lambda q: []) is None
+
+
+# F-I1: câu hỏi tính đại lượng khác; "trung bình" chỉ là bổ ngữ.
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Tính γ, biết sai số trung bình lớn nhất và nhỏ nhất lần lượt là 0,2 và 0,1 %",  # I1
+        "Tính γ với δmax, δmin là sai số trung bình lớn nhất và nhỏ nhất: 0,2; 0,1",  # I2
+        "Tính hiệu giữa giá trị trung bình lớn nhất và nhỏ nhất, lần lượt là 10,4 và 10,1",  # I6
+        "Sai số của giá trị trung bình so với giá trị chuẩn 10,0 khi các lần đo là 10,2; 10,3; 10,4?",  # M6
+        "Nhiệt độ trung bình của 2 nhiệt kế là 20,5 và 20,7 °C, nhiệt độ chuẩn 20,0 °C. Sai số bằng bao nhiêu?",  # M7
+        "Tính độ lặp lại khi sai số trung bình các lần đo là: 0,2; 0,1",
+        "Tính sai số khi giá trị trung bình của các lần đo là: 10,2; 10,3",
+        "Giá trị trung bình max và min lần lượt là 10,4 và 10,1, gamma bằng bao nhiêu?",
+        "Độ lặp lại của các giá trị trung bình: 10,2; 10,3 là bao nhiêu?",
+        "Các giá trị trung bình đo được là 10,2; 10,4. Chênh bao nhiêu?",
+    ],
+)
+def test_mean_is_not_the_asked_quantity(q):
+    assert try_basic_calc(q, lambda q: []) is None
+
+
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        ("Sai số trung bình của 0,5 và 0,3 là bao nhiêu?", "**0,4**"),  # T3
+        ("Tính giá trị trung bình của các lần đo: 10,2; 10,3", "**10,25**"),
+        ("Tính giúp tôi trung bình cộng của 10,2; 10,3", "**10,25**"),
+        (
+            "Nhiệt độ trung bình khi hiệu chuẩn đo được 10,2 °C, 10,3 °C là bao nhiêu?",
+            "**10,25 °C**",
+        ),
+        ("Trung bình của 15 min, 16 min là bao nhiêu?", "**15,5 min**"),
+    ],
+)
+def test_mean_still_answers_when_the_mean_is_asked(q, expected):
+    assert expected in try_basic_calc(q, lambda q: [])[0]
+
+
+@pytest.mark.parametrize(
+    "q, n, k",
+    [
+        ("Giá trị trung bình của 4 lần đo là 10,2; 10,3; 10,4; 10,2 và 10,1", 4, 5),  # M19
+        ("Giá trị bình quân của 5 lần đo: 20.1, 20.3 và 20.2 là bao nhiêu?", 5, 3),
+    ],
+)
+def test_stated_count_differs_from_the_values_asks(q, n, k):
+    answer, refs = try_basic_calc(q, lambda q: [])
+    assert answer == f"Câu hỏi nêu {n} lần đo nhưng có {k} giá trị. Vui lòng kiểm tra lại."
+    assert refs == []
+
+
+def test_bullet_list_is_never_read_as_negative():
+    out = try_basic_calc("Giá trị trung bình của các lần đo là:\n- 10,2\n- 10,3", lambda q: [])
+    assert out is None or ("**10,25**" in out[0] and "-10" not in out[0])

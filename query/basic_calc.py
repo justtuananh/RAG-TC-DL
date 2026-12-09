@@ -11,7 +11,14 @@ import unicodedata
 from decimal import Decimal
 
 from formula_lab.engine import UNITS, Invalid, expression, number
-from query.numbers import NUMBER, normalize, normalize_minus
+from query.numbers import (
+    NUMBER,
+    dot_style,
+    is_one_dot,
+    normalize,
+    normalize_dotted,
+    normalize_minus,
+)
 
 _NUM = rf"[+-]?{NUMBER}"
 _UNITS = {u.lower(): u for u in UNITS}
@@ -168,11 +175,42 @@ _MEAN_UNIT = '|'.join(
 )
 _MEAN_ITEM = rf'({_NUM})(?:\s*({_MEAN_UNIT})(?![\w/]))?'
 _MEAN_LIST = re.compile(rf'{_MEAN_ITEM}(?:(?:\s*;\s*|,\s+|\s+va\s+){_MEAN_ITEM})+')
-# Ngay trước dãy phải có dấu hiệu "đây là các giá trị", cách đầu dãy tối đa _MEAN_LEAD_CHARS ký tự.
-_MEAN_LEAD = re.compile(
-    r':|\b(?:cua|gom|la|lan luot|cac gia tri|lan do|so doc|ket qua|do duoc|thu duoc|doc duoc|cac so)\b'
+# Dấu hiệu "đây là các giá trị" phải KỀ dãy. "của/là/gồm" chỉ tính khi giữa nó và số đầu chỉ có khoảng trắng, ':'
+# hoặc '(' ("của áp kế tại 10, 20" là của thiết bị, không phải của dãy). Các dấu hiệu hẹp được cách số đầu tối đa
+# _MEAN_LEAD_CHARS ký tự, và đoạn cách đó chỉ gồm từ đệm.
+_MEAN_LEAD_ADJACENT = re.compile(r'(?:\b(?:cua|la|gom)|:)[\s:(]*$')
+_MEAN_LEAD_NARROW = re.compile(
+    r'(?::|\b(?:lan luot|cac gia tri|(?:cac|\d+) lan (?:do|doc)|so doc|ket qua|do duoc|thu duoc|doc duoc'
+    r'|cac so))(?P<gap>[^\d]*)$'
 )
-_MEAN_LEAD_CHARS = 30
+_MEAN_LEAD_CHARS = 12
+_MEAN_LEAD_FILLER = re.compile(
+    r'(?:[\s:(]|\b(?:la|gom|lan|luot|nhu|sau|duoc|do|chi|cac|deu|bang)\b)*'
+)
+# Từ chỉ vị trí/điểm đo/mức tải giữa "trung bình" và dãy: dãy là các điểm đo, không phải các giá trị cần lấy trung
+# bình. "tại các lần đo" (câu khách) là các lần đo, không phải điểm đo. "ở" trùng chữ khác khi bỏ dấu ("ô", "ơ") nên
+# câu có dấu đổi "ở" thành "oo" trước khi bỏ dấu; câu hoàn toàn không dấu thì "o" là "ở". "điểm" đã bị loại cả câu
+# (_MEAN_EXCLUDED_ACCENT/_PLAIN).
+_MEAN_POINT = re.compile(
+    r'\b(?:tai(?!\s+(?:cac\s+|moi\s+)?lan\b)|ung voi|tuong ung|cac muc|muc tai|thang|luu luong|oo)\b'
+)
+_MEAN_POINT_PLAIN = re.compile(r'\bo\b')
+_O_ACCENT = re.compile(r'(?<!\w)ở(?!\w)')
+# Câu hỏi đại lượng khác mà "trung bình" chỉ là bổ ngữ ("sai số trung bình lớn nhất", "sai số của giá trị trung
+# bình so với ..."): không trả trung bình. "hiệu chuẩn" là nghiệp vụ, không phải "hiệu" (hiệu số); "min" sau số là
+# đơn vị phút.
+_MEAN_OTHER = re.compile(
+    r'\b(?:lon nhat|nho nhat|max|(?<!\d )(?<!\d)min|so voi|hieu(?!\s+chuan)|chenh|gamma|do lap lai)\b|γ'
+)
+# "Tính X": X (tới dấu phẩy, khi, biết, với, của, nếu) là đại lượng được hỏi.
+_MEAN_ASKED = re.compile(r'\btinh\b(?P<x>.*?)(?=[,.;:?!\n]|\b(?:khi|biet|voi|cua|neu)\b|$)')
+_MEAN_ASK_FILLER = re.compile(
+    r'\b(?:toan|giup|ho|dum|cho|toi|em|minh|ra|lai|nhe|gia tri|xem|thu|di|nao)\b|\s+'
+)
+_MEAN_QUESTION = re.compile(r'\b(?:bao nhieu|la gi|bang may)\b')
+_MEAN_CLAUSE = re.compile(r'[.?!](?!\d)|\n')
+_MEAN_COUNT = re.compile(r'\b(\d+)\s+lan\s+(?:do|doc)\b')
+_MEAN_COUNT_MISMATCH = 'Câu hỏi nêu {} lần đo nhưng có {} giá trị. Vui lòng kiểm tra lại.'
 # Câu hỏi giới hạn, so sánh, tra cứu vị trí hay độ phân tán không phải "tính trung bình của dãy số này".
 _MEAN_EXCLUDED = re.compile(
     r'\b(?:cho phep|gioi han|chenh lech|so sanh|phu luc|trang|thang do|do lech|phuong sai)\b|σ'
@@ -196,7 +234,6 @@ _MEAN_START_WORD = re.compile(
     r'\b(?:khoang|xap xi|tam|chung|gan|tren|duoi|hon|tu|den|toi|toi da|toi thieu|it nhat|vuot)\s*$'
 )
 _MEAN_END_WORD = re.compile(r'[,;]?\s*(?:v\.?\s*v\b|vv\b|etc\b|va\b|hoac\b|den\b|toi\b|tro\b)')
-_ONE_DOT = re.compile(r'[+-]?(\d+)\.(\d+)')
 _AMBIGUOUS_DOTS = (
     'Chưa rõ dấu chấm trong {} là dấu thập phân hay dấu ngăn nghìn. '
     'Vui lòng viết lại, ví dụ 1400 hoặc 1,4.'
@@ -204,43 +241,82 @@ _AMBIGUOUS_DOTS = (
 
 
 def _mean_values(raws):
-    """Đọc số trong dãy; dấu chấm đơn là thập phân nếu có số nào không giống nhóm nghìn, ngược lại là mơ hồ.
+    """Đọc số trong dãy theo ``dot_style``: dấu chấm đơn là thập phân nếu có số nào không giống nhóm nghìn, ngược lại
+    là mơ hồ.
 
     Trả (danh sách số đã đọc, None) hoặc (None, câu hỏi lại).
     """
-    dotted = [i for i, r in enumerate(raws) if _ONE_DOT.fullmatch(r)]
-    decimal = any(
-        len(m[2]) != 3 or m[1].startswith('0') or len(m[1]) > 3
-        for m in (_ONE_DOT.fullmatch(raws[i]) for i in dotted)
-    )
-    if dotted and not decimal:
-        return None, _AMBIGUOUS_DOTS.format('; '.join(raws[i] for i in dotted))
-    fixed = [r.replace('.', ',') if i in dotted else r for i, r in enumerate(raws)]
-    return [number(normalize(r)) for r in fixed], None
+    style = dot_style(raws)
+    if style == 'ambiguous':
+        return None, _AMBIGUOUS_DOTS.format('; '.join(r for r in raws if is_one_dot(r)))
+    return [number(normalize_dotted(r, style)) for r in raws], None
+
+
+def _asks_other_quantity(text):
+    """Câu hỏi tính đại lượng khác mà "trung bình" chỉ là bổ ngữ (đã bỏ dấu)."""
+    if _MEAN_OTHER.search(text):
+        return True
+    for asked in _MEAN_ASKED.finditer(text):
+        x = asked.group('x')
+        if _MEAN_ASK_FILLER.sub('', x) and not _MEAN_WORD.search(x):
+            return True
+    questions = [c for c in _MEAN_CLAUSE.split(text) if _MEAN_QUESTION.search(c)]
+    return bool(questions) and not any(_MEAN_WORD.search(c) for c in questions)
+
+
+def _lead_adjacent(head):
+    """Ngay trước dãy có dấu hiệu "đây là các giá trị" (xem ``_MEAN_LEAD_ADJACENT``/``_MEAN_LEAD_NARROW``)."""
+    if _MEAN_LEAD_ADJACENT.search(head):
+        return True
+    narrow = _MEAN_LEAD_NARROW.search(head[-40:])
+    if not narrow:
+        return False
+    gap = narrow.group('gap')
+    return len(gap) <= _MEAN_LEAD_CHARS and bool(_MEAN_LEAD_FILLER.fullmatch(gap))
+
+
+def _between_mean_and_list(text, found):
+    """Đoạn chữ giữa từ "trung bình" gần dãy nhất và dãy (dãy có thể đứng trước hay sau từ đó)."""
+    before = [m for m in _MEAN_WORD.finditer(text) if m.end() <= found.start()]
+    if before:
+        return before[-1].end(), found.start()
+    after = next((m for m in _MEAN_WORD.finditer(text) if m.start() >= found.end()), None)
+    return found.end(), after.start() if after else found.end()
 
 
 def _mean(text, message=''):
     """Trung bình cộng của dãy số người dùng liệt kê khi ý định rõ; None nếu không chắc hoặc sai ngữ cảnh.
 
-    Cần đủ ba điều kiện: có từ "trung bình/bình quân", ngay trước dãy có dấu hiệu "đây là các giá trị",
-    và câu không hỏi giới hạn, so sánh hay vị trí trong tài liệu. Dãy có ±, +/-, /, ^, ×, số mũ, dấu xấp xỉ
+    Cần đủ các điều kiện: có từ "trung bình/bình quân"; dấu hiệu "đây là các giá trị" kề dãy; giữa "trung bình" và
+    dãy không có từ chỉ điểm đo/mức tải ("tại", "ở", "các mức", "thang"...); câu hỏi đúng là trung bình, không phải
+    đại lượng khác ("tính γ", "lớn nhất", "so với", mệnh đề hỏi "sai số bằng bao nhiêu"); và câu không hỏi giới
+    hạn, so sánh hay vị trí trong tài liệu. "n lần đo" khác số giá trị thì hỏi lại. Dãy có ±, +/-, /, ^, ×, số mũ, dấu xấp xỉ
     hay cận, "...", dải số hay có nhiều dãy thì trả None để RAG xử lý; dấu chấm không phân biệt được thập phân/nghìn thì hỏi lại.
     """
+    raw = message.lower()
+    plain = _fold(raw) == raw
+    if not plain:
+        text = _fold(_O_ACCENT.sub('oo', raw))
     text = normalize_minus(text)
     if not _MEAN_WORD.search(text) or _MEAN_EXCLUDED.search(text):
         return None
-    raw = message.lower()
-    excluded = _MEAN_EXCLUDED_PLAIN if _fold(raw) == raw else _MEAN_EXCLUDED_ACCENT
-    if excluded.search(raw if excluded is _MEAN_EXCLUDED_ACCENT else text):
+    excluded = _MEAN_EXCLUDED_PLAIN if plain else _MEAN_EXCLUDED_ACCENT
+    if excluded.search(text if plain else raw):
+        return None
+    if _asks_other_quantity(text):
         return None
     clean = _DOCUMENT_CODE.sub(' ', text)
     lists = list(_MEAN_LIST.finditer(clean))
     if len(lists) != 1:
         return None
     found = lists[0]
-    if not _MEAN_LEAD.search(clean[max(0, found.start() - _MEAN_LEAD_CHARS) : found.start()]):
-        return None
     head = clean[: found.start()]
+    if not _lead_adjacent(head):
+        return None
+    start, end = _between_mean_and_list(clean, found)
+    between = clean[start:end]
+    if _MEAN_POINT.search(between) or (plain and _MEAN_POINT_PLAIN.search(between)):
+        return None
     if not _MEAN_START_OK.search(head) or _MEAN_START_WORD.search(head):
         return None
     if not _MEAN_END_OK.match(clean, found.end()) or _MEAN_END_WORD.match(clean, found.end()):
@@ -256,6 +332,9 @@ def _mean(text, message=''):
     values, ask = _mean_values([item.group(1) for item in items])
     if ask:
         return ask
+    counts = {int(c) for c in _MEAN_COUNT.findall(clean)}
+    if counts and counts != {len(values)}:
+        return _MEAN_COUNT_MISMATCH.format(min(counts - {len(values)}), len(values))
     units = {item.group(2) for item in items if item.group(2)}
     if len(units) > 1:
         return 'Không tính được trung bình: các giá trị không cùng đơn vị.'
