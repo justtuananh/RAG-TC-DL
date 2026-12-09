@@ -651,3 +651,102 @@ def test_admin_without_pending_match_gets_the_guide(monkeypatch):
     )
 
     assert events == [{"type": "done", "answer": CALCULATION_GUIDE, "sources": []}]
+
+
+SCREEN_Q = (
+    "Theo QTKĐ 1.021:2014, giá trị nhiệt độ chuẩn trung bình là bao nhiêu khi lần lượt thu được "
+    "các giá trị tại các lần đo khác nhau là: 10.2, 10.3, 10.4, 10.2, 10.1?"
+)
+GREEK_Q = "Cho δmax=0.2;δmin=0.1.Tính giá trị γ?"
+
+
+def _gamma() -> dict:
+    return {
+        "id": "F037",
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": "QTKD_1.042_2009.docx", "section": "6.3.2.4", "document_id": "D1042"},
+        "proposal": {
+            "title": "Độ lặp lại γ (2)",
+            "expression": "delta_max-delta_min",
+            "unit": "%",
+            "variables": [
+                {"key": "delta_max", "label": "Sai số tương đối lớn nhất", "unit": "%"},
+                {"key": "delta_min", "label": "Sai số tương đối nhỏ nhất", "unit": "%"},
+            ],
+            "conditions": [],
+        },
+    }
+
+
+class GammaRegistry:
+    def __init__(self, formulas):
+        self.formulas = formulas
+
+    def approved(self):
+        return self.formulas
+
+    def pending(self):
+        return []
+
+    def compute(self, fid, revision, inputs, confirmations):
+        from decimal import Decimal
+
+        value = Decimal(inputs["delta_max"]["value"]) - Decimal(inputs["delta_min"]["value"])
+        return {"status": "ok", "value": str(value), "unit": "%"}
+
+
+def _forbid_model(monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Phép tính tất định không gọi mô hình.")
+
+    monkeypatch.setattr("llm.generator.chat_once", forbidden)
+    monkeypatch.setattr("llm.generator.stream_ollama", forbidden)
+
+
+def test_mean_question_is_answered_without_the_model(monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Trung bình cộng không gọi truy hồi hay mô hình.")
+
+    monkeypatch.setattr("retrieval.retriever.retrieve", forbidden)
+    monkeypatch.setattr("llm.generator.stream_ollama", forbidden)
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=SCREEN_Q), None))
+    assert len(events) == 1 and events[0]["type"] == "done"
+    assert "**10,24**" in events[0]["answer"] and "10,4 " not in events[0]["answer"]
+
+
+def test_greek_question_reaches_the_approved_formula(monkeypatch):
+    _forbid_model(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([_gamma()]))
+
+    def whole_corpus(*args, **kwargs):
+        raise AssertionError("Kết quả tính tìm nguồn trong tài liệu của công thức.")
+
+    monkeypatch.setattr(chat_stream.retriever, "retrieve", whole_corpus)
+    monkeypatch.setattr(
+        chat_stream.retriever,
+        "retrieve_pinned",
+        lambda query, stems, *a, **k: [_hit("D1042", "γ = δmax − δmin")],
+    )
+    monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
+    prompts: list[str] = []
+    contexts: list[str] = []
+
+    def llm(messages, *a, **k):
+        prompts.append(messages[-1]["content"])
+        contexts.append("\n".join(m["content"] for m in messages))
+        return iter(["γ = 0,1 % [1]"])
+
+    monkeypatch.setattr(chat_stream.generator, "stream_ollama", llm)
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=GREEK_Q), None))
+    assert events[-1]["answer"] != CALCULATION_GUIDE
+    # Khối kết quả nằm trong ngữ cảnh; bản tóm tắt đã xác minh nằm ở lượt người dùng cuối.
+    assert "KẾT QUẢ TÍNH" in contexts[0] and "0,1 %" in contexts[0]
+    assert "Bộ tính đã tính sẵn" in prompts[0] and "0,1 %" in prompts[0]
+
+
+def test_greek_question_without_approved_formula_still_guides(monkeypatch):
+    _forbid_model(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([]))
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=GREEK_Q), None))
+    assert events[-1]["answer"] == CALCULATION_GUIDE
