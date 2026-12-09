@@ -429,6 +429,20 @@ def _pending_formula_answer(message: str, *, forced: bool = False) -> str | None
     )
 
 
+def _basic_reply(
+    basic: tuple[str, list[dict]], message: str, *, is_admin: bool, forced: bool
+) -> dict:
+    """Sự kiện ``done`` của bộ tính cơ bản (không có công thức đã duyệt nào khớp).
+
+    Quản trị vẫn được chỉ tới công thức chờ duyệt khớp câu hỏi (như nhánh hướng dẫn tính): kết quả cơ bản
+    trả lời ngay, còn link giúp duyệt công thức của văn bản để lần sau tính đủ nguồn, điều kiện, hiệu chính."""
+    answer, hits = basic
+    pending = _pending_formula_answer(message, forced=forced) if is_admin else None
+    if pending:
+        answer = answer.rstrip() + "\n\n" + pending
+    return {"type": "done", "answer": answer, "sources": _build_sources_payload(hits)}
+
+
 def chat_stream_events(
     req: ChatRequest, db: Session | None = None, *, is_admin: bool = False
 ) -> Iterator[str]:
@@ -449,13 +463,20 @@ def chat_stream_events(
         sources = _build_sources_payload(requirement.hits)
         yield _sse({"type": "done", "answer": requirement.text, "sources": sources})
         return
+    turns = _history_to_prior(req.history)
+    history = [tuple(t) for t in turns]
+    # Phép tính cơ bản (trung bình, hiệu...) chỉ là lưới đỡ khi KHÔNG có công thức đã duyệt: công thức
+    # đã duyệt của văn bản được nêu (QTKĐ 1.021: t̄c) giữ nguồn, điều kiện, số hiệu chính của nó. Câu quy đổi
+    # đơn vị thuần không bao giờ đi qua kho công thức (unit_convert vốn đứng trước try_calc).
+    calc_tried, calc = False, None
     basic = basic_calc.try_basic_calc(req.message, retriever.retrieve)
     if basic is not None:
-        answer, hits = basic
-        yield _sse({"type": "done", "answer": answer, "sources": _build_sources_payload(hits)})
-        return
+        if unit_convert.try_convert(req.message) is None:
+            calc_tried, calc = True, chat_calc.try_calc(req.message, history=history)
+        if calc is None:
+            yield _sse(_basic_reply(basic, req.message, is_admin=is_admin, forced=False))
+            return
     # "Có đạt không" mà giới hạn tra bảng theo thông số chưa nêu (loại, độ chia, kiểu nhúng...): hỏi lại.
-    turns = _history_to_prior(req.history)
     clarify = limit_clarify.try_clarify(req.message, tuple(turns[-1]) if turns else None)
     if clarify is not None:
         yield _sse(
@@ -471,7 +492,8 @@ def chat_stream_events(
     if conv is not None:
         yield _sse({"type": "done", "answer": conv.text, "sources": []})
         return
-    calc = chat_calc.try_calc(req.message, history=[tuple(t) for t in turns])
+    if not calc_tried:
+        calc = chat_calc.try_calc(req.message, history=history)
     reply = _calc_reply(calc)
     if reply is not None:
         yield _sse(reply)
@@ -538,16 +560,23 @@ def _calc_mode_events(req: ChatRequest, db: Session | None, *, is_admin: bool) -
             }
         )
         return
+    history = [tuple(t) for t in turns]
+    # Như chế độ tự động: công thức đã duyệt thắng; bộ tính cơ bản chỉ trả lời khi không công thức nào khớp.
+    calc_tried, calc = False, None
     basic = basic_calc.try_basic_calc(req.message, retriever.retrieve)
     if basic is not None:
-        answer, hits = basic
-        yield _sse({"type": "done", "answer": answer, "sources": _build_sources_payload(hits)})
-        return
+        if unit_convert.try_convert(req.message) is None:
+            calc_tried = True
+            calc = chat_calc.try_calc(req.message, history=history, forced=True)
+        if calc is None:
+            yield _sse(_basic_reply(basic, req.message, is_admin=is_admin, forced=True))
+            return
     conv = unit_convert.try_convert(req.message)
     if conv is not None:
         yield _sse({"type": "done", "answer": conv.text, "sources": []})
         return
-    calc = chat_calc.try_calc(req.message, history=[tuple(t) for t in turns], forced=True)
+    if not calc_tried:
+        calc = chat_calc.try_calc(req.message, history=history, forced=True)
     if calc is None:
         pending = _pending_formula_answer(req.message, forced=True) if is_admin else None
         yield _sse({"type": "done", "answer": pending or CALC_MODE_NO_FORMULA, "sources": []})

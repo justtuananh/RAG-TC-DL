@@ -719,6 +719,120 @@ def test_mean_question_is_answered_without_the_model(monkeypatch):
     assert "**10,24**" in events[0]["answer"] and "10,4 " not in events[0]["answer"]
 
 
+def _temperature_mean() -> dict:
+    return {
+        "id": "F-k",
+        "revision": 1,
+        "status": "approved",
+        "source": {
+            "file": "QTKĐ_1.021_2014_3.docx",
+            "section": "5.3",
+            "document_id": "QTKĐ_1.021_2014_3",
+        },
+        "proposal": {
+            "title": "Giá trị nhiệt độ chuẩn trung bình t̄c (3) - QTKĐ 1.021",
+            "expression": "mean(t_ci)",
+            "unit": "°C",
+            "variables": [
+                {
+                    "key": "t_ci",
+                    "label": "tci - giá trị nhiệt độ chuẩn tại lần đo thứ i",
+                    "unit": "°C",
+                    "kind": "series",
+                }
+            ],
+            "conditions": [],
+        },
+    }
+
+
+class MeanRegistry:
+    def __init__(self, formulas):
+        self.formulas, self.calls = formulas, []
+
+    def approved(self):
+        return self.formulas
+
+    def pending(self):
+        return []
+
+    def compute(self, fid, revision, inputs, confirmations):
+        self.calls.append(fid)
+        return {"status": "ok", "value": "10.24", "unit": "°C"}
+
+
+def test_approved_mean_formula_of_the_named_document_wins_over_basic_calc(monkeypatch):
+    """Không patch basic_calc: câu trung bình nêu QTKĐ 1.021 đi qua công thức đã duyệt của văn bản đó."""
+    registry = MeanRegistry([_temperature_mean()])
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: registry)
+    monkeypatch.setattr(
+        chat_stream.chat_calc.router,
+        "route_files",
+        lambda q: frozenset({"QTKĐ_1.021_2014_3"}),
+    )
+    monkeypatch.setattr(
+        "llm.generator.chat_once",
+        lambda *a, **k: json.dumps(
+            {"F1": {"t_ci": {"value": ["10.2", "10.3", "10.4", "10.2", "10.1"], "unit": "°C"}}}
+        ),
+    )
+
+    def whole_corpus(*args, **kwargs):
+        raise AssertionError("Kết quả tính tìm nguồn trong tài liệu của công thức.")
+
+    monkeypatch.setattr(chat_stream.retriever, "retrieve", whole_corpus)
+    monkeypatch.setattr(
+        chat_stream.retriever,
+        "retrieve_pinned",
+        lambda query, stems, *a, **k: [
+            _hit("QTKĐ_1.021_2014_3", "Giá trị trung bình t̄c = Σ tci / n")
+        ],
+    )
+    monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
+    contexts: list[str] = []
+
+    def llm(messages, *a, **k):
+        contexts.append("\n".join(m["content"] for m in messages))
+        return iter(["t̄c = 10,24 °C [1]"])
+
+    monkeypatch.setattr(chat_stream.generator, "stream_ollama", llm)
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=SCREEN_Q), None))
+
+    assert registry.calls == ["F-k"]
+    assert "KẾT QUẢ TÍNH" in contexts[0] and "10,24" in contexts[0]
+    assert "10,24" in events[-1]["answer"] and "Trung bình cộng" not in events[-1]["answer"]
+    assert [s["file_stem"] for s in events[-1]["sources"]] == ["QTKĐ_1.021_2014_3"]
+
+
+def test_mean_question_without_approved_formula_falls_back_to_basic_calc(monkeypatch):
+    _forbid_model(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: MeanRegistry([]))
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Trung bình cộng không gọi truy hồi.")
+
+    monkeypatch.setattr("retrieval.retriever.retrieve", forbidden)
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message=SCREEN_Q), None))
+
+    assert len(events) == 1 and events[0]["type"] == "done"
+    assert "**10,24**" in events[0]["answer"] and "#cong-thuc/" not in events[0]["answer"]
+
+
+def test_admin_gets_the_basic_mean_and_the_pending_formula_link(monkeypatch):
+    _forbid_model(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: MeanRegistry([]))
+    monkeypatch.setattr(
+        chat_stream.chat_calc, "pending_matches", lambda m, **k: [_pending_formula()]
+    )
+
+    events = _events(
+        chat_stream.chat_stream_events(ChatRequest(message=SCREEN_Q), None, is_admin=True)
+    )
+
+    answer = events[-1]["answer"]
+    assert "**10,24**" in answer and "chờ phê duyệt" in answer and "#cong-thuc/" in answer
+
+
 def test_greek_question_reaches_the_approved_formula(monkeypatch):
     _forbid_model(monkeypatch)
     monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([_gamma()]))
@@ -873,12 +987,29 @@ def test_calc_mode_admin_gets_the_pending_formula_link(monkeypatch):
 
     monkeypatch.setattr(chat_stream.chat_calc, "pending_matches", pending)
 
-    monkeypatch.setattr(chat_stream.basic_calc, "try_basic_calc", lambda *a, **k: None)
     req = ChatRequest(message="Giá trị trung bình của 1; 2; 3", mode="calc")
     events = _events(chat_stream.chat_stream_events(req, None, is_admin=True))
 
+    # Không công thức đã duyệt: bộ tính cơ bản trả trung bình, quản trị thấy thêm link công thức chờ duyệt.
+    answer = events[-1]["answer"]
     assert seen == [True]
-    assert "chờ phê duyệt" in events[-1]["answer"] and "#cong-thuc/" in events[-1]["answer"]
+    assert "**2**" in answer
+    assert "chờ phê duyệt" in answer and "#cong-thuc/" in answer
+    assert answer.index("**2**") < answer.index("chờ phê duyệt")
+
+
+def test_calc_mode_viewer_gets_the_basic_mean_without_links(monkeypatch):
+    _forbid_document_answers(monkeypatch)
+    monkeypatch.setattr(chat_stream.chat_calc, "try_calc", lambda *a, **k: None)
+    monkeypatch.setattr(
+        chat_stream.chat_calc, "pending_matches", lambda m, **k: [_pending_formula()]
+    )
+
+    req = ChatRequest(message="Giá trị trung bình của 1; 2; 3", mode="calc")
+    events = _events(chat_stream.chat_stream_events(req, None))
+
+    assert len(events) == 1 and "**2**" in events[0]["answer"]
+    assert "#cong-thuc/" not in events[0]["answer"]
 
 
 # --- Lưới an toàn: model tự tính (QTKĐ 1.021:2014, 10,2 + ... + 10,1 = 52) thì không đưa ra kết quả ---
@@ -888,7 +1019,9 @@ MODEL_SUM = "Giá trị trung bình: $\\overline{t_c} = \\frac{10.2+10.3+10.4+10
 
 
 def _model_computes(monkeypatch):
-    # basic_calc tính trung bình tất định trước khi tới model: tắt để thử lưới an toàn phía sau.
+    # Câu trung bình không có công thức đã duyệt thì basic_calc trả lời trước khi tới model
+    # (test_mean_question_without_approved_formula_falls_back_to_basic_calc): tắt nó để thử riêng
+    # lưới an toàn phía sau cho trường hợp model vẫn tự tính.
     monkeypatch.setattr(chat_stream.basic_calc, "try_basic_calc", lambda *a, **k: None)
     monkeypatch.setattr(chat_stream.chat_calc, "try_calc", lambda *a, **k: None)
     monkeypatch.setattr(chat_stream, "_object_out_of_scope", lambda *a: False)
