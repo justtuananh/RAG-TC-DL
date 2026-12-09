@@ -233,6 +233,9 @@ def test_mean_of_the_reported_question():
         ("Trung bình của 1, 2 và 2 là bao nhiêu?", "**1,6667**"),
         ("Theo QTKĐ 1.021:2014, trung bình của 10.2, 10.3 là bao nhiêu?", "**10,25**"),
         ("Trung bình của -0,2; 0,4 là bao nhiêu?", "**0,1**"),
+        ("Trung bình của 1.400; 1.500 là bao nhiêu?", "**1450**"),
+        ("Theo QTKĐ 1.021, trung bình của 10.2, 10.3 là bao nhiêu?", "**10,25**"),
+        ("Theo QTKĐ 1.021 : 2014, trung bình của 10.2, 10.3 là bao nhiêu?", "**10,25**"),
     ],
 )
 def test_mean_variants(q, expected):

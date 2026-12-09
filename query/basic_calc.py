@@ -157,8 +157,11 @@ def _difference(text):
 
 
 _MEAN_WORD = re.compile(r'\b(?:trung binh|binh quan)\b')
-# Giống llm.guards._DOCUMENT_CODE_RE (chép lại, query không import llm.guards): "1.021:2014" không phải số liệu.
-_DOCUMENT_CODE = re.compile(r'\b\d\.\d{3}(?:\s*:\s*\d{4})?|:\s*\d{4}\b')
+# Số hiệu tài liệu không phải số liệu: "1.021:2014", ":2014", "QTKĐ 1.021". Số d.ddd đứng một mình ("1.400")
+# là số kiểu Việt có dấu chấm ngăn nghìn nên được giữ lại.
+_DOCUMENT_CODE = re.compile(
+    r'\b\d\.\d{3}\s*:\s*\d{4}|:\s*\d{4}\b|\b(?:qtkd|qthc|dlvn|tcvn|iso)\s*\d\.\d{3}'
+)
 _MEAN_UNIT = '|'.join(
     re.escape(u) for u in sorted(_UNITS, key=len, reverse=True) if u not in ('1', 'delta_degc')
 )
