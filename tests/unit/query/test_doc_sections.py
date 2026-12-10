@@ -60,6 +60,19 @@ def docs(tmp_path, settings_override, monkeypatch):
         ("Cơ quan biên soạn QTKĐ 1.085 là ai?", ["agency"]),
         ("Lượng cấp phát tối thiểu là lượng đảm bảo một chu kỳ làm việc của buồng lường?", []),
         ("Cách tính sai số theo điều kiện kiểm định?", []),  # cần suy luận: để RAG
+        # Hỏi thời gian (để trong phòng, ổn định nhiệt), không hỏi danh mục phương tiện.
+        (
+            "Trước khi kiểm định, bình phân ly và phương tiện kiểm định phải để trong phòng"
+            " ít nhất bao lâu?",
+            [],
+        ),
+        (
+            "Trước khi kiểm định, phương tiện kiểm định và áp kế pít tông phải để trong vị trí"
+            " kiểm định ít nhất bao lâu?",
+            [],
+        ),
+        ("Chu kỳ kiểm định của van an toàn theo QTKĐ 1.061 là bao lâu?", ["cycle"]),
+        ("Thời gian ổn định nhiệt của phương tiện kiểm định là bao nhiêu?", []),
     ],
 )
 def test_classify(question, intents):

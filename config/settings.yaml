@@ -191,6 +191,9 @@ doc_sections:                             # câu hỏi về một mục cấu tr
   max_section_chars: 8000                 # mục dài hơn thì để pipeline RAG trích phần liên quan
   # Mẫu so trên câu hỏi đã bỏ dấu, chữ thường.
   equipment_pattern: '\b(?:phuong tien (?:kiem dinh|chuan|do chuan)|thiet bi chuan|chuan (?:duoc )?(?:dung|su dung|can dung) (?:de|khi|cho) kiem dinh|(?:can|dung|su dung) (?:nhung |cac )?(?:phuong tien|thiet bi chuan) (?:gi|nao))\b'
+  # Câu hỏi thời gian (để trong phòng bao lâu, ổn định nhiệt) nhắc tới phương tiện nhưng hỏi điều kiện,
+  # không hỏi danh mục phương tiện kiểm định.
+  equipment_exclude_pattern: '\b(?:bao lau|thoi gian|it nhat)\b'
   conditions_pattern: '\b(?:dieu kien (?:kiem dinh|moi truong)|chuan bi (?:gi|nhung gi|truoc khi|kiem dinh)|can chuan bi)\b'
   cycle_pattern: '\bchu ky\b(?! lam viec)'
   agency_pattern: '\b(?:co quan (?:bien soan|de nghi|trinh duyet|xet duyet|ban hanh|chu tri)|(?:ai|don vi nao) (?:bien soan|ban hanh|chu tri)|chu nhiem)\b'

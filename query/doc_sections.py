@@ -61,7 +61,10 @@ def classify(question: str) -> list[str]:
         (CYCLE, cfg.cycle_pattern),
         (AGENCY, cfg.agency_pattern),
     )
-    return [intent for intent, pattern in patterns if re.search(pattern, q)]
+    intents = [intent for intent, pattern in patterns if re.search(pattern, q)]
+    if EQUIPMENT in intents and re.search(cfg.equipment_exclude_pattern, q):
+        intents.remove(EQUIPMENT)
+    return intents
 
 
 def _hit(stem: str, section_path: str, text: str) -> dict:

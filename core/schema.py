@@ -368,6 +368,8 @@ class DocSectionsSettings(_Section):
     max_documents: int = 3
     max_section_chars: int = 8000
     equipment_pattern: str = r"\bphuong tien kiem dinh\b"
+    # Câu hỏi thời gian (để trong phòng bao lâu) nhắc tới phương tiện nhưng không hỏi danh mục phương tiện.
+    equipment_exclude_pattern: str = r"\b(?:bao lau|thoi gian)\b"
     conditions_pattern: str = r"\bdieu kien kiem dinh\b"
     cycle_pattern: str = r"\bchu ky kiem dinh\b"
     agency_pattern: str = r"\bco quan bien soan\b"
