@@ -62,8 +62,9 @@ def classify(question: str) -> list[str]:
         (AGENCY, cfg.agency_pattern),
     )
     intents = [intent for intent, pattern in patterns if re.search(pattern, q)]
+    # Câu nhắc phương tiện nhưng hỏi thời gian: cả câu đi RAG (câu ghép không bị trả lời thiếu một ý).
     if EQUIPMENT in intents and re.search(cfg.equipment_exclude_pattern, q):
-        intents.remove(EQUIPMENT)
+        return []
     return intents
 
 

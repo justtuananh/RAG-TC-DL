@@ -73,6 +73,13 @@ def docs(tmp_path, settings_override, monkeypatch):
         ),
         ("Chu kỳ kiểm định của van an toàn theo QTKĐ 1.061 là bao lâu?", ["cycle"]),
         ("Thời gian ổn định nhiệt của phương tiện kiểm định là bao nhiêu?", []),
+        # "ít nhất" không có hỏi thời gian vẫn là câu hỏi danh mục phương tiện.
+        ("QTKĐ 1.159 cần ít nhất những phương tiện kiểm định nào?", ["equipment"]),
+        # Câu ghép bị loại một ý: cả câu đi RAG, không trả lời thiếu một nửa.
+        (
+            "Chu kỳ kiểm định và phương tiện kiểm định QTKĐ 1.061 là bao lâu và gồm những gì?",
+            [],
+        ),
     ],
 )
 def test_classify(question, intents):
