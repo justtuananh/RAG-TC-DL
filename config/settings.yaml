@@ -171,6 +171,17 @@ doc_profile:                              # "QTKĐ này để làm gì / nói v�
   # "Tiến hành kiểm định", không hỏi về cả tài liệu.
   exclude_pattern: '\b(?:kiem tra (?:ben ngoai|ky thuat|do luong)|chu ky|sai so|cong thuc|dieu kien|phuong tien kiem dinh|chuan bi|trinh tu|cac buoc|cach tinh|cach kiem|cach xac dinh|tinh toan|yeu cau|gioi han|bao lau|so sanh|khac nhau|khac gi|giong|ai|co quan|bien soan|ban hanh|thoi han|diem kiem tra|phep kiem dinh|liet ke|bang \d)\b'
 
+kb:                                       # bảng tri thức đã duyệt (query/kb_answer.py): câu thường gặp trả lời bằng câu mẫu, trước RAG
+  enabled: true
+  files:
+    - config/kb/QTKD_1.061.json           # scripts/kb_from_xlsx.py từ Sheet bảng tri thức
+  allow_draft: ${KB_ALLOW_DRAFT:-false}   # chỉ môi trường thử: dùng cả dòng nháp; prod chỉ dùng dòng «Đã duyệt»
+  min_score: 0.78                         # cosine bge-m3 (câu đã bỏ tên quy trình, điều kiện) với cách hỏi
+  min_margin: ${KB_MIN_MARGIN:-0.03}                     # cách ứng viên thứ hai; 0,03 đạt 16/16 câu kiểm thử, không thêm câu nào trong bộ 116 so với 0,04
+  extra_aliases:                          # cách gọi quy trình ngoài Sheet
+    - {phrase: van, target: QTKĐ 1.061}   # "van" trơn trong câu hỏi = van an toàn (bảng chỉ có 1.061)
+    - {phrase: áp suất chỉnh đặt, target: QTKĐ 1.061, strip: false}   # chỉ tài liệu 1.061 dùng thuật ngữ này (đo 11/12/2026)
+
 faq:                                      # bộ câu hỏi - đáp án nạp sẵn: câu hỏi khớp một câu trong bộ thì trả đúng đáp án đó, trước mọi nhánh khác
   enabled: false                          # false = tắt hẳn, không trả lời theo bộ nào nữa
   # Bộ có sẵn trong mã nguồn (không upload: không hiện ở tab Tài liệu, không bị RAG truy xuất).

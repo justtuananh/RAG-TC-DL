@@ -42,6 +42,7 @@ from query import (
     extractive,
     faq,
     history_context,
+    kb_answer,
     limit_clarify,
     multi_document,
     object_scope,
@@ -454,6 +455,14 @@ def chat_stream_events(
     known = faq.try_faq_answer(req.message)
     if known is not None:
         yield from _faq_events(known)
+        return
+    # Bảng tri thức đã duyệt: câu thường gặp trả lời bằng câu mẫu đã duyệt (hỏi lại khi thiếu điều kiện
+    # của bảng tra), không qua LLM; nhận đúng câu người dùng gõ, trước khi thêm tên gọi đồng nghĩa.
+    table = kb_answer.try_kb_answer(req.message)
+    if table is not None:
+        yield _sse(
+            {"type": "done", "answer": table.text, "sources": _build_sources_payload(table.hits)}
+        )
         return
     req = req.model_copy(update={"message": synonyms.expand(req.message)})
     # "Chuẩn mẫu phải có đặc tính đo lường thế nào" cho thiết bị có phạm vi đo + cấp chính xác: phạm vi đo

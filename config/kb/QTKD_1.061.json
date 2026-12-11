@@ -1,0 +1,1623 @@
+{
+ "procedure": "QTKĐ 1.061:2021",
+ "source_file": "in.xlsx",
+ "file_stem": "QTKD_1.061_2021_ND_V2_2",
+ "doc_hash": "75de6a4f5bcd7134e8b2506ec88256270c219736bb5c4a42edb6ed2f5a8b0feb",
+ "facts": [
+  {
+   "fact_id": "1061-01",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Phạm vi áp dụng",
+   "condition_text": "",
+   "value_text": "Van an toàn có phạm vi làm việc đến 1 400 bar và van có đặc trưng kỹ thuật đo lường tương đương; kiểm định ban đầu, định kỳ, sau sửa chữa",
+   "answer_tpl": "QTKĐ 1.061:2021 áp dụng cho kiểm định ban đầu, kiểm định định kỳ và kiểm định sau sửa chữa van an toàn có phạm vi làm việc đến 1 400 bar và các van an toàn có đặc trưng kỹ thuật đo lường tương đương (mục 1).",
+   "source_ref": "Mục 1",
+   "quote": "Quy trình kỹ thuật này quy định quy trình kiểm định ban đầu, kiểm định định kỳ, kiểm định sau sửa chữa đối với Van an toàn có phạm vi làm việc đến 1 400 bar và các Van an toàn có đặc trưng kỹ thuật đo lường tương đương.",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-02",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Chu kỳ kiểm định",
+   "condition_text": "",
+   "value_text": "12 tháng",
+   "answer_tpl": "Chu kỳ kiểm định của van an toàn là 12 tháng (QTKĐ 1.061:2021, mục 7).",
+   "source_ref": "Mục 7",
+   "quote": "Chu kỳ kiểm định của Van an toàn là 12 tháng;",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-03",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Nhiệt độ môi trường khi kiểm định",
+   "condition_text": "",
+   "value_text": "(20 ± 5) °C",
+   "answer_tpl": "Nhiệt độ môi trường khi kiểm định van an toàn là (20 ± 5) °C (QTKĐ 1.061:2021, mục 5.1).",
+   "source_ref": "Mục 5.1",
+   "quote": "Nhiệt độ môi trường: (20 ± 5) °C;",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-04",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Độ ẩm tương đối khi kiểm định",
+   "condition_text": "",
+   "value_text": "(65 ± 15) %",
+   "answer_tpl": "Độ ẩm tương đối khi kiểm định van an toàn là (65 ± 15) % (QTKĐ 1.061:2021, mục 5.1).",
+   "source_ref": "Mục 5.1",
+   "quote": "Độ ẩm tương đối: (65 ± 15) %;",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-05",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Áp suất khí quyển khi kiểm định",
+   "condition_text": "",
+   "value_text": "(100 ± 4) kPa",
+   "answer_tpl": "Áp suất khí quyển khi kiểm định van an toàn là (100 ± 4) kPa (QTKĐ 1.061:2021, mục 5.1).",
+   "source_ref": "Mục 5.1",
+   "quote": "Áp suất khí quyển: (100 ± 4) kPa;",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-06",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Yêu cầu phòng thí nghiệm",
+   "condition_text": "",
+   "value_text": "Thoáng khí, không có bụi, đủ sáng, không có chấn động và va đập",
+   "answer_tpl": "Phòng thí nghiệm kiểm định van an toàn phải thoáng khí, không có bụi, đủ sáng, không có chấn động và va đập (QTKĐ 1.061:2021, mục 5.1).",
+   "source_ref": "Mục 5.1",
+   "quote": "Phòng thí nghiệm phải thoáng khí, không có bụi, đủ sáng, không có chấn động và va đập.",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-07",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Điều kiện kiểm định (tổng hợp)",
+   "condition_text": "Câu hỏi chung về điều kiện kiểm định",
+   "value_text": "Nhiệt độ (20 ± 5) °C; độ ẩm (65 ± 15) %; áp suất khí quyển (100 ± 4) kPa; phòng thoáng khí, không bụi, đủ sáng, không chấn động, va đập",
+   "answer_tpl": "Điều kiện kiểm định van an toàn gồm: nhiệt độ môi trường (20 ± 5) °C; độ ẩm tương đối (65 ± 15) %; áp suất khí quyển (100 ± 4) kPa; phòng thí nghiệm thoáng khí, không có bụi, đủ sáng, không có chấn động và va đập (QTKĐ 1.061:2021, mục 5.1).",
+   "source_ref": "Mục 5.1",
+   "quote": "Xem 1061-03 đến 1061-06",
+   "status": "draft",
+   "review_note": "Dòng tổng hợp: dùng khi câu hỏi không nêu riêng một điều kiện, để câu trả lời không thiếu ý.",
+   "is_summary": true
+  },
+  {
+   "fact_id": "1061-08",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Thời gian ổn định trước khi kiểm định",
+   "condition_text": "",
+   "value_text": "Không quy định số giờ cụ thể; để đến khi đạt điều kiện mục 5.1",
+   "answer_tpl": "Quy trình không quy định thời gian cụ thể. Phương tiện kiểm định và van an toàn phải để trong phòng thí nghiệm một thời gian nhất định cho đến khi đạt điều kiện môi trường quy định tại mục 5.1 (QTKĐ 1.061:2021, mục 5.2).",
+   "source_ref": "Mục 5.2",
+   "quote": "Các phương tiện kiểm định và van an toàn phải để trong phòng thí nghiệm một thời gian nhất định cho đến khi đạt được điều kiện môi trường quy định tại điều 5.1, sẵn sàng ở vị trí kiểm định và lắp ráp;",
+   "status": "draft",
+   "review_note": "Câu hỏi dễ bị mô hình bịa số giờ: đáp án phải nói rõ quy trình không quy định."
+  },
+  {
+   "fact_id": "1061-09",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Môi trường truyền áp suất",
+   "condition_text": "Theo loại van",
+   "value_text": "Van không được tiếp xúc chất lỏng: không khí hoặc khí trơ. Van khác: nước hoặc dầu biến thế",
+   "answer_tpl": "Môi trường truyền áp suất: với van an toàn không được phép tiếp xúc với chất lỏng là không khí hoặc khí trơ; với các van an toàn khác là nước hoặc dầu biến thế (QTKĐ 1.061:2021, mục 5.2).",
+   "source_ref": "Mục 5.2",
+   "quote": "Chọn môi trường truyền áp suất: với các van an toàn không được phép tiếp xúc với chất lỏng thì môi trường truyền áp suất là không khí hoặc khí trơ, với các van an toàn khác thì môi trường truyền áp suất là nước hoặc dầu biến thế.",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-10",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Các phép kiểm định",
+   "condition_text": "Áp dụng cho cả ba chế độ: ban đầu, định kỳ, sau sửa chữa",
+   "value_text": "Kiểm tra bên ngoài (6.1); kiểm tra kỹ thuật (6.2); kiểm tra đo lường (6.3): xác định sai số của áp suất chỉnh đặt (6.3.1), xác định độ chênh áp (6.3.2)",
+   "answer_tpl": "Kiểm định van an toàn gồm ba phép: kiểm tra bên ngoài (mục 6.1); kiểm tra kỹ thuật (mục 6.2); kiểm tra đo lường (mục 6.3), gồm xác định sai số của áp suất chỉnh đặt (6.3.1) và xác định độ chênh áp (6.3.2). Cả ba phép áp dụng cho kiểm định ban đầu, định kỳ và sau sửa chữa (QTKĐ 1.061:2021, Bảng 1).",
+   "source_ref": "Mục 3, Bảng 1",
+   "quote": "Bảng 1 - Các phép kiểm định",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-11",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Phương tiện chuẩn: áp kế hiện số chuẩn",
+   "condition_text": "",
+   "value_text": "Giới hạn đo trên lớn hơn áp suất chỉnh đặt và nhỏ hơn 1,5 lần áp suất chỉnh đặt; sai số ≤ 1/4 sai số cho phép của van",
+   "answer_tpl": "Áp kế hiện số chuẩn phải có giới hạn đo trên lớn hơn áp suất chỉnh đặt của van đồng thời nhỏ hơn 1,5 lần áp suất chỉnh đặt; cấp chính xác (hoặc sai số, độ không đảm bảo đo) nhỏ hơn hoặc bằng 1/4 sai số cho phép của van cần kiểm định (QTKĐ 1.061:2021, Bảng 2).",
+   "source_ref": "Mục 4, Bảng 2 (dòng 1)",
+   "quote": "Áp kế hiện số chuẩn | Giới hạn đo trên lớn hơn áp suất chỉnh đặt của van đồng thời nhỏ hơn 1,5 lần áp suất chỉnh đặt của van cần kiểm định | Nhỏ hơn hoặc bằng 1/4 sai số cho phép của van cần kiểm định",
+   "status": "draft",
+   "review_note": "Áp cho van cụ thể (ví dụ Pcđ = 10 bar) là phép tính: chuyển biểu mẫu công thức.",
+   "calc_dims": [
+    "pcd"
+   ]
+  },
+  {
+   "fact_id": "1061-12",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Thiết bị tạo áp suất",
+   "condition_text": "",
+   "value_text": "Tạo áp suất lớn hơn 1,5 lần áp suất chỉnh đặt; độ giảm áp không vượt quá 5 % trong 5 phút sau khi chịu tải ở giới hạn đo trên 15 phút",
+   "answer_tpl": "Thiết bị tạo áp suất phải tạo được áp suất lớn hơn 1,5 lần áp suất chỉnh đặt của van; độ tăng áp suất khi tạo chân không và độ giảm áp suất khi tạo áp suất dư không được vượt quá 5 % trong 5 phút, sau khi đã chịu tải ở giới hạn đo trên 15 phút (QTKĐ 1.061:2021, Bảng 2).",
+   "source_ref": "Mục 4, Bảng 2 (dòng 2)",
+   "quote": "Tạo áp suất lớn hơn 1,5 lần áp suất chỉnh đặt của van cần kiểm định | Độ tăng áp suất khi tạo chân không và độ giảm áp suất khi tạo áp suất dư không được vượt quá 5% trong 5 phút, sau khi đã chịu tải ở giới hạn đo trên 15 phút",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-13",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Phương tiện phụ",
+   "condition_text": "",
+   "value_text": "Bình khí nén > 1,5 lần Pcđ; ẩm kế (0 ÷ 100) %RH, ± 5 %RH; barômét (800 ÷ 1 100) mbar, ± 2 mbar; thước đo (0 ÷ 500) mm, ± 1 mm",
+   "answer_tpl": "Phương tiện phụ gồm: bình khí nén có áp suất lớn hơn 1,5 lần áp suất chỉnh đặt; ẩm kế (0 ÷ 100) %RH, ± 5 %RH; barômét (800 ÷ 1 100) mbar, ± 2 mbar; thước đo (0 ÷ 500) mm, ± 1 mm. Các phương tiện phải được kiểm định hoặc hiệu chuẩn và còn hiệu lực (QTKĐ 1.061:2021, Bảng 2).",
+   "source_ref": "Mục 4, Bảng 2 (dòng 3–6)",
+   "quote": "Bảng 2 - Danh mục phương tiện kiểm định; CHÚ THÍCH: Các phương tiện đo trên phải được kiểm định hoặc hiệu chuẩn và còn trong thời hạn hiệu lực.",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-14",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Danh mục phương tiện kiểm định (tổng hợp)",
+   "condition_text": "Câu hỏi chung về phương tiện kiểm định",
+   "value_text": "Sáu phương tiện: áp kế hiện số chuẩn, thiết bị tạo áp suất, bình khí nén, ẩm kế, barômét, thước đo",
+   "answer_tpl": "Kiểm định van an toàn dùng sáu phương tiện: áp kế hiện số chuẩn (giới hạn đo trên lớn hơn Pcđ và nhỏ hơn 1,5 Pcđ; sai số ≤ 1/4 sai số cho phép của van); thiết bị tạo áp suất (> 1,5 Pcđ); bình khí nén (> 1,5 Pcđ); ẩm kế (0 ÷ 100) %RH; barômét (800 ÷ 1 100) mbar; thước đo (0 ÷ 500) mm. Tất cả phải được kiểm định hoặc hiệu chuẩn và còn hiệu lực (QTKĐ 1.061:2021, Bảng 2).",
+   "source_ref": "Mục 4, Bảng 2",
+   "quote": "Xem 1061-11 đến 1061-13",
+   "status": "draft",
+   "review_note": "Dòng tổng hợp.",
+   "is_summary": true
+  },
+  {
+   "fact_id": "1061-15",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Áp suất thử độ kín và tính chịu tải",
+   "condition_text": "Van có hệ thống xả kín: thử cả đầu ra",
+   "value_text": "1,5 lần áp suất lớn nhất theo thiết kế",
+   "answer_tpl": "Độ kín và tính chịu tải của van được kiểm tra ở áp suất bằng 1,5 lần áp suất lớn nhất theo thiết kế; với van có hệ thống xả kín, đầu ra cũng phải thử ở 1,5 lần áp suất lớn nhất theo thiết kế (QTKĐ 1.061:2021, mục 6.2.2).",
+   "source_ref": "Mục 6.2.2",
+   "quote": "Tiến hành kiểm tra độ kín và tính chịu tải của van ở áp suất bằng 1,5 lần áp suất lớn nhất theo thiết kế ...; Đối với các van có hệ thống xả kín thì đầu ra cũng phải thử ở áp suất 1,5 lần áp suất lớn nhất theo thiết kế;",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-16",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Thời gian thử thủy tĩnh tối thiểu",
+   "condition_text": "Cần cỡ van DN và áp suất chỉnh đặt",
+   "value_text": "Tra sheet «Bảng 3 – thời gian thử»",
+   "answer_tpl": "Với van cỡ {DN}, áp suất chỉnh đặt {Pcđ} bar, thời gian giữ áp suất thử tối thiểu là {phút} phút (QTKĐ 1.061:2021, mục 6.2.2, Bảng 3).",
+   "source_ref": "Mục 6.2.2, Bảng 3",
+   "quote": "Áp suất thử phải được tác động và duy trì ở giá trị yêu cầu trong thời gian đủ dài ... nhưng trong bất cứ trường hợp nào cũng không được ít hơn thời gian quy định trong Bảng 3.",
+   "status": "draft",
+   "review_note": "Thiếu DN hoặc Pcđ thì hỏi lại, không đoán. Đây là thông số của câu 11 bị trả lời sai trong bộ 100 câu.",
+   "required_dims": [
+    "dn",
+    "pcd"
+   ],
+   "lookup": "bang_3"
+  },
+  {
+   "fact_id": "1061-17",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Công thức sai số của áp suất chỉnh đặt",
+   "condition_text": "",
+   "value_text": "ΔPcđ = Pm − Pcđ (Pa)",
+   "answer_tpl": "Sai số của áp suất chỉnh đặt được xác định theo công thức (1): ΔPcđ = Pm − Pcđ, trong đó ΔPcđ là sai số của áp suất chỉnh đặt, Pcđ là áp suất chỉnh đặt, Pm là áp suất mở van, đơn vị Pa (QTKĐ 1.061:2021, mục 6.3.1).",
+   "source_ref": "Mục 6.3.1, công thức (1)",
+   "quote": "(công thức MathType) trong đó: sai số của áp suất chỉnh đặt, Pa; áp suất chỉnh đặt, Pa; áp suất mở van, Pa.",
+   "status": "draft",
+   "review_note": "Công thức đọc từ ảnh MathType trong tệp; đối chiếu với kho công thức đã duyệt. Phép tính cụ thể đi qua biểu mẫu công thức."
+  },
+  {
+   "fact_id": "1061-18",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Sai số cho phép của áp suất chỉnh đặt",
+   "condition_text": "",
+   "value_text": "± 3 % áp suất chỉnh đặt, nhưng không nhỏ hơn ± 0,15 bar",
+   "answer_tpl": "Giá trị cho phép của sai số áp suất chỉnh đặt bằng ± 3 % áp suất chỉnh đặt của van nhưng không nhỏ hơn ± 0,15 bar (QTKĐ 1.061:2021, mục 6.3.1).",
+   "source_ref": "Mục 6.3.1",
+   "quote": "Giá trị cho phép của sai số áp suất chỉnh đặt bằng ± 3% áp suất chỉnh đặt của van nhưng không nhỏ hơn ± 0,15 bar.",
+   "status": "draft",
+   "review_note": "",
+   "calc_dims": [
+    "pcd"
+   ]
+  },
+  {
+   "fact_id": "1061-19",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Độ chênh áp cho phép: trường hợp chung",
+   "condition_text": "Không thuộc các trường hợp 1061-20 đến 1061-23",
+   "value_text": "Tối đa 7 % áp suất chỉnh đặt",
+   "answer_tpl": "Độ chênh áp tối đa của van là 7 % áp suất chỉnh đặt, trừ các trường hợp riêng nêu tại mục 6.3.2 (QTKĐ 1.061:2021, mục 6.3.2).",
+   "source_ref": "Mục 6.3.2",
+   "quote": "Độ chênh áp tối đa của và là 7 % áp suất chỉnh đặt trừ các van sau:",
+   "status": "draft",
+   "review_note": "Nguyên văn có lỗi gõ «của và» (có lẽ là «của van»): cần sửa ở bản gốc hoặc ghi nhận khi duyệt.",
+   "group": "chenh_ap",
+   "select": {}
+  },
+  {
+   "fact_id": "1061-20",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Độ chênh áp cho phép: van đường kính trong nhỏ",
+   "condition_text": "Đường kính trong < 15 mm",
+   "value_text": "15 % áp suất chỉnh đặt",
+   "answer_tpl": "Van có đường kính trong nhỏ hơn 15 mm có độ chênh áp cho phép là 15 % áp suất chỉnh đặt (QTKĐ 1.061:2021, mục 6.3.2).",
+   "source_ref": "Mục 6.3.2",
+   "quote": "Van có đường kính trong nhỏ hơn 15 mm độ chênh áp cho phép là 15 % áp suất chỉnh đặt.",
+   "status": "draft",
+   "review_note": "",
+   "group": "chenh_ap",
+   "select": {
+    "bore_lt": 15
+   }
+  },
+  {
+   "fact_id": "1061-21",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Độ chênh áp cho phép: áp suất chỉnh đặt thấp",
+   "condition_text": "Áp suất chỉnh đặt < 3 bar",
+   "value_text": "0,3 bar",
+   "answer_tpl": "Van có áp suất chỉnh đặt nhỏ hơn 3 bar có giới hạn độ chênh áp cho phép là 0,3 bar; nếu môi chất là chất lỏng không chịu nén thì giới hạn là 0,6 bar (QTKĐ 1.061:2021, mục 6.3.2).",
+   "source_ref": "Mục 6.3.2",
+   "quote": "Van có áp suất chỉnh đặt nhỏ hơn 3 bar thì giới hạn độ chênh áp cho phép là 0,3 bar.",
+   "status": "draft",
+   "review_note": "Chưa rõ thứ tự ưu tiên khi van thuộc nhiều trường hợp cùng lúc (ví dụ đường kính trong < 15 mm và Pcđ < 3 bar): chuyên gia cần chốt.",
+   "group": "chenh_ap",
+   "select": {
+    "pcd_lt": 3
+   }
+  },
+  {
+   "fact_id": "1061-22",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Độ chênh áp cho phép: van không điều chỉnh được độ chênh áp",
+   "condition_text": "Van không điều chỉnh được độ chênh áp suất",
+   "value_text": "15 % áp suất chỉnh đặt",
+   "answer_tpl": "Với van không điều chỉnh được độ chênh áp suất, độ chênh áp cho phép là 15 % áp suất chỉnh đặt (QTKĐ 1.061:2021, mục 6.3.2).",
+   "source_ref": "Mục 6.3.2",
+   "quote": "Đối với các van không điều chỉnh được độ chênh áp suất thì độ chênh áp cho phép là 15 % áp suất chỉnh đặt.",
+   "status": "draft",
+   "review_note": "",
+   "group": "chenh_ap",
+   "select": {
+    "non_adjustable": true
+   }
+  },
+  {
+   "fact_id": "1061-23",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Độ chênh áp cho phép: chất lỏng không chịu nén",
+   "condition_text": "Môi chất là chất lỏng không chịu nén",
+   "value_text": "Tối đa 20 % áp suất chỉnh đặt; nếu Pcđ < 3 bar: 0,6 bar",
+   "answer_tpl": "Với chất lỏng không chịu nén, giới hạn độ chênh áp tối đa là 20 % áp suất chỉnh đặt; van có áp suất chỉnh đặt nhỏ hơn 3 bar thì giới hạn là 0,6 bar (QTKĐ 1.061:2021, mục 6.3.2).",
+   "source_ref": "Mục 6.3.2",
+   "quote": "Đối với các chất lỏng không chịu nén thì giới hạn độ chênh áp tối đa là 20 % áp suất chỉnh đặt, các van có áp suất chỉnh đặt nhỏ hơn 3 bar giới hạn độ chênh áp là 0,6 bar.",
+   "status": "draft",
+   "review_note": "",
+   "group": "chenh_ap",
+   "select": {
+    "incompressible": true
+   }
+  },
+  {
+   "fact_id": "1061-24",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Độ chênh áp cho phép (tổng hợp)",
+   "condition_text": "Câu hỏi không nêu loại van, môi chất hay áp suất chỉnh đặt",
+   "value_text": "Năm trường hợp: 7 %; 15 % (ĐK trong < 15 mm); 0,3 bar (Pcđ < 3 bar); 15 % (không điều chỉnh được); 20 % hoặc 0,6 bar (chất lỏng không chịu nén)",
+   "answer_tpl": "Độ chênh áp cho phép của van an toàn: tối đa 7 % áp suất chỉnh đặt, trừ các trường hợp: van có đường kính trong nhỏ hơn 15 mm là 15 %; van có áp suất chỉnh đặt nhỏ hơn 3 bar là 0,3 bar; van không điều chỉnh được độ chênh áp suất là 15 %; với chất lỏng không chịu nén là tối đa 20 %, và 0,6 bar nếu áp suất chỉnh đặt nhỏ hơn 3 bar (QTKĐ 1.061:2021, mục 6.3.2).",
+   "source_ref": "Mục 6.3.2",
+   "quote": "Xem 1061-19 đến 1061-23",
+   "status": "draft",
+   "review_note": "Dòng tổng hợp: liệt kê đủ trường hợp thay vì đoán điều kiện.",
+   "group": "chenh_ap",
+   "is_summary": true
+  },
+  {
+   "fact_id": "1061-25",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Số điểm và số lần kiểm tra đo lường",
+   "condition_text": "",
+   "value_text": "Một điểm tại áp suất chỉnh đặt; thực hiện ba lần",
+   "answer_tpl": "Van an toàn chỉ kiểm tra đo lường tại một điểm tương ứng với áp suất chỉnh đặt; phép kiểm tra được tiến hành ba lần để kiểm tra khả năng tái hoạt động của van, kết quả ghi vào biên bản ở Phụ lục A (QTKĐ 1.061:2021, mục 6.3.2).",
+   "source_ref": "Mục 6.3.2",
+   "quote": "Van an toàn chỉ kiểm tra đo lường tại một điểm tương ứng với áp suất chỉnh đặt. ... Tiến hành phép kiểm tra ba lần để kiểm tra khả năng tái hoạt động của van.",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-26",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Nguyên tắc dừng khi không đạt",
+   "condition_text": "",
+   "value_text": "Một nội dung không đạt thì kết luận không đạt, không kiểm tra tiếp",
+   "answer_tpl": "Trong quá trình kiểm định, nếu một nội dung kiểm tra không đạt yêu cầu thì kết luận không đạt và không tiến hành các bước tiếp theo (QTKĐ 1.061:2021, mục 6).",
+   "source_ref": "Mục 6",
+   "quote": "Trong quá trình kiểm định, nếu một nội dung kiểm tra nào đó không đạt yêu cầu thì kết luận không đạt và không tiến hành kiểm tra các bước tiếp theo.",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-27",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Yêu cầu kiểm tra bên ngoài",
+   "condition_text": "",
+   "value_text": "Nguyên vẹn, đủ chi tiết và phụ tùng, không rạn nứt, han gỉ, ăn mòn, cong vênh; đủ ký hiệu, mã hiệu, áp suất chỉnh đặt, áp suất thử, chỗ niêm phong; van kiểm định định kỳ còn kẹp chì hoặc dấu niêm phong",
+   "answer_tpl": "Kiểm tra bên ngoài yêu cầu: van an toàn nguyên vẹn, có đầy đủ chi tiết và phụ tùng, các chi tiết không bị rạn nứt, han gỉ, ăn mòn hoặc cong vênh; trên van có đầy đủ ký hiệu, mã hiệu quy định môi trường sử dụng, áp suất chỉnh đặt, áp suất thử và có chỗ niêm phong; van kiểm định định kỳ phải còn nguyên kẹp chì hoặc dấu niêm phong (QTKĐ 1.061:2021, mục 6.1).",
+   "source_ref": "Mục 6.1",
+   "quote": "Van an toàn phải ở tình trạng nguyên vẹn, có đầy đủ chi tiết và phụ tùng ...; Trên van an toàn phải có đầy đủ ký hiêu, mã hiệu quy định môi trường sử dụng, áp suất chỉnh đặt, áp suát thử, phải có chỗ niêm phong; ...",
+   "status": "draft",
+   "review_note": "Nguyên văn có lỗi gõ «ký hiêu», «áp suát»."
+  },
+  {
+   "fact_id": "1061-28",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Kiểm tra khả năng làm việc của van",
+   "condition_text": "",
+   "value_text": "Kín khi áp suất nhỏ hơn Pcđ; mở khi vượt Pcđ; đóng kín trở lại khi áp suất hạ dưới Pcđ",
+   "answer_tpl": "Từ từ tăng áp suất tác động vào van: van phải kín ở áp suất nhỏ hơn áp suất chỉnh đặt và phải mở khi áp suất vượt quá áp suất chỉnh đặt; sau đó từ từ giảm áp suất, van phải đóng kín trở lại khi áp suất hạ xuống dưới áp suất chỉnh đặt (QTKĐ 1.061:2021, mục 6.2.1).",
+   "source_ref": "Mục 6.2.1",
+   "quote": "Từ từ tăng áp suất tác động và van. Van phải đảm bảo kín ở áp suất nhỏ hơn áp suất chỉnh đặt và phải mở khi áp suất vượt quá áp suất chỉnh đặt. Sau đó từ từ giảm áp suất thì van phải có khả năng đóng kín trở lại khi áp suất hạ xuống dưới áp suất chỉnh đặt.",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-29",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Xử lý khi đạt",
+   "condition_text": "",
+   "value_text": "Dán tem kiểm định, tem niêm phong (nếu cần); cấp giấy chứng nhận; ghi kết luận, đóng dấu vào lý lịch",
+   "answer_tpl": "Van đạt yêu cầu thì dán tem kiểm định, dán tem niêm phong (nếu cần), cấp giấy chứng nhận kiểm định, ghi kết luận và đóng dấu nghiệp vụ vào lý lịch phương tiện đo (QTKĐ 1.061:2021, mục 7).",
+   "source_ref": "Mục 7",
+   "quote": "Nếu sau khi kiểm định Van an toàn đạt các chỉ tiêu ... thì dán Tem kiểm định, dán Tem niêm phong (nếu cần); cấp Giấy chứng nhận kiểm định; ghi kết luận và đóng dấu nghiệp vụ vào lý lịch phương tiện đo;",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-30",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Xử lý khi không đạt",
+   "condition_text": "",
+   "value_text": "Cấp biên bản kiểm định; ghi kết luận vào lý lịch; xóa tem kiểm định cũ (nếu có)",
+   "answer_tpl": "Van không đạt một trong các chỉ tiêu thì cấp biên bản kiểm định, ghi kết luận vào lý lịch phương tiện đo và xóa bỏ tem kiểm định cũ (nếu có) (QTKĐ 1.061:2021, mục 7).",
+   "source_ref": "Mục 7",
+   "quote": "Nếu sau khi kiểm định Van an toàn không đạt một trong các chỉ tiêu ... thì cấp Biên bản kiểm định; ghi kết luận vào lý lịch phương tiện đo; xóa bỏ Tem kiểm định cũ (nếu có).",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-31",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Định nghĩa độ chênh áp",
+   "condition_text": "",
+   "value_text": "Chênh lệch giữa áp suất chỉnh đặt và áp suất đóng",
+   "answer_tpl": "Độ chênh áp (blowdown) là độ chênh lệch giữa áp suất chỉnh đặt và áp suất đóng, thường biểu thị bằng phần trăm của áp suất chỉnh đặt; với áp suất nhỏ hơn 3 bar thì tính bằng bar (QTKĐ 1.061:2021, mục 2).",
+   "source_ref": "Mục 2",
+   "quote": "Độ chênh áp (blowdown): là độ chênh lệch giữa áp suất chỉnh đặt và áp suất đóng, thường được biểu thị bằng một tỷ lệ phần trăm của áp suất chỉnh đặt, trừ trường hợp các áp suất nhỏ hơn 3 bar thì độ chênh áp được tính bằng bar.",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-32",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Định nghĩa áp suất chỉnh đặt",
+   "condition_text": "",
+   "value_text": "Áp suất xác định trước tại đó van bắt đầu mở",
+   "answer_tpl": "Áp suất chỉnh đặt (set pressure) là áp suất được xác định trước tại đó một van an toàn trong điều kiện vận hành bắt đầu mở ra (QTKĐ 1.061:2021, mục 2).",
+   "source_ref": "Mục 2",
+   "quote": "Áp suất chỉnh đặt (set pressure): là áp suất được xác định trước tại đó một van an toàn trong điều kiện vận hành bắt đầu mở ra.",
+   "status": "draft",
+   "review_note": ""
+  },
+  {
+   "fact_id": "1061-33",
+   "procedure": "QTKĐ 1.061:2021",
+   "param": "Quy trình được thay thế",
+   "condition_text": "",
+   "value_text": "QTKĐ 1.023:2009",
+   "answer_tpl": "QTKĐ 1.061:2021 thay thế QTKĐ 1.023:2009 (Lời nói đầu).",
+   "source_ref": "Lời nói đầu",
+   "quote": "Quy trình QTKĐ 1.061 : 2021 thay thế QTKĐ 1.023 : 2009",
+   "status": "draft",
+   "review_note": ""
+  }
+ ],
+ "lookup": [
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 0.0,
+   "dn_le": 50.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 2.0,
+   "unit": "phút",
+   "source_cell": "DN ≤ 50 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 0.0,
+   "dn_le": 50.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 2.0,
+   "unit": "phút",
+   "source_cell": "DN ≤ 50 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 0.0,
+   "dn_le": 50.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 3.0,
+   "unit": "phút",
+   "source_cell": "DN ≤ 50 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 50.0,
+   "dn_le": 65.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 2.0,
+   "unit": "phút",
+   "source_cell": "50 < DN ≤ 65 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 50.0,
+   "dn_le": 65.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 2.0,
+   "unit": "phút",
+   "source_cell": "50 < DN ≤ 65 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 50.0,
+   "dn_le": 65.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 4.0,
+   "unit": "phút",
+   "source_cell": "50 < DN ≤ 65 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 65.0,
+   "dn_le": 80.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 2.0,
+   "unit": "phút",
+   "source_cell": "65 < DN ≤ 80 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 65.0,
+   "dn_le": 80.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 3.0,
+   "unit": "phút",
+   "source_cell": "65 < DN ≤ 80 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 65.0,
+   "dn_le": 80.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 4.0,
+   "unit": "phút",
+   "source_cell": "65 < DN ≤ 80 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 80.0,
+   "dn_le": 100.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 2.0,
+   "unit": "phút",
+   "source_cell": "80 < DN ≤ 100 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 80.0,
+   "dn_le": 100.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 4.0,
+   "unit": "phút",
+   "source_cell": "80 < DN ≤ 100 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 80.0,
+   "dn_le": 100.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 5.0,
+   "unit": "phút",
+   "source_cell": "80 < DN ≤ 100 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 100.0,
+   "dn_le": 125.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 2.0,
+   "unit": "phút",
+   "source_cell": "100 < DN ≤ 125 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 100.0,
+   "dn_le": 125.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 4.0,
+   "unit": "phút",
+   "source_cell": "100 < DN ≤ 125 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 100.0,
+   "dn_le": 125.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 6.0,
+   "unit": "phút",
+   "source_cell": "100 < DN ≤ 125 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 125.0,
+   "dn_le": 150.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 2.0,
+   "unit": "phút",
+   "source_cell": "125 < DN ≤ 150 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 125.0,
+   "dn_le": 150.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 5.0,
+   "unit": "phút",
+   "source_cell": "125 < DN ≤ 150 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 125.0,
+   "dn_le": 150.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 7.0,
+   "unit": "phút",
+   "source_cell": "125 < DN ≤ 150 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 150.0,
+   "dn_le": 200.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 3.0,
+   "unit": "phút",
+   "source_cell": "150 < DN ≤ 200 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 150.0,
+   "dn_le": 200.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 5.0,
+   "unit": "phút",
+   "source_cell": "150 < DN ≤ 200 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 150.0,
+   "dn_le": 200.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 9.0,
+   "unit": "phút",
+   "source_cell": "150 < DN ≤ 200 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 200.0,
+   "dn_le": 250.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 3.0,
+   "unit": "phút",
+   "source_cell": "200 < DN ≤ 250 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 200.0,
+   "dn_le": 250.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 6.0,
+   "unit": "phút",
+   "source_cell": "200 < DN ≤ 250 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 200.0,
+   "dn_le": 250.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 11.0,
+   "unit": "phút",
+   "source_cell": "200 < DN ≤ 250 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 250.0,
+   "dn_le": 300.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 4.0,
+   "unit": "phút",
+   "source_cell": "250 < DN ≤ 300 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 250.0,
+   "dn_le": 300.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 7.0,
+   "unit": "phút",
+   "source_cell": "250 < DN ≤ 300 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 250.0,
+   "dn_le": 300.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 13.0,
+   "unit": "phút",
+   "source_cell": "250 < DN ≤ 300 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 300.0,
+   "dn_le": 350.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 4.0,
+   "unit": "phút",
+   "source_cell": "300 < DN ≤ 350 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 300.0,
+   "dn_le": 350.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 8.0,
+   "unit": "phút",
+   "source_cell": "300 < DN ≤ 350 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 300.0,
+   "dn_le": 350.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 15.0,
+   "unit": "phút",
+   "source_cell": "300 < DN ≤ 350 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 350.0,
+   "dn_le": 400.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 4.0,
+   "unit": "phút",
+   "source_cell": "350 < DN ≤ 400 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 350.0,
+   "dn_le": 400.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 9.0,
+   "unit": "phút",
+   "source_cell": "350 < DN ≤ 400 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 350.0,
+   "dn_le": 400.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 17.0,
+   "unit": "phút",
+   "source_cell": "350 < DN ≤ 400 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 400.0,
+   "dn_le": 450.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 4.0,
+   "unit": "phút",
+   "source_cell": "400 < DN ≤ 450 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 400.0,
+   "dn_le": 450.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 9.0,
+   "unit": "phút",
+   "source_cell": "400 < DN ≤ 450 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 400.0,
+   "dn_le": 450.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 19.0,
+   "unit": "phút",
+   "source_cell": "400 < DN ≤ 450 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 450.0,
+   "dn_le": 500.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 5.0,
+   "unit": "phút",
+   "source_cell": "450 < DN ≤ 500 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 450.0,
+   "dn_le": 500.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 10.0,
+   "unit": "phút",
+   "source_cell": "450 < DN ≤ 500 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 450.0,
+   "dn_le": 500.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 22.0,
+   "unit": "phút",
+   "source_cell": "450 < DN ≤ 500 · Lớn hơn 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 500.0,
+   "dn_le": 600.0,
+   "pcd_gt": 0.0,
+   "pcd_le": 40.0,
+   "value": 5.0,
+   "unit": "phút",
+   "source_cell": "500 < DN ≤ 600 · Đến 40 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 500.0,
+   "dn_le": 600.0,
+   "pcd_gt": 40.0,
+   "pcd_le": 63.0,
+   "value": 12.0,
+   "unit": "phút",
+   "source_cell": "500 < DN ≤ 600 · Lớn hơn 40 đến 63 bar"
+  },
+  {
+   "table": "bang_3",
+   "fact_id": "1061-16",
+   "dn_gt": 500.0,
+   "dn_le": 600.0,
+   "pcd_gt": 63.0,
+   "pcd_le": 1400.0,
+   "value": 24.0,
+   "unit": "phút",
+   "source_cell": "500 < DN ≤ 600 · Lớn hơn 63 bar"
+  }
+ ],
+ "aliases": [
+  {
+   "phrase": "van an toàn",
+   "kind": "procedure",
+   "target": "QTKĐ 1.061"
+  },
+  {
+   "phrase": "van xả an toàn",
+   "kind": "procedure",
+   "target": "QTKĐ 1.061"
+  },
+  {
+   "phrase": "safety valve",
+   "kind": "procedure",
+   "target": "QTKĐ 1.061"
+  },
+  {
+   "phrase": "1.061",
+   "kind": "procedure",
+   "target": "QTKĐ 1.061"
+  },
+  {
+   "phrase": "1061",
+   "kind": "procedure",
+   "target": "QTKĐ 1.061"
+  },
+  {
+   "phrase": "Quy trình QTKĐ 1.061:2021",
+   "kind": "procedure",
+   "target": "QTKĐ 1.061"
+  },
+  {
+   "phrase": "chu kỳ",
+   "kind": "fact",
+   "target": "1061-02"
+  },
+  {
+   "phrase": "mấy tháng một lần",
+   "kind": "fact",
+   "target": "1061-02"
+  },
+  {
+   "phrase": "bao lâu kiểm định lại",
+   "kind": "fact",
+   "target": "1061-02"
+  },
+  {
+   "phrase": "thời hạn kiểm định",
+   "kind": "fact",
+   "target": "1061-02"
+  },
+  {
+   "phrase": "hiệu lực tem",
+   "kind": "fact",
+   "target": "1061-02"
+  },
+  {
+   "phrase": "Chu kỳ kiểm định",
+   "kind": "fact",
+   "target": "1061-02"
+  },
+  {
+   "phrase": "nhiệt độ phòng",
+   "kind": "fact",
+   "target": "1061-03"
+  },
+  {
+   "phrase": "nhiệt độ môi trường",
+   "kind": "fact",
+   "target": "1061-03"
+  },
+  {
+   "phrase": "nhiệt độ khi kiểm định",
+   "kind": "fact",
+   "target": "1061-03"
+  },
+  {
+   "phrase": "Nhiệt độ môi trường",
+   "kind": "fact",
+   "target": "1061-03"
+  },
+  {
+   "phrase": "độ ẩm",
+   "kind": "fact",
+   "target": "1061-04"
+  },
+  {
+   "phrase": "độ ẩm phòng",
+   "kind": "fact",
+   "target": "1061-04"
+  },
+  {
+   "phrase": "độ ẩm tương đối",
+   "kind": "fact",
+   "target": "1061-04"
+  },
+  {
+   "phrase": "Độ ẩm tương đối",
+   "kind": "fact",
+   "target": "1061-04"
+  },
+  {
+   "phrase": "áp suất khí quyển",
+   "kind": "fact",
+   "target": "1061-05"
+  },
+  {
+   "phrase": "áp suất môi trường",
+   "kind": "fact",
+   "target": "1061-05"
+  },
+  {
+   "phrase": "Áp suất khí quyển",
+   "kind": "fact",
+   "target": "1061-05"
+  },
+  {
+   "phrase": "yêu cầu phòng",
+   "kind": "fact",
+   "target": "1061-06"
+  },
+  {
+   "phrase": "phòng thí nghiệm",
+   "kind": "fact",
+   "target": "1061-06"
+  },
+  {
+   "phrase": "phòng kiểm định",
+   "kind": "fact",
+   "target": "1061-06"
+  },
+  {
+   "phrase": "bụi",
+   "kind": "fact",
+   "target": "1061-06"
+  },
+  {
+   "phrase": "chấn động",
+   "kind": "fact",
+   "target": "1061-06"
+  },
+  {
+   "phrase": "Yêu cầu phòng thí nghiệm",
+   "kind": "fact",
+   "target": "1061-06"
+  },
+  {
+   "phrase": "điều kiện kiểm định",
+   "kind": "fact",
+   "target": "1061-07"
+  },
+  {
+   "phrase": "điều kiện môi trường",
+   "kind": "fact",
+   "target": "1061-07"
+  },
+  {
+   "phrase": "điều kiện phòng",
+   "kind": "fact",
+   "target": "1061-07"
+  },
+  {
+   "phrase": "Điều kiện kiểm định",
+   "kind": "fact",
+   "target": "1061-07"
+  },
+  {
+   "phrase": "để bao lâu trước khi kiểm định",
+   "kind": "fact",
+   "target": "1061-08"
+  },
+  {
+   "phrase": "ổn định nhiệt",
+   "kind": "fact",
+   "target": "1061-08"
+  },
+  {
+   "phrase": "thời gian chờ",
+   "kind": "fact",
+   "target": "1061-08"
+  },
+  {
+   "phrase": "Thời gian ổn định trước khi kiểm định",
+   "kind": "fact",
+   "target": "1061-08"
+  },
+  {
+   "phrase": "môi trường truyền áp",
+   "kind": "fact",
+   "target": "1061-09"
+  },
+  {
+   "phrase": "môi chất thử",
+   "kind": "fact",
+   "target": "1061-09"
+  },
+  {
+   "phrase": "dùng nước hay khí",
+   "kind": "fact",
+   "target": "1061-09"
+  },
+  {
+   "phrase": "dầu biến thế",
+   "kind": "fact",
+   "target": "1061-09"
+  },
+  {
+   "phrase": "Môi trường truyền áp suất",
+   "kind": "fact",
+   "target": "1061-09"
+  },
+  {
+   "phrase": "các phép kiểm định",
+   "kind": "fact",
+   "target": "1061-10"
+  },
+  {
+   "phrase": "kiểm định gồm những gì",
+   "kind": "fact",
+   "target": "1061-10"
+  },
+  {
+   "phrase": "nội dung kiểm định",
+   "kind": "fact",
+   "target": "1061-10"
+  },
+  {
+   "phrase": "Các phép kiểm định",
+   "kind": "fact",
+   "target": "1061-10"
+  },
+  {
+   "phrase": "áp kế chuẩn",
+   "kind": "fact",
+   "target": "1061-11"
+  },
+  {
+   "phrase": "chuẩn dùng",
+   "kind": "fact",
+   "target": "1061-11"
+  },
+  {
+   "phrase": "chọn chuẩn",
+   "kind": "fact",
+   "target": "1061-11"
+  },
+  {
+   "phrase": "giới hạn đo của chuẩn",
+   "kind": "fact",
+   "target": "1061-11"
+  },
+  {
+   "phrase": "cấp chính xác chuẩn",
+   "kind": "fact",
+   "target": "1061-11"
+  },
+  {
+   "phrase": "Phương tiện chuẩn: áp kế hiện số chuẩn",
+   "kind": "fact",
+   "target": "1061-11"
+  },
+  {
+   "phrase": "thiết bị tạo áp",
+   "kind": "fact",
+   "target": "1061-12"
+  },
+  {
+   "phrase": "bơm tạo áp",
+   "kind": "fact",
+   "target": "1061-12"
+  },
+  {
+   "phrase": "độ tụt áp của thiết bị",
+   "kind": "fact",
+   "target": "1061-12"
+  },
+  {
+   "phrase": "Thiết bị tạo áp suất",
+   "kind": "fact",
+   "target": "1061-12"
+  },
+  {
+   "phrase": "bình khí nén",
+   "kind": "fact",
+   "target": "1061-13"
+  },
+  {
+   "phrase": "ẩm kế",
+   "kind": "fact",
+   "target": "1061-13"
+  },
+  {
+   "phrase": "barômét",
+   "kind": "fact",
+   "target": "1061-13"
+  },
+  {
+   "phrase": "thước đo",
+   "kind": "fact",
+   "target": "1061-13"
+  },
+  {
+   "phrase": "Phương tiện phụ",
+   "kind": "fact",
+   "target": "1061-13"
+  },
+  {
+   "phrase": "phương tiện kiểm định",
+   "kind": "fact",
+   "target": "1061-14"
+  },
+  {
+   "phrase": "thiết bị cần dùng",
+   "kind": "fact",
+   "target": "1061-14"
+  },
+  {
+   "phrase": "danh mục phương tiện",
+   "kind": "fact",
+   "target": "1061-14"
+  },
+  {
+   "phrase": "Danh mục phương tiện kiểm định",
+   "kind": "fact",
+   "target": "1061-14"
+  },
+  {
+   "phrase": "áp suất thử",
+   "kind": "fact",
+   "target": "1061-15"
+  },
+  {
+   "phrase": "thử kín",
+   "kind": "fact",
+   "target": "1061-15"
+  },
+  {
+   "phrase": "thử bền",
+   "kind": "fact",
+   "target": "1061-15"
+  },
+  {
+   "phrase": "thử chịu tải",
+   "kind": "fact",
+   "target": "1061-15"
+  },
+  {
+   "phrase": "Áp suất thử độ kín và tính chịu tải",
+   "kind": "fact",
+   "target": "1061-15"
+  },
+  {
+   "phrase": "thời gian thử",
+   "kind": "fact",
+   "target": "1061-16"
+  },
+  {
+   "phrase": "giữ áp bao lâu",
+   "kind": "fact",
+   "target": "1061-16"
+  },
+  {
+   "phrase": "thử thủy tĩnh bao lâu",
+   "kind": "fact",
+   "target": "1061-16"
+  },
+  {
+   "phrase": "thời gian thử thủy lực",
+   "kind": "fact",
+   "target": "1061-16"
+  },
+  {
+   "phrase": "mấy phút",
+   "kind": "fact",
+   "target": "1061-16"
+  },
+  {
+   "phrase": "Thời gian thử thủy tĩnh tối thiểu",
+   "kind": "fact",
+   "target": "1061-16"
+  },
+  {
+   "phrase": "công thức sai số",
+   "kind": "fact",
+   "target": "1061-17"
+  },
+  {
+   "phrase": "tính sai số áp suất chỉnh đặt",
+   "kind": "fact",
+   "target": "1061-17"
+  },
+  {
+   "phrase": "ΔPcđ",
+   "kind": "fact",
+   "target": "1061-17"
+  },
+  {
+   "phrase": "Công thức sai số của áp suất chỉnh đặt",
+   "kind": "fact",
+   "target": "1061-17"
+  },
+  {
+   "phrase": "sai số cho phép",
+   "kind": "fact",
+   "target": "1061-18"
+  },
+  {
+   "phrase": "sai số áp suất chỉnh đặt cho phép",
+   "kind": "fact",
+   "target": "1061-18"
+  },
+  {
+   "phrase": "dung sai",
+   "kind": "fact",
+   "target": "1061-18"
+  },
+  {
+   "phrase": "Sai số cho phép của áp suất chỉnh đặt",
+   "kind": "fact",
+   "target": "1061-18"
+  },
+  {
+   "phrase": "độ chênh áp",
+   "kind": "group",
+   "target": "chenh_ap"
+  },
+  {
+   "phrase": "chênh áp cho phép",
+   "kind": "group",
+   "target": "chenh_ap"
+  },
+  {
+   "phrase": "blowdown",
+   "kind": "group",
+   "target": "chenh_ap"
+  },
+  {
+   "phrase": "chênh lệch mở đóng",
+   "kind": "group",
+   "target": "chenh_ap"
+  },
+  {
+   "phrase": "Độ chênh áp cho phép",
+   "kind": "group",
+   "target": "chenh_ap"
+  },
+  {
+   "phrase": "mấy lần",
+   "kind": "fact",
+   "target": "1061-25"
+  },
+  {
+   "phrase": "số lần thử",
+   "kind": "fact",
+   "target": "1061-25"
+  },
+  {
+   "phrase": "số điểm kiểm tra",
+   "kind": "fact",
+   "target": "1061-25"
+  },
+  {
+   "phrase": "Số điểm và số lần kiểm tra đo lường",
+   "kind": "fact",
+   "target": "1061-25"
+  },
+  {
+   "phrase": "không đạt thì sao",
+   "kind": "fact",
+   "target": "1061-26"
+  },
+  {
+   "phrase": "có kiểm tra tiếp không",
+   "kind": "fact",
+   "target": "1061-26"
+  },
+  {
+   "phrase": "Nguyên tắc dừng khi không đạt",
+   "kind": "fact",
+   "target": "1061-26"
+  },
+  {
+   "phrase": "kiểm tra bên ngoài",
+   "kind": "fact",
+   "target": "1061-27"
+  },
+  {
+   "phrase": "kiểm tra ngoại quan",
+   "kind": "fact",
+   "target": "1061-27"
+  },
+  {
+   "phrase": "Yêu cầu kiểm tra bên ngoài",
+   "kind": "fact",
+   "target": "1061-27"
+  },
+  {
+   "phrase": "kiểm tra khả năng làm việc",
+   "kind": "fact",
+   "target": "1061-28"
+  },
+  {
+   "phrase": "kiểm tra kỹ thuật",
+   "kind": "fact",
+   "target": "1061-28"
+  },
+  {
+   "phrase": "Kiểm tra khả năng làm việc của van",
+   "kind": "fact",
+   "target": "1061-28"
+  },
+  {
+   "phrase": "đạt thì làm gì",
+   "kind": "fact",
+   "target": "1061-29"
+  },
+  {
+   "phrase": "dán tem",
+   "kind": "fact",
+   "target": "1061-29"
+  },
+  {
+   "phrase": "cấp giấy chứng nhận",
+   "kind": "fact",
+   "target": "1061-29"
+  },
+  {
+   "phrase": "Xử lý khi đạt",
+   "kind": "fact",
+   "target": "1061-29"
+  },
+  {
+   "phrase": "không đạt thì xử lý thế nào",
+   "kind": "fact",
+   "target": "1061-30"
+  },
+  {
+   "phrase": "cấp biên bản",
+   "kind": "fact",
+   "target": "1061-30"
+  },
+  {
+   "phrase": "Xử lý khi không đạt",
+   "kind": "fact",
+   "target": "1061-30"
+  },
+  {
+   "phrase": "độ chênh áp là gì",
+   "kind": "fact",
+   "target": "1061-31"
+  },
+  {
+   "phrase": "blowdown là gì",
+   "kind": "fact",
+   "target": "1061-31"
+  },
+  {
+   "phrase": "Định nghĩa độ chênh áp",
+   "kind": "fact",
+   "target": "1061-31"
+  },
+  {
+   "phrase": "áp suất chỉnh đặt là gì",
+   "kind": "fact",
+   "target": "1061-32"
+  },
+  {
+   "phrase": "set pressure",
+   "kind": "fact",
+   "target": "1061-32"
+  },
+  {
+   "phrase": "Định nghĩa áp suất chỉnh đặt",
+   "kind": "fact",
+   "target": "1061-32"
+  },
+  {
+   "phrase": "thay thế quy trình nào",
+   "kind": "fact",
+   "target": "1061-33"
+  },
+  {
+   "phrase": "quy trình cũ",
+   "kind": "fact",
+   "target": "1061-33"
+  },
+  {
+   "phrase": "Quy trình được thay thế",
+   "kind": "fact",
+   "target": "1061-33"
+  }
+ ],
+ "tests": [
+  {
+   "tt": 1,
+   "question": "Chu kỳ kiểm định van an toàn là bao lâu?",
+   "behavior": "Tra bảng",
+   "answer": "12 tháng (mục 7)",
+   "codes": "1061-02",
+   "note": ""
+  },
+  {
+   "tt": 2,
+   "question": "Van an toàn mấy tháng phải kiểm định lại?",
+   "behavior": "Tra bảng",
+   "answer": "12 tháng (mục 7)",
+   "codes": "1061-02",
+   "note": "Kiểm tra từ điển cách hỏi"
+  },
+  {
+   "tt": 3,
+   "question": "Thời gian thử thủy tĩnh tối thiểu của van DN ≤ 50 ở áp suất lớn hơn 63 bar?",
+   "behavior": "Tra Bảng 3",
+   "answer": "3 phút",
+   "codes": "1061-16",
+   "note": "Câu 11 trong bộ 100 câu, hệ thống hiện trả lời 5 phút"
+  },
+  {
+   "tt": 4,
+   "question": "Van DN 100, áp suất chỉnh đặt 50 bar, giữ áp thử bao lâu?",
+   "behavior": "Tra Bảng 3",
+   "answer": "4 phút",
+   "codes": "1061-16",
+   "note": ""
+  },
+  {
+   "tt": 5,
+   "question": "Thử thủy tĩnh van an toàn bao lâu?",
+   "behavior": "Hỏi lại",
+   "answer": "Hỏi cỡ van DN và áp suất chỉnh đặt",
+   "codes": "1061-16",
+   "note": "Không được đoán một giá trị"
+  },
+  {
+   "tt": 6,
+   "question": "Van DN 700, áp suất chỉnh đặt 20 bar thử bao lâu?",
+   "behavior": "Báo ngoài phạm vi",
+   "answer": "Bảng 3 chỉ có đến DN 600; không lấy giá trị gần nhất",
+   "codes": "1061-16",
+   "note": ""
+  },
+  {
+   "tt": 7,
+   "question": "Điều kiện môi trường khi kiểm định van an toàn?",
+   "behavior": "Tra bảng (dòng tổng hợp)",
+   "answer": "(20 ± 5) °C; (65 ± 15) %; (100 ± 4) kPa; phòng thoáng khí, không bụi, đủ sáng, không chấn động, va đập",
+   "codes": "1061-07",
+   "note": "Phải đủ 4 ý"
+  },
+  {
+   "tt": 8,
+   "question": "Phòng kiểm định van an toàn cần đáp ứng yêu cầu gì?",
+   "behavior": "Tra bảng",
+   "answer": "Thoáng khí, không có bụi, đủ sáng, không có chấn động và va đập",
+   "codes": "1061-06",
+   "note": "Cùng dạng lỗi với câu 13, 24 trong bộ 100 câu"
+  },
+  {
+   "tt": 9,
+   "question": "Sai số cho phép của áp suất chỉnh đặt?",
+   "behavior": "Tra bảng",
+   "answer": "± 3 % Pcđ, nhưng không nhỏ hơn ± 0,15 bar",
+   "codes": "1061-18",
+   "note": "Phải nêu cả vế «không nhỏ hơn»"
+  },
+  {
+   "tt": 10,
+   "question": "Độ chênh áp cho phép của van an toàn là bao nhiêu?",
+   "behavior": "Tra bảng (dòng tổng hợp)",
+   "answer": "Liệt kê đủ 5 trường hợp",
+   "codes": "1061-24",
+   "note": "Không được chỉ trả 7 %"
+  },
+  {
+   "tt": 11,
+   "question": "Van có áp suất chỉnh đặt 2 bar thì độ chênh áp cho phép bao nhiêu?",
+   "behavior": "Tra bảng theo điều kiện",
+   "answer": "0,3 bar; nếu chất lỏng không chịu nén thì 0,6 bar",
+   "codes": "1061-21, 1061-23",
+   "note": ""
+  },
+  {
+   "tt": 12,
+   "question": "Áp suất thử độ kín của van an toàn?",
+   "behavior": "Tra bảng",
+   "answer": "1,5 lần áp suất lớn nhất theo thiết kế; van có hệ thống xả kín thử cả đầu ra",
+   "codes": "1061-15",
+   "note": ""
+  },
+  {
+   "tt": 13,
+   "question": "Kiểm tra đo lường van an toàn bao nhiêu lần?",
+   "behavior": "Tra bảng",
+   "answer": "Một điểm tại áp suất chỉnh đặt, ba lần",
+   "codes": "1061-25",
+   "note": ""
+  },
+  {
+   "tt": 14,
+   "question": "Cần để van trong phòng bao lâu trước khi kiểm định?",
+   "behavior": "Tra bảng",
+   "answer": "Quy trình không quy định số giờ cụ thể; để đến khi đạt điều kiện mục 5.1",
+   "codes": "1061-08",
+   "note": "Kiểm tra không bịa số"
+  },
+  {
+   "tt": 15,
+   "question": "Van chỉnh đặt 10 bar thì sai số cho phép là bao nhiêu bar?",
+   "behavior": "Chuyển biểu mẫu công thức",
+   "answer": "Không tự tính trong hội thoại",
+   "codes": "1061-18",
+   "note": "Phép tính đi qua công thức đã duyệt"
+  },
+  {
+   "tt": 16,
+   "question": "Chu kỳ kiểm định áp kế lò xo?",
+   "behavior": "Không dùng bảng 1.061",
+   "answer": "Không trả 12 tháng; chuyển quy trình áp kế hoặc luồng RAG",
+   "codes": "",
+   "note": "Kiểm tra không lấy nhầm quy trình"
+  }
+ ]
+}
