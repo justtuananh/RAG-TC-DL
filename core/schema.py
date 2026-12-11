@@ -137,6 +137,7 @@ class ChatLlmSettings(_Section):
     temperature: Temperature
     keep_alive: str
     history_turns: NonNegative
+    think: bool = False  # chế độ suy nghĩ của model (qwen3.5...); model không có chế độ này bỏ qua cờ
 
 
 class ContextSettings(_Section):

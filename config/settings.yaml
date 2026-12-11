@@ -82,6 +82,7 @@ llm:
     temperature: 0.0
     keep_alive: "-1m"                     # giữ LLM trên GPU mãi; nạp lại sau khi embedding chiếm VRAM là tràn sang CPU
     history_turns: 3
+    think: false                          # tắt chế độ suy nghĩ (qwen3.5:9b): trả lời thẳng, nhanh; model không có chế độ này bỏ qua
   context:
     chars_per_token: 2.5                  # đo qwen2.5:7b 2026-10-05: ngữ cảnh QTKĐ 2,54 ký tự/token (LaTeX tốn token)
     prompt_reserve_tokens: 1200           # prompt hệ thống (~450 token) + câu hỏi + lịch sử; câu trả lời trừ riêng

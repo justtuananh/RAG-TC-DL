@@ -181,3 +181,25 @@ def test_client_error_4xx_is_not_retried(monkeypatch):
     except generator.requests.HTTPError:
         pass
     assert len(calls) == 1
+
+
+def test_think_flag_from_settings_reaches_both_calls(monkeypatch, settings_override):
+    # qwen3.5 có chế độ suy nghĩ: không tắt thì nó viết phần "thinking" rất dài trước câu trả lời
+    # (chậm, tốn num_predict). Cờ lấy từ llm.chat.think và đi kèm cả stream lẫn chat_once.
+    bodies = []
+
+    class _Resp(_FakeResp):
+        def json(self):
+            return {"message": {"content": "x"}}
+
+    def fake_post(url, json, stream, timeout):
+        bodies.append(json)
+        return _Resp([])
+
+    monkeypatch.setattr(generator.requests, "post", fake_post)
+    list(generator.stream_ollama([]))
+    generator.chat_once([], num_predict=5, timeout_s=5)
+    assert [b["think"] for b in bodies] == [False, False]
+    settings_override({"llm.chat.think": True})
+    list(generator.stream_ollama([]))
+    assert bodies[-1]["think"] is True
