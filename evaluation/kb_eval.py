@@ -1,4 +1,4 @@
-"""Chạy sheet «Câu hỏi kiểm thử» của bảng tri thức với bge-m3 thật (dịch vụ embedding phải chạy).
+"""Chạy các câu kiểm thử của bảng tri thức (kho ``kb.source``) với bge-m3 thật (dịch vụ embedding phải chạy).
 
     python -m evaluation.kb_eval [--repeat 5]
 
@@ -9,10 +9,9 @@ và câu trả lời giống hệt nhau qua các lần hỏi lặp. In thêm cá
 from __future__ import annotations
 
 import argparse
-import json
 import re
 
-from core.settings_loader import REPO_ROOT, get_settings
+from core.settings_loader import get_settings
 from query import kb_answer
 
 
@@ -37,9 +36,12 @@ def main() -> int:
     for p in kb.problems:
         print("  -", p)
     ok_all = 0
-    tests = []
-    for name in get_settings().kb.files:
-        tests += json.loads((REPO_ROOT / name).read_text(encoding="utf-8"))["tests"]
+    bundles = (
+        kb_answer._bundles_from_db()
+        if get_settings().kb.source == "db"
+        else kb_answer._bundles_from_files()
+    )
+    tests = [t for b in bundles for t in b.get("tests", [])]
     for t in tests:
         answers = [kb_answer.try_kb_answer(t["question"]) for _ in range(args.repeat)]
         a = answers[0]

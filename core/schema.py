@@ -375,7 +375,11 @@ class KbSettings(_Section):
     """Bảng tri thức đã duyệt (query/kb_answer.py): câu hỏi thường gặp trả lời bằng câu mẫu, trước RAG."""
 
     enabled: bool = False
+    source: Literal["db", "files"] = (
+        "db"  # db: bảng kb_* trong PostgreSQL; files: đọc thẳng ``files``
+    )
     files: list[str] = Field(default_factory=list)  # config/kb/*.json, đường dẫn từ gốc dự án
+    reload_seconds: Annotated[int, Field(ge=1)] = 60  # đọc lại kho sau ngần này giây
     allow_draft: bool = False  # chỉ môi trường thử: dùng cả dòng nháp / chờ duyệt
     min_score: Annotated[float, Field(ge=0, le=1)] = (
         0.78  # cosine bge-m3 tối thiểu khi không khớp nguyên văn

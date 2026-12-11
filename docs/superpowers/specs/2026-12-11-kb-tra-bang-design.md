@@ -8,8 +8,12 @@ cùng câu hỏi luôn cùng câu trả lời, không giảm kết quả bộ 11
 
 ## Cách làm đã chọn (C) và các cách khác
 - A. Thử ngoài app: nhanh nhưng phải viết lại. B. Làm đủ như tài liệu (PostgreSQL, trang duyệt, nhãn giao diện): vài tuần.
-- **C (chọn)**: `query/kb_answer.py` trong luồng chat thật, dữ liệu là JSON chuyển từ Sheet (`scripts/kb_from_xlsx.py`),
-  chưa có bảng PostgreSQL, trang duyệt hay nhãn màu trên giao diện. Lõi (đọc câu hỏi, tra bảng, quy tắc) giữ nguyên khi lên B.
+- **C (chọn)**: `query/kb_answer.py` trong luồng chat thật, kho là PostgreSQL (bảng `kb_source`, `kb_fact`, `kb_lookup`,
+  `kb_alias`, `kb_test`, migration 019, `query/kb_store.py`). Sheet → JSON (`scripts/kb_from_xlsx.py`) → PostgreSQL
+  (`scripts/kb_import.py`, thay toàn bộ dòng của quy trình). Chưa có trang duyệt hay nhãn màu trên giao diện;
+  trạng thái duyệt lấy từ cột Sheet hoặc `kb_store.set_status`. `kb.source: files` đọc thẳng JSON (test, máy không có CSDL).
+- Chat đọc lại kho sau `kb.reload_seconds` (60 s): dòng vừa duyệt có hiệu lực không cần khởi động lại. Kho lỗi: bảng
+  rỗng, mọi câu đi RAG.
 
 ## Thiết kế
 - Vị trí: ngay sau bộ câu hỏi - đáp án, trước mọi nhánh tính toán / mục cấu trúc / RAG; nhận câu người dùng gõ.
@@ -30,5 +34,5 @@ cùng câu hỏi luôn cùng câu trả lời, không giảm kết quả bộ 11
 - Chỉ dòng «Đã duyệt» được dùng; `KB_ALLOW_DRAFT=true` (chỉ môi trường thử) cho dùng cả dòng nháp.
 
 ## Ngoài phạm vi bản thử
-Bảng PostgreSQL + phiên bản + nhật ký, trang duyệt, nhãn màu / nút «Báo sai» / nút chọn nhanh ở giao diện,
+Phiên bản + nhật ký thay đổi từng dòng, trang duyệt, nhãn màu / nút «Báo sai» / nút chọn nhanh ở giao diện,
 lấy quy trình từ lượt hỏi trước, `seed`/`top_k` cho luồng RAG.

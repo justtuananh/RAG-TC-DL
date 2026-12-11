@@ -22,7 +22,9 @@ def _markdown_from_quotes() -> str:
 
 @pytest.fixture
 def kb(settings_override, monkeypatch):
-    settings_override({"kb.enabled": True, "kb.allow_draft": True, "kb.files": [KB_FILE]})
+    settings_override(
+        {"kb.enabled": True, "kb.allow_draft": True, "kb.files": [KB_FILE], "kb.source": "files"}
+    )
     monkeypatch.setattr(kb_answer, "_markdown_for", lambda stem: _markdown_from_quotes())
     scores: dict[str, float] = {}
     monkeypatch.setattr(
@@ -212,7 +214,9 @@ def test_approved_rows_return_to_review_when_the_source_document_changes(
     data["doc_hash"] = kb_answer.doc_hash(md)
     path = tmp_path / "kb.json"
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    settings_override({"kb.enabled": True, "kb.allow_draft": False, "kb.files": [str(path)]})
+    settings_override(
+        {"kb.enabled": True, "kb.allow_draft": False, "kb.files": [str(path)], "kb.source": "files"}
+    )
     monkeypatch.setattr(kb_answer, "_markdown_for", lambda stem: md)
     kb_answer.load_kb.cache_clear()
     a = kb_answer.try_kb_answer("Chu kỳ kiểm định van an toàn là bao lâu?")

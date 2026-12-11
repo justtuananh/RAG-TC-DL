@@ -1,6 +1,6 @@
 """Trả lời theo bảng tri thức đã duyệt, đứng trước RAG (docs/superpowers/specs/2026-12-11-kb-tra-bang-design.md).
 
-Bảng (config/kb/*.json, chuyển từ Sheet bằng scripts/kb_from_xlsx.py) gồm dòng tri thức, ô bảng tra nhiều
+Bảng (PostgreSQL ``kb_*``, query/kb_store.py; nạp từ Sheet bằng scripts/kb_from_xlsx.py rồi scripts/kb_import.py) gồm dòng tri thức, ô bảng tra nhiều
 chiều và các cách hỏi. Câu hỏi được đọc thành quy trình · thông số · điều kiện bằng quy tắc và từ điển:
 khớp nguyên văn cách hỏi trước, rồi điều kiện đặc trưng của bảng tra, cuối cùng độ tương đồng bge-m3 (chỉ
 nhận khi đủ điểm và cách xa ứng viên thứ hai). Câu trả lời là câu mẫu đã duyệt điền giá trị, không qua mô
@@ -14,6 +14,7 @@ import json
 import logging
 import math
 import re
+import time
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -166,15 +167,53 @@ def _components(fact: dict) -> list[str]:
     return [f"{m.group(1)}-{i:02d}" for i in range(int(m.group(2)), int(m.group(3)) + 1)]
 
 
-@lru_cache(maxsize=1)
+def _source() -> str:
+    return get_settings().kb.source
+
+
+def _bundles_from_files() -> list[dict]:
+    out = []
+    for name in get_settings().kb.files:
+        path = Path(name) if Path(name).is_absolute() else REPO_ROOT / name
+        out.append(json.loads(path.read_text(encoding="utf-8")))
+    return out
+
+
+def _db_session():
+    from db import SessionLocal
+
+    return SessionLocal()
+
+
+def _bundles_from_db() -> list[dict]:
+    from query import kb_store
+
+    session = _db_session()
+    try:
+        return kb_store.load_bundles(session)
+    finally:
+        session.close()
+
+
 def load_kb() -> KnowledgeBase:
-    """Nạp mọi bảng của ``kb.files``; dòng không qua kiểm tra lúc nạp hoặc chưa duyệt thì không dùng."""
+    """Bảng tri thức hiện hành; đọc lại kho sau mỗi ``kb.reload_seconds`` để dòng mới duyệt có hiệu lực."""
+    ttl = max(get_settings().kb.reload_seconds, 1)
+    return _load_kb(int(time.monotonic() // ttl))
+
+
+@lru_cache(maxsize=1)
+def _load_kb(_epoch: int) -> KnowledgeBase:
+    """Nạp mọi quy trình từ PostgreSQL (``kb.source: db``) hoặc ``kb.files``; dòng không qua kiểm tra lúc nạp
+    hoặc chưa duyệt thì không dùng. Kho lỗi: bảng rỗng, mọi câu đi RAG."""
     cfg = get_settings().kb
     usable = (APPROVED, *USABLE_DRAFT) if cfg.allow_draft else (APPROVED,)
     kb = KnowledgeBase()
-    for name in cfg.files:
-        path = Path(name) if Path(name).is_absolute() else REPO_ROOT / name
-        data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        bundles = _bundles_from_db() if _source() == "db" else _bundles_from_files()
+    except Exception as exc:  # noqa: BLE001 - kho không đọc được: không dùng bảng, không làm hỏng chat
+        log.warning("Bảng tri thức: không đọc được kho (%s): %s", _source(), exc)
+        return kb
+    for data in bundles:
         procedure = next(a["target"] for a in data["aliases"] if a["kind"] == "procedure")
         markdown = _markdown_for(data["file_stem"])
         if markdown is None:
@@ -224,6 +263,9 @@ def load_kb() -> KnowledgeBase:
     for p in kb.problems:
         log.warning("Bảng tri thức: %s", p)
     return kb
+
+
+load_kb.cache_clear = _load_kb.cache_clear  # type: ignore[attr-defined]
 
 
 def _has(text: str, phrase: str) -> bool:
@@ -489,7 +531,7 @@ def _lookup_answer(kb, procedure, fact, cond, question) -> KbAnswer:
 def try_kb_answer(question: str) -> KbAnswer | None:
     """Câu trả lời tất định từ bảng tri thức, hoặc ``None`` để nhánh sau (công thức, RAG) xử lý."""
     cfg = get_settings().kb
-    if not cfg.enabled or not cfg.files:
+    if not cfg.enabled or (cfg.source == "files" and not cfg.files):
         return None
     kb = load_kb()
     q = _norm(question)
