@@ -2,7 +2,7 @@
 #
 # ── Khởi động lần đầu ──────────────────────────────────────────────────────
 #   make up            → build images + start tất cả services (~10-20 phút, tải models)
-#   make pull-model    → tải LLM qwen2.5:7b-instruct vào Ollama (~4.7GB)
+#   make pull-model    → tải LLM qwen3.5:9b vào Ollama (~6.6GB)
 #   make index         → index build/spike_a/ vào Qdrant (chạy 1 lần)
 #
 # ── Sử dụng hằng ngày ──────────────────────────────────────────────────────
@@ -17,7 +17,7 @@
 #   :8010  → Embedding API   (BAAI/bge-m3)
 #   :8011  → Reranker API    (BAAI/bge-reranker-v2-m3)
 #   :6333  → Qdrant          (vector database)
-#   :11434 → Ollama          (LLM: qwen2.5:7b-instruct)
+#   :11434 → Ollama          (LLM: qwen3.5:9b)
 #
 # ── Lưu ý macOS ────────────────────────────────────────────────────────────
 #   Docker trên Mac không dùng được Apple Silicon GPU.
@@ -132,7 +132,7 @@ services:
       # quanh child match nên 1024 là dư an toàn.
       RERANKER_MAX_LENGTH: "1024"
       WAIT_OLLAMA_URL: http://ollama:11434
-      WAIT_OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b-instruct}
+      WAIT_OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:9b}
       PORT: "8011"
       HF_HUB_OFFLINE: "1"  # xem giải thích ở service embedding
       PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True"
@@ -162,7 +162,7 @@ services:
       retries: 10
       start_period: 600s
 
-  # ── LLM: Ollama (qwen2.5:7b-instruct) ────────────────────────────────────
+  # ── LLM: Ollama (qwen3.5:9b) ────────────────────────────────────
   ollama:
     image: ollama/ollama:latest
     container_name: qtkd-ollama
@@ -186,10 +186,10 @@ services:
       OLLAMA_KEEP_ALIVE: "-1"
       OLLAMA_MAX_LOADED_MODELS: "1"
       # Model healthcheck nạp trước; cùng giá trị với models.llm_chat của config/settings.yaml.
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b-instruct}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:9b}
     restart: unless-stopped
     # Healthy = model chat đã nạp lên GPU ÍT NHẤT MỘT LẦN. Lần đầu healthcheck tự nạp model khi VRAM
-    # còn trống (embedding chờ healthy mới khởi động), nên qwen2.5:7b (~5 GB, ctx 8192) chạy 100% GPU.
+    # còn trống (embedding chờ healthy mới khởi động), nên model chat (qwen3.5:9b, ctx 8192) chạy 100% GPU.
     # Sau đó cờ /tmp/qtkd-preloaded giữ trạng thái healthy: không nạp lại model, vì api tạm dỡ
     # model khỏi GPU khi Marker xử lý PDF (ingestion/extract_pdf_marker.py) rồi tự nạp lại.
     healthcheck:

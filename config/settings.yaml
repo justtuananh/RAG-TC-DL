@@ -32,7 +32,7 @@ models:
   reranker:
     name: BAAI/bge-reranker-v2-m3         # phải khớp docker-compose service reranker
     max_length: 1024
-  llm_chat: ${OLLAMA_MODEL:-qwen2.5:7b-instruct}
+  llm_chat: ${OLLAMA_MODEL:-qwen3.5:9b}
 
 embedding:
   query_timeout_s: 120

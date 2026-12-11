@@ -19,7 +19,7 @@ status:
 
 # ── Setup lần đầu ────────────────────────────────────────────────────────────
 
-# Tải LLM model vào Ollama (~4.7GB cho qwen2.5:7b-instruct)
+# Tải LLM model vào Ollama (~6.6GB cho qwen3.5:9b)
 # Model chat mặc định của config/settings.yaml (models.llm_chat).
 pull-model:
 	docker compose exec ollama ollama pull $$($(PY) -m core.settings_loader get models.llm_chat)
