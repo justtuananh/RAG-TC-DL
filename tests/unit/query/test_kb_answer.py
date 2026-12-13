@@ -8,7 +8,7 @@ import json
 
 import pytest
 
-from core.settings_loader import REPO_ROOT
+from core.settings_loader import REPO_ROOT, load_settings
 from query import kb_answer
 
 KB_FILE = "config/kb/QTKD_1.061.json"
@@ -252,3 +252,11 @@ def test_excluded_row_keeps_its_phrases_and_sends_the_question_to_rag(kb, monkey
 def test_definition_wording_is_read_as_what_is(kb):
     a = kb_answer.try_kb_answer("Độ chênh áp của van an toàn được định nghĩa thế nào?")
     assert a.fact_ids == ["1061-31"]
+
+
+def test_kb_is_off_by_default():
+    """Bảng tri thức chỉ bật khi đạt cổng nghiệm thu (kế hoạch 2026-12-13, bước 3): mặc định phải tắt."""
+    path = REPO_ROOT / "config" / "settings.yaml"
+    env = {"QDRANT_API_KEY": "x"}
+    assert load_settings(path, env).kb.enabled is False
+    assert load_settings(path, {**env, "KB_ENABLED": "true"}).kb.enabled is True

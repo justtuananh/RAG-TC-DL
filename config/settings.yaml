@@ -172,7 +172,7 @@ doc_profile:                              # "QTKĐ này để làm gì / nói v�
   exclude_pattern: '\b(?:kiem tra (?:ben ngoai|ky thuat|do luong)|chu ky|sai so|cong thuc|dieu kien|phuong tien kiem dinh|chuan bi|trinh tu|cac buoc|cach tinh|cach kiem|cach xac dinh|tinh toan|yeu cau|gioi han|bao lau|so sanh|khac nhau|khac gi|giong|ai|co quan|bien soan|ban hanh|thoi han|diem kiem tra|phep kiem dinh|liet ke|bang \d)\b'
 
 kb:                                       # bảng tri thức đã duyệt (query/kb_answer.py): câu thường gặp trả lời bằng câu mẫu, trước RAG
-  enabled: true
+  enabled: ${KB_ENABLED:-false}           # tắt tới khi đạt cổng 0 khớp nhầm (docs/plans/2026-12-13, bước 3)
   source: ${KB_SOURCE:-db}                # db: bảng kb_* (PostgreSQL, migration 019); files: đọc thẳng các JSON dưới
   reload_seconds: 60                      # đọc lại kho sau ngần này giây: dòng vừa duyệt có hiệu lực không cần khởi động lại
   files:

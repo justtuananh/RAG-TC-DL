@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 import re
 
-from core.settings_loader import get_settings
+from core.settings_loader import get_settings, overridden
 from query import kb_answer
 
 
@@ -30,6 +30,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repeat", type=int, default=5)
     args = ap.parse_args()
+    # Đo bảng kể cả khi chat đang tắt nó (kb.enabled=false).
+    with overridden({"kb.enabled": True}):
+        return run(args.repeat)
+
+
+def run(repeat: int) -> int:
     kb_answer.load_kb.cache_clear()
     kb = kb_answer.load_kb()
     print(f"Dòng dùng được: {len(kb.facts)}; lỗi kiểm tra lúc nạp: {len(kb.problems)}")
@@ -43,7 +49,7 @@ def main() -> int:
     )
     tests = [t for b in bundles for t in b.get("tests", [])]
     for t in tests:
-        answers = [kb_answer.try_kb_answer(t["question"]) for _ in range(args.repeat)]
+        answers = [kb_answer.try_kb_answer(t["question"]) for _ in range(repeat)]
         a = answers[0]
         got = a.behavior if a else "pass"
         want = expected_behavior(t["behavior"])
