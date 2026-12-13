@@ -22,7 +22,7 @@ from core.degree import fix_degree_text
 from core.latex import fix_latex, restore_formulas
 from core.settings_loader import get_settings
 from knowledge.catalog_codes import parse_codes
-from llm import citations, generator, number_check
+from llm import citations, generator, number_check, required_points
 from llm.guards import (
     CALC_MODE_NO_FORMULA,
     CALCULATION_GUIDE,
@@ -388,6 +388,17 @@ def _verify_numbers(
                 + " chưa tìm thấy trong các nguồn đã trích, cần đối chiếu trực tiếp với tài liệu."
             )
     return body, bad
+
+
+def _required_points(question: str, body: str, sources: list[dict]) -> str:
+    """Các câu nguyên văn của nguồn cho ý bắt buộc mà ``body`` còn thiếu ("" = đủ)."""
+    found = required_points.missing(
+        question,
+        body,
+        [(s["section_path"], s["parent_text"]) for s in sources],
+        get_settings().llm.required_points,
+    )
+    return "\n".join(f"Bổ sung theo nguồn [{n}]: «{sentence}»" for sentence, n in found)
 
 
 def _faq_events(known: faq.FaqAnswer) -> Iterator[str]:
@@ -795,6 +806,11 @@ def _rag_events(
                 )
             body = body.rstrip() + "\n\n" + lines
             yield _sse({"type": "delta", "text": "\n\n" + lines})
+    if not calc_answer and REFUSAL_SENTENCE not in body:
+        added = _required_points(req.message, body, sources[: len(results)])
+        if added:
+            body = body.rstrip() + "\n\n" + added
+            yield _sse({"type": "delta", "text": "\n\n" + added})
     if calc_answer and bad_numbers:
         # Model diễn đạt kết quả tính bằng số lạ: chỉ giữ kết quả do bộ tính tạo ra (đã xác minh).
         body = "Kết quả tính bằng công thức đã được phê duyệt:\n" + calc.summary

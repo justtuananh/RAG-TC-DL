@@ -226,6 +226,14 @@ class NumberCheckSettings(_Section):
     units: dict[str, list[str]] = Field(default_factory=dict)  # tên chuẩn -> các cách viết khác
 
 
+class RequiredPointRule(_Section):
+    """Ý bắt buộc của một loại câu hỏi (llm/required_points.py)."""
+
+    question_pattern: str
+    section_pattern: str
+    phrase_patterns: list[str]
+
+
 class CitationSettings(_Section):
     """Khối 'Nguồn:' dựng tất định từ các nguồn được [n] tham chiếu (llm/citations.py)."""
 
@@ -242,6 +250,7 @@ class LlmSettings(_Section):
     context: ContextSettings
     rewrite: RewriteSettings = Field(default_factory=RewriteSettings)
     number_check: NumberCheckSettings = Field(default_factory=NumberCheckSettings)
+    required_points: list[RequiredPointRule] = Field(default_factory=list)  # [] = tắt
     citation: CitationSettings = Field(default_factory=CitationSettings)
     multi_document: MultiDocumentSettings = Field(default_factory=MultiDocumentSettings)
 

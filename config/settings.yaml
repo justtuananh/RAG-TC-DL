@@ -171,6 +171,16 @@ llm:
       Hz: []
       kN: []
       N: []
+  required_points:                        # câu trả lời thiếu cụm mà nguồn đã trích có nêu thì nối nguyên văn câu đó ([] = tắt)
+    - question_pattern: 'ký hiệu|mã hiệu'
+      section_pattern: 'kiểm tra bên ngoài'
+      phrase_patterns: ['chỗ niêm phong']
+    - question_pattern: 'không đạt.*(biên bản|tem|xử lý)|(biên bản|tem|xử lý).*không đạt'
+      section_pattern: 'xử lý chung'
+      phrase_patterns: ['kết luận vào lý lịch']
+    - question_pattern: 'điều kiện'
+      section_pattern: 'điều kiện'
+      phrase_patterns: ['không có bụi']
   citation:                               # khối "Nguồn:" tất định: tên văn bản + mục sâu nhất + trang, bỏ [n] không tồn tại
     enabled: true
     min_keyword_len: 5                    # từ khóa của câu trả lời (khi không có [n] nào) dài tối thiểu N ký tự

@@ -1103,3 +1103,18 @@ def test_knowledge_table_none_falls_through(monkeypatch):
     )
     events = _events(chat_stream.chat_stream_events(ChatRequest(message="x"), None))
     assert events[-1]["answer"] == "nhánh sau"
+
+
+def test_missing_required_point_is_appended_verbatim_before_the_source_list(monkeypatch):
+    seal = "Trên van phải có áp suất thử, phải có chỗ niêm phong."
+    hit = _hit("QTKD_1.061", seal)
+    hit["payload"]["section_path"] = "6 Tiến hành > 6.1 Kiểm tra bên ngoài"
+    monkeypatch.setattr("retrieval.retriever.retrieve", lambda *a, **k: [hit])
+    monkeypatch.setattr("llm.generator.stream_ollama", lambda messages: iter(["Áp suất thử [1]."]))
+    events = _events(
+        chat_stream.chat_stream_events(ChatRequest(message="Van phải có ký hiệu gì?"), None)
+    )
+    answer = events[-1]["answer"]
+    added = f"Bổ sung theo nguồn [1]: «{seal}»"
+    assert added in answer
+    assert answer.index("Áp suất thử") < answer.index(added) < answer.index("Nguồn:")
