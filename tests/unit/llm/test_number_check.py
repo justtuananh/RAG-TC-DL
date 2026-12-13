@@ -95,6 +95,15 @@ def enforce(settings_override):
             [],
         ),
         ('(Cột "T" = "Thời gian (phút)")\n- DN = 50: T = 3', "Giữ 3 phút.", []),
+        # tiêu đề bảng nhiều hàng (QTKĐ 1.061 Bảng 3): "phút" nằm ở hàng tiêu đề thứ ba
+        (
+            "| Cỡ van / DN | Áp suất chỉnh đặt |  |\n| --- | --- | --- |\n|  | Đến 40 bar | Lớn hơn 63 bar |\n"
+            "|  | Thời gian tối thiểu tính bằng phút |  |\n| DN ≤ 50 | 2 | 3 |\n| 500<DN ≤ 600 | 5 | 24 |",
+            "Giữ 24 phút.",
+            [],
+        ),
+        # tiêu đề tài liệu viết hoa: "ĐẾN" nối khoảng như "đến"
+        ("ÁP KẾ CÓ PHẠM VI ĐO (-1 ĐẾN 5 000) bar", "Phạm vi (-1 đến 5 000) bar.", []),
         # số ở ô bảng không mang đơn vị mà bảng không nêu
         ("| DN | Thời gian (phút) |\n|---|---|\n| 50 | 3 |", "Áp suất 3 bar.", ["3 bar"]),
         # tên viết khác nhau của cùng đơn vị

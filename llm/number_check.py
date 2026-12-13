@@ -52,7 +52,7 @@ def _canon(num: str) -> str:
 
 
 # Nối các số dùng chung một đơn vị: "(20 ± 5) °C", "từ 0.4 đến 60 MPa", "DN 50–65".
-_CONNECT = r"(?:±|đến|tới|÷|~|-|–|—)"
+_CONNECT = r"(?:±|(?i:đến|tới)|÷|~|-|–|—)"
 _VALUES = rf"{_NUM}(?:\s*\)?\s*{_CONNECT}\s*\(?\s*[-−]?\s*{_NUM})*"
 _DN = re.compile(rf"(?<!\w)(DN)\s*(?:≤|<=|>=|≥|<|>|=|từ)?\s*({_VALUES})")
 _UNIT_END = r"(?![A-Za-zÀ-ỹ0-9/³²])"
@@ -106,6 +106,14 @@ def _is_table_line(line: str) -> bool:
     return s.startswith(("|", "(Cột", "(Nhãn")) or " = " in s
 
 
+def _header(table: list[str]) -> list[str]:
+    """Các hàng tiêu đề của bảng markdown: đến trước hàng đầu tiên có ô chỉ là số (bảng nhiều tầng tiêu đề)."""
+    for i, row in enumerate(table[1:], 1):
+        if any(re.fullmatch(_NUM, cell.strip()) for cell in row.split("|")):
+            return table[:i]
+    return table[:1]
+
+
 def _table_quantities(context: str) -> set[tuple[str, str]]:
     """Ô bảng thường chỉ có số, đơn vị nằm ở hàng tiêu đề hoặc chú thích bảng: ghép mọi số của bảng
     với các đơn vị nêu ở đó."""
@@ -120,7 +128,7 @@ def _table_quantities(context: str) -> set[tuple[str, str]]:
             continue
         if table:
             linearized = not table[0].lstrip().startswith("|")
-            header = " ".join(before[-3:] + (table if linearized else table[:1]))
+            header = " ".join(before[-3:] + (table if linearized else _header(table)))
             units = {names.get(m.group(1), m.group(1)) for m in mention.finditer(header)}
             values = {_canon(v) for row in table for v in re.findall(rf"(?<![\d.]){_NUM}", row)}
             pairs |= {(v, u) for v in values for u in units}
