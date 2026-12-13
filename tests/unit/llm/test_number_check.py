@@ -2,6 +2,7 @@
 
 import pytest
 
+from llm import number_check
 from llm.number_check import unsupported
 
 CTX = "Độ ẩm tương đối: (65 ± 15) %;\nNhiệt độ môi trường: (20 ± 5) oC;\nPhạm vi làm việc đến 1 400 bar.\nSai số ± 3% nhưng không nhỏ hơn ± 0,15 bar."
@@ -88,7 +89,11 @@ def enforce(settings_override):
         ("Van DN 50 giữ 3 phút.", "Cỡ DN 65.", ["DN 65"]),
         # đơn vị nằm ở tiêu đề bảng / chú thích
         ("| DN | Thời gian (phút) |\n|---|---|\n| 50 | 3 |", "Giữ 3 phút.", []),
-        ("Bảng 3 - Thời gian thử, phút\n\n| DN | > 63 bar |\n|---|---|\n| 50 | 3 |", "Giữ 3 phút.", []),
+        (
+            "Bảng 3 - Thời gian thử, phút\n\n| DN | > 63 bar |\n|---|---|\n| 50 | 3 |",
+            "Giữ 3 phút.",
+            [],
+        ),
         ('(Cột "T" = "Thời gian (phút)")\n- DN = 50: T = 3', "Giữ 3 phút.", []),
         # số ở ô bảng không mang đơn vị mà bảng không nêu
         ("| DN | Thời gian (phút) |\n|---|---|\n| 50 | 3 |", "Áp suất 3 bar.", ["3 bar"]),
@@ -105,8 +110,9 @@ def test_number_must_come_with_its_unit(enforce, ctx, answer, expected):
     assert unsupported(answer, ctx) == expected
 
 
-def test_warn_mode_keeps_old_verdict_and_logs_new_one(caplog, settings_override):
+def test_warn_mode_keeps_old_verdict_and_logs_new_one(monkeypatch, settings_override):
     settings_override({"llm.number_check.pair_mode": "warn"})
-    with caplog.at_level("WARNING", logger="llm.number_check"):
-        assert unsupported("Đến 14 MPa.", "Phạm vi đến 14 bar.") == []  # luật cũ: số 14 có trong nguồn
-    assert "14 MPa" in caplog.text
+    logged = []
+    monkeypatch.setattr(number_check.log, "warning", lambda msg, *a: logged.append(msg % a))
+    assert unsupported("Đến 14 MPa.", "Phạm vi đến 14 bar.") == []  # luật cũ: số 14 có trong nguồn
+    assert "14 MPa" in logged[0]

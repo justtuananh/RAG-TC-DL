@@ -232,11 +232,13 @@ def test_stream_and_once_send_seed(monkeypatch):
 
 
 @pytest.mark.parametrize("tokens,warned", [(8000, True), (3000, False)])
-def test_warns_when_prompt_fills_context(monkeypatch, caplog, tokens, warned):
+def test_warns_when_prompt_fills_context(monkeypatch, tokens, warned):
     done = f'{{"message":{{"content":"a"}},"done":true,"prompt_eval_count":{tokens}}}'
-    _capture(monkeypatch, [done.encode()], {"message": {"content": "a"}, "prompt_eval_count": tokens})
-    with caplog.at_level("WARNING", logger="llm.generator"):
-        list(generator.stream_ollama([]))
-        generator.chat_once([], num_predict=1024, timeout_s=5)
-    hits = [r for r in caplog.records if "num_ctx" in r.getMessage()]
+    _capture(
+        monkeypatch, [done.encode()], {"message": {"content": "a"}, "prompt_eval_count": tokens}
+    )
+    hits = []
+    monkeypatch.setattr(generator.log, "warning", lambda msg, *a: hits.append(msg % a))
+    list(generator.stream_ollama([]))
+    generator.chat_once([], num_predict=1024, timeout_s=5)
     assert len(hits) == (2 if warned else 0)

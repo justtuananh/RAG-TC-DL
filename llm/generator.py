@@ -47,7 +47,9 @@ def _check_context(payload: dict, num_ctx: int, num_predict: int) -> None:
     """Prompt gần lấp đầy num_ctx thì Ollama cắt nó từ đầu (mất system prompt, nguồn [1]): ghi cảnh báo."""
     used = payload.get("prompt_eval_count")
     if used and used >= num_ctx - num_predict:
-        log.warning("Ngữ cảnh sát num_ctx: %s token prompt / %s (chừa %s)", used, num_ctx, num_predict)
+        log.warning(
+            "Ngữ cảnh sát num_ctx: %s token prompt / %s (chừa %s)", used, num_ctx, num_predict
+        )
 
 
 def native_chat_url(url: str) -> str:
