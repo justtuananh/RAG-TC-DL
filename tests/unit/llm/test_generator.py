@@ -6,6 +6,8 @@ num_ctx/num_predict/temperature - /v1 OpenAI-compat từng nuốt mất options 
 model chạy ctx 4096 và cắt prompt từ đầu (mất system prompt + nguồn [1][2]).
 """
 
+import pytest
+
 from core.settings_loader import get_settings
 from llm import generator
 
@@ -203,3 +205,38 @@ def test_think_flag_from_settings_reaches_both_calls(monkeypatch, settings_overr
     settings_override({"llm.chat.think": True})
     list(generator.stream_ollama([]))
     assert bodies[-1]["think"] is True
+
+
+def _capture(monkeypatch, lines=(), reply=None):
+    """Thay requests.post: ghi lại body gửi đi, trả luồng ``lines`` hoặc JSON ``reply``."""
+    bodies = []
+
+    class _Resp(_FakeResp):
+        def json(self):
+            return reply or {"message": {"content": "x"}}
+
+    def fake_post(url, json, stream, timeout):
+        bodies.append(json)
+        return _Resp(list(lines))
+
+    monkeypatch.setattr(generator.requests, "post", fake_post)
+    return bodies
+
+
+def test_stream_and_once_send_seed(monkeypatch):
+    bodies = _capture(monkeypatch)
+    list(generator.stream_ollama([]))
+    generator.chat_once([], num_predict=5, timeout_s=5)
+    assert [b["options"]["seed"] for b in bodies] == [42, 42]
+    assert [b["options"]["temperature"] for b in bodies] == [0, 0]
+
+
+@pytest.mark.parametrize("tokens,warned", [(8000, True), (3000, False)])
+def test_warns_when_prompt_fills_context(monkeypatch, caplog, tokens, warned):
+    done = f'{{"message":{{"content":"a"}},"done":true,"prompt_eval_count":{tokens}}}'
+    _capture(monkeypatch, [done.encode()], {"message": {"content": "a"}, "prompt_eval_count": tokens})
+    with caplog.at_level("WARNING", logger="llm.generator"):
+        list(generator.stream_ollama([]))
+        generator.chat_once([], num_predict=1024, timeout_s=5)
+    hits = [r for r in caplog.records if "num_ctx" in r.getMessage()]
+    assert len(hits) == (2 if warned else 0)

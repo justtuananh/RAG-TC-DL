@@ -135,6 +135,7 @@ class ChatLlmSettings(_Section):
     num_ctx: Positive
     max_new_tokens: Positive
     temperature: Temperature
+    seed: int = 42  # cùng câu hỏi ra cùng câu trả lời (kèm temperature 0)
     keep_alive: str
     history_turns: NonNegative
     think: bool = (

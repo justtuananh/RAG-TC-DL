@@ -80,6 +80,7 @@ llm:
     num_ctx: 8192                         # phải khớp OLLAMA_CONTEXT_LENGTH của container
     max_new_tokens: 1024
     temperature: 0.0
+    seed: 42                              # cố định để cùng một câu hỏi ra cùng một câu trả lời
     keep_alive: "-1m"                     # giữ LLM trên GPU mãi; nạp lại sau khi embedding chiếm VRAM là tràn sang CPU
     history_turns: 3
     think: false                          # tắt chế độ suy nghĩ (qwen3.5:9b): trả lời thẳng, nhanh; model không có chế độ này bỏ qua
