@@ -43,10 +43,10 @@
 
 | Cấu hình | Đúng / một phần / sai | Tra bảng | RAG |
 |---|---|---|---|
-| v2: KB + RAG qwen3.5:9b | 94 / 2 / 4 | 15 đúng, 4 sai (19 câu theo bảng tổng hợp; log hiện có nhãn «Tra bảng» ở 15 câu — xem ghi chú) | 79 đúng, 2 một phần, 0 sai |
+| v2: KB + RAG qwen3.5:9b | 94 / 2 / 4 | 15 câu: 11 đúng, 4 sai | 85 câu còn lại: 0 sai, 2 một phần |
 | v3: KB + RAG qwen2.5:7b | 89 / 5 / 6 | cùng 4 câu sai | thêm câu 3 và 53 sai (nhầm "chế độ" với "phép kiểm định") |
 
-Ghi chú: bảng tổng hợp của phiên đo ghi 19 câu KB / 81 câu RAG, nhưng đếm lại từ `kb_v2_qwen3_5_9b.jsonl` chỉ 15 câu trả lời mở đầu "Tra bảng" (dòng 5, 9, 10, 11, 14, 17, 22, 25, 26, 28, 33, 36, 37, 41, 48), tức 4/15 sai nếu tính theo nhãn. Task 2.3 phải lấy nhánh từ nhật ký để hết mơ hồ. "RAG 0 sai" chỉ đúng với qwen3.5:9b.
+Ghi chú: con số «4/19» đã báo trước đây đếm theo 19 câu trả lời tức thì; 4 trong số đó (dòng 12, 40, 52, 84) là nhánh `doc_sections`/`doc_overview`, không phải bảng. Tính đúng là **4 sai trên 15 câu tra bảng**, và «RAG 81 câu» là 100 − 19. "RAG 0 sai" chỉ đúng với qwen3.5:9b.
 
 ## 1. Bốn câu khớp nhầm
 
