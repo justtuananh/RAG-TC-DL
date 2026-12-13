@@ -137,6 +137,9 @@ class ChatLlmSettings(_Section):
     temperature: Temperature
     keep_alive: str
     history_turns: NonNegative
+    think: bool = (
+        False  # chế độ suy nghĩ của model (qwen3.5...); model không có chế độ này bỏ qua cờ
+    )
 
 
 class ContextSettings(_Section):
@@ -360,6 +363,33 @@ class FaqSettings(_Section):
     answer_header_pattern: str = r"\bdap an\b"
 
 
+class KbAlias(_Section):
+    phrase: str
+    target: str
+    strip: bool = (
+        True  # False: chỉ dùng nhận quy trình, giữ lại trong câu (là một phần cách hỏi thông số)
+    )
+
+
+class KbSettings(_Section):
+    """Bảng tri thức đã duyệt (query/kb_answer.py): câu hỏi thường gặp trả lời bằng câu mẫu, trước RAG."""
+
+    enabled: bool = False
+    source: Literal["db", "files"] = (
+        "db"  # db: bảng kb_* trong PostgreSQL; files: đọc thẳng ``files``
+    )
+    files: list[str] = Field(default_factory=list)  # config/kb/*.json, đường dẫn từ gốc dự án
+    reload_seconds: Annotated[int, Field(ge=1)] = 60  # đọc lại kho sau ngần này giây
+    allow_draft: bool = False  # chỉ môi trường thử: dùng cả dòng nháp / chờ duyệt
+    min_score: Annotated[float, Field(ge=0, le=1)] = (
+        0.78  # cosine bge-m3 tối thiểu khi không khớp nguyên văn
+    )
+    min_margin: Annotated[float, Field(ge=0, le=1)] = 0.03  # cách ứng viên thứ hai tối thiểu
+    extra_aliases: list[KbAlias] = Field(
+        default_factory=list
+    )  # cách gọi quy trình thêm ngoài Sheet
+
+
 class DocSectionsSettings(_Section):
     """Câu hỏi về một mục cấu trúc (phương tiện, điều kiện, chu kỳ, cơ quan, định nghĩa) của tài liệu chỉ
     đích danh: trả lời bằng nguyên văn mục đó. Mẫu so trên câu hỏi đã bỏ dấu, chữ thường."""
@@ -368,6 +398,8 @@ class DocSectionsSettings(_Section):
     max_documents: int = 3
     max_section_chars: int = 8000
     equipment_pattern: str = r"\bphuong tien kiem dinh\b"
+    # Câu hỏi thời gian (để trong phòng bao lâu) nhắc tới phương tiện nhưng không hỏi danh mục phương tiện.
+    equipment_exclude_pattern: str = r"\b(?:bao lau|thoi gian)\b"
     conditions_pattern: str = r"\bdieu kien kiem dinh\b"
     cycle_pattern: str = r"\bchu ky kiem dinh\b"
     agency_pattern: str = r"\bco quan bien soan\b"
@@ -551,6 +583,7 @@ class Settings(_Section):
     doc_summary: DocSummarySettings = Field(default_factory=DocSummarySettings)
     doc_sections: DocSectionsSettings = Field(default_factory=DocSectionsSettings)
     faq: FaqSettings = Field(default_factory=FaqSettings)
+    kb: KbSettings = Field(default_factory=KbSettings)
     doc_catalog: DocCatalogSettings = Field(default_factory=DocCatalogSettings)
     query_synonyms: list[QuerySynonym] = Field(default_factory=list)
     limit_clarify: LimitClarifySettings = Field(default_factory=LimitClarifySettings)

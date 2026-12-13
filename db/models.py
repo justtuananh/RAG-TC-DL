@@ -373,3 +373,87 @@ class StandardRange(Base):
     min_si = Column(Numeric(38, 12), nullable=True)
     max_si = Column(Numeric(38, 12), nullable=False)
     text = Column(Text, nullable=False)
+
+
+class KbSource(Base):
+    """Bảng tri thức đã duyệt của một quy trình (query/kb_answer.py): tài liệu nguồn và băm Markdown lúc duyệt.
+
+    Markdown đổi so với ``doc_hash`` thì mọi dòng «Đã duyệt» về chờ duyệt khi nạp.
+    """
+
+    __tablename__ = "kb_source"
+
+    procedure = Column(String(64), primary_key=True)  # "QTKĐ 1.061"
+    file_stem = Column(String(255), nullable=False)
+    doc_hash = Column(String(64), nullable=False)
+    source_file = Column(String(255), nullable=True)  # Sheet đã nạp
+    imported_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+
+class KbFact(Base):
+    """Một dòng tri thức: thông số + điều kiện → câu trả lời mẫu, nguyên văn, trạng thái duyệt.
+
+    ``structure``: điều kiện có cấu trúc (required_dims, calc_dims, lookup, group, select, is_summary).
+    """
+
+    __tablename__ = "kb_fact"
+
+    fact_id = Column(String(32), primary_key=True)  # "1061-16"
+    procedure = Column(String(64), ForeignKey("kb_source.procedure", ondelete="CASCADE"), nullable=False, index=True)
+    ord = Column(Integer, nullable=False, default=0)
+    procedure_label = Column(String(255), nullable=False, default="")
+    param = Column(Text, nullable=False)
+    condition_text = Column(Text, nullable=False, default="")
+    value_text = Column(Text, nullable=False, default="")
+    answer_tpl = Column(Text, nullable=False)
+    source_ref = Column(Text, nullable=False, default="")
+    quote = Column(Text, nullable=False, default="")
+    status = Column(String(16), nullable=False, default="draft")  # draft/review/approved/returned
+    review_note = Column(Text, nullable=False, default="")
+    structure = Column(JSON, nullable=False, default=dict)
+    reviewed_by = Column(String(50), nullable=True)
+    reviewed_at = Column(DateTime, nullable=True)
+
+
+class KbLookup(Base):
+    """Một ô của bảng tra nhiều chiều (vd. Bảng 3: DN × áp suất → phút); ``dims`` là cận các chiều."""
+
+    __tablename__ = "kb_lookup"
+
+    id = Column(Integer, primary_key=True)
+    procedure = Column(String(64), ForeignKey("kb_source.procedure", ondelete="CASCADE"), nullable=False, index=True)
+    ord = Column(Integer, nullable=False, default=0)
+    table_name = Column(String(64), nullable=False)
+    fact_id = Column(String(32), nullable=False)
+    dims = Column(JSON, nullable=False)  # {"dn_gt": 0, "dn_le": 50, "pcd_gt": 0, "pcd_le": 40}
+    value = Column(Float, nullable=False)
+    unit = Column(String(32), nullable=False, default="")
+    source_cell = Column(Text, nullable=False, default="")
+
+
+class KbAliasRow(Base):
+    """Một cách hỏi: cụm từ người dùng hay gõ → quy trình, dòng tri thức hoặc nhóm dòng."""
+
+    __tablename__ = "kb_alias"
+
+    id = Column(Integer, primary_key=True)
+    procedure = Column(String(64), ForeignKey("kb_source.procedure", ondelete="CASCADE"), nullable=False, index=True)
+    ord = Column(Integer, nullable=False, default=0)
+    phrase = Column(Text, nullable=False)
+    kind = Column(String(16), nullable=False)  # procedure / fact / group
+    target = Column(String(64), nullable=False)
+
+
+class KbTest(Base):
+    """Câu hỏi kiểm thử của bảng: hành vi mong đợi và mã dòng phải dùng (evaluation/kb_eval.py)."""
+
+    __tablename__ = "kb_test"
+
+    id = Column(Integer, primary_key=True)
+    procedure = Column(String(64), ForeignKey("kb_source.procedure", ondelete="CASCADE"), nullable=False, index=True)
+    tt = Column(Integer, nullable=False)
+    question = Column(Text, nullable=False)
+    behavior = Column(Text, nullable=False, default="")
+    answer = Column(Text, nullable=False, default="")
+    codes = Column(Text, nullable=False, default="")
+    note = Column(Text, nullable=False, default="")

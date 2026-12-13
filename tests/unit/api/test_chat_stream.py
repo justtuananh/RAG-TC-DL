@@ -1058,3 +1058,48 @@ def test_admin_sees_the_pending_formula_instead_of_the_model_computation(monkeyp
     )
 
     assert "chờ phê duyệt" in events[-1]["answer"] and "52" not in events[-1]["answer"]
+
+
+# --- Bảng tri thức đã duyệt: đứng trước mọi nhánh trừ bộ câu hỏi - đáp án ---
+
+
+def test_knowledge_table_answer_is_returned_before_calc_and_retrieval(monkeypatch):
+    from query.kb_answer import KbAnswer
+
+    hit = {
+        "payload": {"text": "Chu kỳ ... 12 tháng;", "file_stem": "VAN", "section_path": "Mục 7"},
+        "rerank_score": 1.0,
+    }
+    seen = []
+
+    def fake(message):
+        seen.append(message)
+        return KbAnswer("**Tra bảng đã duyệt**\n\n12 tháng", [hit], ["1061-02"], "answer")
+
+    def forbidden(*a, **k):
+        raise AssertionError("Câu đã tra bảng không đi tiếp.")
+
+    monkeypatch.setattr(chat_stream.kb_answer, "try_kb_answer", fake)
+    monkeypatch.setattr(chat_stream.basic_calc, "try_basic_calc", forbidden)
+    monkeypatch.setattr(chat_stream.retriever, "retrieve", forbidden)
+    # "độ kín" được thêm tên gọi tài liệu sau bước này: bảng tri thức nhận đúng câu người dùng gõ.
+    events = _events(
+        chat_stream.chat_stream_events(ChatRequest(message="Chu kỳ kiểm định độ kín van?"), None)
+    )
+    assert seen == ["Chu kỳ kiểm định độ kín van?"]
+    assert events[-1]["type"] == "done" and events[-1]["answer"].endswith("12 tháng")
+    assert events[-1]["sources"][0]["file_stem"] == "VAN"
+
+
+def test_knowledge_table_none_falls_through(monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(chat_stream.kb_answer, "try_kb_answer", lambda m: None)
+    monkeypatch.setattr(chat_stream.faq, "try_faq_answer", lambda m: None)
+    monkeypatch.setattr(
+        chat_stream.standard_requirement,
+        "try_answer",
+        lambda m: SimpleNamespace(text="nhánh sau", hits=[]),
+    )
+    events = _events(chat_stream.chat_stream_events(ChatRequest(message="x"), None))
+    assert events[-1]["answer"] == "nhánh sau"

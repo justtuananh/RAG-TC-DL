@@ -40,4 +40,4 @@ MATHTYPE_GEM_VERSION = "0.0.7"
 TORCH_INDEX_URL = "https://download.pytorch.org/whl/cu128"
 
 # Model LLM tải ở lần cài đầu (embedding/reranker lấy tên từ config/settings.yaml).
-OLLAMA_MODEL = "qwen2.5:7b-instruct"
+OLLAMA_MODEL = "qwen3.5:9b"

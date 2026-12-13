@@ -38,6 +38,14 @@ PROFILE = DocProfile(
         ("Điều kiện kiểm định bàn tạo áp theo QTKĐ 1.062:2021 là gì?", None),
         ("Ai là chủ nhiệm biên soạn đề cương QTKĐ 1.072:2022?", None),
         ("Công thức tính E_FD dùng để làm gì?", None),
+        # Hỏi nội dung một bước trong "Tiến hành kiểm định", không hỏi về cả tài liệu.
+        ("Kiểm tra bên ngoài van an toàn gồm những nội dung gì?", None),
+        ("Kiểm tra bên ngoài bàn tạo áp gồm những nội dung gì?", None),
+        ("Kiểm tra kỹ thuật bàn tạo áp gồm những nội dung nào?", None),
+        ("Kiểm tra kỹ thuật bình phân ly được áp dụng cho trường hợp kiểm định nào?", None),
+        ("Kiểm tra đo lường áp kế gồm những nội dung gì?", None),
+        ("QTKĐ 1.062:2021 gồm những nội dung gì?", doc_overview.OVERVIEW),
+        ("QTKĐ 1.061:2021 áp dụng cho những trường hợp kiểm định nào?", doc_overview.PURPOSE),
     ],
 )
 def test_classify_intent(question, intent):
