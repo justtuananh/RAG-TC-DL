@@ -158,8 +158,9 @@ def test_predicted_label_of_group_without_types_is_the_group():
 
 
 def test_smoothed_loss_ignores_padded_option_slots():
-    import torch
-    from quyet.encoder.modeling import MASKED_LOGIT
+    # torch + quyet (requirements-quyet.txt) là phụ thuộc tuỳ chọn, CI không cài
+    torch = pytest.importorskip("torch")
+    MASKED_LOGIT = pytest.importorskip("quyet.encoder.modeling").MASKED_LOGIT
 
     logits = torch.tensor([[2.0, 0.0, MASKED_LOGIT, MASKED_LOGIT], [0.0, 1.0, 3.0, 0.0]])
     valid = torch.tensor([[True, True, False, False], [True, True, True, True]])
