@@ -264,13 +264,13 @@ A lower layer never imports a higher one;
 | Embedding  | 8010  | OpenAI-compat `/v1/embeddings`, **1024-dim** (`BAAI/bge-m3`) |
 | Reranker   | 8011  | `/v1/rerank` (`BAAI/bge-reranker-v2-m3`)         |
 | Qdrant     | 6333  | collection `qtkd_rag` (cosine, 1024 dims), bind mount `./qdrant_storage/` |
-| Ollama     | 11434 | **native `/api/chat`** (`llm/generator.py` maps a `/v1` `OLLAMA_URL` to it); model `models.llm_chat` (default `qwen3.5:9b`, `llm.chat.think: false` tắt chế độ suy nghĩ). KHÔNG quay lại `/v1/chat/completions`: endpoint đó BỎ QUA `options` → num_ctx/num_predict không có hiệu lực (đo 2026-06-11). |
+| Ollama     | 11434 | **native `/api/chat`** (`llm/generator.py` maps a `/v1` `OLLAMA_URL` to it); model `models.llm_chat` (default `qwen3.5:9b-iq4xs-text`: GGUF IQ4_XS không projector ảnh, tự tạo bởi `docker/ollama/text_model.sh`, xem `docs/GPU_8GB.md`; `llm.chat.think: false` tắt chế độ suy nghĩ; KV cache q8). KHÔNG quay lại `/v1/chat/completions`: endpoint đó BỎ QUA `options` → num_ctx/num_predict không có hiệu lực (đo 2026-06-11). |
 | api        | 8080  | `python -m api.main` (FastAPI+SSE) - backend cho React frontend; same pipeline as `ui/gradio_app.py` |
 | ui         | 7861  | `python -m ui.gradio_app` (Gradio, KaTeX vendored under `ui/static/katex/`) |
 | frontend   | 3000 (Docker) / 5173 (Vite dev) | React UI (nginx, proxy `/api`→api:8080); **đã nối backend thật** (chat SSE + lịch sử/bộ nhớ) - xem `frontend/README.md` |
 
 GPU 8 GB is split Ollama-first: compose starts the reranker only after Ollama is healthy (its healthcheck preloads the chat model, `keep_alive` -1), so the LLM sits 100% on GPU.
-Then `reranker` and, after it, `embedding` each go on GPU only if `GPU_MIN_FREE_MB` VRAM is still free (`docker/inference/server.py`), else CPU; on 8 GB only the reranker fits, the embedding runs on CPU.
+Then `reranker` and, after it (compose `depends_on`), `embedding` each go on GPU only if `GPU_MIN_FREE_MB` VRAM is still free (`docker/inference/server.py`), else CPU; with the default IQ4_XS LLM and rerank batch 4 all three fit on 8 GB (260 MiB spare, `EMBED_DEVICE=cpu` to opt out; VRAM per option in `docs/GPU_8GB.md`).
 `core/startup.py` logs an error when Ollama runs partly on CPU.
 
 Service URLs, ports, and model names are **not** hardcoded in code: they come from

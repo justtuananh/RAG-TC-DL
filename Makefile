@@ -19,10 +19,10 @@ status:
 
 # ── Setup lần đầu ────────────────────────────────────────────────────────────
 
-# Tải LLM model vào Ollama (~6.6GB cho qwen3.5:9b)
+# Tải LLM model vào Ollama (~6GB cho qwen3.5:9b-iq4xs-text) và tạo bản "-text" bỏ projector ảnh
 # Model chat mặc định của config/settings.yaml (models.llm_chat).
 pull-model:
-	docker compose exec ollama ollama pull $$($(PY) -m core.settings_loader get models.llm_chat)
+	docker compose exec -T ollama sh -s -- "$$($(PY) -m core.settings_loader get models.llm_chat)" < docker/ollama/text_model.sh
 
 # Index tất cả .md trong build/spike_a/ vào Qdrant — incremental (skip file đã có)
 index:

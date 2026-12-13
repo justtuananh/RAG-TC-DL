@@ -138,6 +138,7 @@ class ChatLlmSettings(_Section):
     seed: int = 42  # cùng câu hỏi ra cùng câu trả lời (kèm temperature 0)
     keep_alive: str
     history_turns: NonNegative
+    presence_penalty: float = 1.5
     think: bool = (
         False  # chế độ suy nghĩ của model (qwen3.5...); model không có chế độ này bỏ qua cờ
     )

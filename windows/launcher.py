@@ -40,6 +40,7 @@ from windows.common import (  # noqa: E402
     run,
     wait_for,
 )
+from windows.ollama_text import create_text_model, source_of  # noqa: E402
 
 
 def _utf8_streams() -> None:
@@ -241,13 +242,19 @@ class Stack:
 
         model = self.settings.llm_model("chat")
         if not self._ollama_has_model(root, model):
-            if not allow_pull:
-                raise SystemExit(
-                    f"Thiếu model Ollama {model} và đang cài offline. "
-                    "Chép thư mục models/ từ gói cài có model vào data/models/ollama."
-                )
-            print(f"  [ollama] tải model {model} (lần đầu, có thể vài GB)...")
-            run([self.layout.ollama_exe, "pull", model], env=self.env)
+            derived = source_of(model)
+            source = derived or model
+            if not (derived and self._ollama_has_model(root, derived)):
+                if not allow_pull:
+                    raise SystemExit(
+                        f"Thiếu model Ollama {source} và đang cài offline. "
+                        "Chép thư mục models/ từ gói cài có model vào data/models/ollama."
+                    )
+                print(f"  [ollama] tải model {source} (lần đầu, có thể vài GB)...")
+                run([self.layout.ollama_exe, "pull", source], env=self.env)
+            if derived:
+                print(f"  [ollama] tạo {model} (bỏ phần đọc ảnh)...")
+                create_text_model(self.layout.ollama_exe, model, self.env)
         if preload:
             self._preload_llm(root, model)
 
@@ -579,6 +586,9 @@ def build_stack(root: str | None = None) -> Stack:
             "OLLAMA_CONTEXT_LENGTH": str(8192),
             "OLLAMA_KEEP_ALIVE": "-1",
             "OLLAMA_MAX_LOADED_MODELS": "1",
+            # Như docker-compose.yml: KV cache 8-bit, bớt VRAM trên GPU 8 GB.
+            "OLLAMA_FLASH_ATTENTION": "1",
+            "OLLAMA_KV_CACHE_TYPE": "q8_0",
             "QDRANT__STORAGE__STORAGE_PATH": str(layout.qdrant_storage),
             "QDRANT__SERVICE__HOST": "127.0.0.1",
             "QDRANT__TELEMETRY_DISABLED": "true",

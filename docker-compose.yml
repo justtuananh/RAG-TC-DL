@@ -2,7 +2,7 @@
 #
 # ── Khởi động lần đầu ──────────────────────────────────────────────────────
 #   make up            → build images + start tất cả services (~10-20 phút, tải models)
-#   make pull-model    → tải LLM qwen3.5:9b vào Ollama (~6.6GB)
+#   make pull-model    → tải GGUF IQ4_XS (~6GB), tạo bản qwen3.5:9b-iq4xs-text
 #   make index         → index build/spike_a/ vào Qdrant (chạy 1 lần)
 #
 # ── Sử dụng hằng ngày ──────────────────────────────────────────────────────
@@ -17,7 +17,7 @@
 #   :8010  → Embedding API   (BAAI/bge-m3)
 #   :8011  → Reranker API    (BAAI/bge-reranker-v2-m3)
 #   :6333  → Qdrant          (vector database)
-#   :11434 → Ollama          (LLM: qwen3.5:9b)
+#   :11434 → Ollama          (LLM: qwen3.5:9b-iq4xs-text)
 #
 # ── Lưu ý macOS ────────────────────────────────────────────────────────────
 #   Docker trên Mac không dùng được Apple Silicon GPU.
@@ -82,7 +82,11 @@ services:
     environment:
       MODE: embedding
       EMBEDDING_MODEL: BAAI/bge-m3
-      DEVICE: cpu
+      # Lên GPU khi còn đủ VRAM sau Ollama và reranker (server.py), không thì CPU. EMBED_DEVICE=cpu
+      # để ép CPU (bắt buộc với bản 9B Q4_K_M, xem docs/GPU_8GB.md).
+      DEVICE: ${EMBED_DEVICE:-cuda}
+      WAIT_OLLAMA_URL: http://ollama:11434
+      WAIT_OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:9b-iq4xs-text}
       PORT: "8010"
       # Model đã nằm sẵn trong image/volume. Không bật offline thì huggingface_hub
       # vẫn gọi huggingface.co kiểm tra metadata lúc load; mất mạng là startup
@@ -97,9 +101,10 @@ services:
     ports:
       - "8010:8010"
     restart: unless-stopped
-    # Ép CPU và KHÔNG chờ service nào: trên GPU 8 GB phần dư sau Ollama chỉ đủ cho một
-    # model fp16 (dành cho reranker), mỗi câu hỏi chỉ nhúng một câu ngắn (~0,1 s) nên
-    # CPU đủ. Không đụng VRAM nên bật song song với Ollama và reranker được.
+    # Nạp SAU reranker: thứ tự giành VRAM trên GPU 8 GB là Ollama, reranker, embedding.
+    depends_on:
+      reranker:
+        condition: service_healthy
     deploy:
       resources:
         reservations:
@@ -132,7 +137,7 @@ services:
       # quanh child match nên 1024 là dư an toàn.
       RERANKER_MAX_LENGTH: "1024"
       WAIT_OLLAMA_URL: http://ollama:11434
-      WAIT_OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:9b}
+      WAIT_OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:9b-iq4xs-text}
       PORT: "8011"
       HF_HUB_OFFLINE: "1"  # xem giải thích ở service embedding
       PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True"
@@ -162,7 +167,7 @@ services:
       retries: 10
       start_period: 600s
 
-  # ── LLM: Ollama (qwen3.5:9b) ────────────────────────────────────
+  # ── LLM: Ollama (qwen3.5:9b-iq4xs-text) ────────────────────────────────────
   ollama:
     image: ollama/ollama:latest
     container_name: qtkd-ollama
@@ -170,6 +175,7 @@ services:
       - "11434:11434"
     volumes:
       - ollama_data:/root/.ollama
+      - ./docker/ollama/text_model.sh:/opt/qtkd/text_model.sh:ro
     dns:
       - 8.8.8.8
       - 8.8.4.4
@@ -185,11 +191,14 @@ services:
       # nạp lại sau khi embedding đã chiếm VRAM thì chỉ còn chỗ cho một phần layer -> chạy CPU.
       OLLAMA_KEEP_ALIVE: "-1"
       OLLAMA_MAX_LOADED_MODELS: "1"
+      # KV cache 8-bit (cần flash attention): bớt ~120 MiB, chất lượng như cũ (docs/GPU_8GB.md).
+      OLLAMA_FLASH_ATTENTION: "1"
+      OLLAMA_KV_CACHE_TYPE: "q8_0"
       # Model healthcheck nạp trước; cùng giá trị với models.llm_chat của config/settings.yaml.
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:9b}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:9b-iq4xs-text}
     restart: unless-stopped
     # Healthy = model chat đã nạp lên GPU ÍT NHẤT MỘT LẦN. Lần đầu healthcheck tự nạp model khi VRAM
-    # còn trống (embedding chờ healthy mới khởi động), nên model chat (qwen3.5:9b, ctx 8192) chạy 100% GPU.
+    # còn trống (reranker chờ model nạp, embedding chờ reranker), nên model chat (qwen3.5:9b-iq4xs-text, ctx 8192) chạy 100% GPU.
     # Sau đó cờ /tmp/qtkd-preloaded giữ trạng thái healthy: không nạp lại model, vì api tạm dỡ
     # model khỏi GPU khi Marker xử lý PDF (ingestion/extract_pdf_marker.py) rồi tự nạp lại.
     healthcheck:
@@ -197,7 +206,9 @@ services:
         - CMD-SHELL
         - >-
           [ -f /tmp/qtkd-preloaded ] ||
-          { ollama ps | grep -q "$$OLLAMA_MODEL" || ollama run "$$OLLAMA_MODEL" '' </dev/null >/dev/null 2>&1;
+          { ollama ps | grep -q "$$OLLAMA_MODEL" ||
+          { sh /opt/qtkd/text_model.sh "$$OLLAMA_MODEL" >/dev/null 2>&1 &&
+          ollama run "$$OLLAMA_MODEL" '' </dev/null >/dev/null 2>&1; };
           ollama ps | grep -q "$$OLLAMA_MODEL" && touch /tmp/qtkd-preloaded; }
       interval: 30s
       timeout: 300s
