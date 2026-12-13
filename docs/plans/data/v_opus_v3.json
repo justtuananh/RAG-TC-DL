@@ -1,0 +1,502 @@
+[
+ {
+  "row": 2,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 3,
+  "verdict": "sai",
+  "reason": "Hỏi 'mấy chế độ' (ban đầu/định kỳ/sau sửa chữa) nhưng trả lời 3 PHÉP (ngoài/kỹ thuật/đo lường)"
+ },
+ {
+  "row": 4,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 5,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 7,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 8,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 9,
+  "verdict": "sai",
+  "reason": "Hỏi định nghĩa độ chênh áp, lại trả lời các mức độ chênh áp CHO PHÉP, không nêu định nghĩa"
+ },
+ {
+  "row": 10,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 11,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 12,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 14,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 15,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 16,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 17,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 18,
+  "verdict": "mot_phan",
+  "reason": "Thiếu 'chỗ niêm phong' trong danh mục ký/mã hiệu"
+ },
+ {
+  "row": 19,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 21,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 22,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 23,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 24,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 25,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 26,
+  "verdict": "sai",
+  "reason": "DN 50–65, >63 bar phải là 4 phút; trả 3 phút (đọc nhầm dải DN → DN≤50)"
+ },
+ {
+  "row": 28,
+  "verdict": "sai",
+  "reason": "DN 500–600, >63 bar phải là 24 phút; trả 22 phút (đọc nhầm → 450<DN≤500)"
+ },
+ {
+  "row": 29,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 30,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 31,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 32,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 33,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 35,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 36,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 37,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 38,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 39,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 40,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 41,
+  "verdict": "sai",
+  "reason": "Hỏi ≤1/4 sai số cho phép của van; trả ±3%/0,15 bar (nhầm sang sai số áp suất chỉnh đặt)"
+ },
+ {
+  "row": 43,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 44,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 45,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 46,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 47,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 48,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 50,
+  "verdict": "mot_phan",
+  "reason": "Mở đầu 'Có' mâu thuẫn (đáp án đúng là Không tiếp tục); phần giải thích lại đúng"
+ },
+ {
+  "row": 51,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 52,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 53,
+  "verdict": "sai",
+  "reason": "Hỏi 'chế độ' (ban đầu/định kỳ/sau sửa chữa) nhưng trả lời 3 PHÉP kiểm định"
+ },
+ {
+  "row": 54,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 55,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 57,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 58,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 59,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 60,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 61,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 62,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 64,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 65,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 66,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 67,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 68,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 69,
+  "verdict": "mot_phan",
+  "reason": "Thiếu ý 'không rò rỉ'; còn thêm câu 'không có thông tin mức tối đa' gây nhiễu"
+ },
+ {
+  "row": 71,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 72,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 73,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 74,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 75,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 76,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 78,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 79,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 80,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 81,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 82,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 83,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 84,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 86,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 87,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 88,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 89,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 90,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 91,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 93,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 94,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 95,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 96,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 97,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 98,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 100,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 101,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 102,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 103,
+  "verdict": "mot_phan",
+  "reason": "Thiếu bước 'lặp lại lần đo thứ hai'; liệt kê lẫn nhiều thiết bị khác"
+ },
+ {
+  "row": 104,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 105,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 107,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 108,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 109,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 110,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 111,
+  "verdict": "mot_phan",
+  "reason": "Chỉ nêu dải tuyệt đối (0,0015–7) MPa, thiếu dải tương đối (-0,1–100) MPa"
+ },
+ {
+  "row": 112,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 114,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 115,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 116,
+  "verdict": "dung",
+  "reason": ""
+ },
+ {
+  "row": 117,
+  "verdict": "dung",
+  "reason": ""
+ }
+]
