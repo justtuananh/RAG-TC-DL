@@ -222,6 +222,8 @@ class NumberCheckSettings(_Section):
 
     enabled: bool = True
     max_regen: NonNegative = 1
+    pair_mode: Literal["warn", "enforce"] = "warn"  # warn: cặp số-đơn vị lạ chỉ ghi log
+    units: dict[str, list[str]] = Field(default_factory=dict)  # tên chuẩn -> các cách viết khác
 
 
 class CitationSettings(_Section):

@@ -1,5 +1,7 @@
 """Kiểm số liệu: số trong câu trả lời phải có trong nguồn."""
 
+import pytest
+
 from llm.number_check import unsupported
 
 CTX = "Độ ẩm tương đối: (65 ± 15) %;\nNhiệt độ môi trường: (20 ± 5) oC;\nPhạm vi làm việc đến 1 400 bar.\nSai số ± 3% nhưng không nhỏ hơn ± 0,15 bar."
@@ -61,3 +63,50 @@ def test_formula_quoted_from_the_source_is_not_flagged():
 def test_section_numbers_codes_and_ranges_are_not_arithmetic():
     answer = "Theo QTKĐ 1.021:2014 mục 5.3.2, phạm vi (-40 đến 1 100) °C, ngày 12/2021."
     assert arithmetic(answer, "QTKĐ 1.021:2014 mục 5.3.2 (-40 đến 1 100) °C 12/2021") == []
+
+
+# --- Ghép cặp số + đơn vị (kế hoạch 2026-12-13, Task 1.2) ---
+
+
+@pytest.fixture
+def enforce(settings_override):
+    settings_override({"llm.number_check.pair_mode": "enforce"})
+
+
+@pytest.mark.parametrize(
+    "ctx,answer,expected",
+    [
+        # số có trong nguồn nhưng gắn với đơn vị khác
+        ("Giữ 3 phút; xem mục 5.", "Giữ 5 phút.", ["5 phút"]),
+        ("Phạm vi đến 140 bar.", "Đến 14 MPa.", ["14 MPa"]),
+        # không quy đổi: đổi đơn vị là gắn cờ
+        ("Phạm vi đến 140 bar.", "Đến 140 MPa.", ["140 MPa"]),
+        # đơn vị lan cho cả biểu thức
+        ("Nhiệt độ (20 ± 5) °C.", "Dao động 5 °C quanh 20 oC.", []),
+        ("Phạm vi từ 0,4 đến 60 MPa.", "Tối thiểu 0,4 MPa.", []),
+        ("Van DN 50–65 giữ 4 phút.", "Cỡ DN 65, DN 50 giữ 4 phút.", []),
+        ("Van DN 50 giữ 3 phút.", "Cỡ DN 65.", ["DN 65"]),
+        # đơn vị nằm ở tiêu đề bảng / chú thích
+        ("| DN | Thời gian (phút) |\n|---|---|\n| 50 | 3 |", "Giữ 3 phút.", []),
+        ("Bảng 3 - Thời gian thử, phút\n\n| DN | > 63 bar |\n|---|---|\n| 50 | 3 |", "Giữ 3 phút.", []),
+        ('(Cột "T" = "Thời gian (phút)")\n- DN = 50: T = 3', "Giữ 3 phút.", []),
+        # số ở ô bảng không mang đơn vị mà bảng không nêu
+        ("| DN | Thời gian (phút) |\n|---|---|\n| 50 | 3 |", "Áp suất 3 bar.", ["3 bar"]),
+        # tên viết khác nhau của cùng đơn vị
+        ("Giữ 65 min.", "Giữ 65 phút.", []),
+        ("Tốc độ 1 500 r/min.", "Tốc độ 1500 vòng/phút.", []),
+        ("Nhiệt độ $20\\,^{\\circ}\\mathrm{C}$.", "Ở 20 °C.", []),
+        ("Lưu lượng 5 m^{3}/h, độ ẩm 80 %RH.", "5 m³/h và 80 %RH.", []),
+        ("Đường kính 15 mm.", "Nhỏ hơn 15 mm.", []),
+        ("Chu kỳ 12 tháng.", "Theo QTKĐ 1.061 mục 6.3.2, chu kỳ 12 tháng.", []),
+    ],
+)
+def test_number_must_come_with_its_unit(enforce, ctx, answer, expected):
+    assert unsupported(answer, ctx) == expected
+
+
+def test_warn_mode_keeps_old_verdict_and_logs_new_one(caplog, settings_override):
+    settings_override({"llm.number_check.pair_mode": "warn"})
+    with caplog.at_level("WARNING", logger="llm.number_check"):
+        assert unsupported("Đến 14 MPa.", "Phạm vi đến 14 bar.") == []  # luật cũ: số 14 có trong nguồn
+    assert "14 MPa" in caplog.text

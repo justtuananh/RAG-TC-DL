@@ -130,6 +130,47 @@ llm:
   number_check:                           # số liệu (a ± b, số kèm đơn vị) trong câu trả lời phải có trong nguồn
     enabled: true
     max_regen: 1                          # số lần sinh lại khi có số không có trong nguồn
+    pair_mode: ${NUMBER_CHECK_PAIR_MODE:-warn}   # warn: cặp số+đơn vị chưa thấy chỉ ghi log; enforce: coi là số lạ
+    units:                                # tên chuẩn: [cách viết khác]; không quy đổi giữa các đơn vị
+      phút: [min]
+      giờ: [h]
+      giây: [s]
+      ngày: []
+      tháng: []
+      năm: []
+      "°C": [oC, ℃, ºC, độ C]
+      "%": []
+      "%RH": []
+      MPa: []
+      kPa: []
+      hPa: []
+      Pa: []
+      bar: []
+      mbar: []
+      m: []
+      cm: []
+      mm: []
+      µm: [μm]
+      "mm/min": []
+      "mm/s": []
+      "m/s": []
+      "vòng/phút": [r/min, rpm, v/ph]
+      L: [lít]
+      mL: [ml]
+      "m³": [m3]
+      "m³/h": [m3/h]
+      "L/h": [l/h]
+      "L/min": [l/min, L/phút]
+      kg: []
+      g: []
+      mg: []
+      "kg/h": []
+      V: []
+      mA: []
+      A: []
+      Hz: []
+      kN: []
+      N: []
   citation:                               # khối "Nguồn:" tất định: tên văn bản + mục sâu nhất + trang, bỏ [n] không tồn tại
     enabled: true
     min_keyword_len: 5                    # từ khóa của câu trả lời (khi không có [n] nào) dài tối thiểu N ký tự
