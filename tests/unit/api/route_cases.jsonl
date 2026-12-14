@@ -1,0 +1,94 @@
+{"q": "Phạm vi kiểm định van an toàn là gì?", "mode": "auto", "stub": {"faq": true}, "route": "faq"}
+{"q": "Sai số là gì theo bộ câu hỏi?", "mode": "auto", "stub": {"faq": true}, "route": "faq"}
+{"q": "Câu hỏi trong bộ đáp án", "mode": "auto", "stub": {"faq": true}, "route": "faq"}
+{"q": "Chu kỳ kiểm định van an toàn là bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Van an toàn mấy tháng phải kiểm định lại?", "mode": "auto", "stub": {"kb": true}, "route": "rag"}
+{"q": "Thời gian thử thủy tĩnh tối thiểu của van DN ≤ 50 ở áp suất lớn hơn 63 bar?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Van DN 100, áp suất chỉnh đặt 50 bar, giữ áp thử bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Thử thủy tĩnh van an toàn bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Van DN 700, áp suất chỉnh đặt 20 bar thử bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Điều kiện môi trường khi kiểm định van an toàn?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Để kiểm định áp kế lò xo phạm vi đo (0 đến 10) bar, cấp chính xác 2 thì chuẩn mẫu phải có đặc tính đo lường như thế nào?", "mode": "auto", "route": "standard_requirement"}
+{"q": "Áp kế lò xo phạm vi đo (0 đến 60) bar cấp chính xác 1,6 khi kiểm định theo QTKĐ 1.160 cần chuẩn mẫu có đặc tính đo lường thế nào?", "mode": "auto", "route": "standard_requirement"}
+{"q": "Kiểm định áp kế phạm vi đo (0 đến 100) MPa cấp chính xác 1 thì chuẩn mẫu phải có đặc tính đo lường ra sao?", "mode": "auto", "route": "standard_requirement"}
+{"q": "Để kiểm định áp kế lò xo phạm vi đo (0 đến 10) bar thì chuẩn mẫu phải có đặc tính thế nào?", "mode": "auto", "route": "rag"}
+{"q": "7 % của 150 bar là bao nhiêu?", "mode": "auto", "route": "basic_calc"}
+{"q": "Tính trung bình cộng của 10,2; 10,3; 10,4", "mode": "auto", "route": "basic_calc"}
+{"q": "Giá trị bình quân của 3 lần đo: 20.1, 20.3 và 20.2 là bao nhiêu?", "mode": "auto", "route": "basic_calc"}
+{"q": "Trung bình của -0,2; 0,4 là bao nhiêu?", "mode": "auto", "route": "basic_calc"}
+{"q": "Nhiệt kế thủy tinh chất lỏng có sai số 0,5 °C thì có đạt không?", "mode": "auto", "route": "limit_clarify"}
+{"q": "Nhiệt kế nhúng một phần sai số 0,5 °C có đạt không?", "mode": "auto", "route": "rag"}
+{"q": "sai số 0,5 °C có đạt không?", "mode": "auto", "route": "rag"}
+{"q": "Nhiệt kế sai số 0,5 °C có đạt không?", "mode": "auto", "route": "rag"}
+{"q": "Quy đổi 5 bar sang kPa.", "mode": "auto", "route": "basic_calc"}
+{"q": "Đổi 2,5 MPa ra bar?", "mode": "auto", "route": "unit_convert"}
+{"q": "1000 kPa bằng bao nhiêu bar?", "mode": "auto", "route": "unit_convert"}
+{"q": "Đổi 1 400 bar sang MPa.", "mode": "auto", "route": "basic_calc"}
+{"q": "Tính áp suất chuẩn khi p = 10 bar", "mode": "auto", "stub": {"calc": "ask"}, "route": "approved_formula"}
+{"q": "Tính sai số của áp kế khi số chỉ 10 bar", "mode": "auto", "stub": {"calc": "ask"}, "route": "approved_formula"}
+{"q": "Tính hệ số giãn nở khi nhiệt độ 25 °C", "mode": "auto", "stub": {"calc": "ask"}, "route": "approved_formula"}
+{"q": "Tính sai số của van an toàn khi áp suất mở 10,2 bar và áp suất chỉnh đặt 10 bar", "mode": "auto", "route": "calculation_guide"}
+{"q": "Áp suất 10,2 bar và 10 bar thì sai số quy định tính ra là bao nhiêu?", "mode": "auto", "route": "calculation_guide"}
+{"q": "Tính độ không đảm bảo đo của phép kiểm định với 5 bar, 6 bar", "mode": "auto", "route": "calculation_guide"}
+{"q": "Danh mục có bao nhiêu chuẩn đo áp suất?", "mode": "auto", "stub": {"registry": "answer"}, "route": "registry"}
+{"q": "Phương tiện đo nào thuộc danh mục 877?", "mode": "auto", "stub": {"registry": "answer"}, "route": "registry"}
+{"q": "Cân phân tích dùng chuẩn nào để kiểm định?", "mode": "auto", "stub": {"registry": "answer"}, "route": "registry"}
+{"q": "Đơn vị nào được phép hiệu chuẩn đồng hồ?", "mode": "auto", "stub": {"registry": "answer"}, "route": "registry"}
+{"q": "Những QTKĐ nào liên quan đến đo nhiệt độ?", "mode": "auto", "route": "doc_catalog"}
+{"q": "Những QTKĐ nào liên quan đến khối lượng?", "mode": "auto", "route": "rag"}
+{"q": "Những QTKĐ nào liên quan đến thiết bị có phạm vi làm việc đến 1 400 bar?", "mode": "auto", "route": "doc_catalog"}
+{"q": "Những quy trình nào liên quan đến đo dung tích?", "mode": "auto", "route": "doc_catalog"}
+{"q": "Những thiết bị chuẩn mẫu nào có trong kho tài liệu?", "mode": "auto", "route": "scope_listing"}
+{"q": "Có bao nhiêu thiết bị chuẩn mẫu?", "mode": "auto", "route": "scope_listing"}
+{"q": "Thiết bị chuẩn mẫu nào có trong kho?", "mode": "auto", "route": "rag"}
+{"q": "Liệt kê các thiết bị chuẩn mẫu hiện có", "mode": "auto", "route": "scope_listing"}
+{"q": "Phương tiện kiểm định áp kế pít tông theo QTKĐ 1.159 gồm những gì?", "mode": "auto", "route": "doc_sections"}
+{"q": "Cơ quan biên soạn QTKĐ 1.085 là ai?", "mode": "auto", "route": "doc_sections"}
+{"q": "Chu kỳ kiểm định của van an toàn theo QTKĐ 1.061 là bao lâu?", "mode": "auto", "route": "doc_sections"}
+{"q": "Điều kiện kiểm định bàn tạo áp theo QTKĐ 1.062:2021 là gì?", "mode": "auto", "route": "doc_sections"}
+{"q": "Độ không đảm bảo đo là gì?", "mode": "auto", "route": "doc_sections"}
+{"q": "Theo TCVN 6165, độ không đảm bảo đo là gì?", "mode": "auto", "route": "doc_sections"}
+{"q": "QTKĐ 1.061:2021 dùng để làm gì?", "mode": "auto", "route": "doc_overview"}
+{"q": "QTKĐ 1.085:2017 áp dụng cho những dụng cụ đo dung tích thủy tinh nào?", "mode": "auto", "route": "doc_overview"}
+{"q": "TCVN 6165:1996 là tài liệu gì?", "mode": "auto", "route": "doc_overview"}
+{"q": "QTKĐ 1.062 là quy trình kiểm định gì?", "mode": "auto", "route": "doc_overview"}
+{"q": "QTKĐ 1.037_2021 gồm những mục nào?", "mode": "auto", "route": "doc_overview"}
+{"q": "Theo QTKĐ 1.061:2021 thì quy trình này dùng cho van gì, và giới hạn làm việc tối đa là bao nhiêu bar?", "mode": "auto", "route": "rag"}
+{"q": "Theo QTKĐ 1.061:2021 thì kiểm định được chia ra thành mấy chế độ, cụ thể là những chế độ nào?", "mode": "auto", "route": "rag"}
+{"q": "Theo QTKĐ 1.061:2021 thì van an toàn được hiểu là gì?", "mode": "auto", "route": "rag"}
+{"q": "Áp suất chỉnh đặt trên van an toàn được định nghĩa như thế nào?", "mode": "auto", "route": "rag"}
+{"q": "Khái niệm áp suất đóng đối với van an toàn được hiểu như thế nào?", "mode": "auto", "route": "rag"}
+{"q": "Khi kiểm định van an toàn, khái niệm áp suất xả được hiểu ra sao và nó có vai trò gì trong việc định cỡ kích thước van?", "mode": "auto", "route": "rag"}
+{"q": "Theo anh/chị, khái niệm độ chênh áp ở van an toàn được hiểu như thế nào?", "mode": "auto", "route": "rag"}
+{"q": "Trong quá trình kiểm định van an toàn, kiểm định viên cần tiến hành những nội dung kiểm tra nào?", "mode": "auto", "route": "rag"}
+{"q": "Khi tiến hành kiểm định van an toàn, môi trường xung quanh cần đạt những chỉ tiêu nào về nhiệt độ, độ ẩm và áp suất khí quyển?", "mode": "auto", "route": "rag"}
+{"q": "Đối với van an toàn không được phép tiếp xúc với chất lỏng thì người ta sử dụng môi trường truyền áp suất nào?", "mode": "auto", "route": "rag"}
+{"q": "Đối với các van an toàn còn lại, người ta thường dùng môi chất nào để truyền áp suất?", "mode": "auto", "route": "rag"}
+{"q": "Trong quá trình đấu nối với hệ thống chuẩn mẫu, đối với hệ thống thủy lực thì cần tiến hành công việc gì?", "mode": "auto", "route": "rag"}
+{"q": "Khi kiểm tra bên ngoài van an toàn thì phải xem xét những điểm nào?", "mode": "auto", "route": "rag"}
+{"q": "Theo quy định thì van an toàn bắt buộc phải được thể hiện những ký hiệu, mã hiệu gì?", "mode": "auto", "route": "rag"}
+{"q": "Van an toàn khi đến kỳ kiểm định lại thì kẹp chì cùng dấu niêm phong phải đảm bảo ra sao?", "mode": "auto", "route": "rag"}
+{"q": "Ở mức áp suất nào thì van an toàn buộc phải giữ kín, và khi nào thì nó phải mở ra?", "mode": "auto", "route": "rag"}
+{"q": "Van an toàn cần được thử độ kín cùng khả năng chịu tải tại mức áp suất gấp bao nhiêu lần áp suất lớn nhất theo thiết kế?", "mode": "auto", "route": "rag"}
+{"q": "Van sử dụng hệ thống xả kín thì có bắt buộc thử cả phía đầu ra tại mức áp suất bằng 1,5 lần áp suất lớn nhất theo thiết kế hay không?", "mode": "auto", "route": "rag"}
+{"q": "QTKĐ 1.062:2021 được áp dụng cho những thiết bị nào, và các thiết bị đó hoạt động tới tối đa bao nhiêu bar?", "mode": "auto", "route": "doc_overview"}
+{"q": "Ống đong chia độ cỡ bao nhiêu mL được dùng, và nước cất phải rót tới mức vạch nào?", "mode": "auto", "route": "scope_listing"}
+{"q": "Quy đổi 5 bar sang kPa.", "mode": "calc", "route": "basic_calc"}
+{"q": "Đổi 2,5 MPa ra bar?", "mode": "calc", "route": "unit_convert"}
+{"q": "Tính trung bình cộng của 10,2; 10,3; 10,4", "mode": "calc", "route": "basic_calc"}
+{"q": "7 % của 150 bar là bao nhiêu?", "mode": "calc", "route": "basic_calc"}
+{"q": "Để kiểm định áp kế lò xo phạm vi đo (0 đến 10) bar, cấp chính xác 2 thì chuẩn mẫu phải có đặc tính đo lường như thế nào?", "mode": "calc", "route": "standard_requirement"}
+{"q": "Sai số của van an toàn 10,2 bar so với 10 bar", "mode": "calc", "route": "calc_no_formula"}
+{"q": "QTKĐ 1.061 dùng để làm gì?", "mode": "calc", "route": "calc_no_formula"}
+{"q": "Áp suất chuẩn 10 bar", "mode": "calc", "route": "calc_no_formula"}
+{"q": "Áp suất chuẩn khi p = 10 bar", "mode": "calc", "stub": {"calc": "ask"}, "route": "approved_formula"}
+{"q": "Sai số áp kế 10 bar", "mode": "calc", "stub": {"calc": "ask"}, "route": "approved_formula"}
+{"q": "Hệ số giãn nở ở 25 °C", "mode": "calc", "stub": {"calc": "ask"}, "route": "approved_formula"}
+{"q": "Nhiệt kế thủy tinh chất lỏng sai số 1 °C có đạt không?", "mode": "auto", "route": "limit_clarify"}
+{"q": "Nhiệt kế thủy tinh chất lỏng có sai số 0,3 °C thì kết luận có đạt không?", "mode": "auto", "route": "limit_clarify"}
+{"q": "Sai số 0,2 °C của nhiệt kế thủy tinh chất lỏng có đạt yêu cầu không?", "mode": "auto", "route": "limit_clarify"}
+{"q": "Đổi 3 MPa ra kPa?", "mode": "auto", "route": "unit_convert"}
+{"q": "Đổi 2,5 MPa ra bar?", "mode": "calc", "route": "unit_convert"}
+{"q": "1000 kPa bằng bao nhiêu bar?", "mode": "calc", "route": "unit_convert"}
+{"q": "Áp kế lò xo phạm vi đo (0 đến 60) bar cấp chính xác 1,6 khi kiểm định theo QTKĐ 1.160 cần chuẩn mẫu có đặc tính đo lường thế nào?", "mode": "calc", "route": "standard_requirement"}
+{"q": "Kiểm định áp kế phạm vi đo (0 đến 100) MPa cấp chính xác 1 thì chuẩn mẫu phải có đặc tính đo lường ra sao?", "mode": "calc", "route": "standard_requirement"}

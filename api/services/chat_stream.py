@@ -13,27 +13,24 @@ import re
 import time
 from collections.abc import Iterator
 from dataclasses import replace
-from urllib.parse import quote
 
 from sqlalchemy.orm import Session
 
 from api.schemas import ChatMessage, ChatRequest
+from api.services import answer_router
 from core.degree import fix_degree_text
 from core.latex import fix_latex, restore_formulas
 from core.settings_loader import get_settings
 from knowledge.catalog_codes import parse_codes
 from llm import citations, generator, number_check, required_points
 from llm.guards import (
-    CALC_MODE_NO_FORMULA,
     CALCULATION_GUIDE,
     REFUSAL_SENTENCE,
     enforce_refusal_stop,
-    is_calculation_request,
 )
 from llm.lang_guard import LANGUAGE_FALLBACK, CjkStreamGuard, strip_cjk
 from llm.prompt import build_messages
 from query import (
-    basic_calc,
     chat_calc,
     device_ambiguity,
     doc_catalog,
@@ -42,14 +39,18 @@ from query import (
     extractive,
     faq,
     history_context,
-    kb_answer,
-    limit_clarify,
     multi_document,
     object_scope,
     registry_answer,
+    table_lookup,
+)
+# Handler của answer_router gọi các bộ trả lời này; import ở đây để test patch qua ``chat_stream.<module>``.
+from query import (  # noqa: F401
+    basic_calc,
+    kb_answer,
+    limit_clarify,
     standard_requirement,
     synonyms,
-    table_lookup,
     unit_convert,
 )
 from retrieval import doc_pages, doc_scope, doc_titles, retriever, router
@@ -68,28 +69,6 @@ def _sse(obj: dict) -> str:
         for k, v in obj.items()
     }
     return f"data: {json.dumps(obj, ensure_ascii=False)}\n\n"
-
-
-def _recheck_answer(calc: chat_calc.CalcOutcome) -> str:
-    return (
-        "Đã tính lại bằng công thức đã được phê duyệt (bộ tính Decimal), theo số liệu mới nhất trong hội thoại:\n\n"
-        + "\n\n".join(calc.summary.splitlines())
-        + "\n\nKết quả do bộ tính xác định từ số liệu đầu vào, không theo con số nêu trong câu hỏi. "
-        "Nếu vẫn thấy khác, hãy kiểm tra lại số liệu và đơn vị đầu vào."
-    )
-
-
-def _calc_sources(calc: chat_calc.CalcOutcome) -> list[dict]:
-    """Nguồn của lượt tính lại: đoạn trong chính tài liệu chứa công thức đã tính."""
-    stems = sorted({r["formula"]["source"]["document_id"] for r in calc.results})
-    try:
-        hits = retriever.retrieve_pinned(calc.question, stems)
-    except Exception as exc:  # noqa: BLE001 - không có nguồn vẫn trả kết quả tính
-        logger.warning("Không tìm được nguồn cho kết quả tính lại: %s", exc)
-        return []
-    return _build_sources_payload(
-        [h for h in hits if h.get("payload", {}).get("file_stem") in stems]
-    )
 
 
 def _history_to_prior(history: list[ChatMessage]) -> list[list[str]]:
@@ -423,189 +402,25 @@ def _faq_events(known: faq.FaqAnswer) -> Iterator[str]:
     yield _sse({"type": "done", "answer": answer, "sources": sources})
 
 
-def _pending_formula_answer(message: str, *, forced: bool = False) -> str | None:
-    """Quản trị hỏi tính mà công thức phù hợp còn chờ duyệt: chỉ ra từng công thức kèm link mở thẳng nó.
-    ``forced``: đã biết là câu tính (chế độ Tính toán, hoặc model đã tự tính)."""
-    drafts = chat_calc.pending_matches(message, forced=forced)
-    if not drafts:
-        return None
-    lines = []
-    for d in drafts:
-        title = d["proposal"]["title"].replace("[", "(").replace("]", ")")
-        target = quote(d["source"]["document_id"], safe="") + "/" + quote(d["id"], safe="")
-        lines.append(f"- [{title}](#cong-thuc/{target}) - {d['source']['file']}")
-    return (
-        "Chưa có công thức **đã duyệt** cho phép tính này. Công thức phù hợp đang chờ phê duyệt:\n\n"
-        + "\n".join(lines)
-        + "\n\nMở công thức, kiểm tra đủ năm bước rồi bấm **Duyệt**, sau đó hỏi lại để tính."
-    )
-
-
-def _basic_reply(
-    basic: tuple[str, list[dict]], message: str, *, is_admin: bool, forced: bool
-) -> dict:
-    """Sự kiện ``done`` của bộ tính cơ bản (không có công thức đã duyệt nào khớp).
-
-    Quản trị vẫn được chỉ tới công thức chờ duyệt khớp câu hỏi (như nhánh hướng dẫn tính): kết quả cơ bản
-    trả lời ngay, còn link giúp duyệt công thức của văn bản để lần sau tính đủ nguồn, điều kiện, hiệu chính."""
-    answer, hits = basic
-    pending = _pending_formula_answer(message, forced=forced) if is_admin else None
-    if pending:
-        answer = answer.rstrip() + "\n\n" + pending
-    return {"type": "done", "answer": answer, "sources": _build_sources_payload(hits)}
-
-
 def chat_stream_events(
     req: ChatRequest, db: Session | None = None, *, is_admin: bool = False
 ) -> Iterator[str]:
-    if req.mode == "calc":
-        yield from _calc_mode_events(req, db, is_admin=is_admin)
-        return
-    # "độ kín" → "độ kín (độ tụt áp)": tìm kiếm và LLM thấy đúng tên gọi trong tài liệu.
-    # Bộ câu hỏi - đáp án được ưu tiên trước mọi nhánh: câu khớp một câu trong bộ trả đúng đáp án đó.
-    known = faq.try_faq_answer(req.message)
-    if known is not None:
-        yield from _faq_events(known)
-        return
-    # Bảng tri thức đã duyệt: câu thường gặp trả lời bằng câu mẫu đã duyệt (hỏi lại khi thiếu điều kiện
-    # của bảng tra), không qua LLM; nhận đúng câu người dùng gõ, trước khi thêm tên gọi đồng nghĩa.
-    table = kb_answer.try_kb_answer(req.message)
-    if table is not None:
-        yield _sse(
-            {"type": "done", "answer": table.text, "sources": _build_sources_payload(table.hits)}
+    """Định tuyến câu hỏi (``answer_router``) rồi phát SSE: câu tất định trả ngay, còn lại đi RAG."""
+    ctx = answer_router.RouteContext(req, db, is_admin)
+    decision = answer_router.decide(ctx)
+    if decision.route == "faq":
+        yield from _faq_events(faq.FaqAnswer(decision.answer, decision.hits))
+    elif decision.family == "rag":
+        yield from _rag_events(
+            req.model_copy(update={"message": ctx.expanded}),
+            db,
+            ctx.calc(),
+            ctx.registry_plan(),
+            is_admin=is_admin,
         )
-        return
-    req = req.model_copy(update={"message": synonyms.expand(req.message)})
-    # "Chuẩn mẫu phải có đặc tính đo lường thế nào" cho thiết bị có phạm vi đo + cấp chính xác: phạm vi đo
-    # và giới hạn sai số của chuẩn tính tất định, tỷ số lấy từ bảng phương tiện kiểm định của văn bản.
-    requirement = standard_requirement.try_answer(req.message)
-    if requirement is not None:
-        sources = _build_sources_payload(requirement.hits)
-        yield _sse({"type": "done", "answer": requirement.text, "sources": sources})
-        return
-    turns = _history_to_prior(req.history)
-    history = [tuple(t) for t in turns]
-    # Phép tính cơ bản (trung bình, hiệu...) chỉ là lưới đỡ khi KHÔNG có công thức đã duyệt: công thức
-    # đã duyệt của văn bản được nêu (QTKĐ 1.021: t̄c) giữ nguồn, điều kiện, số hiệu chính của nó. Câu quy đổi
-    # đơn vị thuần không bao giờ đi qua kho công thức (unit_convert vốn đứng trước try_calc).
-    calc_tried, calc = False, None
-    basic = basic_calc.try_basic_calc(req.message, retriever.retrieve)
-    if basic is not None:
-        if unit_convert.try_convert(req.message) is None:
-            calc_tried, calc = True, chat_calc.try_calc(req.message, history=history)
-        if calc is None:
-            yield _sse(_basic_reply(basic, req.message, is_admin=is_admin, forced=False))
-            return
-    # "Có đạt không" mà giới hạn tra bảng theo thông số chưa nêu (loại, độ chia, kiểu nhúng...): hỏi lại.
-    clarify = limit_clarify.try_clarify(req.message, tuple(turns[-1]) if turns else None)
-    if clarify is not None:
-        yield _sse(
-            {
-                "type": "done",
-                "answer": clarify.text,
-                "sources": _build_sources_payload(clarify.hits),
-            }
-        )
-        return
-    # Tính toán chỉ bằng công thức ĐÃ DUYỆT (bộ tính Decimal), không để model tự tính.
-    conv = unit_convert.try_convert(req.message)
-    if conv is not None:
-        yield _sse({"type": "done", "answer": conv.text, "sources": []})
-        return
-    if not calc_tried:
-        calc = chat_calc.try_calc(req.message, history=history)
-    reply = _calc_reply(calc)
-    if reply is not None:
-        yield _sse(reply)
-        return
-    if calc is None and is_calculation_request(req.message):
-        # Chỉ quản trị duyệt được công thức nên chỉ quản trị thấy công thức nháp và link tới nó.
-        pending = _pending_formula_answer(req.message) if is_admin else None
-        yield _sse({"type": "done", "answer": pending or CALCULATION_GUIDE, "sources": []})
-        return
-    # Tầng 1: sổ đăng ký danh mục 877. Câu hỏi chung trả lời xong ở đây (nguyên văn, không qua LLM);
-    # câu hỏi sâu nhận danh sách tài liệu cần tìm (docs/KIEN_TRUC_DANH_MUC_877.md).
-    registry_plan = _registry_plan(req.message, [u for u, _ in turns])
-    if registry_plan is not None and registry_plan.mode == "answer":
-        sources = _build_sources_payload(registry_plan.hits)
-        yield _sse({"type": "done", "answer": registry_plan.text, "sources": sources})
-        return
-    routed_message = _with_registry_hint(req.message, registry_plan)
-    # Câu về cấu trúc tài liệu (liệt kê QTKĐ theo chủ đề; phương tiện, điều kiện, chu kỳ, cơ quan, định nghĩa;
-    # để làm gì / nói về gì / mục lục): trích nguyên văn từ chính tài liệu, không qua LLM. Cụ thể trước, chung sau.
-    for answerer, message in (
-        (doc_catalog.try_catalog_answer, req.message),
-        (
-            doc_catalog.try_scope_listing,
-            req.message,
-        ),  # "những thiết bị chuẩn mẫu nào có trong kho": đủ cả nhóm
-        (doc_sections.try_section_answer, routed_message),
-        (doc_overview.try_document_answer, routed_message),
-    ):
-        direct = answerer(message)
-        if direct is not None:
-            text, hits = direct.text, direct.hits
-            if registry_plan is not None:
-                text, hits = _registry_direct(registry_plan, text, hits)
-            yield _sse({"type": "done", "answer": text, "sources": _build_sources_payload(hits)})
-            return
-    yield from _rag_events(req, db, calc, registry_plan, is_admin=is_admin)
-
-
-def _calc_reply(calc: chat_calc.CalcOutcome | None) -> dict | None:
-    """Sự kiện ``done`` tất định của bộ tính (hỏi lại số liệu, số liệu không hợp lệ, tính lại), hoặc ``None``."""
-    if calc is None:
-        return None
-    if calc.kind in ("ask", "invalid"):
-        return {"type": "done", "answer": calc.text, "sources": []}
-    if calc.kind == "answer" and calc.recheck:
-        # Người dùng báo tính sai / sửa số liệu: trả kết quả của bộ tính, không để model diễn đạt
-        # (model hay xin lỗi rồi nhận con số người dùng nêu là đúng).
-        return {"type": "done", "answer": _recheck_answer(calc), "sources": _calc_sources(calc)}
-    return None
-
-
-def _calc_mode_events(req: ChatRequest, db: Session | None, *, is_admin: bool) -> Iterator[str]:
-    """Chế độ Tính toán (nút trên khung hỏi đáp): chỉ các bộ tính tất định, không trả lời bằng tài liệu.
-
-    Không cần động từ "tính"; không công thức đã duyệt nào khớp thì nói rõ (quản trị thấy công thức chờ duyệt)."""
-    turns = _history_to_prior(req.history)
-    requirement = standard_requirement.try_answer(req.message)
-    if requirement is not None:
-        yield _sse(
-            {
-                "type": "done",
-                "answer": requirement.text,
-                "sources": _build_sources_payload(requirement.hits),
-            }
-        )
-        return
-    history = [tuple(t) for t in turns]
-    # Như chế độ tự động: công thức đã duyệt thắng; bộ tính cơ bản chỉ trả lời khi không công thức nào khớp.
-    calc_tried, calc = False, None
-    basic = basic_calc.try_basic_calc(req.message, retriever.retrieve)
-    if basic is not None:
-        if unit_convert.try_convert(req.message) is None:
-            calc_tried = True
-            calc = chat_calc.try_calc(req.message, history=history, forced=True)
-        if calc is None:
-            yield _sse(_basic_reply(basic, req.message, is_admin=is_admin, forced=True))
-            return
-    conv = unit_convert.try_convert(req.message)
-    if conv is not None:
-        yield _sse({"type": "done", "answer": conv.text, "sources": []})
-        return
-    if not calc_tried:
-        calc = chat_calc.try_calc(req.message, history=history, forced=True)
-    if calc is None:
-        pending = _pending_formula_answer(req.message, forced=True) if is_admin else None
-        yield _sse({"type": "done", "answer": pending or CALC_MODE_NO_FORMULA, "sources": []})
-        return
-    reply = _calc_reply(calc)
-    if reply is not None:
-        yield _sse(reply)
-        return
-    yield from _rag_events(req, db, calc, None, is_admin=is_admin)
+    else:
+        sources = _build_sources_payload(decision.hits)
+        yield _sse({"type": "done", "answer": decision.answer, "sources": sources})
 
 
 def _rag_events(
@@ -786,7 +601,7 @@ def _rag_events(
         # Model tự tính dù prompt cấm (7B cộng 10,2 + ... + 10,1 thành 52): không đưa kết quả đó ra.
         # Chỉ bộ tính Decimal với công thức đã duyệt được tính; quản trị thấy công thức chờ duyệt.
         logger.warning("Câu trả lời có phép tính của model, số không có trong nguồn: %s", computed)
-        pending = _pending_formula_answer(req.message, forced=True) if is_admin else None
+        pending = answer_router.pending_formula_answer(req.message, forced=True) if is_admin else None
         yield _sse({"type": "done", "answer": pending or CALCULATION_GUIDE, "sources": []})
         return
     body, bad_numbers = _verify_numbers(
