@@ -139,6 +139,9 @@ A lower layer never imports a higher one;
   Create the first account with `python scripts/create_admin.py`; after that the admin manages accounts in the "Quản trị" tab (`api/routes/users.py`: create, change role, lock, reset password; accounts are never deleted, at least one active admin stays, an admin cannot demote or lock itself).
   `GET /api/documents/{id}/download` returns the original upload (same format) as an attachment named after the display name.
   Each SSE source carries `quote` (`retrieval/quote.py`): its matched children plus the formula each one refers to (a "trong đó" definition line brings the formula above it, a lead-in ending in ":" the formula after it), shown in the panel's "Đoạn trả lời" box.
+- `api/services/answer_router.py` - một bộ định tuyến duy nhất: danh sách handler có thứ tự (`AUTO`, `CALC`), handler đầu tiên trả lời được thì thắng, còn lại đi RAG; thêm nhánh mới bằng cách thêm handler và ≥ 3 câu vào `tests/unit/api/route_cases.jsonl` (`make route-eval`).
+  `api/services/chat_stream.py` chỉ phát SSE và chạy `_rag_events`; Gradio không dùng router.
+  `api/services/route_log.py` ghi mỗi câu hỏi qua API một dòng vào `chat_route_log` (migration 020; `routing.log`, giữ 180 ngày, `store_question`), gồm nhánh, handler đã xét, tài liệu, cờ kiểm tra; `done` có thêm `route`, `family`, `request_id`.
 - `api/services/chat_stream.py` — **chat chỉ còn nhánh văn bản**: câu hỏi đi thẳng
   `retrieve` → `build_messages` → `stream_ollama`, không còn bộ phân loại intent hay
   nhánh `data`/`mixed`. SSE event: `status` | `sources` | `delta` | `done{answer,sources}` |

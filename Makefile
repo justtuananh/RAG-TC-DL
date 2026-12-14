@@ -1,4 +1,4 @@
-.PHONY: up down logs pull-model index rebuild status eval answer-eval lint lint-all fmt fidelity test-unit check test-int smoke test test-ruby db-upgrade db-downgrade db-backup migrate-documents db-check seed-knowledge generate-procedures
+.PHONY: up down logs pull-model index rebuild status eval answer-eval lint lint-all fmt fidelity test-unit check test-int smoke test test-ruby route-eval db-upgrade db-downgrade db-backup migrate-documents db-check seed-knowledge generate-procedures
 
 # ── Khởi động ────────────────────────────────────────────────────────────────
 up:
@@ -48,6 +48,11 @@ clean-volumes:
 # Chạy eval retrieval (chạy trên host, cần 4 service Docker đang chạy)
 eval:
 	$(PY) -m evaluation.run_eval --mode hybrid
+
+# Câu mẫu định tuyến đi đúng nhánh (offline, đã nằm trong `make check`). Trên stack đang chạy:
+# python -m evaluation.chat_run --cases tests/unit/api/route_cases.jsonl --out routes.jsonl --check-routes
+route-eval:
+	$(PY) -m pytest tests/unit/api/test_answer_router.py -q
 
 # Eval CHẤT LƯỢNG CÂU TRẢ LỜI (coverage/citation/refusal/ảo giác) với models.llm_chat.
 # Cần 4 service + đã pull model (make pull-model). So model khác: --model a,b.
