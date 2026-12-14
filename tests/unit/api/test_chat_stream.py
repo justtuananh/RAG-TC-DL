@@ -1118,3 +1118,21 @@ def test_missing_required_point_is_appended_verbatim_before_the_source_list(monk
     added = f"Bổ sung theo nguồn [1]: «{seal}»"
     assert added in answer
     assert answer.index("Áp suất thử") < answer.index(added) < answer.index("Nguồn:")
+
+
+def test_method_question_is_answered_from_documents_even_with_formula_numbers(monkeypatch):
+    """Công thức trong tài liệu có hằng số ("× 100"): câu hỏi phương pháp không bị coi là model tự tính."""
+    answer = 'Sai số tương đối: δ = Δ / P × 100 [1].'
+    monkeypatch.setattr('llm.generator.stream_ollama', lambda messages: iter([answer]))
+    monkeypatch.setattr(
+        'retrieval.retriever.retrieve',
+        lambda q: [_hit('QTKD_1.160', 'Sai số tương đối được xác định theo công thức.')],
+    )
+    events = _events(
+        list(
+            chat_stream.chat_stream_events(
+                ChatRequest(message='Phương pháp xác định sai số thiết bị đo áp suất số?'), None
+            )
+        )
+    )
+    assert '× 100' in events[-1]['answer']

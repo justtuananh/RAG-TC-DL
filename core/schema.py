@@ -308,6 +308,10 @@ class CalcSettings(_Section):
     min_title_coverage: Annotated[float, Field(ge=0, le=1)] = 0.75
     # hỏi cách tính / công thức là gì: để RAG trích tài liệu, không hỏi lại số liệu
     explain_pattern: str = r"cách tính|công thức|như thế nào|thế nào|là gì|ý nghĩa|tại sao|vì sao"
+    # "phương pháp xác định ..." không kèm số liệu: câu hỏi về tài liệu, không phải yêu cầu tính
+    method_pattern: str = r"phương pháp|cách (tính|xác định)"
+    # công thức tên chung chỉ dùng khi câu nêu mã tài liệu hoặc đủ tên công thức (không chen vào phép cơ bản)
+    generic_title_pattern: str = r"trung bình|hồi quy|độ lệch chuẩn"
     # "X là bao nhiêu khi thu được 10,2; 10,3; ...": hỏi giá trị kèm ít nhất min_given_values số liệu cũng là câu tính
     value_question_pattern: str = r"\b(bao nhiêu|bằng mấy)\b"
     min_given_values: Positive = 2

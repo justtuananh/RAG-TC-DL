@@ -129,3 +129,18 @@ VRAM: 7428 MiB khi nghỉ, đỉnh 7508 / 8192 MiB (lấy mẫu 2 s). Ollama 100
 2. Người đo lường điền đơn vị, điều kiện, ca thử cho nhóm "thiếu đơn vị" và "cần gõ tay" mà bộ đo cần
    (071-tb, 071-rel, 159-tau).
 3. Đưa bộ chấm qua API vào `evaluation/calc_eval.py` nếu muốn đo lại định kỳ.
+
+## Đã sửa sau lượt thử (cùng ngày)
+
+Công thức tên chung chỉ còn dùng khi câu nêu mã tài liệu hoặc đủ tên công thức; câu hỏi phương pháp không kèm số
+liệu đi tài liệu; trung bình nhận dãy ngăn bằng dấu cách. Đo offline (truy hồi và model viết câu trả lời giả,
+`qwen3.5:9b-iq4xs-text` trích số trên CPU), dev (66) / giữ kín (28):
+
+| Kho công thức | main | bản sửa |
+|---|---|---|
+| Đủ công thức chuẩn | 54 / 22 | 55 / 23 |
+| 45 công thức đã duyệt thử (bản sao offline) | 27 / 9 | 29 / 11 |
+| Rỗng (như máy chủ) | 22 / 9 | 23 / 10 |
+
+Không câu nào đang đúng bị hỏng. D43, D56, H37, H21 đúng ở chế độ 45 công thức. 293 câu hồi quy: kho rỗng không
+đổi; hai chế độ còn lại mỗi chế độ đổi đúng 1 câu hỏi phương pháp (trước đòi số liệu, nay đi tài liệu).

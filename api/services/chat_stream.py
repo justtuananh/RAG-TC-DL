@@ -618,8 +618,11 @@ def _rag_events(
             body = quoted
             _mark(info, "rag.refusal_extractive", "trich_nguyen_van")
     allowed_extra = req.message + "\n" + "\n".join(u for u, _ in prior)
+    # Câu hỏi phương pháp (không đưa số liệu): công thức và hằng số trong lời giải không phải model tự tính.
     computed = (
-        [] if calc_answer else number_check.arithmetic(body, context_str + "\n" + allowed_extra)
+        []
+        if calc_answer or chat_calc.is_method_question(req.message)
+        else number_check.arithmetic(body, context_str + "\n" + allowed_extra)
     )
     if computed:
         # Model tự tính dù prompt cấm (7B cộng 10,2 + ... + 10,1 thành 52): không đưa kết quả đó ra.

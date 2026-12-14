@@ -478,6 +478,40 @@ def _wants_calc(message: str, cfg) -> bool:
     )
 
 
+def is_method_question(message: str) -> bool:
+    """Hỏi phương pháp / cách xác định mà không đưa số liệu nào: câu hỏi về tài liệu, không phải yêu cầu tính."""
+    pattern = get_settings().calc.method_pattern
+    return bool(re.search(pattern, message, re.IGNORECASE)) and not _given_values(message)
+
+
+# Ký hiệu có gạch ngang trên đầu ("t̄c") trong tên công thức: người hỏi không gõ được, không bắt buộc phải có.
+_OVERLINED = re.compile(r"\S*[\u0304\u0305]\S*")
+
+
+def _named_in_full(title: str, words: set[str]) -> bool:
+    plain = _OVERLINED.sub(" ", unicodedata.normalize("NFD", title))
+    return _title_words(unicodedata.normalize("NFC", plain)) <= words
+
+
+def _generic_applies(message: str, formulas: list[dict], cfg) -> list[dict]:
+    """Công thức tên chung ("Trung bình ...", "Hệ số chặn hồi quy") trùng chữ với nhiều phép tính thường: chỉ dùng
+    khi câu nêu mã văn bản (đã lọc theo văn bản đó) hoặc đủ mọi từ của tên công thức."""
+    words = _tokens(message, min_len=1)
+    specific = [
+        f
+        for f in formulas
+        if not re.search(cfg.generic_title_pattern, f["proposal"].get("title", ""), re.IGNORECASE)
+        or _named_in_full(f["proposal"]["title"], words)
+    ]
+    if len(specific) == len(formulas):
+        return formulas
+    try:
+        return formulas if router.names_number(message) else specific
+    except Exception as exc:  # noqa: BLE001 - không xác định được tài liệu thì xét mọi công thức như cũ
+        logger.warning("Không xác định được tài liệu câu hỏi nêu: %s", exc)
+        return formulas
+
+
 def _of_named_documents(message: str, formulas: list[dict]) -> list[dict]:
     """Câu hỏi nêu mã văn bản (QTKĐ/QTHC 1.021) thì chỉ công thức của văn bản đó được dùng, kể cả khi văn bản đó
     chưa có công thức nào được duyệt: không mượn công thức cùng tên của văn bản khác (QTHC 1.021 cho QTKĐ 1.021).
@@ -948,7 +982,9 @@ def try_calc(
         message = f"{turns[-1][0]}\n{message}"
     if not forced and not _wants_calc(message, cfg):
         return None
-    if not forced and re.search(cfg.explain_pattern, message, re.IGNORECASE):
+    if not forced and (
+        re.search(cfg.explain_pattern, message, re.IGNORECASE) or is_method_question(message)
+    ):
         return None
     try:
         formulas = (registry or Registry()).approved()
@@ -956,7 +992,7 @@ def try_calc(
         logger.warning("Không đọc được kho công thức: %s", exc)
         return None
     formulas = _of_named_documents(message, formulas) if formulas else []
-    cands = _rank(message, formulas, cfg) if formulas else []
+    cands = _rank(message, _generic_applies(message, formulas, cfg), cfg) if formulas else []
     if not cands:
         return None
     if not _NUMBER.search(message):  # chỉ nêu tên công thức: hỏi đủ số liệu của công thức khớp nhất

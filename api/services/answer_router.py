@@ -270,6 +270,8 @@ def _approved_formula(ctx: RouteContext) -> Decision | None:
 def _calculation_guide(ctx: RouteContext) -> Decision | None:
     if ctx.calc() is not None or not is_calculation_request(ctx.expanded):
         return None
+    if chat_calc.is_method_question(ctx.expanded):
+        return None
     # Chỉ quản trị duyệt được công thức nên chỉ quản trị thấy công thức nháp và link tới nó.
     pending = pending_formula_answer(ctx.expanded) if ctx.is_admin else None
     return Decision("calculation_guide", "tu_choi", pending or CALCULATION_GUIDE, [])

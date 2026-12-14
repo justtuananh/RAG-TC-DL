@@ -181,7 +181,7 @@ _MEAN_LIST = re.compile(rf'{_MEAN_ITEM}(?:(?:\s*;\s*|,\s+|\s+va\s+){_MEAN_ITEM})
 _MEAN_LEAD_ADJACENT = re.compile(r'(?:\b(?:cua|la|gom)|:)[\s:(]*$')
 _MEAN_LEAD_NARROW = re.compile(
     r'(?::|\b(?:lan luot|cac gia tri|(?:cac|\d+) lan (?:do|doc)|so doc|ket qua|do duoc|thu duoc|doc duoc'
-    r'|cac so))(?P<gap>[^\d]*)$'
+    r'|cac so(?!\s+doc)))(?P<gap>[^\d]*)$'
 )
 _MEAN_LEAD_CHARS = 12
 _MEAN_LEAD_FILLER = re.compile(
@@ -386,6 +386,25 @@ def _between_mean_and_list(text, found):
     return found.end(), after.start() if after else found.end()
 
 
+# Dãy chỉ ngăn bằng dấu cách ("100 200 300 bar"): từ ba số, không kề dấu ngăn khác hay dấu âm.
+_SPACE_LIST = re.compile(r'(?<![\w.,+-])\d+(?:[.,]\d+)?(?: \d+(?:[.,]\d+)?){2,}(?![\w.,])')
+_NUMBER_TOKEN = re.compile(NUMBER)
+
+
+def _split_space_list(text):
+    """Viết dãy ngăn bằng dấu cách thành dãy ngăn bằng ';' khi không mơ hồ: ``query.numbers`` cũng đọc đó là các số
+    riêng ("1 000 2 000" là hai số, không đụng) và trước dãy không có ',' / ';' (dãy trộn hai kiểu ngăn)."""
+
+    def split(found):
+        run = found.group(0)
+        mixed = re.search(r'\d\s*[,;]\s*$', text[: found.start()])
+        if mixed or _NUMBER_TOKEN.findall(run) != run.split():
+            return run
+        return run.replace(' ', '; ')
+
+    return _SPACE_LIST.sub(split, text)
+
+
 def _mean(text, message=''):
     """Trung bình cộng của dãy số người dùng liệt kê khi ý định rõ; None nếu không chắc hoặc sai ngữ cảnh.
 
@@ -407,7 +426,7 @@ def _mean(text, message=''):
         return None
     if _asks_other_quantity(text) or _MEAN_KIND.search(text) or _MEAN_SELECT.search(text):
         return None
-    clean = _DOCUMENT_CODE.sub(' ', text)
+    clean = _split_space_list(_DOCUMENT_CODE.sub(' ', text))
     lists = list(_MEAN_LIST.finditer(clean))
     if len(lists) != 1:
         return None
