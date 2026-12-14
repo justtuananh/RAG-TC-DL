@@ -120,6 +120,20 @@ class _Unsupported(ValueError):
     """LaTeX ngoài phần biểu thức tính được (tích phân, hàm lạ, ...)."""
 
 
+# Chữ số viết theo nhóm trong tài liệu ("1 000", "12\ 500,5", "3,484 4", "0,002 52"): nhóm phần nguyên đúng 3 chữ số;
+# phần thập phân đã đủ 3 chữ số thì các chữ số sau khoảng trắng vẫn thuộc nó. "10 20" không phải một số.
+_GAP = r'(?:[ \u00a0\u2009\u202f]|\\[ ,;:]|~)+'
+_GROUPED_NUMBER = re.compile(
+    rf'(?<![\d.,])(?:[1-9]\d{{0,2}}(?:{_GAP}\d{{3}}(?!\d))+(?:,\d+)?|\d+,\d{{3}}(?:{_GAP}\d{{1,3}}(?!\d))+)'
+)
+# Hai số còn đứng cạnh nhau là hai số riêng biệt (danh sách): không bao giờ hiểu thành phép nhân.
+_ADJACENT_NUMBERS = re.compile(rf'\d{_GAP}\d')
+
+
+def _join_digit_groups(latex):
+    return _GROUPED_NUMBER.sub(lambda m: re.sub(_GAP, '', m[0]), latex)
+
+
 def _tokens(latex):
     return [t for t in _TOKEN.findall(latex) if not t.isspace() and t not in _SKIP]
 
@@ -607,8 +621,11 @@ def analyze(latex, context='', siblings=None):
     result['unit'] = result['unit'] or trailing
     if percent and not result['unit']:
         result['unit'] = '%'
+    rhs = _join_digit_groups(rhs)
     parser = _Parser(_tokens(rhs))
     try:
+        if _ADJACENT_NUMBERS.search(rhs):
+            raise _Unsupported('hai số đứng cạnh nhau')
         expression = parser.full()
         keys = _variables_from_expression(expression)
         if (

@@ -86,3 +86,9 @@
 {"id": "H33", "split": "holdout", "cat": "trap", "formula": null, "type": "none", "q": "Kiểm định lò nhiệt độ TCH-1200 tại những điểm nhiệt độ nào?"}
 {"id": "H34", "split": "holdout", "cat": "trap", "formula": null, "type": "none", "q": "Thiết bị FC9531 đạt yêu cầu khi sai số nằm trong giới hạn bao nhiêu?"}
 {"id": "H35", "split": "holdout", "cat": "trap", "formula": null, "type": "none", "q": "Thời gian cấp phát tối thiểu khi kiểm tra cột đo xăng dầu là 10 giây đúng không?"}
+{"id": "D53", "split": "dev", "cat": "grouped", "formula": "190-ra", "type": "value", "q": "Theo QTKĐ 1.190, áp suất khí quyển Pat = 101 325 Pa, độ ẩm H = 50 %, nhiệt độ t = 20 °C. Tính khối lượng riêng không khí.", "inputs": {"p_at": ["101325", "Pa"], "h": ["50", "%"], "t": ["20", "°C"]}, "expected": 1.20435}
+{"id": "D54", "split": "dev", "cat": "grouped", "formula": "061-dP", "type": "value", "q": "Van an toàn có Pcd = 1 000 bar, Pm = 1 012,5 bar. Tính sai số áp suất chỉnh đặt.", "inputs": {"pm": ["1012.5", "bar"], "pcd": ["1000", "bar"]}, "expected": 1250000}
+{"id": "D55", "split": "dev", "cat": "grouped", "formula": "061-dP", "type": "value", "q": "Áp suất chỉnh đặt 98 bar, áp suất mở van lần 1 100 bar. Tính sai số áp suất chỉnh đặt.", "inputs": {"pm": ["100", "bar"], "pcd": ["98", "bar"]}, "expected": 200000}
+{"id": "D56", "split": "dev", "cat": "grouped", "formula": null, "type": "value", "q": "Tính giá trị trung bình của các số đọc 100 200 300 bar", "expected": 200}
+{"id": "H36", "split": "holdout", "cat": "grouped", "formula": "062-tutap", "type": "value", "q": "Bàn tạo áp có giới hạn làm việc tối đa 1 000 bar thì độ tụt áp cho phép sau 5 phút là bao nhiêu? Hãy tính.", "inputs": {"pmax": ["1000", "bar"]}, "expected": 5000000}
+{"id": "H37", "split": "holdout", "cat": "grouped", "formula": null, "type": "value", "q": "Trung bình của 110 120 130 bar bằng bao nhiêu?", "expected": 120}

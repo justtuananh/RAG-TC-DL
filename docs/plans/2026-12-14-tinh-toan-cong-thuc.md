@@ -133,3 +133,21 @@ trên mã mốc.
   không? Hiện là không, bản này giữ nguyên.
 - Chênh lệch giữa hai số khác đơn vị (4 bar và 390 kPa): hiện cố ý không đoán; có muốn tự quy đổi không?
 - Biến có đơn vị mà câu hỏi không ghi đơn vị: hiện hỏi lại (trừ 1, %, và nay thêm pH). Giữ vậy?
+
+## 7. Sửa đọc số viết theo nhóm chữ số (sau PR #17)
+
+- `formula_registry/analyze.py`: "3,484 4", "0,002 52", "1 000", "12\ 500,5" là một số; hai số còn đứng cạnh nhau thì
+  không tạo biểu thức (trước đây hiểu thành phép nhân).
+- `query/numbers.py`: "100 200 300" (từ ba nhóm, không nhóm nào "000") và "lần 1 100 bar" không còn bị gộp.
+  Hai nhóm ("200 250") vẫn đọc là một số, như "101 325 Pa".
+
+Thêm 6 câu nhóm `grouped` (D53-D56, H36, H37) và công thức `190-ra`; đo cùng bộ câu trên `0fb89133` và bản sửa:
+
+| | main | bản sửa |
+|---|---|---|
+| Hỏi đáp đúng, dev | 51/66 | 52/66 |
+| Hỏi đáp đúng, giữ kín | 19/28 | 19/28 |
+| Trích biểu thức | 30/33 | 31/33 |
+
+Còn sai trong nhóm mới: D56, H37 (phép trung bình cơ bản chưa nhận dãy cách nhau bằng khoảng trắng), H36 (ra đúng
+50 bar nhưng qua phép cơ bản nên bộ chấm tính là sai).

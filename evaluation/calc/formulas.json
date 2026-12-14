@@ -747,5 +747,31 @@
     "min": 0
    }
   ]
+ },
+ {
+  "key": "190-ra",
+  "doc": "2023._QTKD_1.190_2023_DPI_610_ND_24.01.24",
+  "section": "4 Điều kiện và chuẩn bị kiểm định",
+  "latex": "ρ_{a}=\\frac{3,484 4×P_{at}-H×\\left( 0,002 52×t-0,020 582 \\right)}{1 000×\\left( t+273,15 \\right)}",
+  "title": "Khối lượng riêng của không khí",
+  "expression": "(3.4844*p_at-h*(0.00252*t-0.020582))/(1000*(t+273.15))",
+  "unit": "kg/m3",
+  "variables": [
+   {
+    "key": "p_at",
+    "label": "Áp suất khí quyển",
+    "unit": "Pa"
+   },
+   {
+    "key": "h",
+    "label": "Độ ẩm tương đối của môi trường không khí",
+    "unit": "%"
+   },
+   {
+    "key": "t",
+    "label": "Nhiệt độ môi trường không khí",
+    "unit": "°C"
+   }
+  ]
  }
 ]
