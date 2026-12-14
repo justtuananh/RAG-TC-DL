@@ -1668,3 +1668,69 @@ def test_plain_reading_is_never_used_as_an_error_quantity(monkeypatch):
     )
     q = "Số chỉ 2,05 bar; giá trị chuẩn 2,00 bar. Tính sai số tương đối."
     assert chat_calc.try_calc(q, registry=FakeRegistry([formula])) is None
+
+
+def _generic_formula(title="Trung bình chỉ thị áp kế kiểm — QTKĐ 1.160"):
+    return {
+        "id": "M1",
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": "QTKD_1.160.docx", "section": "PL", "document_id": "QTKD_1.160"},
+        "proposal": {
+            "title": title,
+            "expression": "mean(readings)",
+            "unit": "Pa",
+            "variables": [
+                {"key": "readings", "label": "Giá trị chỉ thị", "unit": "Pa", "kind": "series"}
+            ],
+            "conditions": [],
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Tính giá trị trung bình của các giá trị chỉ thị 100 200 300 bar",
+        "Áp kế có giá trị chỉ thị 9,8 MPa, giá trị chuẩn 10 MPa. Tính sai số tương đối.",
+    ],
+)
+def test_generically_named_formula_needs_to_be_named(q):
+    assert chat_calc.try_calc(q, registry=FakeRegistry([_generic_formula()])) is None
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Theo QTKĐ 1.160, tính trung bình giá trị chỉ thị",
+        "Tính trung bình chỉ thị áp kế kiểm",
+    ],
+)
+def test_generically_named_formula_answers_when_named(monkeypatch, q):
+    _llm(monkeypatch, {})
+    monkeypatch.setattr(chat_calc.router, "names_number", lambda m: "1.160" in m)
+    monkeypatch.setattr(chat_calc.router, "route_files", lambda m: ["QTKD_1.160"])
+    assert chat_calc.try_calc(q, registry=FakeRegistry([_generic_formula()])).kind == "ask"
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Phương pháp xác định sai số áp suất chỉnh đặt van an toàn?",
+        "Cách xác định sai số áp suất chỉnh đặt của van an toàn theo QTKĐ 1.061:2021?",
+    ],
+)
+def test_method_question_without_data_is_not_a_calculation(q):
+    assert chat_calc.is_method_question(q)
+    assert chat_calc.try_calc(q, registry=FakeRegistry([_formula()])) is None
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "Phương pháp xác định sai số khi áp suất mở van 42 bar, chỉnh đặt 40 bar, được bao nhiêu?",
+        "Tính sai số áp suất chỉnh đặt",
+    ],
+)
+def test_question_with_data_or_no_method_word_is_not_a_method_question(q):
+    assert not chat_calc.is_method_question(q)

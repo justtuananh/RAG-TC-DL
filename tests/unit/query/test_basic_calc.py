@@ -690,3 +690,30 @@ def test_reading_error_asked_without_absolute_or_relative():
         'Tính sai số của phép đo khi số chỉ là 50,5 và giá trị chuẩn là 50', lambda q: []
     )
     assert '**0,5**' in answer
+
+
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        ("Tính giá trị trung bình của các số đọc 100 200 300 bar", "**200 bar**"),
+        ("Trung bình của 110 120 130 bar bằng bao nhiêu?", "**120 bar**"),
+        ("Trung bình của 10,2 10,3 10,4 là bao nhiêu?", "**10,3**"),
+    ],
+)
+def test_mean_of_a_space_separated_list(q, expected):
+    assert expected in try_basic_calc(q, lambda q: [])[0]
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        # hai số: "200 250" đọc là một số như "101 325 Pa"; nhóm nghìn; trộn dấu phẩy và dấu cách
+        "Trung bình của 200 250 bar là bao nhiêu?",
+        "Trung bình của 1 000 2 000 bar là bao nhiêu?",
+        "Trung bình của 10, 20 30 40 là bao nhiêu?",
+        "Trung bình của 10 20 30, 40 là bao nhiêu?",
+        "Trung bình của -10 20 30 là bao nhiêu?",
+    ],
+)
+def test_mean_of_an_ambiguous_space_list_is_left_alone(q):
+    assert try_basic_calc(q, lambda q: []) is None
