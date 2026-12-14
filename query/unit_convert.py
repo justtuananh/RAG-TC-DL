@@ -27,7 +27,7 @@ _BY_LOWER |= {k: v for k, v in _UNIT_ALIASES.items() if v in UNITS}
 _UNIT = "|".join(re.escape(u) for u in sorted(_BY_LOWER, key=len, reverse=True))
 _NUM = rf"({NUMBER})"
 _END = r"(?![\w/.]*\w)"  # đơn vị không được dính tiếp chữ/số/'/' (tránh "bar" trong "barrel", "m" trong "mm/s")
-_NUMBER_ANY = re.compile(NUMBER)
+_NUMBER_ANY = re.compile(rf"(?<![A-Za-z])(?:{NUMBER})")  # "3" trong "m3/h" không phải số liệu
 
 
 @dataclass(frozen=True)
@@ -37,14 +37,19 @@ class Conversion:
 
 def _patterns() -> list[re.Pattern]:
     verbs = get_settings().calc.convert_verbs
-    pre = r"(?:hãy\s+|vui lòng\s+|giúp\s+|cho\s+(?:tôi|mình)\s+)*"
+    pre = r"(?:hãy\s+|vui lòng\s+|giúp\s+|cho\s+(?:tôi|mình)\s+|áp suất\s+|giá trị\s+)*"
     return [
         re.compile(
             rf"^\W*{pre}(?:{verbs})\s+{_NUM}\s*({_UNIT}){_END}\s+(?:sang|ra|thành|về|qua)\s+({_UNIT}){_END}\W*$",
             re.I,
         ),
         re.compile(
-            rf"^\W*{pre}{_NUM}\s*({_UNIT}){_END}\s+(?:bằng|=|là|tương đương)\s+bao nhiêu\s+({_UNIT}){_END}\W*$",
+            rf"^\W*{pre}{_NUM}\s*({_UNIT}){_END}\s+(?:bằng|=|là|tương đương|tương ứng(?:\s+với)?)\s+bao nhiêu\s+({_UNIT}){_END}\W*$",
+            re.I,
+        ),
+        re.compile(
+            rf"^\W*{pre}{_NUM}\s*({_UNIT}){_END}\s+(?:{verbs})\s+(?:sang|ra|thành)\s+({_UNIT}){_END}"
+            r"(?:\s+(?:là|được|bằng)\s+bao nhiêu)?\W*$",
             re.I,
         ),
         re.compile(

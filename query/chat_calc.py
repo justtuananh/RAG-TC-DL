@@ -19,7 +19,7 @@ import json
 import logging
 import re
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal, InvalidOperation
 
 from core.settings_loader import get_settings
@@ -68,6 +68,8 @@ class CalcOutcome:
         ""  # câu hỏi đã ghép với lượt hỏi lại số liệu: dùng để tìm nguồn và hỏi LLM (answer)
     )
     recheck: bool = False  # lượt "tính sai / tính lại": trả lời tất định, không qua LLM
+    steps: str = ""  # công thức của tài liệu, số liệu và phép thay số, nối vào câu trả lời (answer)
+    matched: bool = False  # ask: đã gán được ít nhất một số liệu vào công thức
 
 
 # Chữ Hy Lạp → tên, cùng bảng với bộ phân tích công thức (``analyze.GREEK_NAME``: Δ/∆, µ/μ, κ, ξ, ζ...) để chat và
@@ -222,7 +224,7 @@ def _norm_unit(raw: object) -> str | None:
 
 # Biến không thứ nguyên (% hoặc 1): câu hỏi không ghi đơn vị thì nhận chính đơn vị của biến. Biến có thứ nguyên
 # (Pa, bar, °C...) không bao giờ được đoán đơn vị.
-_UNITLESS_DEFAULT = frozenset({"1", "%"})
+_UNITLESS_DEFAULT = frozenset({"1", "%", "pH"})
 
 
 def _resolve_unit(given: object, var_unit: str) -> str | None:
@@ -571,6 +573,30 @@ def _shown(key: str) -> str:
     return f" (ký hiệu {sym})" if sym != key else ""
 
 
+# Biến là một đại lượng sai lệch: số đọc hay giá trị chuẩn trần không được gán vào.
+_ERROR_LABEL = re.compile(r"(?:sai so|sai lech|do lech)\b")
+_ERROR_WORD = re.compile(r"sai|lech|delta")
+_READING_WORD = re.compile(r"so chi|so doc|chi thi|gia tri chuan")
+
+
+def _not_an_error_value(v: dict, value: str, text: str, style: str | None) -> bool:
+    """Biến "sai số ..." được gán một số mà chữ đứng trước (tính từ số liền trước) nói đó là số chỉ / giá trị chuẩn."""
+    if not _ERROR_LABEL.match(_fold(v.get("label", ""))):
+        return False
+    text = normalize_minus(text)
+    style = style or _dot_style(text)
+    done, reading, target = 0, False, Decimal(value)
+    for m in _NUMBER_TOKEN.finditer(text):
+        read = _read_number(m.group(), style)
+        if read is not None and abs(read) == abs(target):
+            before = _fold(text[done : m.start()])
+            if _ERROR_WORD.search(before):
+                return False
+            reading = reading or bool(_READING_WORD.search(before))
+        done = m.end()
+    return reading
+
+
 def _extract(
     message: str, cands: list[dict], cfg, style: str | None = None, verbatim: str | None = None
 ) -> dict[str, dict[str, tuple[str, str]]]:
@@ -628,10 +654,13 @@ def _extract(
         rejected = (
             False  # có số kèm đơn vị model ghi nhưng sai loại: giữ mục (rỗng) để biết đã bị loại
         )
+        misread = False
         for v in f["proposal"]["variables"]:
             e = got.get(_key(v["key"]))
             if e is None and _label_head(v):
                 e = got.get(_label_head(v))
+            if isinstance(e, (str, list)):
+                e = {"value": e}
             if not isinstance(e, dict):
                 continue
             given = e.get("unit")
@@ -665,7 +694,14 @@ def _extract(
                 # biến không thứ nguyên (% / 1) mới lấy đơn vị mặc định, biến có thứ nguyên thì thiếu → hỏi lại.
                 unit = _resolve_unit(None, v["unit"])
             if value is not None and unit:
+                misread = misread or (
+                    v.get("kind") != "series" and _not_an_error_value(v, value, verbatim, style)
+                )
                 keep[v["key"]] = (value, unit)
+        if (
+            misread
+        ):  # gán nhầm loại đại lượng thì các số còn lại của công thức này cũng không đáng tin
+            keep, rejected = {}, True
         if keep or rejected:
             out[f["id"]] = keep
     return out
@@ -732,6 +768,53 @@ def _alt_units(value: Decimal, unit: str) -> str:
     base = value * Decimal(UNITS[unit][1])
     alts = [f"{_fmt(base / Decimal(UNITS[u][1]))} {u}" for u in ("bar", "MPa") if u != unit]
     return " (= " + " = ".join(alts) + ")"
+
+
+def _substituted(expression: str, normalized: dict) -> str:
+    """Biểu thức với số thay cho tên biến, viết kiểu Việt: "4200000 − 4000000", "mean(10,2; 10,3)"."""
+
+    def number(raw: str) -> str:
+        text = _fmt(Decimal(raw))
+        return f"({text})" if text.startswith("-") else text
+
+    def value(m: re.Match) -> str:
+        v = normalized.get(m.group())
+        if v is None:
+            return m.group()
+        return "; ".join(number(x) for x in v) if isinstance(v, list) else number(v)
+
+    text = re.sub(r"(\d)\.(\d)", r"\1,\2", expression.replace(",", ";"))
+    text = re.sub(r"(?<![\d,])[a-z][a-z0-9_]*", value, text)
+    text = text.replace("**", "^").replace("*", " × ").replace("-", " − ").replace("+", " + ")
+    return re.sub(r"\( − ", "(-", text).strip()
+
+
+def _steps(done: list[dict]) -> str:
+    """Công thức của tài liệu (nguyên văn), số liệu người dùng và phép thay số của từng kết quả."""
+    blocks = []
+    for d in done:
+        f, res = d["formula"], d["result"]
+        p, source = f["proposal"], f["source"]
+        where = source["file"] + (f", mục {source['section']}" if source.get("section") else "")
+        lines = [f"**Cách tính: {p['title']}** ({where})"]
+        latex = p.get("latex") or source.get("latex")
+        if latex:
+            lines.append(f"Công thức trong tài liệu: ${latex}$")
+        given = "; ".join(
+            f"{k} = "
+            + _with_unit(
+                "; ".join(_fmt(Decimal(x)) for x in v) if isinstance(v, list) else _fmt(Decimal(v)),
+                u,
+            )
+            for k, (v, u) in ((x["key"], d["inputs"][x["key"]]) for x in p["variables"])
+        )
+        lines.append(f"Số liệu: {given}")
+        result = _with_unit(_fmt(Decimal(res["value"])), res["unit"])
+        lines.append(
+            f"Thay số: {_substituted(p['expression'], res.get('normalized') or {})} = {result}"
+        )
+        blocks.append("\n\n".join(lines))
+    return "\n\n".join(blocks)
 
 
 def _ask(f: dict, missing: list[dict]) -> CalcOutcome:
@@ -968,6 +1051,7 @@ def try_calc(
             results=done,
             question=message,
             recheck=bool(chain),
+            steps=_steps(done),
         )
     if errors:
         return CalcOutcome(
@@ -978,7 +1062,9 @@ def try_calc(
         )
     if partial is not None:
         _, f, missing = partial
-        return _ask(f, missing)
+        # Còn thiếu chính đại lượng sai số: câu có thể chỉ cho số chỉ và giá trị chuẩn, để phép tính cơ bản trả lời.
+        error_missing = any(_ERROR_LABEL.match(_fold(v.get("label", ""))) for v in missing)
+        return replace(_ask(f, missing), matched=not error_missing)
     # LLM không trả mục nào cho công thức (khác "mục rỗng": số bị loại vì sai đơn vị, vẫn để luồng hướng dẫn): hỏi lại.
     if cands[0]["id"] not in llm:
         return _ask(cands[0], cands[0]["proposal"]["variables"])

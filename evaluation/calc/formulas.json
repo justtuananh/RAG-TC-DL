@@ -1,0 +1,751 @@
+[
+ {
+  "key": "061-dP",
+  "doc": "QTKD_1.061_2021_ND_V2",
+  "section": "6.3 Kiểm tra đo lường",
+  "latex": "\\Delta P_{cd} = P_{m} - P_{cd}",
+  "title": "Sai số áp suất chỉnh đặt van an toàn",
+  "expression": "pm-pcd",
+  "unit": "Pa",
+  "variables": [
+   {
+    "key": "pm",
+    "label": "Áp suất mở van",
+    "unit": "Pa"
+   },
+   {
+    "key": "pcd",
+    "label": "Áp suất chỉnh đặt",
+    "unit": "Pa"
+   }
+  ]
+ },
+ {
+  "key": "062-tutap",
+  "doc": "QTKD_1.062_2021_ND",
+  "section": "6.2 Kiểm tra kỹ thuật",
+  "latex": "",
+  "title": "Giới hạn độ tụt áp sau năm phút của bàn tạo áp",
+  "expression": "0.05*pmax",
+  "unit": "Pa",
+  "variables": [
+   {
+    "key": "pmax",
+    "label": "Giới hạn áp suất làm việc tối đa của bàn tạo áp",
+    "unit": "Pa",
+    "min": 0
+   }
+  ]
+ },
+ {
+  "key": "063-Vpl",
+  "doc": "QTKD_1.063_2021_BPL",
+  "section": "5.2 Kiểm tra kỹ thuật",
+  "latex": "V_{pl}=500- V_{\\text{đ}}",
+  "title": "Dung tích làm việc của bình phân ly",
+  "expression": "500-v_d",
+  "unit": "mL",
+  "variables": [
+   {
+    "key": "v_d",
+    "label": "Thể tích nước còn lại trong ống đong",
+    "unit": "mL",
+    "min": 0,
+    "max": 500
+   }
+  ]
+ },
+ {
+  "key": "037-giamap",
+  "doc": "QTKĐ_1.037_2021",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "ϑ=P_{c}-P_{kt}",
+  "title": "Độ giảm áp suất của bình phân ly",
+  "expression": "p_c-p_kt",
+  "unit": "bar",
+  "variables": [
+   {
+    "key": "p_c",
+    "label": "Áp suất đọc trên áp kế chuẩn ở áp suất làm việc lớn nhất",
+    "unit": "bar"
+   },
+   {
+    "key": "p_kt",
+    "label": "Áp suất đọc trên áp kế chuẩn sau 5 min",
+    "unit": "bar"
+   }
+  ]
+ },
+ {
+  "key": "017-tang",
+  "doc": "QTKĐ_1.017_2014",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta t_{tg}=t_{ktg}-t_{c}",
+  "title": "Sai số chỉ thị nhiệt độ theo chiều tăng",
+  "expression": "t_ktg-t_c",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "t_ktg",
+    "label": "Số đọc trên thiết bị cần kiểm theo chiều tăng",
+    "unit": "°C"
+   },
+   {
+    "key": "t_c",
+    "label": "Giá trị nhiệt độ thiết lập trên chuẩn",
+    "unit": "°C"
+   }
+  ]
+ },
+ {
+  "key": "017-giam",
+  "doc": "QTKĐ_1.017_2014",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta t_{g}=t_{kg}-t_{c}",
+  "title": "Sai số chỉ thị nhiệt độ theo chiều giảm",
+  "expression": "t_kg-t_c",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "t_kg",
+    "label": "Số đọc trên thiết bị cần kiểm theo chiều giảm",
+    "unit": "°C"
+   },
+   {
+    "key": "t_c",
+    "label": "Giá trị nhiệt độ thiết lập trên chuẩn",
+    "unit": "°C"
+   }
+  ]
+ },
+ {
+  "key": "017-hoi",
+  "doc": "QTKĐ_1.017_2014",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta t_{hs}=t_{kg}-t_{ktg}",
+  "title": "Sai số hồi sai của chỉ thị nhiệt độ",
+  "expression": "t_kg-t_ktg",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "t_kg",
+    "label": "Số đọc trên thiết bị cần kiểm theo chiều giảm",
+    "unit": "°C"
+   },
+   {
+    "key": "t_ktg",
+    "label": "Số đọc trên thiết bị cần kiểm theo chiều tăng",
+    "unit": "°C"
+   }
+  ]
+ },
+ {
+  "key": "005-ttb",
+  "doc": "QTKĐ_1.005_2013",
+  "section": "5.3.1 Xác định sai số đo nhiệt độ",
+  "latex": "\\overline{t}_{k} = \\frac{\\sum_{i = 1}^{5}t_{i}}{5}",
+  "title": "Giá trị trung bình số đọc nhiệt độ trên nhiệt ẩm kế cần kiểm",
+  "expression": "mean(t)",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "t",
+    "label": "Số đọc nhiệt độ của lần đo thứ i",
+    "unit": "°C",
+    "kind": "series",
+    "min_items": 1,
+    "max_items": 100
+   }
+  ]
+ },
+ {
+  "key": "005-dH",
+  "doc": "QTKĐ_1.005_2013",
+  "section": "5.3.2 Xác định sai số đo độ ẩm",
+  "latex": "\\Delta_{H} = \\overline{H_{k}} - H_{ref}",
+  "title": "Sai số đo độ ẩm",
+  "expression": "h_k-h_ref",
+  "unit": "%RH",
+  "variables": [
+   {
+    "key": "h_k",
+    "label": "Giá trị trung bình số đọc độ ẩm trên nhiệt ẩm kế cần kiểm",
+    "unit": "%RH"
+   },
+   {
+    "key": "h_ref",
+    "label": "Giá trị độ ẩm thiết lập trên chuẩn",
+    "unit": "%RH"
+   }
+  ]
+ },
+ {
+  "key": "021-dt",
+  "doc": "QTKĐ_1.021_2014",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta t=\\overline{t_{k}}-\\overline{t_{c}}",
+  "title": "Sai số đo nhiệt độ của cặp nhiệt điện",
+  "expression": "t_k-t_c",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "t_k",
+    "label": "Giá trị trung bình số đọc nhiệt kế cần kiểm",
+    "unit": "°C"
+   },
+   {
+    "key": "t_c",
+    "label": "Giá trị trung bình số đọc nhiệt độ chuẩn",
+    "unit": "°C"
+   }
+  ]
+ },
+ {
+  "key": "018-dR",
+  "doc": "QTKĐ_1.018_2014",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta R=\\overline{R_{k}}-R_{C}",
+  "title": "Sai số đo điện trở tại điểm kiểm tra",
+  "expression": "r_k-r_c",
+  "unit": "Ω",
+  "variables": [
+   {
+    "key": "r_k",
+    "label": "Giá trị trung bình điện trở của nhiệt kế cần kiểm",
+    "unit": "Ω"
+   },
+   {
+    "key": "r_c",
+    "label": "Giá trị điện trở chuẩn",
+    "unit": "Ω"
+   }
+  ]
+ },
+ {
+  "key": "044-f",
+  "doc": "QTKĐ_1.044_2015",
+  "section": "5.3.1 Xác định sai số đo tốc độ",
+  "latex": "f=\\frac{v_{c}}{60}",
+  "title": "Tần số máy phát theo tốc độ cần kiểm",
+  "expression": "v_c/60",
+  "unit": "Hz",
+  "variables": [
+   {
+    "key": "v_c",
+    "label": "Tốc độ cần kiểm tra",
+    "unit": "r/min",
+    "min": 0
+   }
+  ]
+ },
+ {
+  "key": "044-d",
+  "doc": "QTKĐ_1.044_2015",
+  "section": "5.3.1 Xác định sai số đo tốc độ",
+  "latex": "\\Delta=\\overline{v_{k}}-v_{c}",
+  "title": "Sai số đo tốc độ",
+  "expression": "v_k-v_c",
+  "unit": "r/min",
+  "variables": [
+   {
+    "key": "v_k",
+    "label": "Tốc độ quay trung bình của takhomet cần kiểm",
+    "unit": "r/min"
+   },
+   {
+    "key": "v_c",
+    "label": "Giá trị tốc độ chuẩn",
+    "unit": "r/min"
+   }
+  ]
+ },
+ {
+  "key": "062x-Q",
+  "doc": "QTKĐ_1.062_2016",
+  "section": "6.3.1 Xác định lưu lượng lớn nhất",
+  "latex": "Q=(V_{FD}×60)/",
+  "title": "Lưu lượng chất lỏng",
+  "expression": "v_fd*60/t",
+  "unit": "L/min",
+  "variables": [
+   {
+    "key": "v_fd",
+    "label": "Thể tích hiển thị tại cột đo xăng dầu",
+    "unit": "L",
+    "min": 0
+   },
+   {
+    "key": "t",
+    "label": "Thời gian cấp phát",
+    "unit": "s",
+    "min": 0,
+    "exclusive_min": true
+   }
+  ]
+ },
+ {
+  "key": "062x-E",
+  "doc": "QTKĐ_1.062_2016",
+  "section": "6.3.2 Xác định sai số tại lưu lượng lớn nhất và nhỏ nhất",
+  "latex": "E_{FD}=100×(V_{FD}-V_{REF})/V_{REF}",
+  "title": "Sai số chỉ thị thể tích",
+  "expression": "100*(v_fd-v_ref)/v_ref",
+  "unit": "%",
+  "variables": [
+   {
+    "key": "v_fd",
+    "label": "Thể tích hiển thị tại cột đo xăng dầu",
+    "unit": "L"
+   },
+   {
+    "key": "v_ref",
+    "label": "Thể tích đọc trên bình chuẩn",
+    "unit": "L",
+    "min": 0,
+    "exclusive_min": true
+   }
+  ]
+ },
+ {
+  "key": "062x-Emin",
+  "doc": "QTKĐ_1.062_2016",
+  "section": "6.3.3 Xác định sai số tại lượng cấp phát tối thiểu",
+  "latex": "E_{min}=0,01×V_{min}",
+  "title": "Độ lệch thể tích quy định nhỏ nhất",
+  "expression": "0.01*v_min",
+  "unit": "L",
+  "variables": [
+   {
+    "key": "v_min",
+    "label": "Lượng cấp phát tối thiểu",
+    "unit": "L",
+    "min": 0
+   }
+  ]
+ },
+ {
+  "key": "085-d",
+  "doc": "QTKĐ_1.085_2017",
+  "section": "5.3.1 Xác định sai số tại các vạch dấu",
+  "latex": "\\Delta = V_{n}-V",
+  "title": "Sai số của phương tiện đo tại vạch dấu kiểm tra",
+  "expression": "v_n-v",
+  "unit": "cm3",
+  "variables": [
+   {
+    "key": "v_n",
+    "label": "Dung tích danh định của phương tiện đo tại vạch dấu kiểm tra",
+    "unit": "cm3"
+   },
+   {
+    "key": "v",
+    "label": "Dung tích thực quy ước tại vạch dấu kiểm tra",
+    "unit": "cm3"
+   }
+  ]
+ },
+ {
+  "key": "141-d",
+  "doc": "QTKĐ_1.141_2020",
+  "section": "6.7 Kiểm tra đo lường",
+  "latex": "δ=\\frac{L_{bk}-(L_{ch}+∂)}{L_{ch}}×100",
+  "title": "Sai số tại điểm kiểm tra của thiết bị đo lưu lượng khí",
+  "expression": "(l_bk-(l_ch+c))/l_ch*100",
+  "unit": "%",
+  "variables": [
+   {
+    "key": "l_bk",
+    "label": "Lưu lượng đo của thiết bị ΠКУ-M",
+    "unit": "L/min"
+   },
+   {
+    "key": "l_ch",
+    "label": "Lưu lượng đo được trên chuẩn",
+    "unit": "L/min",
+    "min": 0,
+    "exclusive_min": true
+   },
+   {
+    "key": "c",
+    "label": "Số hiệu chính của chuẩn",
+    "unit": "L/min"
+   }
+  ]
+ },
+ {
+  "key": "197-Ttb",
+  "doc": "QTKĐ_1.197_2024",
+  "section": "5.3.1 Xác định sai số thiết lập nhiệt độ",
+  "latex": "\\overline{T}_{c}=\\frac{1}{n}\\sum_{i=1}^{n}{T_{ci}}",
+  "title": "Giá trị nhiệt độ trung bình đọc trên nhiệt kế chuẩn",
+  "expression": "mean(t_c)",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "t_c",
+    "label": "Giá trị nhiệt độ đọc trên nhiệt kế chuẩn",
+    "unit": "°C",
+    "kind": "series",
+    "min_items": 1,
+    "max_items": 100
+   }
+  ]
+ },
+ {
+  "key": "197-dT",
+  "doc": "QTKĐ_1.197_2024",
+  "section": "5.3.1 Xác định sai số thiết lập nhiệt độ",
+  "latex": "\\Delta T=\\overline{T}_{k}-\\overline{T}_{c}",
+  "title": "Sai số thiết lập nhiệt độ của lò",
+  "expression": "t_k-t_c",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "t_k",
+    "label": "Nhiệt độ trung bình đọc trên lò nhiệt độ",
+    "unit": "°C"
+   },
+   {
+    "key": "t_c",
+    "label": "Nhiệt độ trung bình đọc trên nhiệt kế chuẩn",
+    "unit": "°C"
+   }
+  ]
+ },
+ {
+  "key": "197-od",
+  "doc": "QTKĐ_1.197_2024",
+  "section": "5.3.2 Xác định độ ổn định nhiệt độ",
+  "latex": "δ=2×S_{c}",
+  "title": "Độ ổn định nhiệt độ",
+  "expression": "2*s_c",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "s_c",
+    "label": "Độ lệch chuẩn của số đọc nhiệt độ",
+    "unit": "°C",
+    "min": 0
+   }
+  ]
+ },
+ {
+  "key": "205-d",
+  "doc": "QTKĐ_1.205_2024",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta=\\overline{f}_{k}-\\overline{f}_{c}",
+  "title": "Sai số lưu lượng tại điểm kiểm tra",
+  "expression": "f_k-f_c",
+  "unit": "L/h",
+  "variables": [
+   {
+    "key": "f_k",
+    "label": "Lưu lượng trung bình đọc trên thiết bị FC9531",
+    "unit": "L/h"
+   },
+   {
+    "key": "f_c",
+    "label": "Lưu lượng trung bình đọc trên hệ thống chuẩn",
+    "unit": "L/h"
+   }
+  ]
+ },
+ {
+  "key": "092-S",
+  "doc": "QTKĐ_1.092_2017",
+  "section": "5.3.1 Kiểm tra độ ổn định nhiệt độ",
+  "latex": "S\\left( \\Delta \\right)= \\sqrt{\\frac{\\sum_{i=1}^{n}{\\Delta_{i}^{2}}}{n-1 }}",
+  "title": "Sai lệch bình phương trung bình nhiệt độ tái lập",
+  "expression": "rss(d)/sqrt(n-1)",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "d",
+    "label": "Sai lệch giữa giá trị nhiệt độ đo lần thứ i và giá trị trung bình",
+    "unit": "°C",
+    "kind": "series",
+    "min_items": 1,
+    "max_items": 100
+   },
+   {
+    "key": "n",
+    "label": "Số lần đọc",
+    "unit": "1",
+    "min": 2
+   }
+  ]
+ },
+ {
+  "key": "106-hc",
+  "doc": "QTKĐ_1.106_2018",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta t_{k}=k_{bk}m\\left( \\overline{t}_{1}-\\overline{t}_{2} \\right)",
+  "title": "Số hiệu chính phần cột chất lỏng lộ ra ngoài",
+  "expression": "k_bk*m*(t_1-t_2)",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "k_bk",
+    "label": "Hệ số dãn nở biểu kiến của chất lỏng",
+    "unit": "1"
+   },
+   {
+    "key": "m",
+    "label": "Số độ chia phần cột chất lỏng lộ ra ngoài",
+    "unit": "°C"
+   },
+   {
+    "key": "t_1",
+    "label": "Nhiệt độ cột chất lỏng ghi trên thân nhiệt kế",
+    "unit": "°C"
+   },
+   {
+    "key": "t_2",
+    "label": "Nhiệt độ cột chất lỏng đo bằng nhiệt kế phụ",
+    "unit": "°C"
+   }
+  ]
+ },
+ {
+  "key": "106-dt",
+  "doc": "QTKĐ_1.106_2018",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta t = (\\overline{t_{k}} + \\Delta t_{k}) - (\\overline{t_{c}} + \\Delta t_{c})",
+  "title": "Sai số của nhiệt kế thủy tinh tại điểm kiểm tra",
+  "expression": "(t_k+d_k)-(t_c+d_c)",
+  "unit": "°C",
+  "variables": [
+   {
+    "key": "t_k",
+    "label": "Trung bình số đọc của nhiệt kế cần kiểm định",
+    "unit": "°C"
+   },
+   {
+    "key": "d_k",
+    "label": "Số hiệu chính cột chất lỏng lộ ra ngoài",
+    "unit": "°C"
+   },
+   {
+    "key": "t_c",
+    "label": "Trung bình số đọc của nhiệt kế chuẩn",
+    "unit": "°C"
+   },
+   {
+    "key": "d_c",
+    "label": "Số hiệu chính số đọc của chuẩn",
+    "unit": "°C"
+   }
+  ]
+ },
+ {
+  "key": "107-d",
+  "doc": "QTKĐ_1.107_2018",
+  "section": "6.3.1 Xác định sai số",
+  "latex": "\\Delta=C_{PT\\text{Đ}}-C_{ch}",
+  "title": "Sai số của phương tiện đo pH",
+  "expression": "c_pt-c_ch",
+  "unit": "pH",
+  "variables": [
+   {
+    "key": "c_pt",
+    "label": "Giá trị đọc của phương tiện đo",
+    "unit": "pH"
+   },
+   {
+    "key": "c_ch",
+    "label": "Giá trị pH được chứng nhận của dung dịch chuẩn",
+    "unit": "pH"
+   }
+  ]
+ },
+ {
+  "key": "139-cl",
+  "doc": "QTKĐ_1.139_2020",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta P_{CL} = \\rho \\times g \\times h",
+  "title": "Áp suất thủy tĩnh hiệu chính",
+  "expression": "rho*g*h",
+  "unit": "Pa",
+  "variables": [
+   {
+    "key": "rho",
+    "label": "Khối lượng riêng của chất lỏng",
+    "unit": "kg/m3",
+    "min": 0
+   },
+   {
+    "key": "g",
+    "label": "Gia tốc trọng trường tại nơi kiểm định",
+    "unit": "m/s2",
+    "min": 0
+   },
+   {
+    "key": "h",
+    "label": "Chênh lệch chiều cao cột chất lỏng",
+    "unit": "m"
+   }
+  ]
+ },
+ {
+  "key": "139-hs",
+  "doc": "QTKĐ_1.139_2020",
+  "section": "5.3.2 Xác định độ hồi sai",
+  "latex": "\\Delta P_{hs} = P_{g} - P_{t}",
+  "title": "Độ hồi sai của áp kế",
+  "expression": "p_g-p_t",
+  "unit": "kPa",
+  "variables": [
+   {
+    "key": "p_g",
+    "label": "Áp suất đọc trên áp kế cần kiểm theo chiều giảm",
+    "unit": "kPa"
+   },
+   {
+    "key": "p_t",
+    "label": "Áp suất đọc trên áp kế cần kiểm theo chiều tăng",
+    "unit": "kPa"
+   }
+  ]
+ },
+ {
+  "key": "159-tau",
+  "doc": "QTKD_1.159_2021_ND_FINAL",
+  "section": "6.2.3 Kiểm tra thời gian quay tự do của píttông",
+  "latex": "\\tau = \\tau_{t}\\frac{\\eta_{t}}{\\eta}",
+  "title": "Thời gian quay tự do ở nhiệt độ tiêu chuẩn",
+  "expression": "tau_t*eta_t/eta",
+  "unit": "s",
+  "variables": [
+   {
+    "key": "tau_t",
+    "label": "Thời gian quay tự do đo ở nhiệt độ t",
+    "unit": "s",
+    "min": 0
+   },
+   {
+    "key": "eta_t",
+    "label": "Độ nhớt chất lỏng ở nhiệt độ t",
+    "unit": "Pa.s",
+    "min": 0
+   },
+   {
+    "key": "eta",
+    "label": "Độ nhớt chất lỏng ở nhiệt độ tiêu chuẩn",
+    "unit": "Pa.s",
+    "min": 0,
+    "exclusive_min": true
+   }
+  ]
+ },
+ {
+  "key": "159-M",
+  "doc": "QTKD_1.159_2021_ND_FINAL",
+  "section": "6.3.1 Xác định sai số khối lượng",
+  "latex": "M = P \\times A_{0} \\times \\frac{g_{0}}{g} \\times (1 + \\frac{\\rho_{a}}{\\rho_{Mt}})",
+  "title": "Khối lượng danh nghĩa của quả cân áp suất",
+  "expression": "p*a_0*(g_0/g)*(1+rho_a/rho_mt)",
+  "unit": "kg",
+  "variables": [
+   {
+    "key": "p",
+    "label": "Áp suất chuẩn",
+    "unit": "Pa"
+   },
+   {
+    "key": "a_0",
+    "label": "Diện tích hiệu dụng của pittông",
+    "unit": "m2"
+   },
+   {
+    "key": "g_0",
+    "label": "Gia tốc trọng trường khắc độ quả cân",
+    "unit": "m/s2"
+   },
+   {
+    "key": "g",
+    "label": "Gia tốc trọng trường nơi kiểm định",
+    "unit": "m/s2",
+    "min": 0,
+    "exclusive_min": true
+   },
+   {
+    "key": "rho_a",
+    "label": "Khối lượng riêng không khí",
+    "unit": "kg/m3"
+   },
+   {
+    "key": "rho_mt",
+    "label": "Khối lượng riêng vật liệu quả cân",
+    "unit": "kg/m3",
+    "min": 0,
+    "exclusive_min": true
+   }
+  ]
+ },
+ {
+  "key": "071-tb",
+  "doc": "QTKD_1.071_2022_FINAL",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\Delta = \\frac{\\Delta_{1} + \\Delta_{2}}{2}",
+  "title": "Sai số đo áp suất của H3000",
+  "expression": "(delta_1+delta_2)/2",
+  "unit": "bar",
+  "variables": [
+   {
+    "key": "delta_1",
+    "label": "Sai số đo của lần đo thứ nhất",
+    "unit": "bar"
+   },
+   {
+    "key": "delta_2",
+    "label": "Sai số đo của lần đo thứ hai",
+    "unit": "bar"
+   }
+  ]
+ },
+ {
+  "key": "071-rel",
+  "doc": "QTKD_1.071_2022_FINAL",
+  "section": "5.3 Kiểm tra đo lường",
+  "latex": "\\delta = \\frac{\\Delta}{P} \\times 100",
+  "title": "Sai số tương đối của H3000",
+  "expression": "delta/p*100",
+  "unit": "%",
+  "variables": [
+   {
+    "key": "delta",
+    "label": "Sai số đo",
+    "unit": "bar"
+   },
+   {
+    "key": "p",
+    "label": "Giá trị áp suất danh nghĩa",
+    "unit": "bar",
+    "min": 0,
+    "exclusive_min": true
+   }
+  ]
+ },
+ {
+  "key": "190-dP",
+  "doc": "2023._QTKD_1.190_2023_DPI_610_ND_24.01.24",
+  "section": "5.3.2 Xác định sai số",
+  "latex": "\\Delta P=\\left| ρ \\right|+U",
+  "title": "Sai số của DPI 610",
+  "expression": "abs(rho)+u",
+  "unit": "Pa",
+  "variables": [
+   {
+    "key": "rho",
+    "label": "Độ lệch",
+    "unit": "Pa"
+   },
+   {
+    "key": "u",
+    "label": "Độ không đảm bảo đo mở rộng",
+    "unit": "Pa",
+    "min": 0
+   }
+  ]
+ }
+]

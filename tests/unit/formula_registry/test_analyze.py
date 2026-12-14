@@ -130,3 +130,44 @@ def test_percent_and_uppercase_acronyms():
     assert a['expression'] == '(grr)/(tv)*100'
     assert a['unit'] == '%' and a['title'] == 'Phần trăm GRR'
     assert analyze(r'GRR = \sqrt{EV^{2} + AV^{2}}')['expression'] == 'sqrt(ev**(2)+av**(2))'
+
+
+def test_equation_number_and_trailing_unit_are_not_part_of_the_formula():
+    # QTKĐ 1.190: "(5)" đọc thành thừa số -> U × 5, sai gấp 5 lần.
+    found = analyze(r'\Delta P=\left| ρ \right|+U (5)', '')
+    assert found['expression'] == 'abs(rho)+u'
+    # QTKĐ 1.044: đơn vị viết sau công thức là đơn vị kết quả, không phải một phần biểu thức.
+    found = analyze(r'f=\frac{v_{c}}{60} , Hz', '')
+    assert (found['expression'], found['unit']) == ('(v_c)/(60)', 'Hz')
+
+
+def test_vietnamese_subscript_is_converted():
+    # QTKĐ 1.063 / 1.107: chỉ số "đ", "PTĐ".
+    assert analyze(r'V_{pl}=500- V_{\text{đ}}', '')['expression'] == '500-v_d'
+    assert analyze(r'\Delta=C_{PT\text{Đ}}-C_{ch}', '')['expression'] == 'c_ptd-c_ch'
+
+
+def test_one_over_n_sum_is_a_mean():
+    # QTKĐ 1.197: T̄c = (1/n) Σ Tci.
+    found = analyze(r'\overline{T}_{c}=\frac{1}{n}\sum_{i=1}^{n}{T_{ci}}', '')
+    assert found['expression'] == 'mean(t_c)'
+    assert found['variables'][0]['kind'] == 'series'
+
+
+def test_trailing_unit_fills_units_of_a_sum_or_difference():
+    # QTKĐ 1.017: công thức cộng trừ thì mọi biến cùng đơn vị với kết quả.
+    found = analyze(r'\Delta t_{tg}=t_{ktg}-t_{c}', '$ \\Delta t_{tg}=t_{ktg}-t_{c} $ , °C\n')
+    assert found['unit'] == '°C'
+    assert [v['unit'] for v in found['variables']] == ['°C', '°C']
+
+
+def test_one_definition_line_names_several_symbols():
+    context = 'trong đó:\ntktg, tkg - giá trị số đọc trên thiết bị cần kiểm theo chiều tăng và giảm, °C;\n'
+    found = analyze(r'\Delta t_{hs}=t_{kg}-t_{ktg}', context)
+    assert all(v['unit'] == '°C' and v['label'] for v in found['variables'])
+
+
+def test_document_custom_units_are_suggested():
+    context = 'trong đó:\n$ v_{c} $ - giá trị tốc độ chuẩn, r/min.\n'
+    found = analyze(r'f=\frac{v_{c}}{60}', context)
+    assert found['variables'][0]['unit'] == 'r/min'

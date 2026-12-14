@@ -76,6 +76,7 @@ def _recheck_answer(calc: chat_calc.CalcOutcome) -> str:
         + "\n\n".join(calc.summary.splitlines())
         + "\n\nKết quả do bộ tính xác định từ số liệu đầu vào, không theo con số nêu trong câu hỏi. "
         "Nếu vẫn thấy khác, hãy kiểm tra lại số liệu và đơn vị đầu vào."
+        + (f"\n\n{calc.steps}" if calc.steps else "")
     )
 
 
@@ -493,7 +494,7 @@ def chat_stream_events(
     if basic is not None:
         if unit_convert.try_convert(req.message) is None:
             calc_tried, calc = True, chat_calc.try_calc(req.message, history=history)
-        if calc is None:
+        if calc is None or _nothing_matched(calc):
             yield _sse(_basic_reply(basic, req.message, is_admin=is_admin, forced=False))
             return
     # "Có đạt không" mà giới hạn tra bảng theo thông số chưa nêu (loại, độ chia, kiểu nhúng...): hỏi lại.
@@ -552,6 +553,11 @@ def chat_stream_events(
     yield from _rag_events(req, db, calc, registry_plan, is_admin=is_admin)
 
 
+def _nothing_matched(calc: chat_calc.CalcOutcome) -> bool:
+    """Công thức chỉ khớp theo tên, không số liệu nào gán được: không được che kết quả của phép tính cơ bản."""
+    return calc.kind == "ask" and not calc.matched
+
+
 def _calc_reply(calc: chat_calc.CalcOutcome | None) -> dict | None:
     """Sự kiện ``done`` tất định của bộ tính (hỏi lại số liệu, số liệu không hợp lệ, tính lại), hoặc ``None``."""
     if calc is None:
@@ -588,7 +594,7 @@ def _calc_mode_events(req: ChatRequest, db: Session | None, *, is_admin: bool) -
         if unit_convert.try_convert(req.message) is None:
             calc_tried = True
             calc = chat_calc.try_calc(req.message, history=history, forced=True)
-        if calc is None:
+        if calc is None or _nothing_matched(calc):
             yield _sse(_basic_reply(basic, req.message, is_admin=is_admin, forced=True))
             return
     conv = unit_convert.try_convert(req.message)
@@ -816,6 +822,10 @@ def _rag_events(
         body = "Kết quả tính bằng công thức đã được phê duyệt:\n" + calc.summary
     else:
         body = citations.add_citations(body, sources, doc_titles.title_for)
+    if calc_answer and calc.steps:
+        # Công thức gốc, nguồn và phép thay số do bộ tính viết: không phụ thuộc model có nêu hay không.
+        body = body.rstrip() + "\n\n" + calc.steps
+        yield _sse({"type": "delta", "text": "\n\n" + calc.steps})
     if reg_post:
         yield _sse({"type": "delta", "text": reg_post})
     answer = reg_pre + preface + body + closing + reg_post

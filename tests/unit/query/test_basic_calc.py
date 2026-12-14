@@ -678,3 +678,15 @@ def test_mean_with_a_known_and_an_unknown_unit_is_refused():
 def test_review_fixes_keep_plain_means(q, expected):
     out = try_basic_calc(q, lambda q: [])
     assert out is not None and expected in out[0], out
+
+
+def test_difference_phrased_as_do_chenh():
+    answer, _ = try_basic_calc('Độ chênh giữa 6,5 MPa và 6,2 MPa bằng bao nhiêu?', lambda q: [])
+    assert '**0,3 MPa**' in answer
+
+
+def test_reading_error_asked_without_absolute_or_relative():
+    answer, _ = try_basic_calc(
+        'Tính sai số của phép đo khi số chỉ là 50,5 và giá trị chuẩn là 50', lambda q: []
+    )
+    assert '**0,5**' in answer

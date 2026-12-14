@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import ast
 import re
+import unicodedata
 
 from formula_lab.engine import UNITS
 
@@ -52,7 +53,7 @@ _GREEK = {
     'Omega': 'Ω',
 }
 GREEK_NAME = {v: k.lower().removeprefix('var') for k, v in _GREEK.items()}
-GREEK_NAME.update({'∆': 'delta', 'µ': 'mu'})
+GREEK_NAME.update({'∆': 'delta', 'µ': 'mu', '∂': 'partial'})  # ∂: QTKĐ 1.141 ghi số hiệu chính
 _TIMES = {'\\times', '\\cdot', '×', '·', '∙', '*'}
 _MINUS = {'-', '−', '–'}
 _SKIP = {
@@ -93,6 +94,22 @@ _UNIT_ALIASES = {
     'pa·s': 'Pa.s',
     'mpa·s': 'mPa.s',
 }
+# Đơn vị ngoài bảng của bộ tính mà tài liệu dùng: gợi ý đúng như tài liệu viết (đơn vị tự nhập, không quy đổi).
+_CUSTOM_UNITS = {
+    'r/min': 'r/min',
+    'vòng/min': 'vòng/min',
+    'l/min': 'L/min',
+    'l/h': 'L/h',
+    'cm3': 'cm3',
+    'cm³': 'cm3',
+    'ω': 'Ω',
+    'hz': 'Hz',
+    'ph': 'pH',
+}
+# Số hiệu công thức viết cuối LaTeX ("... + U (5)") không phải thừa số.
+_EQUATION_NUMBER = re.compile(r'\s+\(\s*\d{1,2}\s*\)\s*$')
+# Đơn vị viết sau công thức ("..., r/min", "$ , °C (3)").
+_TRAILING_UNIT = re.compile(r'\s*\$?\s*,\s*([^\s,;()$]{1,8})(?=\s*(?:[$(,;.]|hoặc|$))')
 
 _TOKEN = re.compile(
     r'\\[A-Za-z]+|\\.|\d+(?:[.,]\d+)?|[A-Za-z]{3,}|[A-Z]{2}(?![a-z])|[A-Za-z]|[^\sA-Za-z\d]|\s+'
@@ -107,6 +124,11 @@ def _tokens(latex):
     return [t for t in _TOKEN.findall(latex) if not t.isspace() and t not in _SKIP]
 
 
+def _ascii(token):
+    plain = unicodedata.normalize('NFD', token.replace('đ', 'd').replace('Đ', 'D'))
+    return ''.join(c for c in plain if unicodedata.category(c) != 'Mn')
+
+
 def _text(tokens):
     """Chữ thuần của một nhóm chỉ số: ``{ref}`` -> "ref", ``{ch1}`` -> "ch1", ``\\text{max}`` -> "max"."""
     out = []
@@ -117,8 +139,8 @@ def _text(tokens):
             out.append(GREEK_NAME[_GREEK[t[1:]]])
         elif t in GREEK_NAME:
             out.append(GREEK_NAME[t])
-        elif re.fullmatch(r'[A-Za-z0-9]+', t):
-            out.append(t)
+        elif re.fullmatch(r'[A-Za-z0-9]+', _ascii(t)):  # chỉ số tiếng Việt: "đ", "PTĐ"
+            out.append(_ascii(t))
         elif t in (',', '.'):
             continue
         else:
@@ -274,7 +296,7 @@ class _Parser:
             self.take()
             num_tokens = self.group_tokens()
             den_tokens = self.group_tokens()
-            mean = self._mean(num_tokens, den_tokens)
+            mean = self._mean(num_tokens, den_tokens) or self._mean_after(num_tokens, den_tokens)
             if mean:
                 return mean
             num = self.sub_parser(num_tokens).full()
@@ -338,17 +360,31 @@ class _Parser:
         p = self.sub_parser(num_tokens)
         if p.peek() != '\\sum':
             return None
-        p.take()
+        key = p._sum_over(den_tokens)
+        return f'mean({key})' if key and p.peek() is None else None
+
+    def _mean_after(self, num_tokens, den_tokens):
+        """``\\frac{1}{n} \\sum_{i=1}^{n} x_{i}`` -> ``mean(x)``."""
+        if num_tokens != ['1'] or self.peek() != '\\sum':
+            return None
+        key = self._sum_over(den_tokens)
+        if not key:
+            raise _Unsupported('tổng không ở dạng trung bình')
+        return f'mean({key})'
+
+    def _sum_over(self, den_tokens):
+        """Đọc ``\\sum_{i=…}^{N} x_{i}`` (một ký hiệu) khi mẫu số đúng bằng N; trả khoá danh sách, hoặc None."""
+        self.take('\\sum')
         index = upper = None
         for _ in range(2):
-            if p.peek() == '_':
-                p.take()
-                lower = p.group_tokens()
+            if self.peek() == '_':
+                self.take()
+                lower = self.group_tokens()
                 if len(lower) >= 1 and re.fullmatch(r'[a-z]', lower[0]):
                     index = lower[0]
-            elif p.peek() == '^':
-                p.take()
-                upper = _text(p.group_tokens())
+            elif self.peek() == '^':
+                self.take()
+                upper = _text(self.group_tokens())
         den = (
             _text(den_tokens)
             if all(re.fullmatch(r'[A-Za-z0-9]+|[{}]', t) for t in den_tokens)
@@ -356,17 +392,23 @@ class _Parser:
         )
         if not index or not upper or den != upper:
             return None
-        body = p.sub_parser(p.t[p.i :])
-        if body.peek() == '{':
-            body = body.sub_parser(body.group_tokens())
-        sym = body.read_symbol()
-        if body.peek() is not None or index not in sym.subs:
+        if self.peek() == '{':
+            body = self.sub_parser(self.group_tokens())
+            sym = body.read_symbol()
+            if body.peek() is not None:
+                return None
+        else:
+            sym = self.read_symbol()
+        # Chỉ số chạy đứng riêng ("x_i") hoặc viết liền sau chữ ("T_{ci}": chuẩn, lần thứ i).
+        joined = next((s for s in sym.subs if len(s) <= 3 and s.endswith(index)), None)
+        if joined is None:
             return None
-        key = sym.key(drop=index)
+        subs = [joined[:-1] if s == joined else s for s in sym.subs]
+        key = _Symbol(sym.base, subs, sym.bar).key()
         self.symbols[key] = (sym, 'series')
         if upper.isdigit():
             self.series_n[key] = int(upper)
-        return f'mean({key})'
+        return key
 
 
 def _split_equation(latex):
@@ -385,7 +427,8 @@ def _split_equation(latex):
 
 _PLACEHOLDER = re.compile(r'⟦(F\d+)⟧(?:\s*\$[^$]*\$)?')
 _DEF_LINE = re.compile(
-    r'^\s*[-–•+]?\s*(?P<sym>\$[^$]+\$|[^\s:–—-]{1,16}(?:\s*[^\s:–—-]{1,4})?)\s*(?:[-–—:]|là)\s+(?P<rest>.+?)\s*[.;]?\s*$'
+    r'^\s*[-–•+]?\s*(?P<sym>\$[^$]+\$|[^\s:–—,-]{1,16}(?:\s*,\s*[^\s:–—,-]{1,16})+|[^\s:–—-]{1,16}(?:\s*[^\s:–—-]{1,4})?)'
+    r'\s*(?:[-–—:]|là)\s+(?P<rest>.+?)\s*[.;]?\s*$'
 )
 _UNIT_TAIL = re.compile(r'[,;]\s*(?:đơn vị(?: tính)?(?: là)?\s*)?\(?([^,;()]{1,12})\)?\s*[.;]?\s*$')
 _UNIT_PAREN = re.compile(r'\(([^()]{1,12})\)\s*[.;]?\s*$')
@@ -404,7 +447,7 @@ def unit_key(text):
     for key in UNITS:
         if key.lower() == raw.lower():
             return key
-    return ''
+    return _CUSTOM_UNITS.get(raw.lower(), '')
 
 
 def _symbol_match(latex):
@@ -451,13 +494,18 @@ def definitions(context, siblings=None):
             if not m:
                 continue
             sym_text = m['sym'].strip()
-            if sym_text.startswith('$'):
-                match = _symbol_match(sym_text.strip('$'))
-            else:
-                match = re.sub(r'[\s_{}]', '', sym_text).lower()
-                for g, name in GREEK_NAME.items():
-                    match = match.replace(g.lower(), name)
-            if not match or not re.fullmatch(r'[a-z0-9]+', match):
+            names = [sym_text] if sym_text.startswith('$') else re.split(r'\s*,\s*', sym_text)
+            matches = []
+            for name_ in names:
+                if name_.startswith('$'):
+                    match = _symbol_match(name_.strip('$'))
+                else:
+                    match = re.sub(r'[\s_{}]', '', name_).lower()
+                    for g, name in GREEK_NAME.items():
+                        match = match.replace(g.lower(), name)
+                if match and re.fullmatch(r'[a-z0-9]+', match):
+                    matches.append(match)
+            if not matches:
                 continue
             rest = m['rest']
             unit_raw = ''
@@ -469,7 +517,8 @@ def definitions(context, siblings=None):
             if not meaning:
                 continue
             meaning = meaning[0].upper() + meaning[1:]
-            found.setdefault(match, (meaning, unit_raw, unit_key(unit_raw)))
+            for match in matches:
+                found.setdefault(match, (meaning, unit_raw, unit_key(unit_raw)))
     return found
 
 
@@ -523,7 +572,12 @@ def analyze(latex, context='', siblings=None):
     if not latex or len(latex) > 2000:
         result['missing'].append('Chưa có công thức.')
         return result
-    lhs, rhs = _split_equation(latex)
+    lhs, rhs = _split_equation(_EQUATION_NUMBER.sub('', latex))
+    trailing = ''
+    if lhs is not None:
+        written = re.search(r'\s*,\s*([^\s,;()$]{1,8})\s*$', rhs)
+        if written and unit_key(written[1]):
+            trailing, rhs = unit_key(written[1]), rhs[: written.start()]
     percent = False
     if lhs is not None:
         lhs = re.sub(r'^\\?%\s*', '', lhs)
@@ -547,6 +601,10 @@ def analyze(latex, context='', siblings=None):
         result['unit'] = unit
     # Dòng dẫn ngay trước công thức ("Áp suất thủy tĩnh:") là tên rõ nhất; không có thì dùng định nghĩa vế trái.
     result['title'] = _lead_in(before) or result['title']
+    if not trailing and at >= 0:
+        written = _TRAILING_UNIT.match(context, at + len(latex))
+        trailing = unit_key(written[1]) if written else ''
+    result['unit'] = result['unit'] or trailing
     if percent and not result['unit']:
         result['unit'] = '%'
     parser = _Parser(_tokens(rhs))
@@ -574,14 +632,19 @@ def analyze(latex, context='', siblings=None):
         if kind == 'series':
             variable.update(kind='series', min_items=parser.series_n.get(key, 1), max_items=100)
         result['variables'].append(variable)
-    # Kết quả không có đơn vị trong tài liệu nhưng mọi biến cùng một đơn vị và phép tính là trung bình / cộng trừ.
-    units = {v['unit'] for v in result['variables']}
+    # Cộng trừ / trung bình: biến và kết quả cùng một đơn vị, bên này biết thì suy ra bên kia.
+    linear = 'sqrt' not in expression and re.fullmatch(
+        r'[a-z0-9_+\-().]*|mean\([a-z0-9_]+\)', expression
+    )
     if (
-        not result['unit']
-        and len(units) == 1
-        and '' not in units
-        and re.fullmatch(r'[a-z0-9_+\-().]*|mean\([a-z0-9_]+\)', expression)
+        linear
+        and result['unit']
+        and {v['unit'] for v in result['variables']} <= {'', result['unit']}
     ):
+        for v in result['variables']:
+            v['unit'] = result['unit']
+    units = {v['unit'] for v in result['variables']}
+    if not result['unit'] and len(units) == 1 and '' not in units and linear:
         result['unit'] = units.pop()
         result['notes'].append('Đơn vị kết quả lấy theo đơn vị chung của các biến.')
     if not result['unit']:
