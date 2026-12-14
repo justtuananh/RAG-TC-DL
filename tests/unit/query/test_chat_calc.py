@@ -1734,3 +1734,14 @@ def test_method_question_without_data_is_not_a_calculation(q):
 )
 def test_question_with_data_or_no_method_word_is_not_a_method_question(q):
     assert not chat_calc.is_method_question(q)
+
+
+def test_formula_without_generic_title_needs_no_document_lookup(monkeypatch):
+    """Không có công thức tên chung thì không tra danh sách tài liệu (Qdrant)."""
+
+    def lookup(message):
+        raise AssertionError("không được tra tài liệu")
+
+    _llm(monkeypatch, {})
+    monkeypatch.setattr(chat_calc.router, "names_number", lookup)
+    assert chat_calc._generic_applies(Q, [_formula()], get_settings().calc) == [_formula()]

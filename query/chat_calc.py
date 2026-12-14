@@ -496,15 +496,20 @@ def _named_in_full(title: str, words: set[str]) -> bool:
 def _generic_applies(message: str, formulas: list[dict], cfg) -> list[dict]:
     """Công thức tên chung ("Trung bình ...", "Hệ số chặn hồi quy") trùng chữ với nhiều phép tính thường: chỉ dùng
     khi câu nêu mã văn bản (đã lọc theo văn bản đó) hoặc đủ mọi từ của tên công thức."""
-    if router.names_number(message):
-        return formulas
     words = _tokens(message, min_len=1)
-    return [
+    specific = [
         f
         for f in formulas
         if not re.search(cfg.generic_title_pattern, f["proposal"].get("title", ""), re.IGNORECASE)
         or _named_in_full(f["proposal"]["title"], words)
     ]
+    if len(specific) == len(formulas):
+        return formulas
+    try:
+        return formulas if router.names_number(message) else specific
+    except Exception as exc:  # noqa: BLE001 - không xác định được tài liệu thì xét mọi công thức như cũ
+        logger.warning("Không xác định được tài liệu câu hỏi nêu: %s", exc)
+        return formulas
 
 
 def _of_named_documents(message: str, formulas: list[dict]) -> list[dict]:
