@@ -366,6 +366,12 @@ database:
   user: ${POSTGRES_USER:-qtkd_user}
   password: ${POSTGRES_PASSWORD:-qtkd_password}   # mặc định chỉ cho dev; production bị chặn
 
+routing:                                  # bộ định tuyến câu trả lời (api/services/answer_router.py)
+  log:                                    # nhật ký: mỗi câu một dòng trong bảng chat_route_log (migration 020)
+    enabled: ${ROUTING_LOG_ENABLED:-true}
+    keep_days: 180                        # dòng cũ hơn bị xóa (owner chốt Q7)
+    store_question: ${ROUTING_LOG_STORE_QUESTION:-true}   # false: không lưu nguyên văn câu hỏi
+
 auth:
   enabled: ${AUTH_ENABLED:-true}    # true: bắt buộc đăng nhập mọi route (trừ health/login); false: mọi người dùng là quản trị viên cục bộ
   jwt_secret_key: ${JWT_SECRET_KEY:-}     # rỗng: dev sinh khóa tạm, production dừng

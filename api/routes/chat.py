@@ -22,6 +22,7 @@ def chat_stream(
     db: Session = Depends(get_db),
     user: AppUser = Depends(get_current_user),
 ):
+    req.record_route(user.id)  # nhật ký định tuyến (routing.log)
     return StreamingResponse(
         chat_stream_events(req, db, is_admin=user.role == UserRole.ADMIN),
         media_type="text/event-stream",

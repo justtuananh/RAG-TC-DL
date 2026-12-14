@@ -574,8 +574,21 @@ class DocSummarySettings(_Section):
     timeout_s: float = 600
 
 
+class RouteLogSettings(_Section):
+    """Nhật ký định tuyến chat: ``keep_days`` ngày rồi xóa; ``store_question`` tắt thì không lưu câu hỏi."""
+
+    enabled: bool = True
+    keep_days: int = Field(default=180, ge=1)
+    store_question: bool = True
+
+
+class RoutingSettings(_Section):
+    log: RouteLogSettings = RouteLogSettings()
+
+
 class Settings(_Section):
     app: AppSettings
+    routing: RoutingSettings = RoutingSettings()
     paths: PathSettings
     services: ServiceSettings
     models: ModelSettings

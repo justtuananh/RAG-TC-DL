@@ -17,7 +17,7 @@ from dataclasses import replace
 from sqlalchemy.orm import Session
 
 from api.schemas import ChatMessage, ChatRequest
-from api.services import answer_router
+from api.services import answer_router, route_log
 from core.degree import fix_degree_text
 from core.latex import fix_latex, restore_formulas
 from core.settings_loader import get_settings
@@ -407,19 +407,34 @@ def chat_stream_events(
     """Định tuyến câu hỏi (``answer_router``) rồi phát SSE: câu tất định trả ngay, còn lại đi RAG."""
     ctx = answer_router.RouteContext(req, db, is_admin)
     decision = answer_router.decide(ctx)
+    info = {"route": decision.route, "family": decision.family, "meta": decision.meta, "flags": {}}
+    events = _decided_events(ctx, decision, info)
+    if req.recorded:
+        events = route_log.recorded(events, ctx, info)
+    yield from events
+
+
+def _decided_events(
+    ctx: answer_router.RouteContext, decision: answer_router.Decision, info: dict
+) -> Iterator[str]:
     if decision.route == "faq":
         yield from _faq_events(faq.FaqAnswer(decision.answer, decision.hits))
     elif decision.family == "rag":
         yield from _rag_events(
-            req.model_copy(update={"message": ctx.expanded}),
-            db,
+            ctx.req.model_copy(update={"message": ctx.expanded}),
+            ctx.db,
             ctx.calc(),
             ctx.registry_plan(),
-            is_admin=is_admin,
+            is_admin=ctx.is_admin,
+            info=info,
         )
     else:
         sources = _build_sources_payload(decision.hits)
         yield _sse({"type": "done", "answer": decision.answer, "sources": sources})
+
+
+def _mark(info: dict, route: str, family: str) -> None:
+    info["route"], info["family"] = route, family
 
 
 def _rag_events(
@@ -429,6 +444,7 @@ def _rag_events(
     registry_plan: registry_answer.RegistryPlan | None,
     *,
     is_admin: bool = False,
+    info: dict,
 ) -> Iterator[str]:
     """Tìm nguồn, dựng ngữ cảnh và để LLM diễn đạt (kèm khối KẾT QUẢ TÍNH khi đã tính bằng công thức đã duyệt)."""
     prior = _history_to_prior(req.history)
@@ -471,6 +487,7 @@ def _rag_events(
         return
 
     if not results:
+        _mark(info, "rag.no_results", "tu_choi")
         answer = "Không tìm thấy thông tin liên quan trong tài liệu QTKĐ."
         reg_sources: list[dict] = []
         if registry_plan is not None and registry_plan.text:
@@ -483,6 +500,7 @@ def _rag_events(
     results = filter_by_confidence(results)
     # Đối tượng có trong danh mục 877 thì không từ chối vì "ngoài phạm vi kho".
     if registry_plan is None and _object_out_of_scope(req.message, results):
+        _mark(info, "rag.object_out_of_scope", "tu_choi")
         yield _sse({"type": "done", "answer": REFUSAL_SENTENCE, "sources": []})
         return
     # Nguồn danh mục 877 đứng SAU nguồn RAG để số [n] của LLM giữ nguyên; phần chung dời số theo.
@@ -495,12 +513,14 @@ def _rag_events(
             reg_pre = _shift_citations(registry_plan.text, len(results)) + "\n\n"
         if registry_plan.note:
             reg_post = "\n\n" + registry_plan.note
+    info["sources"] = sources
     yield _sse({"type": "sources", "sources": sources})
     if reg_pre:
         yield _sse({"type": "delta", "text": reg_pre})
 
     reference = extractive.reference_answer(results)
     if reference is not None:
+        _mark(info, "rag.reference", "trich_nguyen_van")
         reference = citations.add_citations(reference, sources, doc_titles.title_for)
         yield _sse({"type": "delta", "text": reference + reg_post})
         yield _sse({"type": "done", "answer": reg_pre + reference + reg_post, "sources": sources})
@@ -509,6 +529,7 @@ def _rag_events(
     if calc is None and get_settings().llm.multi_document.extractive_enabled:
         cell_answer = table_lookup.answer(req.message, results)
         if cell_answer is not None:
+            _mark(info, "rag.table_cell", "tra_bang")
             cell_answer = citations.add_citations(cell_answer, sources, doc_titles.title_for)
             yield _sse({"type": "delta", "text": cell_answer + reg_post})
             yield _sse(
@@ -531,6 +552,7 @@ def _rag_events(
     if plan is not None:
         quoted = extractive.answer(retrieval_query, results, plan)
         if quoted is not None:
+            _mark(info, "rag.extractive", "trich_nguyen_van")
             if ambiguity is not None:
                 quoted = (
                     device_ambiguity.ambiguity_preface(ambiguity)
@@ -560,6 +582,7 @@ def _rag_events(
     if preface:
         yield _sse({"type": "delta", "text": preface})
 
+    info["model"] = get_settings().models.llm_chat
     started_at = time.monotonic()
     guard = CjkStreamGuard()
     stream = generator.stream_ollama(messages)
@@ -584,6 +607,8 @@ def _rag_events(
         yield _sse({"type": "delta", "text": closing})
 
     body = _finalize_text(guard.raw, context_str)
+    calc_answer = calc is not None and calc.kind == "answer"
+    _mark(info, "rag.llm", "bieu_mau" if calc_answer else "rag")
     if calc is None and REFUSAL_SENTENCE in body:
         groups = multi_document.group_by_document([r['payload']['file_stem'] for r in results])
         quoted = extractive.answer(
@@ -591,8 +616,8 @@ def _rag_events(
         )
         if quoted is not None:
             body = quoted
+            _mark(info, "rag.refusal_extractive", "trich_nguyen_van")
     allowed_extra = req.message + "\n" + "\n".join(u for u, _ in prior)
-    calc_answer = calc is not None and calc.kind == "answer"
     computed = (
         [] if calc_answer else number_check.arithmetic(body, context_str + "\n" + allowed_extra)
     )
@@ -600,6 +625,7 @@ def _rag_events(
         # Model tự tính dù prompt cấm (7B cộng 10,2 + ... + 10,1 thành 52): không đưa kết quả đó ra.
         # Chỉ bộ tính Decimal với công thức đã duyệt được tính; quản trị thấy công thức chờ duyệt.
         logger.warning("Câu trả lời có phép tính của model, số không có trong nguồn: %s", computed)
+        _mark(info, "rag.arithmetic_blocked", "tu_choi")
         pending = (
             answer_router.pending_formula_answer(req.message, forced=True) if is_admin else None
         )
@@ -625,6 +651,7 @@ def _rag_events(
     if not calc_answer and REFUSAL_SENTENCE not in body:
         added = _required_points(req.message, body, sources[: len(results)])
         if added:
+            info["flags"]["required_points_added"] = True
             body = body.rstrip() + "\n\n" + added
             yield _sse({"type": "delta", "text": "\n\n" + added})
     if calc_answer and bad_numbers:
@@ -632,6 +659,11 @@ def _rag_events(
         body = "Kết quả tính bằng công thức đã được phê duyệt:\n" + calc.summary
     else:
         body = citations.add_citations(body, sources, doc_titles.title_for)
+    if REFUSAL_SENTENCE in body:
+        _mark(info, info["route"], "tu_choi")
+        info["flags"]["refusal"] = True
+    if bad_numbers:
+        info["flags"]["unsupported_numbers"] = bad_numbers
     if reg_post:
         yield _sse({"type": "delta", "text": reg_post})
     answer = reg_pre + preface + body + closing + reg_post
