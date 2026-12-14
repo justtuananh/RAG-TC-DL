@@ -1541,7 +1541,7 @@
   },
   {
    "tt": 3,
-   "question": "Thời gian thử thủy tĩnh tối thiểu của van DN ≤ 50 ở áp suất lớn hơn 63 bar?",
+   "question": "Thời gian thử thủy tĩnh tối thiểu của van an toàn DN ≤ 50 ở áp suất lớn hơn 63 bar?",
    "behavior": "Tra Bảng 3",
    "answer": "3 phút",
    "codes": "1061-16",
@@ -1549,7 +1549,7 @@
   },
   {
    "tt": 4,
-   "question": "Van DN 100, áp suất chỉnh đặt 50 bar, giữ áp thử bao lâu?",
+   "question": "Van an toàn DN 100, áp suất chỉnh đặt 50 bar, giữ áp bao lâu?",
    "behavior": "Tra Bảng 3",
    "answer": "4 phút",
    "codes": "1061-16",
@@ -1565,7 +1565,7 @@
   },
   {
    "tt": 6,
-   "question": "Van DN 700, áp suất chỉnh đặt 20 bar thử bao lâu?",
+   "question": "Van an toàn DN 700, áp suất chỉnh đặt 20 bar thử thủy tĩnh bao lâu?",
    "behavior": "Báo ngoài phạm vi",
    "answer": "Bảng 3 chỉ có đến DN 600; không lấy giá trị gần nhất",
    "codes": "1061-16",
@@ -1589,7 +1589,7 @@
   },
   {
    "tt": 9,
-   "question": "Sai số cho phép của áp suất chỉnh đặt?",
+   "question": "Sai số cho phép của áp suất chỉnh đặt van an toàn?",
    "behavior": "Tra bảng",
    "answer": "± 3 % Pcđ, nhưng không nhỏ hơn ± 0,15 bar",
    "codes": "1061-18",
@@ -1605,7 +1605,7 @@
   },
   {
    "tt": 11,
-   "question": "Van có áp suất chỉnh đặt 2 bar thì độ chênh áp cho phép bao nhiêu?",
+   "question": "Van an toàn có áp suất chỉnh đặt 2 bar thì độ chênh áp cho phép bao nhiêu?",
    "behavior": "Tra bảng theo điều kiện",
    "answer": "0,3 bar; nếu chất lỏng không chịu nén thì 0,6 bar",
    "codes": "1061-21, 1061-23",
@@ -1629,7 +1629,7 @@
   },
   {
    "tt": 14,
-   "question": "Cần để van trong phòng bao lâu trước khi kiểm định?",
+   "question": "Với van an toàn, cần để bao lâu trước khi kiểm định?",
    "behavior": "Tra bảng",
    "answer": "Quy trình không quy định số giờ cụ thể; để đến khi đạt điều kiện mục 5.1",
    "codes": "1061-08",
