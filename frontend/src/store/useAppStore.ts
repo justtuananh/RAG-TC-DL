@@ -1,3 +1,4 @@
+import { reportAnswer } from "../services/kbApi";
 import { useCallback, useEffect, useReducer, useRef } from "react";
 import type { AppState, BackendSource, ChatMode, CiteChip, Conversation, DocItem, Message, Proc, ToastKind } from "../types";
 import { SAMPLES } from "./seed";
@@ -97,6 +98,7 @@ export interface Actions {
   copyAnswer: (text: string) => void;
   exportChat: (format: ExportFormat) => Promise<void>;
   feedback: (index: number, type: "up" | "down") => void;
+  reportWrong: (index: number) => void;
   askSample: (q: string) => void;
   newChat: () => void;
   openCite: (id: string) => void;
@@ -342,6 +344,10 @@ export function useAppStore(): { state: AppState; actions: Actions } {
                   summary: summaryOf(srcs),
                   citeChips: chipsOf(srcs),
                   sources: srcs,
+                  route: ev.route,
+                  family: ev.family,
+                  approved: ev.approved,
+                  requestId: ev.request_id,
                 };
                 break;
               }
@@ -483,6 +489,22 @@ export function useAppStore(): { state: AppState; actions: Actions } {
       } catch {
         showToast("Không xuất được hội thoại. Vui lòng thử lại.", "error");
       }
+    },
+    reportWrong: (index) => {
+      const cur = stateRef.current.messages[index];
+      if (!cur?.requestId || cur.reported) return;
+      const note = window.prompt("Câu trả lời sai ở đâu? (có thể để trống)");
+      if (note === null) return;
+      reportAnswer(cur.requestId, note)
+        .then(() => {
+          set((s) => {
+            const messages = s.messages.map((m) => (m.requestId === cur.requestId ? { ...m, reported: true } : m));
+            const id = s.activeConvId;
+            return { messages, conversations: s.conversations.map((c) => (c.id === id ? { ...c, messages } : c)) };
+          });
+          showToast("Đã gửi báo sai cho quản trị.");
+        })
+        .catch((e) => showToast(e instanceof Error ? e.message : "Không gửi được báo sai.", "error"));
     },
     feedback: (index, type) => {
       const cur = stateRef.current.messages[index];
