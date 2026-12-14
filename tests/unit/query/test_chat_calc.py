@@ -1616,3 +1616,55 @@ def test_percent_variable_ignores_an_unwritten_model_unit(monkeypatch):
         registry=GammaRegistry([_gamma()]),
     )
     assert out.kind == "answer" and "0,1 %" in out.block
+
+
+def _capture_llm(monkeypatch, payload):
+    seen = []
+
+    def fake(messages, **kwargs):
+        seen.append(messages[-1]["content"])
+        return json.dumps(payload)
+
+    monkeypatch.setattr(generator, "chat_once", fake)
+    return seen
+
+
+def test_calculation_steps_show_source_formula_and_substitution(monkeypatch):
+    formula = _formula()
+    formula["source"]["latex"] = r"\Delta P_{cd} = P_{m} - P_{cd}"
+    out = chat_calc.try_calc(Q, registry=FakeRegistry([formula]))
+    assert r"$\Delta P_{cd} = P_{m} - P_{cd}$" in out.steps
+    assert "QTKD_1.061_2021_ND_V2.docx, mục 6.3" in out.steps
+    assert "pm = 42 bar; pcd = 40 bar" in out.steps
+    assert "200000 Pa" in out.steps
+
+
+def test_plain_reading_is_never_used_as_an_error_quantity(monkeypatch):
+    # "Số chỉ / giá trị chuẩn" không phải "sai số": model gán nhầm thì bỏ cả công thức (ra 102,5 %).
+    formula = {
+        "id": "F-REL",
+        "revision": 1,
+        "status": "approved",
+        "source": {"file": "QTKD_1.071_2022.docx"},
+        "proposal": {
+            "title": "Sai số tương đối",
+            "expression": "delta/p*100",
+            "unit": "%",
+            "variables": [
+                {"key": "delta", "label": "Sai số đo", "unit": "bar"},
+                {"key": "p", "label": "Áp suất danh nghĩa", "unit": "bar"},
+            ],
+            "conditions": [],
+        },
+    }
+    _capture_llm(
+        monkeypatch,
+        {
+            "F1": {
+                "delta": {"value": "2,05", "unit": "bar"},
+                "p": {"value": "2,00", "unit": "bar"},
+            }
+        },
+    )
+    q = "Số chỉ 2,05 bar; giá trị chuẩn 2,00 bar. Tính sai số tương đối."
+    assert chat_calc.try_calc(q, registry=FakeRegistry([formula])) is None
