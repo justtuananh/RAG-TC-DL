@@ -1,5 +1,7 @@
 """Nhận diện biểu thức, biến, ý nghĩa, đơn vị từ công thức + phần "trong đó" (formula_registry.analyze)."""
 
+import pytest
+
 from formula_registry.analyze import analyze, definitions, unit_key
 
 # Trích từ QTKĐ 1.005:2013 (mục 5.3): công thức OLE là chỗ giữ ⟦Fxxx⟧, ký hiệu viết thường "ti", "tref".
@@ -171,3 +173,23 @@ def test_document_custom_units_are_suggested():
     context = 'trong đó:\n$ v_{c} $ - giá trị tốc độ chuẩn, r/min.\n'
     found = analyze(r'f=\frac{v_{c}}{60}', context)
     assert found['variables'][0]['unit'] == 'r/min'
+
+
+@pytest.mark.parametrize(
+    "latex, expression",
+    [
+        # Chữ số tài liệu viết theo nhóm: "3,484 4" là 3,4844, "1 000" là 1000.
+        (r"y=\frac{3,484 4×P}{1 000×\left( t+273,15 \right)}", "(3.4844*p)/(1000*(t+273.15))"),
+        (r"y=x×\left( 0,002 52×t-0,020 582 \right)", "x*(0.00252*t-0.020582)"),
+        (r"y=12\ 500,5×x", "12500.5*x"),
+        (r"y=1\,000\,000×x", "1000000*x"),
+        (r"y=12~500×x", "12500*x"),
+    ],
+)
+def test_digit_groups_are_one_number(latex, expression):
+    assert analyze(latex)["expression"] == expression
+
+
+@pytest.mark.parametrize("latex", [r"y=10 20", r"y=10\; 20×x", r"y=2,5 100×x", r"y=1000 500"])
+def test_two_separate_numbers_are_never_joined_or_multiplied(latex):
+    assert not analyze(latex)["expression"]

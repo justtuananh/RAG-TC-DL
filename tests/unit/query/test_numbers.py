@@ -169,3 +169,20 @@ def test_date_tokens(text, expected):
 )
 def test_normalize_dotted(raw, style, expected):
     assert normalize_dotted(raw, style) == expected
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("12 500,5 Pa", ["12 500,5"]),
+        ("101 325 Pa", ["101 325"]),
+        ("1 000 000 Pa", ["1 000 000"]),
+        ("10 20 30", ["10", "20", "30"]),
+        ("trung bình 100 200 300 Pa", ["100", "200", "300"]),  # dãy số, không phải một số 100 triệu
+        ("số đọc 100 200 150 250", ["100", "200", "150", "250"]),
+        ("lần 1 100 bar, lần 2 101 bar", ["1", "100", "2", "101"]),  # số thứ tự, không phải 1100
+        ("Lần 1 100 bar", ["1", "100"]),
+    ],
+)
+def test_separate_numbers_are_not_joined(text, expected):
+    assert re.findall(NUMBER, text) == expected

@@ -18,7 +18,15 @@ _SPACES = "   "
 _GROUPED = rf"[1-9]\d{{0,2}}(?:(?:[{_SPACES}]\d{{3}})+|(?:\.\d{{3}})+)(?:,\d+)?"
 _PLAIN = r"\d+(?:[.,]\d+)?"
 # Chỉ nhóm không bắt (?:...) để chỗ dùng tự bọc nhóm bắt của mình.
-NUMBER = rf"(?<![\d.,])(?:{_GROUPED}|{_PLAIN})(?!\d)"
+# Không phải nhóm nghìn dù đúng dạng (chỉ xét dấu cách thường; NBSP là chủ ý ngăn nghìn của Word):
+# - từ ba nhóm ba chữ số không nhóm nào là "000" ("100 200 300") là một dãy số, không phải số trăm triệu;
+_LIST_GROUP = r"(?: (?!000)\d{3})"
+_LIST = rf"[1-9]\d\d{_LIST_GROUP}{{2,}}(?![\d,.]| \d{{3}})"
+# - số ba chữ số đứng sau một số ba chữ số khác là phần tử kế tiếp của dãy đó, không mở đầu một nhóm mới;
+_NEXT_ITEM = r"(?<=(?<![\d.,])\d{3} )\d{3}"
+# - "lần 1 100 bar": số thứ tự rồi mới tới số đo.
+_ORDINAL = r"(?<=[Ll][ầẦ]n )\d "
+NUMBER = rf"(?<![\d.,])(?:(?!{_LIST}|{_NEXT_ITEM}|{_ORDINAL}){_GROUPED}|{_PLAIN})(?!\d)"
 
 _DOT_GROUPS = re.compile(r"[1-9]\d{0,2}(?:\.\d{3})+")
 

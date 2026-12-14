@@ -65,7 +65,7 @@ Muốn duyệt, mỗi công thức cần đủ năm bước: công thức, cách
 
 ## Lỗi của bộ gợi ý cần biết (chưa sửa)
 
-- Số có khoảng trắng nhóm chữ số ("3,484 4", "1 000", "0,002 52") bị tách thành hai thừa số.
+- Số có khoảng trắng nhóm chữ số ("3,484 4", "1 000", "0,002 52") bị tách thành hai thừa số: **đã sửa** (bấm "Phân tích lại" sau khi triển khai bản sửa; biểu thức đã lưu không tự đổi).
 - `u_{x}(p)` bị hiểu là nhân với p; `cos`, `e^`, `rad` bị hiểu là biến.
 - Vì vậy chỉ bấm "Phân tích lại" khi ô biểu thức đang trống, và đọc lại biểu thức trước khi duyệt.
 
