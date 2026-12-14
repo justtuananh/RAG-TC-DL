@@ -179,6 +179,9 @@ services:
     dns:
       - 8.8.8.8
       - 8.8.4.4
+    # Cờ "đã nạp model" của healthcheck: tmpfs trống lại mỗi lần container khởi động (kể cả reboot).
+    tmpfs:
+      - /run/qtkd
     environment:
       OLLAMA_HOST: "0.0.0.0"
       # Mặc định Ollama nạp model với ctx 4096 — NHỎ hơn num_ctx=8192 mà
@@ -199,17 +202,17 @@ services:
     restart: unless-stopped
     # Healthy = model chat đã nạp lên GPU ÍT NHẤT MỘT LẦN. Lần đầu healthcheck tự nạp model khi VRAM
     # còn trống (reranker chờ model nạp, embedding chờ reranker), nên model chat (qwen3.5:9b-iq4xs-text, ctx 8192) chạy 100% GPU.
-    # Sau đó cờ /tmp/qtkd-preloaded giữ trạng thái healthy: không nạp lại model, vì api tạm dỡ
+    # Sau đó cờ /run/qtkd/preloaded giữ trạng thái healthy: không nạp lại model, vì api tạm dỡ
     # model khỏi GPU khi Marker xử lý PDF (ingestion/extract_pdf_marker.py) rồi tự nạp lại.
     healthcheck:
       test:
         - CMD-SHELL
         - >-
-          [ -f /tmp/qtkd-preloaded ] ||
+          [ -f /run/qtkd/preloaded ] ||
           { ollama ps | grep -q "$$OLLAMA_MODEL" ||
           { sh /opt/qtkd/text_model.sh "$$OLLAMA_MODEL" >/dev/null 2>&1 &&
           ollama run "$$OLLAMA_MODEL" '' </dev/null >/dev/null 2>&1; };
-          ollama ps | grep -q "$$OLLAMA_MODEL" && touch /tmp/qtkd-preloaded; }
+          ollama ps | grep -q "$$OLLAMA_MODEL" && touch /run/qtkd/preloaded; }
       interval: 30s
       timeout: 300s
       retries: 5

@@ -78,3 +78,12 @@ def test_embedding_runs_on_gpu_after_the_llm_and_the_reranker():
 
 def test_rerank_batch_leaves_room_for_the_embedding_on_8gb():
     assert load_settings(env={}).reranking.batch_size == 4
+
+
+def test_ollama_preload_flag_is_cleared_on_every_container_start():
+    # Lớp ghi của container sống qua restart/reboot: cờ còn lại thì healthcheck báo healthy mà không
+    # nạp model, reranker/embedding giành VRAM trước Ollama. tmpfs được làm trống mỗi lần khởi động.
+    svc = _COMPOSE["ollama"]
+    check = svc["healthcheck"]["test"][-1]
+    assert "/run/qtkd/preloaded" in check
+    assert "/run/qtkd" in svc["tmpfs"]
