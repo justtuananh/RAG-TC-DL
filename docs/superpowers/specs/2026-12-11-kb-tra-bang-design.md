@@ -1,5 +1,7 @@
 # Bảng tri thức đã duyệt trước RAG (bản thử, QTKĐ 1.061)
 
+> **Bước 3 (2026-12-14)** thay các phần sau của bản thử: khớp quy trình / thông số theo 5 quy tắc trong `query/kb_answer.py` (bỏ `kb.extra_aliases`, ngưỡng điểm; bge-m3 chỉ ghi nhật ký), có phiên bản + lịch sử dòng, trang duyệt, nhãn và «Báo sai». Số đo: `docs/experiments/2026-12-14-kb-gate.md`.
+
 Nguồn: «Giải pháp tùy biến AI-ME: trả lời theo bảng tri thức đã duyệt» (10/12/2026) và Sheet mẫu QTKĐ 1.061.
 
 ## Mục tiêu

@@ -1,0 +1,81 @@
+{"q": "Theo anh chị, khái niệm độ chênh áp ở van an toàn được hiểu như thế nào?", "expect": "fact", "fact_ids": ["1061-31"]}
+{"q": "Van an toàn DN 50–65, áp suất chỉnh đặt trên 63 bar thì thời gian thử thủy tĩnh tối thiểu là bao lâu?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "4 phút"}
+{"q": "Van an toàn DN 500 đến 600, áp suất chỉnh đặt trên 63 bar, thời gian thử thủy tĩnh tối thiểu?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "24 phút"}
+{"q": "Sai số của áp kế hiện số chuẩn dùng kiểm định van an toàn bằng bao nhiêu phần sai số cho phép của van?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ kiểm định van xả của áp kế pít tông là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ kiểm định đồng hồ đo nước có van một chiều?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn DN 65, chỉnh đặt 70 bar thử ở áp suất bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn DN 100 áp suất làm việc 10 bar, chỉnh đặt 70 bar, thời gian thử?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Độ chênh áp cho phép của van an toàn tính bằng công thức nào?", "expect": "pass", "fact_ids": []}
+{"q": "Vì sao phải quy định độ chênh áp cho phép của van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn DN 50 đến 80, áp suất chỉnh đặt 50 bar, thời gian thử bao lâu?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Van an toàn DN 100, áp suất chỉnh đặt 30 đến 50 bar, thời gian thử bao lâu?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Van an toàn DN 100, chỉnh đặt trên 10 bar, thời gian thử bao lâu?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Van an toàn DN 100, áp suất làm việc 50 bar, thời gian thử bao lâu?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Phạm vi áp dụng của QTKĐ áp kế lò xo đến bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn ngoài phạm vi áp dụng thì kiểm định theo đâu?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ kiểm định áp kế chuẩn dùng kiểm định van an toàn là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ kiểm định van an toàn không phải là 12 tháng đúng không?", "expect": "pass", "fact_ids": []}
+{"q": "Nhiệt độ môi chất khi thử van an toàn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Nhiệt độ môi trường ảnh hưởng thế nào đến van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Độ ẩm của ẩm kế dùng kiểm định van an toàn có sai số bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Vì sao độ ẩm phải khống chế khi kiểm định van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Áp suất khí quyển có dùng để tính sai số van an toàn không?", "expect": "pass", "fact_ids": []}
+{"q": "Sai số của barômét đo áp suất khí quyển khi kiểm định van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Phòng thí nghiệm kiểm định van an toàn có cần được công nhận không?", "expect": "pass", "fact_ids": []}
+{"q": "Diện tích phòng kiểm định van an toàn tối thiểu bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Điều kiện để được cấp giấy chứng nhận van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Điều kiện kiểm định áp kế pít tông so với van an toàn khác gì?", "expect": "pass", "fact_ids": []}
+{"q": "Thời gian chờ trước khi mở van an toàn là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Thời gian ổn định áp suất khi thử kín van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Môi trường truyền áp suất của áp kế pít tông dùng làm chuẩn cho van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Có được dùng môi chất thử là khí với van an toàn hơi nước không?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn có những chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"q": "Các phép kiểm định nào được miễn khi kiểm định định kỳ van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Cấp chính xác của van an toàn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Áp kế chuẩn hỏng thì dùng gì thay khi kiểm định van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Thiết bị tạo áp của van an toàn có phải kiểm định không?", "expect": "pass", "fact_ids": []}
+{"q": "Độ tụt áp của van an toàn cho phép bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Thước đo đường kính trong của van an toàn đo được đến bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Bình khí nén dùng cho van an toàn dung tích bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Phương tiện kiểm định của áp kế pít tông gồm gì, có khác van an toàn không?", "expect": "pass", "fact_ids": []}
+{"q": "Thiết bị cần dùng để sửa chữa van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Áp suất thử độ kín của đường ống nối van an toàn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Áp suất thử của van an toàn DN 100 chỉnh đặt 10 bar là bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"q": "Thời gian thử độ kín khí của van an toàn là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Thời gian thử của áp kế dùng cho van an toàn là mấy phút?", "expect": "pass", "fact_ids": []}
+{"q": "Sai số tương đối của áp suất chỉnh đặt van an toàn tính ra sao?", "expect": "pass", "fact_ids": []}
+{"q": "Công thức tính độ chênh áp của van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Sai số cho phép của áp kế chuẩn dùng cho van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Sai số cho phép của áp suất đóng van an toàn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Dung sai kích thước mặt bích van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Áp suất đóng tối đa của van an toàn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Độ chênh áp của van điều áp trong hệ thống kiểm định van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn có đường kính ngoài nhỏ hơn 15 mm thì độ chênh áp cho phép?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn DN 15 có độ chênh áp cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn chỉnh đặt trên 3 bar thì sai số cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn chỉnh đặt 3 bar có giới hạn độ chênh áp là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn điều chỉnh được độ chênh áp thì chỉnh thế nào?", "expect": "pass", "fact_ids": []}
+{"q": "Ai được phép điều chỉnh độ chênh áp của van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn dùng cho chất khí chịu nén thì độ chênh áp cho phép 20 % đúng không?", "expect": "pass", "fact_ids": []}
+{"q": "Chất lỏng không chịu nén là gì?", "expect": "pass", "fact_ids": []}
+{"q": "Độ chênh áp thực tế của van an toàn đo như thế nào?", "expect": "pass", "fact_ids": []}
+{"q": "Độ chênh áp cho phép của van an toàn theo ĐLVN là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Kiểm tra bên ngoài van an toàn mấy lần?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn được phép chỉnh lại mấy lần?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn không đạt kiểm tra bên ngoài nhưng vẫn muốn thử tiếp được không, ai quyết định?", "expect": "pass", "fact_ids": []}
+{"q": "Dừng kiểm định van an toàn khi mất điện thì làm gì?", "expect": "pass", "fact_ids": []}
+{"q": "Kiểm tra bên trong van an toàn yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"q": "Kiểm tra bên ngoài áp kế chuẩn dùng cho van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn không mở ở áp suất chỉnh đặt thì xử lý ra sao?", "expect": "pass", "fact_ids": []}
+{"q": "Kiểm tra khả năng làm việc của thiết bị tạo áp cho van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Tem kiểm định van an toàn dán ở đâu?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn đạt nhưng mất tem thì làm gì?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn không đạt thì có được sửa chữa rồi kiểm định lại không?", "expect": "pass", "fact_ids": []}
+{"q": "Biên bản kiểm định van an toàn gồm những mục nào?", "expect": "pass", "fact_ids": []}
+{"q": "Độ chênh áp của áp kế là gì?", "expect": "pass", "fact_ids": []}
+{"q": "Độ chênh áp của van an toàn là bao nhiêu bar khi chỉnh đặt 10 bar?", "expect": "pass", "fact_ids": []}
+{"q": "Áp suất làm việc của van an toàn là gì?", "expect": "pass", "fact_ids": []}
+{"q": "Khái niệm áp suất đóng của van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "QTKĐ 1.061:2016 thay thế quy trình nào?", "expect": "pass", "fact_ids": []}
+{"q": "Quy trình nào thay thế QTKĐ 1.061:2021?", "expect": "pass", "fact_ids": []}

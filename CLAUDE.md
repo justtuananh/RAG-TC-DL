@@ -183,6 +183,11 @@ A lower layer never imports a higher one;
   The guide (`components/guide/`) has one part per task (bắt đầu, hỏi đáp, tính toán, tài liệu, công thức, câu hỏi thường gặp) listed in `guideParts.tsx`; `#huong-dan/<id>` opens a part from any screen (the formula panel links to `#huong-dan/cong-thuc`). Keep its text in line with what the screens actually do.
   `frontend-legacy/` is the earlier plain-JS React prototype, kept for reference. Quick local
   run of the api + Vite together: `./run.sh`. See `frontend/README.md`.
+- `query/kb_answer.py` - reviewed knowledge table answered before RAG, without the LLM; off by default (`kb.enabled`).
+  It answers only when all five rules in the module docstring hold (procedure named, approved alias verbatim, no unexplained words or numbers, answer type matches); semantic similarity is only logged.
+  `query/kb_store.py` keeps versions and history: an edit, a changed import or a changed source document sends a row back to review; aliases are approved separately.
+  Admin review page "Bảng tri thức" in the Tài liệu tab (`api/routes/kb.py`, migration 021); any user can "Báo sai" an answer.
+  Run `make kb-eval` after any change; the flag stays off until it passes with 0 wrong matches (`docs/experiments/2026-12-14-kb-gate.md`).
 - `llm/number_check.py` - numbers in an answer must be in the context sent to the model. `llm.number_check.pair_mode: warn` (default) flags a number that appears nowhere and only logs unseen (number, unit) pairs; `enforce` flags the pair itself (unit from the same expression, or from the header / caption of the table holding the number; no unit conversion).
   `llm/required_points.py` (`llm.required_points`): an answer lacking a phrase its cited source states gets that source line appended verbatim.
   Every Ollama call sends `temperature 0` and `llm.chat.seed`; a prompt that nearly fills `num_ctx` is logged.

@@ -1,0 +1,784 @@
+{"id": "p2", "set": "para100", "q": "Theo QTKĐ 1.061:2021 thì quy trình này dùng cho van gì, và giới hạn làm việc tối đa là bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "p3", "set": "para100", "q": "Theo QTKĐ 1.061:2021 thì kiểm định được chia ra thành mấy chế độ, cụ thể là những chế độ nào?", "expect": "pass", "fact_ids": []}
+{"id": "p4", "set": "para100", "q": "Theo QTKĐ 1.061:2021 thì van an toàn được hiểu là gì?", "expect": "pass", "fact_ids": []}
+{"id": "p5", "set": "para100", "q": "Áp suất chỉnh đặt trên van an toàn được định nghĩa như thế nào?", "expect": "fact", "fact_ids": ["1061-32"]}
+{"id": "p7", "set": "para100", "q": "Khái niệm áp suất đóng đối với van an toàn được hiểu như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "p8", "set": "para100", "q": "Khi kiểm định van an toàn, khái niệm áp suất xả được hiểu ra sao và nó có vai trò gì trong việc định cỡ kích thước van?", "expect": "pass", "fact_ids": []}
+{"id": "p9", "set": "para100", "q": "Theo anh/chị, khái niệm độ chênh áp ở van an toàn được hiểu như thế nào?", "expect": "fact", "fact_ids": ["1061-31"]}
+{"id": "p10", "set": "para100", "q": "Trong quá trình kiểm định van an toàn, kiểm định viên cần tiến hành những nội dung kiểm tra nào?", "expect": "fact", "fact_ids": ["1061-10"]}
+{"id": "p11", "set": "para100", "q": "Khi tiến hành kiểm định van an toàn, môi trường xung quanh cần đạt những chỉ tiêu nào về nhiệt độ, độ ẩm và áp suất khí quyển?", "expect": "fact", "fact_ids": ["1061-07"]}
+{"id": "p12", "set": "para100", "q": "Khi bố trí phòng thí nghiệm để kiểm định van an toàn thì điều kiện môi trường tại đó cần bảo đảm những gì?", "expect": "pass", "fact_ids": []}
+{"id": "p14", "set": "para100", "q": "Đối với van an toàn không được phép tiếp xúc với chất lỏng thì người ta sử dụng môi trường truyền áp suất nào?", "expect": "fact", "fact_ids": ["1061-09"]}
+{"id": "p15", "set": "para100", "q": "Đối với các van an toàn còn lại, người ta thường dùng môi chất nào để truyền áp suất?", "expect": "pass", "fact_ids": []}
+{"id": "p16", "set": "para100", "q": "Trong quá trình đấu nối với hệ thống chuẩn mẫu, đối với hệ thống thủy lực thì cần tiến hành công việc gì?", "expect": "pass", "fact_ids": []}
+{"id": "p17", "set": "para100", "q": "Khi kiểm tra bên ngoài van an toàn thì phải xem xét những điểm nào?", "expect": "fact", "fact_ids": ["1061-27"]}
+{"id": "p18", "set": "para100", "q": "Theo quy định thì van an toàn bắt buộc phải được thể hiện những ký hiệu, mã hiệu gì?", "expect": "pass", "fact_ids": []}
+{"id": "p19", "set": "para100", "q": "Van an toàn khi đến kỳ kiểm định lại thì kẹp chì cùng dấu niêm phong phải đảm bảo ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "p21", "set": "para100", "q": "Ở mức áp suất nào thì van an toàn buộc phải giữ kín, và khi nào thì nó phải mở ra?", "expect": "pass", "fact_ids": []}
+{"id": "p22", "set": "para100", "q": "Van an toàn cần được thử độ kín cùng khả năng chịu tải tại mức áp suất gấp bao nhiêu lần áp suất lớn nhất theo thiết kế?", "expect": "fact", "fact_ids": ["1061-15"]}
+{"id": "p23", "set": "para100", "q": "Van sử dụng hệ thống xả kín thì có bắt buộc thử cả phía đầu ra tại mức áp suất bằng 1,5 lần áp suất lớn nhất theo thiết kế hay không?", "expect": "pass", "fact_ids": []}
+{"id": "p24", "set": "para100", "q": "Khi thử độ kín, phải giữ áp suất thử trong bao lâu mới đạt yêu cầu?", "expect": "pass", "fact_ids": []}
+{"id": "p25", "set": "para100", "q": "Với van DN ≤ 50 làm việc ở áp suất đến 40 bar, thử thủy tĩnh cần giữ tối thiểu bao nhiêu phút?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "2 phút"}
+{"id": "p26", "set": "para100", "q": "Van có DN 50–65, áp suất chỉnh đặt trên 63 bar thì phải thử thủy tĩnh ít nhất trong bao lâu?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "4 phút"}
+{"id": "p28", "set": "para100", "q": "Van có DN 500 đến 600 và áp suất chỉnh đặt trên 63 bar thì phải thử thủy tĩnh ít nhất bao nhiêu phút?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "24 phút"}
+{"id": "p29", "set": "para100", "q": "Trong lúc van vẫn đang chịu áp suất, thao tác điều chỉnh van có được tiến hành không?", "expect": "pass", "fact_ids": []}
+{"id": "p30", "set": "para100", "q": "Lúc đang nâng áp suất để thử van bằng khí, có ai được tới gần khu vực thử không?", "expect": "pass", "fact_ids": []}
+{"id": "p31", "set": "para100", "q": "Đối với van an toàn, khi kiểm tra đo lường thì phải kiểm ở mấy điểm ứng với áp suất chỉnh đặt?", "expect": "pass", "fact_ids": []}
+{"id": "p32", "set": "para100", "q": "Để tính độ lệch của áp suất chỉnh đặt thì phải dùng hệ thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "p33", "set": "para100", "q": "Mức sai lệch cho phép của áp suất chỉnh đặt được quy định là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-18"]}
+{"id": "p35", "set": "para100", "q": "Van mà đường kính lỗ trong chưa đến 15 mm thì được phép chênh áp bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p36", "set": "para100", "q": "Với van có áp suất chỉnh đặt dưới 3 bar thì độ chênh áp được phép tối đa là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-21", "1061-23"]}
+{"id": "p37", "set": "para100", "q": "Van không điều chỉnh được độ chênh áp suất thì được phép chênh áp bao nhiêu?", "expect": "fact", "fact_ids": ["1061-22"]}
+{"id": "p38", "set": "para100", "q": "Với môi chất là chất lỏng không nén được thì mức chênh lệch áp suất lớn nhất được phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p39", "set": "para100", "q": "Muốn xác định van có khả năng hoạt động trở lại hay không thì cần thực hiện kiểm tra chênh áp bao nhiêu lần?", "expect": "pass", "fact_ids": []}
+{"id": "p40", "set": "para100", "q": "Thiết bị chuẩn phục vụ kiểm định van an toàn cần đảm bảo giới hạn đo trên nằm trong khoảng nào khi so với áp suất chỉnh đặt của van?", "expect": "pass", "fact_ids": []}
+{"id": "p41", "set": "para100", "q": "Trong kiểm định van an toàn, sai số của áp kế hiện số chuẩn được khống chế tối đa ở mức bao nhiêu phần sai số cho phép của van?", "expect": "fact", "fact_ids": ["1061-14", "1061-11"]}
+{"id": "p43", "set": "para100", "q": "Trong 5 phút, thiết bị tạo áp thì mức tăng áp lúc tạo chân không cùng mức giảm áp lúc tạo áp suất dư được phép tối đa là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p44", "set": "para100", "q": "Khi kiểm định van an toàn, ẩm kế sử dụng cần đạt dải đo và độ sai lệch cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p45", "set": "para100", "q": "Khi kiểm tra van an toàn, barômét được dùng có dải đo nào và mức sai số được phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p46", "set": "para100", "q": "Trong kiểm định van an toàn, thước đo được dùng có giới hạn đo và độ sai lệch cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p47", "set": "para100", "q": "Van an toàn sau khi kiểm định đạt yêu cầu thì kiểm định viên phải thực hiện những bước gì?", "expect": "pass", "fact_ids": []}
+{"id": "p48", "set": "para100", "q": "Van an toàn cứ bao nhiêu tháng thì phải kiểm định lại một lần?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"id": "p50", "set": "para100", "q": "Kiểm định viên khi gặp một mục kiểm tra bị đánh giá không đạt thì có nên triển khai tiếp những công đoạn kế tiếp không?", "expect": "pass", "fact_ids": []}
+{"id": "p51", "set": "para100", "q": "Trong lúc xác định mức áp suất mở van, việc áp suất của hệ thống bắt đầu sụt giảm tại thời điểm ấy nói lên điều gì?", "expect": "pass", "fact_ids": []}
+{"id": "p52", "set": "para100", "q": "QTKĐ 1.062:2021 được áp dụng cho những thiết bị nào, và các thiết bị đó hoạt động tới tối đa bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "p53", "set": "para100", "q": "Theo QTKĐ 1.062:2021 thì công tác kiểm định được chia thành những chế độ gì?", "expect": "pass", "fact_ids": []}
+{"id": "p54", "set": "para100", "q": "Khi tiến hành kiểm định bàn tạo áp thì môi trường cần duy trì nền nhiệt ở mức nào?", "expect": "pass", "fact_ids": []}
+{"id": "p55", "set": "para100", "q": "Theo quy định, khi tiến hành kiểm định bàn tạo áp thì độ ẩm tương đối được phép ở mức tối đa là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p57", "set": "para100", "q": "Thời gian tối thiểu mà bàn tạo áp cùng áp kế chuẩn cần lưu trong phòng trước lúc tiến hành kiểm định là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p58", "set": "para100", "q": "Trước khi tiến hành kiểm định, với bàn tạo áp mà môi trường truyền áp suất là chất lỏng thì phải xem xét điều gì?", "expect": "pass", "fact_ids": []}
+{"id": "p59", "set": "para100", "q": "Trường hợp chất lỏng công tác trong bàn tạo áp bị nhiễm bẩn hoặc có lẫn tạp chất thì cần xử lý ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "p60", "set": "para100", "q": "Khi bổ sung hay thay chất lỏng cho bàn tạo áp thì cần đáp ứng yêu cầu nào?", "expect": "pass", "fact_ids": []}
+{"id": "p61", "set": "para100", "q": "Khi kiểm tra phần bên ngoài của bàn tạo áp thì cần rà soát những hạng mục nào?", "expect": "pass", "fact_ids": []}
+{"id": "p62", "set": "para100", "q": "Bàn tạo áp bắt buộc phải thể hiện những nội dung nào?", "expect": "pass", "fact_ids": []}
+{"id": "p64", "set": "para100", "q": "Lúc thử bơm nén phụ, tại những chỗ lắp áp kế phải để ý xem có hiện tượng nào?", "expect": "pass", "fact_ids": []}
+{"id": "p65", "set": "para100", "q": "Bơm phụ cần đạt được mức áp suất bằng mấy phần giới hạn áp suất làm việc của bàn tạo áp?", "expect": "pass", "fact_ids": []}
+{"id": "p66", "set": "para100", "q": "Với bàn tạo áp có van an toàn bảo vệ bơm phụ, cần nén áp suất đến giới hạn nào?", "expect": "pass", "fact_ids": []}
+{"id": "p67", "set": "para100", "q": "Khi thử van an toàn của bàn tạo áp, mức tăng áp cho phép tối đa là bao nhiêu phần trăm so với giới hạn áp suất làm việc tối đa?", "expect": "pass", "fact_ids": []}
+{"id": "p68", "set": "para100", "q": "Bàn tạo áp một cấp loại không trang bị bơm nén phụ thì người ta tiến hành kiểm tra bơm chính theo trình tự nào?", "expect": "pass", "fact_ids": []}
+{"id": "p69", "set": "para100", "q": "Khi thử bơm chính, yêu cầu về diễn biến áp suất ra sao và phải lên tới mức nào?", "expect": "pass", "fact_ids": []}
+{"id": "p71", "set": "para100", "q": "Trước khi chuyển sang dùng bơm chính, sau bước bơm phụ tạo áp, người kiểm định cần thao tác gì?", "expect": "pass", "fact_ids": []}
+{"id": "p72", "set": "para100", "q": "Bàn tạo áp mà môi trường truyền áp suất là không khí thì kiểm tra theo cách nào?", "expect": "pass", "fact_ids": []}
+{"id": "p73", "set": "para100", "q": "Khi kiểm tra đo lường, phải nâng áp suất lên ngưỡng nào và giữ nguyên trong thời gian bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "p74", "set": "para100", "q": "Sau 20 phút giữ áp, khi điều chỉnh về đúng mức áp suất làm việc lớn nhất thì cần theo dõi hiện tượng tụt áp hoặc tăng áp trên áp kế chuẩn trong khoảng thời gian bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "p75", "set": "para100", "q": "Sau 5 phút, mức tụt áp của bàn tạo áp được phép cao nhất là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p76", "set": "para100", "q": "Khi đã kiểm tra xong thì phải làm gì với áp suất trong hệ thống?", "expect": "pass", "fact_ids": []}
+{"id": "p78", "set": "para100", "q": "Đồng hồ bấm giây phục vụ kiểm định bàn tạo áp được quy định dải đo và mức sai số ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "p79", "set": "para100", "q": "Để kiểm định bàn tạo áp, nhiệt kế thủy tinh thủy ngân được dùng có dải đo và độ sai số là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p80", "set": "para100", "q": "Bàn tạo áp phải được kiểm định lại định kỳ sau khoảng thời gian bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p81", "set": "para100", "q": "Bàn tạo áp sau khi vượt qua kiểm định thì kiểm định viên phải cấp những giấy tờ nào và dán các loại tem gì?", "expect": "pass", "fact_ids": []}
+{"id": "p82", "set": "para100", "q": "Trường hợp bàn tạo áp không đạt kiểm định thì phải lập biên bản gì, còn tem cũ thì xử lý thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "p83", "set": "para100", "q": "Nếu một hạng mục kiểm tra cho kết quả không đạt thì có phải chạy tiếp những bước kiểm tra phía sau nữa hay không?", "expect": "pass", "fact_ids": []}
+{"id": "p84", "set": "para100", "q": "Bình phân ly nằm trong phạm vi áp dụng của QTKĐ 1.063:2021 thì làm việc tới bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "p86", "set": "para100", "q": "Khi tiến hành kiểm định bình phân ly thì yêu cầu về nhiệt độ, độ ẩm tương đối và áp suất khí quyển phải đạt mức nào?", "expect": "pass", "fact_ids": []}
+{"id": "p87", "set": "para100", "q": "Trước lúc tiến hành kiểm định, phải đặt bình phân ly cùng các phương tiện kiểm định trong phòng tối thiểu bao nhiêu thời gian?", "expect": "pass", "fact_ids": []}
+{"id": "p88", "set": "para100", "q": "Khi kiểm tra bên ngoài bình phân ly, kiểm định viên cần xem xét những hạng mục nào?", "expect": "pass", "fact_ids": []}
+{"id": "p89", "set": "para100", "q": "Bình phân ly cần được trang bị đầy đủ những thành phần gì?", "expect": "pass", "fact_ids": []}
+{"id": "p90", "set": "para100", "q": "Bình phân ly thì gá cùng chìa vặn tháo lắp cần đảm bảo tình trạng như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "p91", "set": "para100", "q": "Bình phân ly bắt buộc phải thể hiện những nội dung nào?", "expect": "pass", "fact_ids": []}
+{"id": "p93", "set": "para100", "q": "Lúc kiểm định lần đầu, muốn xác định thể tích chứa cũng như kích thước bên ngoài thì cần dùng những dụng cụ nào?", "expect": "pass", "fact_ids": []}
+{"id": "p94", "set": "para100", "q": "Trước khi tiến hành xác định dung tích làm việc, cần tháo ra cút nối nào và xử lý bình như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "p95", "set": "para100", "q": "Ống đong chia độ cỡ bao nhiêu mL được dùng, và nước cất phải rót tới mức vạch nào?", "expect": "pass", "fact_ids": []}
+{"id": "p96", "set": "para100", "q": "Khi cho nước cất vào bình phân ly thì rót qua cút nào và ngừng rót vào lúc nào?", "expect": "pass", "fact_ids": []}
+{"id": "p97", "set": "para100", "q": "Dùng biểu thức nào để tính ra dung tích làm việc của bình phân ly?", "expect": "pass", "fact_ids": []}
+{"id": "p98", "set": "para100", "q": "Thể tích làm việc của bình phân ly cần thỏa mãn điều kiện nào?", "expect": "pass", "fact_ids": []}
+{"id": "p100", "set": "para100", "q": "Bình phân ly cùng áp kế chuẩn có bao nhiêu kiểu bố trí lắp đặt?", "expect": "pass", "fact_ids": []}
+{"id": "p101", "set": "para100", "q": "Áp suất bên trong bình phân ly sẽ được nâng tới mức nào?", "expect": "pass", "fact_ids": []}
+{"id": "p102", "set": "para100", "q": "Sau khi đã lên tới áp suất làm việc lớn nhất và đóng van cách ly, khoảng thời gian duy trì áp suất là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p103", "set": "para100", "q": "Hết 15 phút thì việc xem trị số áp suất và ghi nhận vào biên bản được tiến hành theo các bước như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "p104", "set": "para100", "q": "Mức giảm áp của bình phân ly được tính ra từ những trị số nào vậy?", "expect": "pass", "fact_ids": []}
+{"id": "p105", "set": "para100", "q": "Sau 5 phút, mức sụt áp bên trong bình được phép tối đa là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p107", "set": "para100", "q": "Theo quy định, sau 5 phút thì mức tụt áp cho phép của bàn tạo áp suất phục vụ kiểm định bình phân ly là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p108", "set": "para100", "q": "Dùng ống đong chia độ để kiểm định bình phân ly thì ống này có giới hạn đo, cấp chính xác và khoảng chia là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p109", "set": "para100", "q": "Theo quy định thì bình phân ly phải được kiểm định định kỳ với khoảng thời gian là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p110", "set": "para100", "q": "Khi bình phân ly không đạt yêu cầu kiểm định thì phải tiến hành những việc gì đối với thiết bị đó?", "expect": "pass", "fact_ids": []}
+{"id": "p111", "set": "para100", "q": "Theo QTKĐ 1.159:2021, áp kế pít tông khí được quy định dải đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p112", "set": "para100", "q": "Theo QTKĐ 1.159:2021, áp kế pít tông dầu đạt giới hạn đo và độ chính xác tới mức nào?", "expect": "pass", "fact_ids": []}
+{"id": "p114", "set": "para100", "q": "Khi kiểm định áp kế pít tông, nhiệt độ môi trường cần đạt yêu cầu nào và trong mỗi giờ mức thay đổi nhiệt độ được phép tối đa là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p115", "set": "para100", "q": "Khi kiểm định áp kế pít tông, độ ẩm tương đối được phép tối đa là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "p116", "set": "para100", "q": "Phòng dùng để kiểm định áp kế pít tông cần đảm bảo những yêu cầu nào?", "expect": "pass", "fact_ids": []}
+{"id": "p117", "set": "para100", "q": "Muốn bắt đầu kiểm định, phải giữ phương tiện kiểm định và áp kế pít tông tại vị trí kiểm định tối thiểu bao nhiêu thời gian?", "expect": "pass", "fact_ids": []}
+{"id": "g101", "set": "gold33", "q": "Sai số cho phép của áp suất chỉnh đặt van an toàn là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-18"]}
+{"id": "g102", "set": "gold33", "q": "Độ chênh áp tối đa của van an toàn là bao nhiêu phần trăm áp suất chỉnh đặt?", "expect": "fact", "fact_ids": ["1061-24", "1061-19", "1061-23"]}
+{"id": "g103", "set": "gold33", "q": "Chu kỳ kiểm định của van an toàn là bao lâu?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"id": "g104", "set": "gold33", "q": "Điều kiện nhiệt độ, độ ẩm và áp suất khí quyển khi tiến hành kiểm định van an toàn là gì?", "expect": "fact", "fact_ids": ["1061-07"]}
+{"id": "g105", "set": "gold33", "q": "Van an toàn kiểm định định kỳ có cần kẹp chì hoặc dấu niêm phong không?", "expect": "pass", "fact_ids": []}
+{"id": "g106", "set": "gold33", "q": "Phạm vi làm việc tối đa của van an toàn theo QTKĐ 1.061 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "g107", "set": "gold33", "q": "Sai số cho phép của phép đo thời gian quay tự do của píttông áp kế (QTKĐ 1.159) là bao nhiêu giây?", "expect": "pass", "fact_ids": []}
+{"id": "g108", "set": "gold33", "q": "Nhiệt độ môi trường khi kiểm định áp kế píttông tiêu chuẩn (1.159) là bao nhiêu và được phép thay đổi tối đa bao nhiêu mỗi giờ?", "expect": "pass", "fact_ids": []}
+{"id": "g109", "set": "gold33", "q": "Công thức tính sai số của áp suất chỉnh đặt van an toàn là gì?", "expect": "pass", "fact_ids": []}
+{"id": "g110", "set": "gold33", "q": "Công thức hiệu chỉnh thời gian quay tự do của píttông khi chênh lệch nhiệt độ lớn hơn 3 oC (QTKĐ 1.159)?", "expect": "pass", "fact_ids": []}
+{"id": "g111", "set": "gold33", "q": "Công thức tính khối lượng quy đổi M theo áp suất chuẩn P và diện tích hiệu dụng A0 của áp kế píttông (1.159)?", "expect": "pass", "fact_ids": []}
+{"id": "g112", "set": "gold33", "q": "Khi kiểm tra kỹ thuật và đo lường van an toàn: áp suất thử độ kín bằng bao nhiêu lần áp suất thiết kế, và sai số cho phép cùng độ chênh áp tối đa của áp suất chỉnh đặt là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "g113", "set": "gold33", "q": "Để kiểm định van an toàn cần đảm bảo điều kiện môi trường nào, và thời gian thử thủy tĩnh tối thiểu cho van DN ≤ 50 ở áp suất đến 40 bar là bao nhiêu phút?", "expect": "pass", "fact_ids": []}
+{"id": "g114", "set": "gold33", "q": "Kiểm tra bên ngoài van an toàn yêu cầu những gì, và sai số cho phép của áp suất chỉnh đặt là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "g115", "set": "gold33", "q": "So sánh nhiệt độ môi trường tiêu chuẩn khi kiểm định van an toàn (1.061) và khi kiểm định áp kế píttông tiêu chuẩn (1.159).", "expect": "pass", "fact_ids": []}
+{"id": "g116", "set": "gold33", "q": "Độ ẩm tương đối cho phép khi kiểm định van an toàn so với khi kiểm định áp kế píttông tiêu chuẩn khác nhau thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "g117", "set": "gold33", "q": "Nêu công thức sai số áp suất chỉnh đặt của van an toàn và công thức hiệu chỉnh thời gian quay tự do của píttông áp kế.", "expect": "pass", "fact_ids": []}
+{"id": "g118", "set": "gold33", "q": "Khi thử van xả áp bằng nước, sai số áp suất mở van được phép lệch nhiều nhất bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "g119", "set": "gold33", "q": "Phòng đo cần giữ nhiệt độ và độ ẩm khoảng bao nhiêu thì mới được kiểm định van an toàn?", "expect": "fact", "fact_ids": ["1061-07"]}
+{"id": "g120", "set": "gold33", "q": "Bao lâu thì phải kiểm lại van an toàn một lần?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"id": "g121", "set": "gold33", "q": "Cái van lò hơi loại nhỏ nhất giữ áp nước bao lâu khi thử kín?", "expect": "pass", "fact_ids": []}
+{"id": "g122", "set": "gold33", "q": "Píttông quay tự do mà nhiệt độ lệch nhiều thì tính lại thời gian thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "g123", "set": "gold33", "q": "Van an toàn lúc kiểm tra ngoài thì người ta soi những gì?", "expect": "pass", "fact_ids": []}
+{"id": "g124", "set": "gold33", "q": "Quy trình kiểm định công tơ điện một pha như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "g125", "set": "gold33", "q": "Cách hiệu chuẩn cân điện tử trong phòng thí nghiệm?", "expect": "pass", "fact_ids": []}
+{"id": "g126", "set": "gold33", "q": "Tính giúp tôi sai số áp suất chỉnh đặt nếu áp suất mở van Pm = 42 bar và áp suất chỉnh đặt Pcd = 40 bar.", "expect": "pass", "fact_ids": []}
+{"id": "g127", "set": "gold33", "q": "Nhiệt độ sôi của nước ở áp suất khí quyển tiêu chuẩn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "g128", "set": "gold33", "q": "Giá của một van an toàn DN50 trên thị trường hiện nay là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "g129", "set": "gold33", "q": "Quy trình kiểm định đồng hồ đo lưu lượng khí công nghiệp?", "expect": "pass", "fact_ids": []}
+{"id": "g130", "set": "gold33", "q": "Sai số tương đối cho phép của áp kế pít tông H3000 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "g131", "set": "gold33", "q": "Chu kỳ kiểm định của bình phân ly là bao nhiêu tháng?", "expect": "pass", "fact_ids": []}
+{"id": "g132", "set": "gold33", "q": "Hệ số a và b khi đánh giá độ không đảm bảo đo thiết bị đo áp suất số được tìm bằng phương pháp nào?", "expect": "pass", "fact_ids": []}
+{"id": "g133", "set": "gold33", "q": "Dựa theo quy trình kiểm định 1.159.2021 bạn có biết cách tính diện tích hiệu dụng áp kế pít tông không", "expect": "pass", "fact_ids": []}
+{"id": "b241", "set": "bo500", "q": "Độ tăng/giảm áp sau 5 phút không được vượt quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b243", "set": "bo500", "q": "Khi cần xác định độ tái lặp lại, thực hiện thêm những loạt đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "b219", "set": "bo500", "q": "Nhiệt độ môi trường khi kiểm định DPI 610 là bao nhiêu và thay đổi tối đa bao nhiêu mỗi giờ?", "expect": "pass", "fact_ids": []}
+{"id": "b233", "set": "bo500", "q": "Với môi trường truyền áp suất là chất lỏng, nguồn tạo áp khí được thay bằng gì?", "expect": "pass", "fact_ids": []}
+{"id": "b247", "set": "bo500", "q": "Sai số của DPI 610 được xác định theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "b248", "set": "bo500", "q": "Sai số của DPI 610 không được vượt quá giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "b232", "set": "bo500", "q": "Trong sơ đồ đo chênh áp bằng khí, khi tạo áp suất nền các van cân bằng phải ở trạng thái nào?", "expect": "pass", "fact_ids": []}
+{"id": "b229", "set": "bo500", "q": "Nguồn khí dùng kiểm định DPI 610 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b242", "set": "bo500", "q": "Chu trình kiểm định DPI 610 gồm những loạt đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "b226", "set": "bo500", "q": "Độ lệch cho phép khi lắp DPI 610 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b245", "set": "bo500", "q": "Thời gian thay đổi áp suất và chờ đọc kết quả phải lớn hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b228", "set": "bo500", "q": "Nếu chênh lệch chiều cao cột chất lỏng, phải tính gì?", "expect": "pass", "fact_ids": []}
+{"id": "b235", "set": "bo500", "q": "Màn hình của DPI 610 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b223", "set": "bo500", "q": "Phương tiện kiểm định và DPI 610 phải để trong phòng ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b246", "set": "bo500", "q": "Có được điều chỉnh áp suất quá giá trị tại từng điểm đo không?", "expect": "pass", "fact_ids": []}
+{"id": "b221", "set": "bo500", "q": "Phòng kiểm định DPI 610 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b250", "set": "bo500", "q": "Chu kỳ kiểm định của DPI 610 là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b236", "set": "bo500", "q": "Kiểm tra kỹ thuật DPI 610 gồm những nội dung nào?", "expect": "pass", "fact_ids": []}
+{"id": "b50", "set": "bo500", "q": "Sau khi kiểm định đạt, van an toàn được xử lý như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "b8", "set": "bo500", "q": "Độ quá áp của van an toàn được hiểu như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "b41", "set": "bo500", "q": "Đối với chất lỏng không chịu nén, giới hạn độ chênh áp tối đa là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b53", "set": "bo500", "q": "Trong quá trình kiểm định, nếu một nội dung kiểm tra không đạt thì có tiếp tục các bước sau không?", "expect": "pass", "fact_ids": []}
+{"id": "b18", "set": "bo500", "q": "Khi kết nối hệ thống chuẩn mẫu, nếu là hệ thống thủy lực thì phải làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "b36", "set": "bo500", "q": "Giá trị cho phép của sai số áp suất chỉnh đặt là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-18"]}
+{"id": "b47", "set": "bo500", "q": "Ẩm kế dùng trong kiểm định van an toàn có phạm vi đo và sai số cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b40", "set": "bo500", "q": "Đối với van không điều chỉnh được độ chênh áp suất, độ chênh áp cho phép là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-22"]}
+{"id": "b11", "set": "bo500", "q": "Độ chênh áp của van an toàn được định nghĩa thế nào?", "expect": "fact", "fact_ids": ["1061-31"]}
+{"id": "b21", "set": "bo500", "q": "Đối với van an toàn kiểm định định kỳ, yêu cầu về kẹp chì hoặc dấu niêm phong là gì?", "expect": "pass", "fact_ids": []}
+{"id": "b55", "set": "bo500", "q": "Khi xác định áp suất mở van, thời điểm giá trị áp suất hệ thống bắt đầu bị tụt có ý nghĩa gì?", "expect": "pass", "fact_ids": []}
+{"id": "b6", "set": "bo500", "q": "Van an toàn được định nghĩa như thế nào trong QTKĐ 1.061:2021?", "expect": "pass", "fact_ids": []}
+{"id": "b23", "set": "bo500", "q": "Van an toàn phải kín ở áp suất nào và phải mở khi nào?", "expect": "pass", "fact_ids": []}
+{"id": "b32", "set": "bo500", "q": "Khi thử van bằng khí và đang tăng áp suất, những ai được phép đến gần?", "expect": "pass", "fact_ids": []}
+{"id": "b37", "set": "bo500", "q": "Độ chênh áp tối đa của van an toàn là bao nhiêu phần trăm áp suất chỉnh đặt?", "expect": "fact", "fact_ids": ["1061-24", "1061-19", "1061-23"]}
+{"id": "b46", "set": "bo500", "q": "Độ tăng áp khi tạo chân không và độ giảm áp khi tạo áp suất dư của thiết bị tạo áp không được vượt quá bao nhiêu trong 5 phút?", "expect": "pass", "fact_ids": []}
+{"id": "b24", "set": "bo500", "q": "Kiểm tra độ kín và tính chịu tải của van an toàn ở áp suất bằng bao nhiêu lần áp suất lớn nhất theo thiết kế?", "expect": "fact", "fact_ids": ["1061-15"]}
+{"id": "b29", "set": "bo500", "q": "Thời gian thử thủy tĩnh tối thiểu cho van DN từ 150 đến 200 ở áp suất đến 40 bar là bao nhiêu phút?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "3 phút"}
+{"id": "b22", "set": "bo500", "q": "Kiểm tra khả năng làm việc của van an toàn được tiến hành ra sao?", "expect": "fact", "fact_ids": ["1061-28"]}
+{"id": "b15", "set": "bo500", "q": "Trước khi kiểm định, phương tiện kiểm định và van an toàn phải được xử lý thế nào về điều kiện môi trường?", "expect": "pass", "fact_ids": []}
+{"id": "b43", "set": "bo500", "q": "Phương tiện chuẩn dùng để kiểm định van an toàn phải có giới hạn đo trên như thế nào so với áp suất chỉnh đặt của van?", "expect": "fact", "fact_ids": ["1061-11"]}
+{"id": "b30", "set": "bo500", "q": "Với van DN từ 500 đến 600 và áp suất chỉnh đặt lớn hơn 63 bar, thời gian thử thủy tĩnh tối thiểu là bao nhiêu phút?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "24 phút"}
+{"id": "b52", "set": "bo500", "q": "Nếu van an toàn không đạt một trong các chỉ tiêu kỹ thuật thì xử lý thế nào?", "expect": "fact", "fact_ids": ["1061-30"]}
+{"id": "b5", "set": "bo500", "q": "Cơ quan nào biên soạn QTKĐ 1.061:2021?", "expect": "pass", "fact_ids": []}
+{"id": "b27", "set": "bo500", "q": "Thời gian thử thủy tĩnh tối thiểu cho van DN ≤ 50 ở áp suất đến 40 bar là bao nhiêu phút?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "2 phút"}
+{"id": "b31", "set": "bo500", "q": "Khi van đang chịu áp suất, có được điều chỉnh van không?", "expect": "pass", "fact_ids": []}
+{"id": "b19", "set": "bo500", "q": "Kiểm tra bên ngoài van an toàn gồm những nội dung gì?", "expect": "fact", "fact_ids": ["1061-27"]}
+{"id": "b2", "set": "bo500", "q": "QTKĐ 1.061:2021 áp dụng cho loại van nào và phạm vi làm việc đến bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "b62", "set": "bo500", "q": "Áp suất khí quyển khi kiểm định bàn tạo áp là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b82", "set": "bo500", "q": "Sau khi duy trì áp suất 20 phút, độ tụt áp được quan sát trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b57", "set": "bo500", "q": "QTKĐ 1.062:2021 áp dụng cho thiết bị nào và phạm vi làm việc đến bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "b88", "set": "bo500", "q": "Chu kỳ kiểm định của bàn tạo áp là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b83", "set": "bo500", "q": "Độ tụt áp sau 5 phút của bàn tạo áp không được vượt quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b84", "set": "bo500", "q": "Sau khi kiểm tra xong, áp suất trong hệ thống được xử lý thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "b67", "set": "bo500", "q": "Chất lỏng bổ sung hoặc thay mới cho bàn tạo áp phải có yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b64", "set": "bo500", "q": "Trước khi kiểm định, bàn tạo áp và áp kế chuẩn phải để trong phòng ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b80", "set": "bo500", "q": "Đối với bàn tạo áp có môi trường truyền áp suất là không khí, việc kiểm tra được tiến hành ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "b85", "set": "bo500", "q": "Áp kế chuẩn dùng kiểm định bàn tạo áp phải có sai số không vượt quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b79", "set": "bo500", "q": "Sau khi dùng bơm phụ tạo áp, phải làm gì trước khi dùng bơm chính?", "expect": "pass", "fact_ids": []}
+{"id": "b59", "set": "bo500", "q": "QTKĐ 1.062:2021 quy định các chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "b63", "set": "bo500", "q": "Phòng kiểm định bàn tạo áp phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b75", "set": "bo500", "q": "Nếu tăng tới 20% giới hạn làm việc tối đa mà van an toàn vẫn chưa xả thì kết luận thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "b86", "set": "bo500", "q": "Đồng hồ bấm giây dùng kiểm định bàn tạo áp có phạm vi và sai số như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "b77", "set": "bo500", "q": "Khi kiểm tra bơm chính, áp suất phải tăng như thế nào và đạt tới đâu?", "expect": "pass", "fact_ids": []}
+{"id": "b61", "set": "bo500", "q": "Độ ẩm tương đối cho phép khi kiểm định bàn tạo áp là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b74", "set": "bo500", "q": "Không được tăng áp suất vượt quá bao nhiêu phần trăm giới hạn áp suất làm việc tối đa khi kiểm tra van an toàn của bàn tạo áp?", "expect": "pass", "fact_ids": []}
+{"id": "b106", "set": "bo500", "q": "Dùng ống đong chia độ bao nhiêu mL và đổ nước cất đến vạch nào?", "expect": "pass", "fact_ids": []}
+{"id": "b94", "set": "bo500", "q": "QTKĐ 1.063:2021 quy định những chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "b120", "set": "bo500", "q": "Chu kỳ kiểm định của bình phân ly là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b102", "set": "bo500", "q": "Kiểm tra kỹ thuật bình phân ly được áp dụng cho trường hợp kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "b108", "set": "bo500", "q": "Dung tích làm việc của bình phân ly được xác định theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "b107", "set": "bo500", "q": "Nước cất được rót vào bình phân ly qua cút nào và dừng lại khi nào?", "expect": "pass", "fact_ids": []}
+{"id": "b95", "set": "bo500", "q": "Điều kiện nhiệt độ, độ ẩm, áp suất khí quyển khi kiểm định bình phân ly là gì?", "expect": "pass", "fact_ids": []}
+{"id": "b101", "set": "bo500", "q": "Trên bình phân ly phải ghi những thông tin gì?", "expect": "pass", "fact_ids": []}
+{"id": "b109", "set": "bo500", "q": "Dung tích làm việc của bình phân ly phải đạt yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b114", "set": "bo500", "q": "Sau 15 phút, quy trình đọc và ghi giá trị áp suất được thực hiện như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "b115", "set": "bo500", "q": "Độ tụt áp của bình phân ly được tính từ những giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "b113", "set": "bo500", "q": "Sau khi đạt áp suất làm việc lớn nhất, van cách ly được đóng và duy trì áp suất trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b118", "set": "bo500", "q": "Bàn tạo áp suất dùng kiểm định bình phân ly phải có độ tụt áp sau 5 phút không quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b98", "set": "bo500", "q": "Kiểm tra bên ngoài bình phân ly gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "b112", "set": "bo500", "q": "Áp suất trong bình phân ly được tăng đến giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "b99", "set": "bo500", "q": "Bình phân ly phải có đầy đủ những bộ phận nào?", "expect": "pass", "fact_ids": []}
+{"id": "b257", "set": "bo500", "q": "Phương tiện kiểm định và H3000 phải để trong vị trí kiểm định ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b290", "set": "bo500", "q": "Sau khi kiểm định đạt, H3000 được dán tem và cấp gì?", "expect": "pass", "fact_ids": []}
+{"id": "b276", "set": "bo500", "q": "Vận tốc góc ban đầu khi kiểm tra H3000 được đo với sai số cho phép bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b272", "set": "bo500", "q": "Vận tốc góc ban đầu khi đo thời gian quay tự do là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b267", "set": "bo500", "q": "Khi kiểm tra độ kín, đặt các quả cân để thiết lập điểm áp suất bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "b270", "set": "bo500", "q": "Tốc độ hạ Vt1 không được lớn hơn bao nhiêu phần trăm Vt2?", "expect": "pass", "fact_ids": []}
+{"id": "b263", "set": "bo500", "q": "Kiểm tra bên ngoài H3000 gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "b264", "set": "bo500", "q": "Trên các quả cân của H3000 phải ghi khắc những gì?", "expect": "pass", "fact_ids": []}
+{"id": "b285", "set": "bo500", "q": "Sai số được xác định cho những đối tượng nào và tại giá trị áp suất nào?", "expect": "pass", "fact_ids": []}
+{"id": "b253", "set": "bo500", "q": "H3000 có cấp chính xác bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b271", "set": "bo500", "q": "Thời gian quay tự do của pít tông H3000 được xác định ở áp suất bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "b273", "set": "bo500", "q": "Công thức hiệu chỉnh thời gian quay tự do của pít tông H3000 khi chênh lệch nhiệt độ lớn hơn 3 oC là gì?", "expect": "pass", "fact_ids": []}
+{"id": "b260", "set": "bo500", "q": "Hoạt động của H3000 được kiểm tra ở áp suất bao nhiêu trước?", "expect": "pass", "fact_ids": []}
+{"id": "b287", "set": "bo500", "q": "Khi quả cân được khắc độ theo gia tốc trọng trường tại nơi đo, giá trị P được tính thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "b254", "set": "bo500", "q": "Nhiệt độ môi trường khi kiểm định H3000 là bao nhiêu và thay đổi tối đa bao nhiêu mỗi giờ?", "expect": "pass", "fact_ids": []}
+{"id": "b277", "set": "bo500", "q": "Thời gian quay tự do của pít tông H3000 không được nhỏ hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b280", "set": "bo500", "q": "Tốc độ hạ của pít tông H3000 không được vượt quá bao nhiêu mm/min?", "expect": "pass", "fact_ids": []}
+{"id": "b256", "set": "bo500", "q": "Phòng kiểm định H3000 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b274", "set": "bo500", "q": "Phép đo thời gian quay tự do của pít tông H3000 có sai số cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b282", "set": "bo500", "q": "H3000 được coi là nhạy khi đặt khối lượng bao nhiêu mg tương đương với áp suất bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "b289", "set": "bo500", "q": "Chu kỳ kiểm định của H3000 là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b166", "set": "bo500", "q": "Trường hợp R < 0,8 thì diện tích hiệu dụng và hệ số giãn nở áp suất được xác định thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "b175", "set": "bo500", "q": "Chu kỳ kiểm định của áp kế pít tông là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b156", "set": "bo500", "q": "Tốc độ hạ của pít tông không được vượt quá bao nhiêu so với giá trị quy định tại Bảng 4 của QTKĐ 1.159:2021?", "expect": "pass", "fact_ids": []}
+{"id": "b165", "set": "bo500", "q": "Hệ số tuyến tính R được dùng để làm gì trong xác định diện tích hiệu dụng?", "expect": "pass", "fact_ids": []}
+{"id": "b147", "set": "bo500", "q": "Thời gian quay tự do được xác định ở áp suất bằng bao nhiêu phần trăm giới hạn đo trên?", "expect": "pass", "fact_ids": []}
+{"id": "b167", "set": "bo500", "q": "Trường hợp R ≥ 0,8 thì diện tích hiệu dụng được so sánh với giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "b155", "set": "bo500", "q": "Tốc độ hạ của pít tông áp kế được lấy trung bình từ mấy lần đo?", "expect": "pass", "fact_ids": []}
+{"id": "b139", "set": "bo500", "q": "Pít tông phải chuyển động như thế nào trong xi lanh đo?", "expect": "pass", "fact_ids": []}
+{"id": "b170", "set": "bo500", "q": "Khối lượng riêng không khí ở điều kiện tiêu chuẩn là bao nhiêu và có thể thay đổi tối đa bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b137", "set": "bo500", "q": "Trên các quả cân phải được ghi khắc những thông tin gì?", "expect": "pass", "fact_ids": []}
+{"id": "b135", "set": "bo500", "q": "Mốc cơ sở áp suất chuẩn thường được xác định ở vị trí nào?", "expect": "pass", "fact_ids": []}
+{"id": "b173", "set": "bo500", "q": "Nhiệt kế dùng kiểm định áp kế pít tông có phạm vi và sai số cho phép bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b159", "set": "bo500", "q": "Sai số khối lượng tương đối của đĩa cân gốc, pít tông, các quả cân được xác định theo phương pháp nào?", "expect": "pass", "fact_ids": []}
+{"id": "b148", "set": "bo500", "q": "Vận tốc góc ban đầu khi xác định thời gian quay tự do là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b164", "set": "bo500", "q": "Điều kiện để các pít tông ở vị trí cân bằng áp suất là gì?", "expect": "pass", "fact_ids": []}
+{"id": "b169", "set": "bo500", "q": "ĐKĐBĐ mở rộng được tính với hệ số phủ k bằng bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b150", "set": "bo500", "q": "Khi chênh lệch nhiệt độ pít tông/xi lanh lớn hơn 3 oC, thời gian quay tự do của áp kế pít tông được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "b153", "set": "bo500", "q": "Sai số cho phép của phép đo vận tốc góc ban đầu khi kiểm định áp kế pít tông là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b144", "set": "bo500", "q": "Sau khi tạo áp suất tới giới hạn, phải chịu tải trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b127", "set": "bo500", "q": "Phòng kiểm định áp kế pít tông phải đáp ứng những yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b142", "set": "bo500", "q": "Kiểm tra độ kín của hệ thống tạo môi trường áp suất được thực hiện ở giới hạn đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "b129", "set": "bo500", "q": "Với áp kế pít tông có ĐKĐBĐ nhỏ hơn 0,015%, phải tiến hành đo gì?", "expect": "pass", "fact_ids": []}
+{"id": "b162", "set": "bo500", "q": "Sai số do cột chất lỏng gây ra không được vượt quá bao nhiêu phần sai số cho phép của áp kế?", "expect": "pass", "fact_ids": []}
+{"id": "b143", "set": "bo500", "q": "Đối với áp kế đo chân không và áp suất tuyệt đối, kiểm tra độ kín ở những giới hạn nào?", "expect": "pass", "fact_ids": []}
+{"id": "b149", "set": "bo500", "q": "Thời gian quay tự do được xác định khi pít tông quay theo những chiều nào?", "expect": "pass", "fact_ids": []}
+{"id": "b128", "set": "bo500", "q": "Trước khi kiểm định, phương tiện kiểm định và áp kế pít tông phải để trong vị trí kiểm định ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b168", "set": "bo500", "q": "ĐKĐBĐ kiểu A của áp kế pít tông được ước lượng như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "b122", "set": "bo500", "q": "QTKĐ 1.159:2021 áp dụng cho áp kế pít tông khí có phạm vi đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "b194", "set": "bo500", "q": "Giá trị áp suất tuyệt đối đo được bằng tổng của những giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "b184", "set": "bo500", "q": "Trước khi kiểm định, đầu nối của phương tiện kiểm định và áp kế phải được làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "b191", "set": "bo500", "q": "Với trường hợp đo áp suất dư và môi trường truyền áp suất là khí, nguồn khí phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b200", "set": "bo500", "q": "Bộ phận chỉ thị của áp kế phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b187", "set": "bo500", "q": "Đối với áp kế chuẩn, chân không kế chuẩn kiểu chất lỏng, độ lệch cho phép khi lắp đặt là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b198", "set": "bo500", "q": "Khi nào có thể sử dụng bình phân ly trong kiểm định áp kế?", "expect": "pass", "fact_ids": []}
+{"id": "b204", "set": "bo500", "q": "Giá trị độ chia nhỏ nhất hoặc độ phân giải chỉ thị phải tuân theo dãy nào?", "expect": "pass", "fact_ids": []}
+{"id": "b180", "set": "bo500", "q": "Độ ẩm tương đối cho phép khi kiểm định theo QTKĐ 1.160:2021 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b183", "set": "bo500", "q": "Phương tiện kiểm định và áp kế phải để trong phòng ít nhất bao lâu trước khi kiểm định?", "expect": "pass", "fact_ids": []}
+{"id": "b202", "set": "bo500", "q": "Bộ phận chỉ thị của áp kế phải hoạt động và chỉ thị được ít nhất đến giới hạn nào?", "expect": "pass", "fact_ids": []}
+{"id": "b181", "set": "bo500", "q": "Phòng kiểm định theo QTKĐ 1.160:2021 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "b210", "set": "bo500", "q": "Thời gian thay đổi áp suất và thời gian chờ đọc kết quả phải lớn hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b199", "set": "bo500", "q": "Kiểm tra bên ngoài áp kế chuẩn gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "b215", "set": "bo500", "q": "Chu kỳ kiểm định của áp kế chuẩn hiện số và lò xo theo QTKĐ 1.160:2021 là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "b178", "set": "bo500", "q": "Cấp chính xác tối đa mà QTKĐ 1.160:2021 áp dụng là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "b195", "set": "bo500", "q": "Trong sơ đồ đo áp suất chênh áp bằng khí, các van cân bằng áp suất phải ở trạng thái nào khi tạo áp suất nền?", "expect": "pass", "fact_ids": []}
+{"id": "b197", "set": "bo500", "q": "Với môi trường truyền áp suất là chất lỏng, các van điều áp được thay thế bằng gì?", "expect": "pass", "fact_ids": []}
+{"id": "b216", "set": "bo500", "q": "Sau khi kiểm định đạt, áp kế được dán tem và cấp giấy gì?", "expect": "pass", "fact_ids": []}
+{"id": "b196", "set": "bo500", "q": "Khi đo áp suất chênh áp, sau khi đóng van cân bằng thì áp suất chênh áp được tạo bằng gì?", "expect": "pass", "fact_ids": []}
+{"id": "b179", "set": "bo500", "q": "Nhiệt độ môi trường khi kiểm định theo QTKĐ 1.160:2021 là bao nhiêu và được thay đổi tối đa bao nhiêu mỗi giờ?", "expect": "pass", "fact_ids": []}
+{"id": "b177", "set": "bo500", "q": "QTKĐ 1.160:2021 áp dụng cho loại áp kế nào và phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "x121", "set": "cau121", "q": "Sau khi kiểm định không đạt, bình phân ly được xử lý thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f1", "set": "full500", "q": "QTKĐ 1.061:2021 áp dụng cho loại van nào và phạm vi làm việc đến bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "f2", "set": "full500", "q": "QTKĐ 1.061:2021 quy định những chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f3", "set": "full500", "q": "QTKĐ 1.061:2021 thay thế cho quy trình nào?", "expect": "fact", "fact_ids": ["1061-33"]}
+{"id": "f4", "set": "full500", "q": "Cơ quan nào biên soạn QTKĐ 1.061:2021?", "expect": "pass", "fact_ids": []}
+{"id": "f5", "set": "full500", "q": "Van an toàn được định nghĩa như thế nào trong QTKĐ 1.061:2021?", "expect": "pass", "fact_ids": []}
+{"id": "f6", "set": "full500", "q": "Áp suất chỉnh đặt của van an toàn là gì?", "expect": "fact", "fact_ids": ["1061-32"]}
+{"id": "f7", "set": "full500", "q": "Độ quá áp của van an toàn được hiểu như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f8", "set": "full500", "q": "Áp suất đóng của van an toàn là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f9", "set": "full500", "q": "Áp suất xả của van an toàn là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f10", "set": "full500", "q": "Độ chênh áp của van an toàn được định nghĩa thế nào?", "expect": "fact", "fact_ids": ["1061-31"]}
+{"id": "f11", "set": "full500", "q": "Khi kiểm định van an toàn phải thực hiện những phép kiểm định nào?", "expect": "fact", "fact_ids": ["1061-10"]}
+{"id": "f12", "set": "full500", "q": "Điều kiện nhiệt độ, độ ẩm, áp suất khí quyển khi kiểm định van an toàn là gì?", "expect": "fact", "fact_ids": ["1061-07"]}
+{"id": "f13", "set": "full500", "q": "Phòng thí nghiệm kiểm định van an toàn phải đáp ứng yêu cầu gì về môi trường?", "expect": "fact", "fact_ids": ["1061-06"]}
+{"id": "f14", "set": "full500", "q": "Trước khi kiểm định, phương tiện kiểm định và van an toàn phải được xử lý thế nào về điều kiện môi trường?", "expect": "pass", "fact_ids": []}
+{"id": "f15", "set": "full500", "q": "Môi trường truyền áp suất được chọn như thế nào đối với van an toàn không được phép tiếp xúc với chất lỏng?", "expect": "fact", "fact_ids": ["1061-09"]}
+{"id": "f16", "set": "full500", "q": "Với các van an toàn khác, môi trường truyền áp suất thường là gì?", "expect": "fact", "fact_ids": ["1061-09"]}
+{"id": "f17", "set": "full500", "q": "Khi kết nối hệ thống chuẩn mẫu, nếu là hệ thống thủy lực thì phải làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "f18", "set": "full500", "q": "Kiểm tra bên ngoài van an toàn gồm những nội dung gì?", "expect": "fact", "fact_ids": ["1061-27"]}
+{"id": "f19", "set": "full500", "q": "Trên van an toàn phải có những ký hiệu, mã hiệu nào?", "expect": "pass", "fact_ids": []}
+{"id": "f20", "set": "full500", "q": "Đối với van an toàn kiểm định định kỳ, yêu cầu về kẹp chì hoặc dấu niêm phong là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f21", "set": "full500", "q": "Kiểm tra khả năng làm việc của van an toàn được tiến hành ra sao?", "expect": "fact", "fact_ids": ["1061-28"]}
+{"id": "f22", "set": "full500", "q": "Van an toàn phải kín ở áp suất nào và phải mở khi nào?", "expect": "pass", "fact_ids": []}
+{"id": "f23", "set": "full500", "q": "Kiểm tra độ kín và tính chịu tải của van an toàn ở áp suất bằng bao nhiêu lần áp suất lớn nhất theo thiết kế?", "expect": "fact", "fact_ids": ["1061-15"]}
+{"id": "f24", "set": "full500", "q": "Đối với van có hệ thống xả kín, đầu ra có phải thử ở áp suất 1,5 lần áp suất lớn nhất theo thiết kế không?", "expect": "pass", "fact_ids": []}
+{"id": "f25", "set": "full500", "q": "Áp suất thử độ kín phải được duy trì trong thời gian bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f26", "set": "full500", "q": "Thời gian thử thủy tĩnh tối thiểu cho van DN ≤ 50 ở áp suất đến 40 bar là bao nhiêu phút?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "2 phút"}
+{"id": "f27", "set": "full500", "q": "Thời gian thử thủy tĩnh tối thiểu cho van có DN từ 50 đến 65 và áp suất chỉnh đặt lớn hơn 63 bar là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "4 phút"}
+{"id": "f28", "set": "full500", "q": "Thời gian thử thủy tĩnh tối thiểu cho van DN từ 150 đến 200 ở áp suất đến 40 bar là bao nhiêu phút?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "3 phút"}
+{"id": "f29", "set": "full500", "q": "Với van DN từ 500 đến 600 và áp suất chỉnh đặt lớn hơn 63 bar, thời gian thử thủy tĩnh tối thiểu là bao nhiêu phút?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "24 phút"}
+{"id": "f30", "set": "full500", "q": "Khi van đang chịu áp suất, có được điều chỉnh van không?", "expect": "pass", "fact_ids": []}
+{"id": "f31", "set": "full500", "q": "Khi thử van bằng khí và đang tăng áp suất, những ai được phép đến gần?", "expect": "pass", "fact_ids": []}
+{"id": "f32", "set": "full500", "q": "Có được để áp suất vượt quá áp suất thử quy định không?", "expect": "pass", "fact_ids": []}
+{"id": "f33", "set": "full500", "q": "Khi kiểm tra đo lường, van an toàn được kiểm tra tại bao nhiêu điểm tương ứng với áp suất chỉnh đặt?", "expect": "pass", "fact_ids": []}
+{"id": "f34", "set": "full500", "q": "Sai số của áp suất chỉnh đặt được xác định bằng công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f35", "set": "full500", "q": "Giá trị cho phép của sai số áp suất chỉnh đặt là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-18"]}
+{"id": "f36", "set": "full500", "q": "Độ chênh áp tối đa của van an toàn là bao nhiêu phần trăm áp suất chỉnh đặt?", "expect": "fact", "fact_ids": ["1061-24", "1061-19", "1061-23"]}
+{"id": "f37", "set": "full500", "q": "Van có đường kính trong nhỏ hơn 15 mm có độ chênh áp cho phép là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-20", "1061-24"]}
+{"id": "f38", "set": "full500", "q": "Van có áp suất chỉnh đặt nhỏ hơn 3 bar có giới hạn độ chênh áp là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-21", "1061-23"]}
+{"id": "f39", "set": "full500", "q": "Đối với van không điều chỉnh được độ chênh áp suất, độ chênh áp cho phép là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-22"]}
+{"id": "f40", "set": "full500", "q": "Đối với chất lỏng không chịu nén, giới hạn độ chênh áp tối đa là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f41", "set": "full500", "q": "Phải tiến hành phép kiểm tra độ chênh áp mấy lần để kiểm tra khả năng tái hoạt động của van?", "expect": "pass", "fact_ids": []}
+{"id": "f42", "set": "full500", "q": "Phương tiện chuẩn dùng để kiểm định van an toàn phải có giới hạn đo trên như thế nào so với áp suất chỉnh đặt của van?", "expect": "fact", "fact_ids": ["1061-11"]}
+{"id": "f43", "set": "full500", "q": "Sai số của áp kế hiện số chuẩn dùng kiểm định van an toàn phải nhỏ hơn hoặc bằng bao nhiêu phần sai số cho phép của van?", "expect": "pass", "fact_ids": []}
+{"id": "f44", "set": "full500", "q": "Thiết bị tạo áp suất dùng kiểm định van an toàn phải tạo được áp suất lớn hơn bao nhiêu lần áp suất chỉnh đặt của van?", "expect": "fact", "fact_ids": ["1061-12"]}
+{"id": "f45", "set": "full500", "q": "Độ tăng áp khi tạo chân không và độ giảm áp khi tạo áp suất dư của thiết bị tạo áp không được vượt quá bao nhiêu trong 5 phút?", "expect": "pass", "fact_ids": []}
+{"id": "f46", "set": "full500", "q": "Ẩm kế dùng trong kiểm định van an toàn có phạm vi đo và sai số cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f47", "set": "full500", "q": "Barômét dùng trong kiểm định van an toàn có phạm vi đo và sai số cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f48", "set": "full500", "q": "Thước đo dùng trong kiểm định van an toàn có phạm vi đo và sai số cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f49", "set": "full500", "q": "Sau khi kiểm định đạt, van an toàn được xử lý như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f50", "set": "full500", "q": "Chu kỳ kiểm định của van an toàn là bao nhiêu tháng?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"id": "f51", "set": "full500", "q": "Nếu van an toàn không đạt một trong các chỉ tiêu kỹ thuật thì xử lý thế nào?", "expect": "fact", "fact_ids": ["1061-30"]}
+{"id": "f52", "set": "full500", "q": "Trong quá trình kiểm định, nếu một nội dung kiểm tra không đạt thì có tiếp tục các bước sau không?", "expect": "pass", "fact_ids": []}
+{"id": "f53", "set": "full500", "q": "Biên bản kiểm định van an toàn được lập theo mẫu nào của QTKĐ 1.061:2021?", "expect": "pass", "fact_ids": []}
+{"id": "f54", "set": "full500", "q": "Khi xác định áp suất mở van, thời điểm giá trị áp suất hệ thống bắt đầu bị tụt có ý nghĩa gì?", "expect": "pass", "fact_ids": []}
+{"id": "f55", "set": "full500", "q": "Thời gian thử thủy tĩnh tối thiểu của van DN ≤ 50 và van DN từ 450 đến 500 ở áp suất lớn hơn 63 bar khác nhau thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f56", "set": "full500", "q": "QTKĐ 1.062:2021 áp dụng cho thiết bị nào và phạm vi làm việc đến bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "f57", "set": "full500", "q": "QTKĐ 1.062:2021 thay thế quy trình nào?", "expect": "pass", "fact_ids": []}
+{"id": "f58", "set": "full500", "q": "QTKĐ 1.062:2021 quy định các chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f59", "set": "full500", "q": "Điều kiện nhiệt độ khi kiểm định bàn tạo áp là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f60", "set": "full500", "q": "Độ ẩm tương đối cho phép khi kiểm định bàn tạo áp là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f61", "set": "full500", "q": "Áp suất khí quyển khi kiểm định bàn tạo áp là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f62", "set": "full500", "q": "Phòng kiểm định bàn tạo áp phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f63", "set": "full500", "q": "Trước khi kiểm định, bàn tạo áp và áp kế chuẩn phải để trong phòng ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f64", "set": "full500", "q": "Khi bàn tạo áp dùng môi trường truyền áp suất là chất lỏng, cần kiểm tra gì trước khi kiểm định?", "expect": "pass", "fact_ids": []}
+{"id": "f65", "set": "full500", "q": "Nếu chất lỏng làm việc của bàn tạo áp bị bẩn, lẫn tạp chất thì phải làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "f66", "set": "full500", "q": "Chất lỏng bổ sung hoặc thay mới cho bàn tạo áp phải có yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f67", "set": "full500", "q": "Kiểm tra bên ngoài bàn tạo áp gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f68", "set": "full500", "q": "Trên bàn tạo áp phải ghi những thông tin gì?", "expect": "pass", "fact_ids": []}
+{"id": "f69", "set": "full500", "q": "Kiểm tra kỹ thuật bàn tạo áp gồm những nội dung nào?", "expect": "pass", "fact_ids": []}
+{"id": "f70", "set": "full500", "q": "Khi kiểm tra bơm nén phụ, cần quan sát hiện tượng gì tại các vị trí lắp áp kế?", "expect": "pass", "fact_ids": []}
+{"id": "f71", "set": "full500", "q": "Bơm phụ phải có khả năng tạo áp suất tới bao nhiêu phần giới hạn áp suất làm việc của bàn tạo áp?", "expect": "pass", "fact_ids": []}
+{"id": "f72", "set": "full500", "q": "Nếu bàn tạo áp có van an toàn bảo vệ bơm phụ, áp suất được nén tới khi nào?", "expect": "pass", "fact_ids": []}
+{"id": "f73", "set": "full500", "q": "Không được tăng áp suất vượt quá bao nhiêu phần trăm giới hạn áp suất làm việc tối đa khi kiểm tra van an toàn của bàn tạo áp?", "expect": "pass", "fact_ids": []}
+{"id": "f74", "set": "full500", "q": "Nếu tăng tới 20% giới hạn làm việc tối đa mà van an toàn vẫn chưa xả thì kết luận thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f75", "set": "full500", "q": "Với bàn tạo áp một cấp không có bơm nén phụ, việc kiểm tra bơm chính được tiến hành như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f76", "set": "full500", "q": "Khi kiểm tra bơm chính, áp suất phải tăng như thế nào và đạt tới đâu?", "expect": "pass", "fact_ids": []}
+{"id": "f77", "set": "full500", "q": "Với bàn tạo áp có bơm nén phụ, dùng bơm phụ tạo áp suất đến bao nhiêu phần giới hạn làm việc lớn nhất?", "expect": "pass", "fact_ids": []}
+{"id": "f78", "set": "full500", "q": "Sau khi dùng bơm phụ tạo áp, phải làm gì trước khi dùng bơm chính?", "expect": "pass", "fact_ids": []}
+{"id": "f79", "set": "full500", "q": "Đối với bàn tạo áp có môi trường truyền áp suất là không khí, việc kiểm tra được tiến hành ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "f80", "set": "full500", "q": "Khi kiểm tra đo lường, áp suất được tạo đến đâu và duy trì trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f81", "set": "full500", "q": "Sau khi duy trì áp suất 20 phút, độ tụt áp được quan sát trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f82", "set": "full500", "q": "Độ tụt áp sau 5 phút của bàn tạo áp không được vượt quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f83", "set": "full500", "q": "Sau khi kiểm tra xong, áp suất trong hệ thống được xử lý thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f84", "set": "full500", "q": "Áp kế chuẩn dùng kiểm định bàn tạo áp phải có sai số không vượt quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f85", "set": "full500", "q": "Đồng hồ bấm giây dùng kiểm định bàn tạo áp có phạm vi và sai số như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f86", "set": "full500", "q": "Nhiệt kế thủy tinh thủy ngân dùng kiểm định bàn tạo áp có phạm vi và sai số bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f87", "set": "full500", "q": "Chu kỳ kiểm định của bàn tạo áp là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f88", "set": "full500", "q": "Sau khi kiểm định đạt, bàn tạo áp được cấp gì và dán gì?", "expect": "pass", "fact_ids": []}
+{"id": "f89", "set": "full500", "q": "Nếu bàn tạo áp không đạt, cấp loại biên bản nào và xử lý tem cũ ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "f90", "set": "full500", "q": "Khi một nội dung kiểm tra không đạt, có tiếp tục kiểm tra các bước sau không?", "expect": "pass", "fact_ids": []}
+{"id": "f91", "set": "full500", "q": "QTKĐ 1.063:2021 áp dụng cho bình phân ly có phạm vi làm việc đến bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "f92", "set": "full500", "q": "QTKĐ 1.063:2021 thay thế quy trình nào?", "expect": "pass", "fact_ids": []}
+{"id": "f93", "set": "full500", "q": "QTKĐ 1.063:2021 quy định những chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f94", "set": "full500", "q": "Điều kiện nhiệt độ, độ ẩm, áp suất khí quyển khi kiểm định bình phân ly là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f95", "set": "full500", "q": "Phòng kiểm định bình phân ly phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f96", "set": "full500", "q": "Trước khi kiểm định, bình phân ly và phương tiện kiểm định phải để trong phòng ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f97", "set": "full500", "q": "Kiểm tra bên ngoài bình phân ly gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f98", "set": "full500", "q": "Bình phân ly phải có đầy đủ những bộ phận nào?", "expect": "pass", "fact_ids": []}
+{"id": "f99", "set": "full500", "q": "Các vị trí gá, chìa vặn tháo lắp của bình phân ly phải ở tình trạng nào?", "expect": "pass", "fact_ids": []}
+{"id": "f100", "set": "full500", "q": "Trên bình phân ly phải ghi những thông tin gì?", "expect": "pass", "fact_ids": []}
+{"id": "f101", "set": "full500", "q": "Kiểm tra kỹ thuật bình phân ly được áp dụng cho trường hợp kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f102", "set": "full500", "q": "Đối với kiểm định định kỳ, có áp dụng kiểm tra kỹ thuật không?", "expect": "pass", "fact_ids": []}
+{"id": "f103", "set": "full500", "q": "Khi kiểm định ban đầu, dùng dụng cụ gì để kiểm tra dung tích chứa và kích thước ngoài?", "expect": "pass", "fact_ids": []}
+{"id": "f104", "set": "full500", "q": "Trước khi đo dung tích làm việc, phải tháo cút nối nào và làm gì với bình?", "expect": "pass", "fact_ids": []}
+{"id": "f105", "set": "full500", "q": "Dùng ống đong chia độ bao nhiêu mL và đổ nước cất đến vạch nào?", "expect": "pass", "fact_ids": []}
+{"id": "f106", "set": "full500", "q": "Nước cất được rót vào bình phân ly qua cút nào và dừng lại khi nào?", "expect": "pass", "fact_ids": []}
+{"id": "f107", "set": "full500", "q": "Dung tích làm việc của bình phân ly được xác định theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f108", "set": "full500", "q": "Dung tích làm việc của bình phân ly phải đạt yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f109", "set": "full500", "q": "Khi kiểm tra đo lường, bình phân ly được đổ đầy bằng gì?", "expect": "pass", "fact_ids": []}
+{"id": "f110", "set": "full500", "q": "Bình phân ly và áp kế chuẩn được lắp theo mấy cách?", "expect": "pass", "fact_ids": []}
+{"id": "f111", "set": "full500", "q": "Áp suất trong bình phân ly được tăng đến giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f112", "set": "full500", "q": "Sau khi đạt áp suất làm việc lớn nhất, van cách ly được đóng và duy trì áp suất trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f113", "set": "full500", "q": "Sau 15 phút, quy trình đọc và ghi giá trị áp suất được thực hiện như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f114", "set": "full500", "q": "Độ tụt áp của bình phân ly được tính từ những giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f115", "set": "full500", "q": "Độ tụt áp trong bình trong 5 phút không được vượt quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f116", "set": "full500", "q": "Áp kế chuẩn dùng kiểm định bình phân ly có phạm vi và cấp chính xác như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f117", "set": "full500", "q": "Bàn tạo áp suất dùng kiểm định bình phân ly phải có độ tụt áp sau 5 phút không quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f118", "set": "full500", "q": "Ống đong chia độ dùng kiểm định bình phân ly có phạm vi, cấp chính xác và độ chia bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f119", "set": "full500", "q": "Chu kỳ kiểm định của bình phân ly là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f120", "set": "full500", "q": "Sau khi kiểm định không đạt, bình phân ly được xử lý thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f121", "set": "full500", "q": "QTKĐ 1.159:2021 áp dụng cho áp kế pít tông khí có phạm vi đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "f122", "set": "full500", "q": "Áp kế pít tông dầu theo QTKĐ 1.159:2021 có phạm vi đo và cấp chính xác đến bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f123", "set": "full500", "q": "QTKĐ 1.159:2021 viện dẫn quy trình nào?", "expect": "pass", "fact_ids": []}
+{"id": "f124", "set": "full500", "q": "Điều kiện nhiệt độ khi kiểm định áp kế pít tông là bao nhiêu và được phép thay đổi tối đa bao nhiêu mỗi giờ?", "expect": "pass", "fact_ids": []}
+{"id": "f125", "set": "full500", "q": "Độ ẩm tương đối cho phép khi kiểm định áp kế pít tông là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f126", "set": "full500", "q": "Phòng kiểm định áp kế pít tông phải đáp ứng những yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f127", "set": "full500", "q": "Trước khi kiểm định, phương tiện kiểm định và áp kế pít tông phải để trong vị trí kiểm định ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f128", "set": "full500", "q": "Với áp kế pít tông có ĐKĐBĐ nhỏ hơn 0,015%, phải tiến hành đo gì?", "expect": "pass", "fact_ids": []}
+{"id": "f129", "set": "full500", "q": "Đối với áp suất tuyệt đối, bơm chân không phải hút trước trong bao lâu và dùng khí gì?", "expect": "pass", "fact_ids": []}
+{"id": "f130", "set": "full500", "q": "Áp suất tuyệt đối trong buồng chân không phải nhỏ hơn bao nhiêu Pa?", "expect": "pass", "fact_ids": []}
+{"id": "f131", "set": "full500", "q": "Khi sử dụng môi trường truyền áp suất là chất lỏng, phải làm gì với bọt khí?", "expect": "pass", "fact_ids": []}
+{"id": "f132", "set": "full500", "q": "Trước khi kiểm định, phải kiểm tra hoạt động của áp kế pít tông ở bao nhiêu phần trăm giới hạn đo trên?", "expect": "pass", "fact_ids": []}
+{"id": "f133", "set": "full500", "q": "Nếu áp kế hoạt động bình thường ở 50% giới hạn đo trên thì tiếp tục kiểm tra ở đâu?", "expect": "pass", "fact_ids": []}
+{"id": "f134", "set": "full500", "q": "Mốc cơ sở áp suất chuẩn thường được xác định ở vị trí nào?", "expect": "pass", "fact_ids": []}
+{"id": "f135", "set": "full500", "q": "Kiểm tra bên ngoài áp kế pít tông gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f136", "set": "full500", "q": "Trên các quả cân phải được ghi khắc những thông tin gì?", "expect": "pass", "fact_ids": []}
+{"id": "f137", "set": "full500", "q": "Yêu cầu đối với các quả cân có cùng giá trị áp suất danh nghĩa là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f138", "set": "full500", "q": "Pít tông phải chuyển động như thế nào trong xi lanh đo?", "expect": "pass", "fact_ids": []}
+{"id": "f139", "set": "full500", "q": "Kiểm tra phương của lực tác dụng và độ vuông góc của đĩa cân gốc được thực hiện bằng gì?", "expect": "pass", "fact_ids": []}
+{"id": "f140", "set": "full500", "q": "Kiểm tra độ vuông góc của đĩa cân gốc với trục pít tông: độ lệch vượt quá bao nhiêu thì phải điều chỉnh?", "expect": "pass", "fact_ids": []}
+{"id": "f141", "set": "full500", "q": "Kiểm tra độ kín của hệ thống tạo môi trường áp suất được thực hiện ở giới hạn đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "f142", "set": "full500", "q": "Đối với áp kế đo chân không và áp suất tuyệt đối, kiểm tra độ kín ở những giới hạn nào?", "expect": "pass", "fact_ids": []}
+{"id": "f143", "set": "full500", "q": "Sau khi tạo áp suất tới giới hạn, phải chịu tải trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f144", "set": "full500", "q": "Tốc độ hạ Vt1 không được lớn hơn bao nhiêu phần trăm tốc độ hạ Vt2?", "expect": "pass", "fact_ids": []}
+{"id": "f145", "set": "full500", "q": "Thời gian quay tự do của pít tông được định nghĩa như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f146", "set": "full500", "q": "Thời gian quay tự do được xác định ở áp suất bằng bao nhiêu phần trăm giới hạn đo trên?", "expect": "pass", "fact_ids": []}
+{"id": "f147", "set": "full500", "q": "Vận tốc góc ban đầu khi xác định thời gian quay tự do là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f148", "set": "full500", "q": "Thời gian quay tự do được xác định khi pít tông quay theo những chiều nào?", "expect": "pass", "fact_ids": []}
+{"id": "f149", "set": "full500", "q": "Khi chênh lệch nhiệt độ pít tông/xi lanh lớn hơn 3 oC, thời gian quay tự do của áp kế pít tông được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f150", "set": "full500", "q": "Sai số cho phép của phép đo thời gian quay tự do của áp kế pít tông là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f151", "set": "full500", "q": "Sai số cho phép của phép đo nhiệt độ môi trường truyền áp suất khi kiểm định áp kế pít tông là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f152", "set": "full500", "q": "Sai số cho phép của phép đo vận tốc góc ban đầu khi kiểm định áp kế pít tông là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f153", "set": "full500", "q": "Tốc độ hạ của pít tông được xác định ở áp suất bằng bao nhiêu phần trăm giới hạn đo trên?", "expect": "pass", "fact_ids": []}
+{"id": "f154", "set": "full500", "q": "Tốc độ hạ của pít tông áp kế được lấy trung bình từ mấy lần đo?", "expect": "pass", "fact_ids": []}
+{"id": "f155", "set": "full500", "q": "Tốc độ hạ của pít tông không được vượt quá bao nhiêu so với giá trị quy định tại Bảng 4 của QTKĐ 1.159:2021?", "expect": "pass", "fact_ids": []}
+{"id": "f156", "set": "full500", "q": "Độ nhạy của áp kế pít tông được xác định tại áp suất bằng bao nhiêu phần trăm giá trị đo trên?", "expect": "pass", "fact_ids": []}
+{"id": "f157", "set": "full500", "q": "Áp kế pít tông được gọi là nhạy khi đặt khối lượng tương đương với áp suất bằng bao nhiêu phần trăm sai số cơ bản?", "expect": "pass", "fact_ids": []}
+{"id": "f158", "set": "full500", "q": "Sai số khối lượng tương đối của đĩa cân gốc, pít tông, các quả cân được xác định theo phương pháp nào?", "expect": "pass", "fact_ids": []}
+{"id": "f159", "set": "full500", "q": "Với áp kế có cấp chính xác từ 0,01% đến 0,05%, số điểm đo là bao nhiêu và phân bố thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f160", "set": "full500", "q": "Với áp kế có cấp chính xác lớn hơn 0,05%, số điểm đo và các giá trị áp suất kiểm định là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f161", "set": "full500", "q": "Sai số do cột chất lỏng gây ra không được vượt quá bao nhiêu phần sai số cho phép của áp kế?", "expect": "pass", "fact_ids": []}
+{"id": "f162", "set": "full500", "q": "Khi cân bằng áp suất, các pít tông phải quay nhằm mục đích gì?", "expect": "pass", "fact_ids": []}
+{"id": "f163", "set": "full500", "q": "Điều kiện để các pít tông ở vị trí cân bằng áp suất là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f164", "set": "full500", "q": "Hệ số tuyến tính R được dùng để làm gì trong xác định diện tích hiệu dụng?", "expect": "pass", "fact_ids": []}
+{"id": "f165", "set": "full500", "q": "Trường hợp R < 0,8 thì diện tích hiệu dụng và hệ số giãn nở áp suất được xác định thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f166", "set": "full500", "q": "Trường hợp R ≥ 0,8 thì diện tích hiệu dụng được so sánh với giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f167", "set": "full500", "q": "ĐKĐBĐ kiểu A của áp kế pít tông được ước lượng như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f168", "set": "full500", "q": "ĐKĐBĐ mở rộng được tính với hệ số phủ k bằng bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f169", "set": "full500", "q": "Khối lượng riêng không khí ở điều kiện tiêu chuẩn là bao nhiêu và có thể thay đổi tối đa bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f170", "set": "full500", "q": "Nhiệt độ tiêu chuẩn dùng trong tính toán của áp kế pít tông là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f171", "set": "full500", "q": "Áp kế pít tông chuẩn phải có ĐKĐBĐ nhỏ hơn bao nhiêu sai số cho phép của áp kế cần kiểm định khi cấp chính xác của nó từ 0,01% đến 0,02%?", "expect": "pass", "fact_ids": []}
+{"id": "f172", "set": "full500", "q": "Nhiệt kế dùng kiểm định áp kế pít tông có phạm vi và sai số cho phép bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f173", "set": "full500", "q": "Đồng hồ bấm giây điện tử dùng kiểm định áp kế pít tông có sai số cho phép bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f174", "set": "full500", "q": "Chu kỳ kiểm định của áp kế pít tông là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f175", "set": "full500", "q": "Sau khi kiểm định không đạt, áp kế pít tông được cấp loại biên bản nào và xử lý tem cũ ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "f176", "set": "full500", "q": "QTKĐ 1.160:2021 áp dụng cho loại áp kế nào và phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f177", "set": "full500", "q": "Cấp chính xác tối đa mà QTKĐ 1.160:2021 áp dụng là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f178", "set": "full500", "q": "Nhiệt độ môi trường khi kiểm định theo QTKĐ 1.160:2021 là bao nhiêu và được thay đổi tối đa bao nhiêu mỗi giờ?", "expect": "pass", "fact_ids": []}
+{"id": "f179", "set": "full500", "q": "Độ ẩm tương đối cho phép khi kiểm định theo QTKĐ 1.160:2021 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f180", "set": "full500", "q": "Phòng kiểm định theo QTKĐ 1.160:2021 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f181", "set": "full500", "q": "Có được để ánh sáng mặt trời chiếu trực tiếp vào áp kế không?", "expect": "pass", "fact_ids": []}
+{"id": "f182", "set": "full500", "q": "Phương tiện kiểm định và áp kế phải để trong phòng ít nhất bao lâu trước khi kiểm định?", "expect": "pass", "fact_ids": []}
+{"id": "f183", "set": "full500", "q": "Trước khi kiểm định, đầu nối của phương tiện kiểm định và áp kế phải được làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "f184", "set": "full500", "q": "Nếu dùng môi trường truyền áp suất là chất lỏng, phải đẩy hết gì trong hệ thống?", "expect": "pass", "fact_ids": []}
+{"id": "f185", "set": "full500", "q": "Độ lệch cho phép khi lắp đặt áp kế chuẩn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f186", "set": "full500", "q": "Đối với áp kế chuẩn, chân không kế chuẩn kiểu chất lỏng, độ lệch cho phép khi lắp đặt là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f187", "set": "full500", "q": "Khi lắp áp kế và chuẩn, phải chú ý điều gì về độ cao?", "expect": "pass", "fact_ids": []}
+{"id": "f188", "set": "full500", "q": "Nếu có chênh lệch chiều cao cột chất lỏng thì phải làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "f189", "set": "full500", "q": "Công thức bù áp suất do chênh lệch chiều cao cột chất lỏng gồm những đại lượng nào?", "expect": "pass", "fact_ids": []}
+{"id": "f190", "set": "full500", "q": "Với trường hợp đo áp suất dư và môi trường truyền áp suất là khí, nguồn khí phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f191", "set": "full500", "q": "Khi đo áp suất dư bằng khí, van điều áp và bộ phận điều chỉnh được dùng như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f192", "set": "full500", "q": "Trong trường hợp đo áp suất tuyệt đối bằng khí, khi nào được phép dùng chuẩn đo áp suất dư kết hợp thiết bị đo áp suất khí quyển?", "expect": "pass", "fact_ids": []}
+{"id": "f193", "set": "full500", "q": "Giá trị áp suất tuyệt đối đo được bằng tổng của những giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f194", "set": "full500", "q": "Trong sơ đồ đo áp suất chênh áp bằng khí, các van cân bằng áp suất phải ở trạng thái nào khi tạo áp suất nền?", "expect": "pass", "fact_ids": []}
+{"id": "f195", "set": "full500", "q": "Khi đo áp suất chênh áp, sau khi đóng van cân bằng thì áp suất chênh áp được tạo bằng gì?", "expect": "pass", "fact_ids": []}
+{"id": "f196", "set": "full500", "q": "Với môi trường truyền áp suất là chất lỏng, các van điều áp được thay thế bằng gì?", "expect": "pass", "fact_ids": []}
+{"id": "f197", "set": "full500", "q": "Khi nào có thể sử dụng bình phân ly trong kiểm định áp kế?", "expect": "pass", "fact_ids": []}
+{"id": "f198", "set": "full500", "q": "Kiểm tra bên ngoài áp kế chuẩn gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f199", "set": "full500", "q": "Bộ phận chỉ thị của áp kế phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f200", "set": "full500", "q": "Kiểm tra kỹ thuật áp kế chuẩn gồm những nội dung nào?", "expect": "pass", "fact_ids": []}
+{"id": "f201", "set": "full500", "q": "Bộ phận chỉ thị của áp kế phải hoạt động và chỉ thị được ít nhất đến giới hạn nào?", "expect": "pass", "fact_ids": []}
+{"id": "f202", "set": "full500", "q": "Chức năng chỉnh zero phải hoạt động như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f203", "set": "full500", "q": "Giá trị độ chia nhỏ nhất hoặc độ phân giải chỉ thị phải tuân theo dãy nào?", "expect": "pass", "fact_ids": []}
+{"id": "f204", "set": "full500", "q": "Đối với áp kế có phạm vi đo lớn hơn 2500 bar, phải sử dụng chu trình kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f205", "set": "full500", "q": "Chu trình kiểm định A gồm những loạt đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "f206", "set": "full500", "q": "Chu trình kiểm định B gồm những loạt đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "f207", "set": "full500", "q": "Khi áp suất đạt điểm đo lớn nhất, áp kế chỉ thị số phải chịu tải trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f208", "set": "full500", "q": "Đối với áp kế chỉ thị tương tự, thời gian chịu tải tại điểm đo lớn nhất là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f209", "set": "full500", "q": "Thời gian thay đổi áp suất và thời gian chờ đọc kết quả phải lớn hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f210", "set": "full500", "q": "Có được bật chức năng tự tạo áp suất trên áp kế trong thời gian chờ ổn định để đọc số liệu không?", "expect": "pass", "fact_ids": []}
+{"id": "f211", "set": "full500", "q": "Khi điều chỉnh áp suất, có được điều chỉnh quá giá trị ở từng điểm đo đã quy định không?", "expect": "pass", "fact_ids": []}
+{"id": "f212", "set": "full500", "q": "Sai số của áp kế được xác định theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f213", "set": "full500", "q": "Sai số của áp kế không được vượt quá giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f214", "set": "full500", "q": "Chu kỳ kiểm định của áp kế chuẩn hiện số và lò xo theo QTKĐ 1.160:2021 là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f215", "set": "full500", "q": "Sau khi kiểm định đạt, áp kế được dán tem và cấp giấy gì?", "expect": "pass", "fact_ids": []}
+{"id": "f216", "set": "full500", "q": "QTKĐ 1.190:2023 áp dụng cho thiết bị nào và giới hạn đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f217", "set": "full500", "q": "DPI 610 theo QTKĐ 1.190:2023 có cấp chính xác bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f218", "set": "full500", "q": "Nhiệt độ môi trường khi kiểm định DPI 610 là bao nhiêu và thay đổi tối đa bao nhiêu mỗi giờ?", "expect": "pass", "fact_ids": []}
+{"id": "f219", "set": "full500", "q": "Độ ẩm tương đối khi kiểm định DPI 610 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f220", "set": "full500", "q": "Phòng kiểm định DPI 610 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f221", "set": "full500", "q": "Có được để ánh sáng mặt trời chiếu trực tiếp vào DPI 610 không?", "expect": "pass", "fact_ids": []}
+{"id": "f222", "set": "full500", "q": "Phương tiện kiểm định và DPI 610 phải để trong phòng ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f223", "set": "full500", "q": "Trước khi kiểm định, đầu nối của DPI 610 phải được làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "f224", "set": "full500", "q": "Nếu dùng môi trường truyền áp suất là chất lỏng, phải loại bỏ gì khỏi hệ thống?", "expect": "pass", "fact_ids": []}
+{"id": "f225", "set": "full500", "q": "Độ lệch cho phép khi lắp DPI 610 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f226", "set": "full500", "q": "Khi lắp DPI 610 và chuẩn, phải bảo đảm điều gì về độ cao?", "expect": "pass", "fact_ids": []}
+{"id": "f227", "set": "full500", "q": "Nếu chênh lệch chiều cao cột chất lỏng, phải tính gì?", "expect": "pass", "fact_ids": []}
+{"id": "f228", "set": "full500", "q": "Nguồn khí dùng kiểm định DPI 610 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f229", "set": "full500", "q": "Với trường hợp đo áp suất dư bằng khí, van điều áp được dùng như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f230", "set": "full500", "q": "Khi đo áp suất tuyệt đối bằng khí, khi nào được dùng chuẩn đo áp suất dư kết hợp thiết bị đo áp suất khí quyển?", "expect": "pass", "fact_ids": []}
+{"id": "f231", "set": "full500", "q": "Trong sơ đồ đo chênh áp bằng khí, khi tạo áp suất nền các van cân bằng phải ở trạng thái nào?", "expect": "pass", "fact_ids": []}
+{"id": "f232", "set": "full500", "q": "Với môi trường truyền áp suất là chất lỏng, nguồn tạo áp khí được thay bằng gì?", "expect": "pass", "fact_ids": []}
+{"id": "f233", "set": "full500", "q": "Kiểm tra bên ngoài DPI 610 gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f234", "set": "full500", "q": "Màn hình của DPI 610 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f235", "set": "full500", "q": "Kiểm tra kỹ thuật DPI 610 gồm những nội dung nào?", "expect": "pass", "fact_ids": []}
+{"id": "f236", "set": "full500", "q": "Các phím chức năng của DPI 610 phải hoạt động như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f237", "set": "full500", "q": "Bộ phận điều chỉnh áp suất của DPI 610 phải hoạt động ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "f238", "set": "full500", "q": "Khi xác định độ tăng/giảm áp, áp suất được tạo đến đâu và duy trì trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f239", "set": "full500", "q": "Sau khi duy trì 15 phút, độ giảm hoặc tăng áp được quan sát trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f240", "set": "full500", "q": "Độ tăng/giảm áp sau 5 phút không được vượt quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f241", "set": "full500", "q": "Chu trình kiểm định DPI 610 gồm những loạt đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "f242", "set": "full500", "q": "Khi cần xác định độ tái lặp lại, thực hiện thêm những loạt đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "f243", "set": "full500", "q": "Khi áp suất đạt điểm đo lớn nhất, DPI 610 phải chịu tải trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f244", "set": "full500", "q": "Thời gian thay đổi áp suất và chờ đọc kết quả phải lớn hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f245", "set": "full500", "q": "Có được điều chỉnh áp suất quá giá trị tại từng điểm đo không?", "expect": "pass", "fact_ids": []}
+{"id": "f246", "set": "full500", "q": "Sai số của DPI 610 được xác định theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f247", "set": "full500", "q": "Sai số của DPI 610 không được vượt quá giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f248", "set": "full500", "q": "Khi dùng áp kế pít tông làm chuẩn, phải áp dụng phương trình nào để tính áp suất?", "expect": "pass", "fact_ids": []}
+{"id": "f249", "set": "full500", "q": "Chu kỳ kiểm định của DPI 610 là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f250", "set": "full500", "q": "Sau khi kiểm định không đạt, DPI 610 được xử lý thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f251", "set": "full500", "q": "QTKĐ 1.071:2022 áp dụng cho thiết bị nào và phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f252", "set": "full500", "q": "H3000 có cấp chính xác bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f253", "set": "full500", "q": "Nhiệt độ môi trường khi kiểm định H3000 là bao nhiêu và thay đổi tối đa bao nhiêu mỗi giờ?", "expect": "pass", "fact_ids": []}
+{"id": "f254", "set": "full500", "q": "Độ ẩm tương đối cho phép khi kiểm định H3000 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f255", "set": "full500", "q": "Phòng kiểm định H3000 phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f256", "set": "full500", "q": "Phương tiện kiểm định và H3000 phải để trong vị trí kiểm định ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f257", "set": "full500", "q": "Khi môi trường truyền áp suất của chuẩn và H3000 khác nhau, có thể dùng gì?", "expect": "pass", "fact_ids": []}
+{"id": "f258", "set": "full500", "q": "Trước khi kiểm định, phải kiểm tra độ sạch của dầu như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f259", "set": "full500", "q": "Hoạt động của H3000 được kiểm tra ở áp suất bao nhiêu trước?", "expect": "pass", "fact_ids": []}
+{"id": "f260", "set": "full500", "q": "Nếu H3000 hoạt động bình thường ở 350 bar thì tiếp tục kiểm tra ở đâu?", "expect": "pass", "fact_ids": []}
+{"id": "f261", "set": "full500", "q": "Mốc cơ sở áp suất chuẩn của H3000 được xác định ở vị trí nào?", "expect": "pass", "fact_ids": []}
+{"id": "f262", "set": "full500", "q": "Kiểm tra bên ngoài H3000 gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f263", "set": "full500", "q": "Trên các quả cân của H3000 phải ghi khắc những gì?", "expect": "pass", "fact_ids": []}
+{"id": "f264", "set": "full500", "q": "Kiểm tra độ vuông góc của đĩa cân gốc với trục pít tông bằng gì?", "expect": "pass", "fact_ids": []}
+{"id": "f265", "set": "full500", "q": "Theo QTKĐ 1.071:2022, độ vuông góc của đĩa cân gốc với trục pít tông lệch quá bao nhiêu thì phải điều chỉnh?", "expect": "pass", "fact_ids": []}
+{"id": "f266", "set": "full500", "q": "Khi kiểm tra độ kín, đặt các quả cân để thiết lập điểm áp suất bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "f267", "set": "full500", "q": "Hệ thống phải chịu tải trong bao lâu khi kiểm tra độ kín?", "expect": "pass", "fact_ids": []}
+{"id": "f268", "set": "full500", "q": "Độ giảm áp suất sau 5 phút không được vượt quá bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "f269", "set": "full500", "q": "Tốc độ hạ Vt1 không được lớn hơn bao nhiêu phần trăm Vt2?", "expect": "pass", "fact_ids": []}
+{"id": "f270", "set": "full500", "q": "Thời gian quay tự do của pít tông H3000 được xác định ở áp suất bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "f271", "set": "full500", "q": "Vận tốc góc ban đầu khi đo thời gian quay tự do là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f272", "set": "full500", "q": "Công thức hiệu chỉnh thời gian quay tự do của pít tông H3000 khi chênh lệch nhiệt độ lớn hơn 3 oC là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f273", "set": "full500", "q": "Phép đo thời gian quay tự do của pít tông H3000 có sai số cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f274", "set": "full500", "q": "Nhiệt độ môi trường truyền áp suất khi kiểm định H3000 được đo với sai số cho phép bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f275", "set": "full500", "q": "Vận tốc góc ban đầu khi kiểm tra H3000 được đo với sai số cho phép bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f276", "set": "full500", "q": "Thời gian quay tự do của pít tông H3000 không được nhỏ hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f277", "set": "full500", "q": "Tốc độ hạ của pít tông được xác định ở áp suất bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "f278", "set": "full500", "q": "Tốc độ hạ của pít tông H3000 được lấy trung bình từ bao nhiêu lần đo?", "expect": "pass", "fact_ids": []}
+{"id": "f279", "set": "full500", "q": "Tốc độ hạ của pít tông H3000 không được vượt quá bao nhiêu mm/min?", "expect": "pass", "fact_ids": []}
+{"id": "f280", "set": "full500", "q": "Độ nhạy của H3000 được xác định ở áp suất bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "f281", "set": "full500", "q": "H3000 được coi là nhạy khi đặt khối lượng bao nhiêu mg tương đương với áp suất bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"id": "f282", "set": "full500", "q": "Sai số đo áp suất của H3000 được xác định bằng hiệu giữa những giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f283", "set": "full500", "q": "Khi xác định sai số, đĩa cân gốc phải được quay với vận tốc tối thiểu bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f284", "set": "full500", "q": "Sai số được xác định cho những đối tượng nào và tại giá trị áp suất nào?", "expect": "pass", "fact_ids": []}
+{"id": "f285", "set": "full500", "q": "Sai số tương đối của H3000 không được vượt quá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f286", "set": "full500", "q": "Khi quả cân được khắc độ theo gia tốc trọng trường tại nơi đo, giá trị P được tính thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f287", "set": "full500", "q": "Khi quả cân được khắc độ theo gia tốc trọng trường khác, giá trị P được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f288", "set": "full500", "q": "Chu kỳ kiểm định của H3000 là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f289", "set": "full500", "q": "Sau khi kiểm định đạt, H3000 được dán tem và cấp gì?", "expect": "pass", "fact_ids": []}
+{"id": "f290", "set": "full500", "q": "Nếu H3000 không đạt, xử lý tem kiểm định cũ như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f291", "set": "full500", "q": "QTKĐ 1.016:2014 áp dụng cho loại áp kế nào và phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f292", "set": "full500", "q": "QTKĐ 1.016:2014 áp dụng cho những chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f293", "set": "full500", "q": "Độ chính xác tối đa của áp kế thuộc phạm vi QTKĐ 1.016:2014 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f294", "set": "full500", "q": "Nhiệt độ môi trường khi kiểm định áp kế có độ chính xác nhỏ hơn 0,4% là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f295", "set": "full500", "q": "Nhiệt độ môi trường khi kiểm định áp kế có độ chính xác lớn hơn hoặc bằng 0,4% là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f296", "set": "full500", "q": "Độ ẩm tương đối cho phép khi kiểm định theo QTKĐ 1.016:2014 là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f297", "set": "full500", "q": "Với phương tiện đo thông thường có giới hạn đo đến 2,5 bar, môi trường truyền áp suất là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f298", "set": "full500", "q": "Với giới hạn đo lớn hơn 2,5 bar đến 600 bar, môi trường truyền áp suất là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f299", "set": "full500", "q": "Với giới hạn đo lớn hơn 600 bar, môi trường truyền áp suất là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f300", "set": "full500", "q": "Đối với phương tiện đo dùng để đo ôxy có giới hạn đo đến 6 bar, môi trường truyền áp suất là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f301", "set": "full500", "q": "Đối với phương tiện đo ôxy có giới hạn đo lớn hơn 6 bar, môi trường truyền áp suất là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f302", "set": "full500", "q": "Có được dùng buồng ngăn cách khí - chất lỏng để kiểm định phương tiện đo ôxy không?", "expect": "pass", "fact_ids": []}
+{"id": "f303", "set": "full500", "q": "Phương tiện kiểm định và chuẩn đo lường phải để trong phòng kiểm định ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f304", "set": "full500", "q": "Trước khi kiểm định, đầu nối của phương tiện đo và chuẩn phải được làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "f305", "set": "full500", "q": "Khi dùng môi trường truyền áp suất là chất lỏng, phải đẩy hết gì?", "expect": "pass", "fact_ids": []}
+{"id": "f306", "set": "full500", "q": "Trước khi kiểm định, hệ thống tạo áp suất được kiểm tra bằng cách nào?", "expect": "pass", "fact_ids": []}
+{"id": "f307", "set": "full500", "q": "Kiểm tra bên ngoài áp kế gồm những yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f308", "set": "full500", "q": "Bộ phận chỉ thị của áp kế chuẩn hiện số và lò xo phải đáp ứng những yêu cầu nào về nét, chữ số, mặt kính?", "expect": "pass", "fact_ids": []}
+{"id": "f309", "set": "full500", "q": "Đối với áp kế lò xo, kim chỉ thị phải chuyển động như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f310", "set": "full500", "q": "Chức năng chỉnh zero của áp kế phải hoạt động ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "f311", "set": "full500", "q": "Đơn vị đo áp suất ghi trên áp kế phải là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f312", "set": "full500", "q": "Đối với áp kế lò xo, giá trị độ chia nhỏ nhất phải tuân theo dãy nào?", "expect": "pass", "fact_ids": []}
+{"id": "f313", "set": "full500", "q": "Các điểm đo phải phân bố như thế nào trên thang đo?", "expect": "pass", "fact_ids": []}
+{"id": "f314", "set": "full500", "q": "Với áp kế có độ chính xác nhỏ hơn 0,1%, số điểm kiểm định và số loạt đo là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f315", "set": "full500", "q": "Với áp kế có độ chính xác từ 0,1% đến 0,6%, số điểm và số loạt đo là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f316", "set": "full500", "q": "Với áp kế có độ chính xác lớn hơn 0,6%, số điểm và số loạt đo là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f317", "set": "full500", "q": "Trước khi đo, thời gian duy trì áp suất tại giá trị nhỏ nhất và lớn nhất là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f318", "set": "full500", "q": "Thời gian duy trì áp suất ở mỗi điểm đo và thời gian thay đổi điểm đo không được nhỏ hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f319", "set": "full500", "q": "Riêng tại điểm giới hạn đo lớn nhất, thời gian duy trì áp suất trước khi đo chiều giảm là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f320", "set": "full500", "q": "Đối với áp kế lò xo, trước khi đọc kết quả phải làm gì để giảm ảnh hưởng của ma sát?", "expect": "pass", "fact_ids": []}
+{"id": "f321", "set": "full500", "q": "Sai số cơ bản cho phép của áp kế khi kiểm định ban đầu là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f322", "set": "full500", "q": "Sai số cơ bản cho phép của áp kế khi kiểm định định kỳ là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f323", "set": "full500", "q": "Trong QTKĐ 1.016:2014, K được xác định theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f324", "set": "full500", "q": "Sai số của áp kế cần kiểm định được xác định theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f325", "set": "full500", "q": "Độ hồi sai của áp kế được xác định theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f326", "set": "full500", "q": "Sai số khi tăng và khi giảm áp suất không được vượt quá giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f327", "set": "full500", "q": "Độ hồi sai không được vượt quá giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f328", "set": "full500", "q": "Áp kế pít tông dùng làm chuẩn phải có sai số như thế nào so với sai số cho phép của phương tiện cần kiểm định?", "expect": "pass", "fact_ids": []}
+{"id": "f329", "set": "full500", "q": "Thiết bị tạo áp suất dùng kiểm định phải có độ tăng/giảm áp không vượt quá bao nhiêu trong 5 phút sau khi chịu tải 15 phút?", "expect": "pass", "fact_ids": []}
+{"id": "f330", "set": "full500", "q": "Ni vô dùng trong kiểm định áp kế có sai số cho phép bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f331", "set": "full500", "q": "QTKĐ 1.133:2020 áp dụng cho nhiệt kế nào và phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f332", "set": "full500", "q": "Nhiệt kế chỉ thị kim theo QTKĐ 1.133:2020 có sai số cho phép tối thiểu là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f333", "set": "full500", "q": "QTKĐ 1.133:2020 áp dụng cho những chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f334", "set": "full500", "q": "Điều kiện nhiệt độ khi kiểm định nhiệt kế chỉ thị kim là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f335", "set": "full500", "q": "Độ ẩm tương đối khi kiểm định nhiệt kế chỉ thị kim là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f336", "set": "full500", "q": "Nhiệt kế cần kiểm định phải được đặt như thế nào trong môi trường kiểm định?", "expect": "pass", "fact_ids": []}
+{"id": "f337", "set": "full500", "q": "Nhiệt kế phải được đặt trong môi trường kiểm định ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f338", "set": "full500", "q": "Kiểm tra bên ngoài nhiệt kế chỉ thị kim gồm nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f339", "set": "full500", "q": "Kiểm tra kỹ thuật nhiệt kế chỉ thị kim gồm nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f340", "set": "full500", "q": "Vạch chia của nhiệt kế phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f341", "set": "full500", "q": "Kim chỉ thị của nhiệt kế không được có hiện tượng gì khi tăng, giảm nhiệt độ?", "expect": "pass", "fact_ids": []}
+{"id": "f342", "set": "full500", "q": "Phép kiểm định nhiệt kế chỉ thị kim được thực hiện bằng phương pháp nào?", "expect": "pass", "fact_ids": []}
+{"id": "f343", "set": "full500", "q": "Số chỉ của nhiệt kế cần kiểm định được so sánh với giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f344", "set": "full500", "q": "Các điểm nhiệt độ kiểm tra phải cách đều nhau như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f345", "set": "full500", "q": "Khoảng cách giữa hai điểm nhiệt độ kiểm tra liền kề không được lớn hơn bao nhiêu giá trị độ chia nhỏ nhất?", "expect": "pass", "fact_ids": []}
+{"id": "f346", "set": "full500", "q": "Số điểm nhiệt độ kiểm tra không ít hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f347", "set": "full500", "q": "Sau khi nhiệt độ ổn định bao lâu thì tiến hành đọc số chỉ?", "expect": "pass", "fact_ids": []}
+{"id": "f348", "set": "full500", "q": "Trình tự kiểm tra các điểm nhiệt độ được thực hiện như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f349", "set": "full500", "q": "Sai số tại điểm nhiệt độ kiểm tra được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f350", "set": "full500", "q": "Sai số tại mỗi điểm theo chiều tăng và giảm không được vượt quá giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f351", "set": "full500", "q": "Độ hồi sai tại điểm kiểm tra được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f352", "set": "full500", "q": "Độ hồi sai tại mỗi điểm không được vượt quá giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f353", "set": "full500", "q": "Tổ hợp chuẩn nhiệt độ phải có sai số như thế nào so với sai số cho phép của nhiệt kế cần kiểm?", "expect": "pass", "fact_ids": []}
+{"id": "f354", "set": "full500", "q": "Kết quả kiểm định được ghi vào mẫu nào?", "expect": "pass", "fact_ids": []}
+{"id": "f355", "set": "full500", "q": "Nếu nhiệt kế đạt các chỉ tiêu, xử lý thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f356", "set": "full500", "q": "Nếu nhiệt kế không đạt, xử lý tem kiểm định cũ ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "f357", "set": "full500", "q": "Trong quá trình kiểm định nhiệt kế chỉ thị kim, nếu một nội dung kiểm tra không đạt thì xử lý thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f358", "set": "full500", "q": "Nhiệt kế chỉ thị kim có phạm vi -80 oC đến 700 oC thuộc quy trình nào?", "expect": "pass", "fact_ids": []}
+{"id": "f359", "set": "full500", "q": "Số hiệu chính của chuẩn được sử dụng như thế nào trong tính sai số?", "expect": "pass", "fact_ids": []}
+{"id": "f360", "set": "full500", "q": "Độ hồi sai được xác định từ hai giá trị nhiệt độ nào?", "expect": "pass", "fact_ids": []}
+{"id": "f361", "set": "full500", "q": "QTKĐ 1.158:2021 áp dụng cho thiết bị nào và phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f362", "set": "full500", "q": "Thiết bị đo nhiệt độ kiểu chỉ thị số theo QTKĐ 1.158:2021 có sai số cho phép tối thiểu bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f363", "set": "full500", "q": "QTKĐ 1.158:2021 áp dụng cho những chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f364", "set": "full500", "q": "Điều kiện nhiệt độ khi kiểm định thiết bị đo nhiệt độ số là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f365", "set": "full500", "q": "Độ ẩm tương đối khi kiểm định thiết bị đo nhiệt độ số là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f366", "set": "full500", "q": "Khi kiểm định tại hiện trường, điều kiện nhiệt độ và độ ẩm phải theo quy định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f367", "set": "full500", "q": "Phương tiện kiểm định và thiết bị phải để trong môi trường kiểm định ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f368", "set": "full500", "q": "Trước khi kiểm định, cần chuẩn bị nguồn điện như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f369", "set": "full500", "q": "Phần hiển thị của thiết bị phải được vệ sinh ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "f370", "set": "full500", "q": "Kiểm tra bên ngoài thiết bị đo nhiệt độ số gồm nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f371", "set": "full500", "q": "Kiểm tra kỹ thuật thiết bị đo nhiệt độ số gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f372", "set": "full500", "q": "Phần hiển thị số phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f373", "set": "full500", "q": "Giá trị nhiệt độ hiển thị tại điều kiện môi trường phải như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f374", "set": "full500", "q": "Đối với thiết bị dùng phần mềm đọc dữ liệu, phải bảo đảm điều gì?", "expect": "pass", "fact_ids": []}
+{"id": "f375", "set": "full500", "q": "Sai số của thiết bị được xác định bằng phương pháp nào?", "expect": "pass", "fact_ids": []}
+{"id": "f376", "set": "full500", "q": "Thiết bị đo nhiệt độ kiểu chỉ thị số phải kiểm tra ít nhất bao nhiêu điểm nhiệt độ và phân bố thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f377", "set": "full500", "q": "Quá trình kiểm định được thực hiện theo chiều nào?", "expect": "pass", "fact_ids": []}
+{"id": "f378", "set": "full500", "q": "Sau khi nhiệt độ ổn định bao lâu thì đọc giá trị?", "expect": "pass", "fact_ids": []}
+{"id": "f379", "set": "full500", "q": "Tại mỗi điểm phải đọc ít nhất bao nhiêu lần và cách nhau bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f380", "set": "full500", "q": "Trình tự kiểm tra theo chiều tăng và chiều giảm như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f381", "set": "full500", "q": "Giá trị nhiệt độ chuẩn trung bình được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f382", "set": "full500", "q": "Giá trị nhiệt độ trung bình đọc trên thiết bị được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f383", "set": "full500", "q": "Sai số tại điểm kiểm tra được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f384", "set": "full500", "q": "Kết quả đo đạt yêu cầu khi nào?", "expect": "pass", "fact_ids": []}
+{"id": "f385", "set": "full500", "q": "Độ hồi sai được xác định theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f386", "set": "full500", "q": "Độ hồi sai đạt yêu cầu khi nào?", "expect": "pass", "fact_ids": []}
+{"id": "f387", "set": "full500", "q": "Tổ hợp chuẩn nhiệt độ phải có ĐKĐBĐ như thế nào so với sai số cho phép của thiết bị?", "expect": "pass", "fact_ids": []}
+{"id": "f388", "set": "full500", "q": "Đồng hồ bấm giây điện tử dùng kiểm định có phạm vi và sai số bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f389", "set": "full500", "q": "Chu kỳ kiểm định của thiết bị đo nhiệt độ kiểu chỉ thị số là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f390", "set": "full500", "q": "Sau khi kiểm định không đạt, thiết bị được xử lý thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f391", "set": "full500", "q": "QTHC 1.021:2020 áp dụng cho loại thiết bị nào và phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f392", "set": "full500", "q": "Thiết bị chuyển đổi nhiệt độ loại điện áp và loại dòng điện có sai số cho phép đến bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f393", "set": "full500", "q": "QTHC 1.021:2020 quy định những phép hiệu chuẩn nào?", "expect": "pass", "fact_ids": []}
+{"id": "f394", "set": "full500", "q": "Điều kiện nhiệt độ khi hiệu chuẩn thiết bị chuyển đổi nhiệt độ là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f395", "set": "full500", "q": "Độ ẩm môi trường khi hiệu chuẩn thiết bị chuyển đổi nhiệt độ là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f396", "set": "full500", "q": "Phương tiện hiệu chuẩn và đối tượng hiệu chuẩn phải được đặt trong vị trí hiệu chuẩn ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f397", "set": "full500", "q": "Phương tiện hiệu chuẩn phải làm việc theo tài liệu nào?", "expect": "pass", "fact_ids": []}
+{"id": "f398", "set": "full500", "q": "Kiểm tra bên ngoài đối tượng hiệu chuẩn gồm nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f399", "set": "full500", "q": "Khi kiểm tra kỹ thuật, điện trở cách điện được đo bằng dụng cụ nào?", "expect": "pass", "fact_ids": []}
+{"id": "f400", "set": "full500", "q": "Điện trở cách điện giữa vỏ bảo vệ và đầu đo phải không nhỏ hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f401", "set": "full500", "q": "Khi đo điện trở cách điện, các cực của Megômmét được nối như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f402", "set": "full500", "q": "Khi kiểm tra trạng thái hoạt động, hệ thống chuẩn được thiết lập về nhiệt độ nào?", "expect": "pass", "fact_ids": []}
+{"id": "f403", "set": "full500", "q": "Tín hiệu điện đầu ra phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f404", "set": "full500", "q": "Phép kiểm tra đo lường được thực hiện bằng cách nào?", "expect": "pass", "fact_ids": []}
+{"id": "f405", "set": "full500", "q": "Thiết bị chuyển đổi nhiệt độ phải kiểm tra ít nhất bao nhiêu điểm nhiệt độ?", "expect": "pass", "fact_ids": []}
+{"id": "f406", "set": "full500", "q": "Các điểm kiểm tra phải được chia đều trong dải nào?", "expect": "pass", "fact_ids": []}
+{"id": "f407", "set": "full500", "q": "Khi nhiệt độ đạt giá trị cần kiểm tra, phải để ổn định ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f408", "set": "full500", "q": "Trình tự đọc số chỉ tại mỗi điểm được thực hiện như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f409", "set": "full500", "q": "Số lượt đọc tại mỗi điểm không ít hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f410", "set": "full500", "q": "Sau khi kiểm tra chiều tăng, tiến hành chiều giảm từ đâu đến đâu?", "expect": "pass", "fact_ids": []}
+{"id": "f411", "set": "full500", "q": "Hệ số quy đổi tín hiệu điện c được tính từ những đại lượng nào?", "expect": "pass", "fact_ids": []}
+{"id": "f412", "set": "full500", "q": "Giá trị chuyển đổi tương ứng từ nhiệt độ sang tín hiệu điện được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f413", "set": "full500", "q": "Giá trị nhiệt độ chuẩn trung bình tại mỗi điểm được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f414", "set": "full500", "q": "Giá trị tín hiệu điện trung bình tại mỗi điểm được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f415", "set": "full500", "q": "Sai số tín hiệu điện tại mỗi điểm được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f416", "set": "full500", "q": "Độ hồi trễ tại mỗi điểm được tính theo công thức nào?", "expect": "pass", "fact_ids": []}
+{"id": "f417", "set": "full500", "q": "Tổ hợp chuẩn phải có sai số hoặc ĐKĐBĐ như thế nào so với đối tượng hiệu chuẩn?", "expect": "pass", "fact_ids": []}
+{"id": "f418", "set": "full500", "q": "Thiết bị đo điện áp và dòng điện một chiều phải có sai số như thế nào so với đối tượng?", "expect": "pass", "fact_ids": []}
+{"id": "f419", "set": "full500", "q": "Chu kỳ hiệu chuẩn được khuyến nghị của thiết bị chuyển đổi nhiệt độ là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f420", "set": "full500", "q": "Sau khi hiệu chuẩn, thiết bị được dán tem và cấp giấy gì?", "expect": "pass", "fact_ids": []}
+{"id": "f421", "set": "full500", "q": "QTHC 1.024:2021 áp dụng cho tủ vi khí hậu có nhiệt độ làm việc bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f422", "set": "full500", "q": "Tủ vi khí hậu thuộc QTHC 1.024:2021 có độ ẩm làm việc bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f423", "set": "full500", "q": "QTHC 1.024:2021 quy định những phép hiệu chuẩn nào?", "expect": "pass", "fact_ids": []}
+{"id": "f424", "set": "full500", "q": "Điều kiện nhiệt độ khi hiệu chuẩn tủ vi khí hậu là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f425", "set": "full500", "q": "Độ ẩm môi trường khi hiệu chuẩn tủ vi khí hậu là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f426", "set": "full500", "q": "Nguồn điện khi hiệu chuẩn tủ vi khí hậu phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f427", "set": "full500", "q": "Tủ vi khí hậu phải được chuẩn bị làm việc theo tài liệu nào?", "expect": "pass", "fact_ids": []}
+{"id": "f428", "set": "full500", "q": "Các đầu đo nhiệt độ và độ ẩm chuẩn phải được bố trí như thế nào trong tủ?", "expect": "pass", "fact_ids": []}
+{"id": "f429", "set": "full500", "q": "Khoảng cách từ đầu đo đến thành tủ là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f430", "set": "full500", "q": "Một đầu đo chuẩn được bố trí ở vị trí nào của tủ?", "expect": "pass", "fact_ids": []}
+{"id": "f431", "set": "full500", "q": "Với tủ có thể tích ≤ 0,5 m3, số đầu đo chuẩn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f432", "set": "full500", "q": "Với tủ có thể tích > 0,5 m3, số đầu đo chuẩn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f433", "set": "full500", "q": "Kiểm tra bên ngoài tủ vi khí hậu gồm những yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f434", "set": "full500", "q": "Gioăng của tủ phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f435", "set": "full500", "q": "Lượng nước dự trữ dùng tạo ẩm phải như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f436", "set": "full500", "q": "Đối với tủ mới đưa vào sử dụng, các cơ cấu giá đỡ an toàn khi vận chuyển phải được xử lý ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "f437", "set": "full500", "q": "Kiểm tra kỹ thuật tủ vi khí hậu gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f438", "set": "full500", "q": "Bộ chỉ thị của tủ phải hoạt động như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f439", "set": "full500", "q": "Quạt đối lưu của tủ phải hoạt động ra sao?", "expect": "pass", "fact_ids": []}
+{"id": "f440", "set": "full500", "q": "Phép kiểm tra đo lường tủ được thực hiện bằng phương pháp nào?", "expect": "pass", "fact_ids": []}
+{"id": "f441", "set": "full500", "q": "Số điểm nhiệt độ, độ ẩm kiểm tra không ít hơn bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f442", "set": "full500", "q": "Các điểm kiểm tra phải cách đều và được kiểm tra theo chiều nào?", "expect": "pass", "fact_ids": []}
+{"id": "f443", "set": "full500", "q": "Các phép đo được thực hiện khi giá trị của tủ đã ổn định trong bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f444", "set": "full500", "q": "Số lần đọc tại mỗi điểm không nhỏ hơn bao nhiêu và cách nhau bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f445", "set": "full500", "q": "Giá trị nhiệt độ và độ ẩm trung bình đọc trên tủ được dùng làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "f446", "set": "full500", "q": "Giá trị nhiệt độ và độ ẩm trung bình tại tâm hình học đọc trên chuẩn được dùng làm gì?", "expect": "pass", "fact_ids": []}
+{"id": "f447", "set": "full500", "q": "Trình tự đọc tại một điểm kiểm tra được thực hiện như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f448", "set": "full500", "q": "Khi kiểm tra nhiệt độ, tham số độ ẩm được đặt ở trạng thái nào?", "expect": "pass", "fact_ids": []}
+{"id": "f449", "set": "full500", "q": "Khi kiểm tra độ ẩm, nhiệt độ trong tủ được giữ không đổi ở bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f450", "set": "full500", "q": "Số hiệu chính nhiệt độ tại mỗi điểm được xác định từ những giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f451", "set": "full500", "q": "Độ ổn định nhiệt độ của tủ được xác định từ những giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f452", "set": "full500", "q": "Độ đồng đều nhiệt độ của tủ được xác định từ những vị trí đầu đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "f453", "set": "full500", "q": "Số hiệu chính độ ẩm tại mỗi điểm được xác định từ những giá trị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f454", "set": "full500", "q": "Độ ổn định độ ẩm của tủ được xác định như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f455", "set": "full500", "q": "Độ đồng đều độ ẩm của tủ được xác định từ những vị trí đầu đo nào?", "expect": "pass", "fact_ids": []}
+{"id": "f456", "set": "full500", "q": "Tủ vi khí hậu sau khi hiệu chuẩn được dán tem và cấp giấy gì?", "expect": "pass", "fact_ids": []}
+{"id": "f457", "set": "full500", "q": "Chu kỳ hiệu chuẩn được khuyến nghị của tủ vi khí hậu là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f458", "set": "full500", "q": "Kết luận sự phù hợp của tủ được thực hiện khi nào?", "expect": "pass", "fact_ids": []}
+{"id": "f459", "set": "full500", "q": "Khi một nội dung kiểm tra không đạt, có tiếp tục các bước sau không?", "expect": "pass", "fact_ids": []}
+{"id": "f460", "set": "full500", "q": "Độ không đảm bảo đo của phép hiệu chuẩn tủ được chia thành những loại nào?", "expect": "pass", "fact_ids": []}
+{"id": "f461", "set": "full500", "q": "QTKĐ 1.061:2016 áp dụng cho khí áp kế có phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f462", "set": "full500", "q": "Khí áp kế thuộc QTKĐ 1.061:2016 có sai số cho phép đến bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f463", "set": "full500", "q": "QTKĐ 1.061:2016 áp dụng cho những chế độ kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f464", "set": "full500", "q": "Điều kiện nhiệt độ khi kiểm định khí áp kế là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f465", "set": "full500", "q": "Độ ẩm tương đối khi kiểm định khí áp kế là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f466", "set": "full500", "q": "Khí áp kế và phương tiện kiểm định phải được đặt trong vị trí kiểm định ít nhất bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f467", "set": "full500", "q": "Trước khi kiểm định, phải khởi động thử những thiết bị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f468", "set": "full500", "q": "Khí áp kế được đặt vào đâu trong tủ kiểm định?", "expect": "pass", "fact_ids": []}
+{"id": "f469", "set": "full500", "q": "Tủ kiểm định khí áp kế được nối với những thiết bị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f470", "set": "full500", "q": "Kiểm tra bên ngoài khí áp kế gồm những yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f471", "set": "full500", "q": "Mặt kính của khí áp kế phải như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f472", "set": "full500", "q": "Khí áp kế phải có đầy đủ những thông tin gì?", "expect": "pass", "fact_ids": []}
+{"id": "f473", "set": "full500", "q": "Đối với khí áp kế tương tự, kim chỉ thị phải đáp ứng yêu cầu gì?", "expect": "pass", "fact_ids": []}
+{"id": "f474", "set": "full500", "q": "Đầu kim phải phủ được bao nhiêu chiều dài của vạch chia ngắn nhất?", "expect": "pass", "fact_ids": []}
+{"id": "f475", "set": "full500", "q": "Nhiệt kế kèm theo khí áp kế phải được gắn ở đâu và còn trong chu kỳ nào?", "expect": "pass", "fact_ids": []}
+{"id": "f476", "set": "full500", "q": "Tư thế lắp đặt, đơn vị đo, số sản xuất phải được ghi như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f477", "set": "full500", "q": "Kiểm tra kỹ thuật khí áp kế gồm những nội dung gì?", "expect": "pass", "fact_ids": []}
+{"id": "f478", "set": "full500", "q": "Các phím chức năng của khí áp kế phải hoạt động như thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f479", "set": "full500", "q": "Bộ phận chỉ thị phải chỉ thị được ít nhất đến đâu?", "expect": "pass", "fact_ids": []}
+{"id": "f480", "set": "full500", "q": "Đơn vị đo áp suất ghi trên khí áp kế phải là gì?", "expect": "pass", "fact_ids": []}
+{"id": "f481", "set": "full500", "q": "Sai số cơ bản cho phép của khí áp kế khi kiểm định ban đầu là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f482", "set": "full500", "q": "Sai số cơ bản cho phép của khí áp kế khi kiểm định định kỳ là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f483", "set": "full500", "q": "Nếu độ chính xác không được công bố, sai số cho phép của khí áp kế tương tự được xác định thế nào?", "expect": "pass", "fact_ids": []}
+{"id": "f484", "set": "full500", "q": "Sai số được kiểm tra tại ít nhất bao nhiêu điểm và theo những chiều nào?", "expect": "pass", "fact_ids": []}
+{"id": "f485", "set": "full500", "q": "Tại mỗi điểm đo, áp suất phải ổn định trong bao lâu; tại giới hạn đo trên là bao lâu?", "expect": "pass", "fact_ids": []}
+{"id": "f486", "set": "full500", "q": "Danh mục quy trình kiểm định của Phòng gồm những lĩnh vực nào?", "expect": "pass", "fact_ids": []}
+{"id": "f487", "set": "full500", "q": "QTKĐ 1.159:2021 thuộc lĩnh vực nào và có phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f488", "set": "full500", "q": "QTKĐ 1.016:2014 thuộc lĩnh vực nào và độ chính xác đến bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f489", "set": "full500", "q": "QTKĐ 1.160:2021 thuộc lĩnh vực nào và phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f490", "set": "full500", "q": "QTKĐ 1.061:2016 dùng cho thiết bị gì và phạm vi đo bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"id": "f491", "set": "full500", "q": "QTKĐ 1.071:2022 dùng cho thiết bị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f492", "set": "full500", "q": "QTKĐ 1.190:2023 dùng cho thiết bị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f493", "set": "full500", "q": "QTKĐ 1.133:2020 dùng cho thiết bị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f494", "set": "full500", "q": "QTKĐ 1.158:2021 dùng cho thiết bị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f495", "set": "full500", "q": "QTHC 1.021:2020 dùng cho thiết bị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f496", "set": "full500", "q": "QTHC 1.024:2021 dùng cho thiết bị nào?", "expect": "pass", "fact_ids": []}
+{"id": "f497", "set": "full500", "q": "Lĩnh vực tốc độ vòng quay trong danh mục gồm những quy trình nào?", "expect": "pass", "fact_ids": []}
+{"id": "f498", "set": "full500", "q": "Lĩnh vực dung tích, lưu lượng gồm những quy trình nào?", "expect": "pass", "fact_ids": []}
+{"id": "f499", "set": "full500", "q": "Lĩnh vực hóa lý gồm những quy trình kiểm định nào?", "expect": "pass", "fact_ids": []}
+{"id": "f500", "set": "full500", "q": "Quy trình nào trong danh mục dùng cho tủ sấy?", "expect": "pass", "fact_ids": []}
