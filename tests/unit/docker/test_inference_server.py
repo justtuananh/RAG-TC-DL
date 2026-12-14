@@ -185,3 +185,49 @@ def test_wait_for_ollama_gives_up_after_timeout(server_mod, monkeypatch):
     monkeypatch.setattr(server_mod, "WAIT_OLLAMA_TIMEOUT", 0.0)
     monkeypatch.setattr(server_mod.urllib.request, "urlopen", lambda *a, **k: 1 / 0)
     server_mod.wait_for_ollama_model()  # hết giờ thì thoát, không treo
+
+
+def test_embedding_vram_cap_leaves_room_for_activations(server_mod):
+    # RTX 3060 Ti đo được: còn 1,59 GiB lúc nạp, trọng số fp16 1,08 GiB. Trần cũ (trừ 512 MiB)
+    # cho đúng 1,09 GiB nên mọi đoạn dài đều CUDA out of memory.
+    cap = server_mod.vram_fraction(int(1.59 * _GB), int(7.66 * _GB)) * 7.66 * _GB
+    assert cap - 1.08 * _GB >= 200 * 1024**2
+
+
+def test_embedding_on_gpu_encodes_one_text_at_a_time_and_frees_cache(server_mod, monkeypatch):
+    # Lô 8 đoạn dài không vừa phần VRAM còn lại; bộ đệm giữ lại thì service kia hết chỗ.
+    seen, freed = [], []
+
+    class Embedder(server_mod.SentenceTransformer):
+        def encode(self, texts, **k):
+            seen.append(k.get("batch_size"))
+            return super().encode(texts, **k)
+
+    server_mod._embedder = Embedder()
+    monkeypatch.setattr(server_mod, "_free_cached_vram", lambda: freed.append(1))
+    client = TestClient(server_mod.app)
+    monkeypatch.setattr(server_mod, "_device", "cuda")
+    client.post("/v1/embeddings", json={"input": ["a", "b"]})
+    monkeypatch.setattr(server_mod, "_device", "cpu")
+    client.post("/v1/embeddings", json={"input": ["a", "b"]})
+    assert seen == [1, 32]
+    assert len(freed) == 1
+
+
+def test_model_calls_never_run_concurrently(server_mod):
+    # Hai lượt suy luận cùng lúc nhân đôi VRAM activation: xếp hàng.
+    import threading
+    import time
+
+    running, overlap = [], []
+
+    def work():
+        running.append(1)
+        overlap.append(len(running))
+        time.sleep(0.02)
+        running.pop()
+
+    threads = [threading.Thread(target=server_mod._run_model, args=(work,)) for _ in range(4)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert max(overlap) == 1

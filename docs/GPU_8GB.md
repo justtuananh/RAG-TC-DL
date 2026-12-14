@@ -1,7 +1,7 @@
 # Cấu hình LLM cho GPU 8 GB
 
 Số đo ngày 2026-12-13 trên Modal L4, VRAM giới hạn còn đúng 8000 MiB (mô phỏng RTX 5060), Ollama 0.40.22.
-**Chưa đo trên RTX 5060 thật.**
+**Chưa đo trên RTX 5060 thật**; số đo trên RTX 3060 Ti thật ở cuối tài liệu.
 
 ## Cấu hình mặc định: LLM, reranker và embedding đều trên GPU
 
@@ -45,6 +45,23 @@ Lần đầu cần mạng tới registry.ollama.ai hoặc huggingface.co. Máy �
 thì giá trị đó vẫn thắng: xoá dòng đó để dùng mặc định mới.
 Nếu lần đầu tải model quá 300 giây, reranker/embedding có thể chọn thiết bị trước khi Ollama nạp xong:
 kiểm tra `docker compose exec ollama ollama ps` (phải 100% GPU), không thì `docker compose restart ollama`.
+
+## Đo trên máy chủ thật (RTX 3060 Ti 8192 MiB, 2026-12-14, Ollama 0.40.13)
+
+| Thành phần | VRAM (MiB) |
+|---|---|
+| LLM `qwen3.5:9b-iq4xs-text` (100% GPU, ctx 8192) | 4844 |
+| Reranker | 1234–1320 |
+| Embedding | 1234–1460 |
+| Đỉnh: index 2494 chunk song song 6 câu hỏi | 7682 |
+
+Lỗi gặp và đã sửa trong `docker/inference/server.py`: trần allocator của embedding (VRAM trống trừ
+512 MiB) bằng đúng trọng số, mọi đoạn dài trả 500 CUDA OOM. Nay biên là 256 MiB, embedding trên GPU
+chạy từng đoạn một, mỗi service chỉ suy luận một lượt mỗi lúc và trả bộ đệm sau mỗi lượt.
+Embed lại 2494 chunk (song song với chat) mất 139 s.
+
+Lúc nạp, embedding thấy 1,54–1,59 GiB trống, ngưỡng là `GPU_MIN_FREE_MB` 1536: **chỉ dư vài chục
+MiB**. Có tiến trình khác dùng GPU thì embedding về CPU (log `embedding chạy CPU`), không lỗi.
 
 ## `llm.context.chars_per_token`
 

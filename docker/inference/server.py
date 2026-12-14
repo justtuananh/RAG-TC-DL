@@ -26,6 +26,7 @@ Env:
 import os
 import json
 import logging
+import threading
 import time
 import urllib.request
 from contextlib import asynccontextmanager
@@ -49,6 +50,8 @@ WAIT_OLLAMA_TIMEOUT = float(os.getenv("WAIT_OLLAMA_TIMEOUT", "300"))
 
 _embedder: SentenceTransformer | None = None
 _reranker: CrossEncoder | None = None
+_device = "cpu"  # thiết bị đã chọn lúc nạp
+_model_lock = threading.Lock()
 
 
 # Chia GPU 8 GB theo thứ tự nạp: Ollama trước (chiếm trọn phần nó cần), rồi reranker,
@@ -56,8 +59,9 @@ _reranker: CrossEncoder | None = None
 # lên GPU chỉ khi phần VRAM còn dư đủ cho model fp16 (~1,1 GB) + CUDA context +
 # activation, không thì chạy CPU: không bao giờ giành VRAM của Ollama.
 GPU_MIN_FREE_MB = int(os.getenv("GPU_MIN_FREE_MB", "1536"))
-# Chừa lại cho CUDA context của tiến trình này (nằm ngoài allocator của PyTorch).
-_VRAM_SAFETY_MARGIN_BYTES = 512 * 1024**2
+# Chừa lại cho CUDA context của tiến trình này (nằm ngoài allocator của PyTorch). 512 MiB để trần
+# của embedding trên RTX 3060 Ti vừa đúng bằng trọng số, mọi đoạn dài đều CUDA OOM (đo 2026-12-14).
+_VRAM_SAFETY_MARGIN_BYTES = 256 * 1024**2
 
 
 def choose_device(free_vram_bytes: int | None) -> str:
@@ -70,6 +74,21 @@ def choose_device(free_vram_bytes: int | None) -> str:
 def vram_fraction(free_vram_bytes: int, total_vram_bytes: int) -> float:
     """Trần VRAM cho allocator PyTorch: phần còn trống trừ biên an toàn, không lấn Ollama."""
     return max(free_vram_bytes - _VRAM_SAFETY_MARGIN_BYTES, 0) / total_vram_bytes
+
+
+def _free_cached_vram() -> None:
+    import torch
+    torch.cuda.empty_cache()
+
+
+def _run_model(call):
+    """Một lượt suy luận mỗi lần (chạy song song thì VRAM activation nhân lên), xong thì trả bộ đệm."""
+    with _model_lock:
+        try:
+            return call()
+        finally:
+            if _device == "cuda":
+                _free_cached_vram()
 
 
 def wait_for_ollama_model() -> None:
@@ -97,13 +116,13 @@ def wait_for_ollama_model() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    global _embedder, _reranker
+    global _embedder, _reranker, _device
     import torch
     if DEVICE != "cpu":
         wait_for_ollama_model()
     cuda = torch.cuda.is_available() and DEVICE != "cpu"
     free, total = torch.cuda.mem_get_info() if cuda else (None, None)
-    device = choose_device(free)
+    device = _device = choose_device(free)
     if cuda:
         log.info("GPU: %s, VRAM trống %.2f / %.2f GB -> %s chạy trên %s",
                  torch.cuda.get_device_name(0), free / 1024**3, total / 1024**3, MODE, device)
@@ -162,7 +181,10 @@ def embed(req: EmbeddingRequest):
     if _embedder is None:
         raise HTTPException(503, "Embedding model not loaded (wrong MODE?)")
     texts = [req.input] if isinstance(req.input, str) else req.input
-    vecs = _embedder.encode(texts, normalize_embeddings=True, show_progress_bar=False)
+    # GPU chỉ còn vài trăm MiB: mỗi lần một đoạn, đoạn dài nhất (~8k token) vẫn vừa.
+    batch_size = 1 if _device == "cuda" else 32
+    vecs = _run_model(lambda: _embedder.encode(
+        texts, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=False))
     data = [EmbeddingObject(index=i, embedding=v.tolist()) for i, v in enumerate(vecs)]
     return EmbeddingResponse(model=req.model, data=data, usage={"prompt_tokens": sum(len(t.split()) for t in texts)})
 
@@ -197,7 +219,7 @@ def rerank(req: RerankRequest):
         return RerankResponse(model=req.model, results=[])
 
     pairs = [(req.query, doc) for doc in req.documents]
-    scores = _reranker.predict(pairs, show_progress_bar=False).tolist()
+    scores = _run_model(lambda: _reranker.predict(pairs, show_progress_bar=False)).tolist()
 
     top_n = req.top_n if req.top_n and req.top_n > 0 else len(req.documents)
     ranked = sorted(enumerate(scores), key=lambda x: x[1], reverse=True)[:top_n]
