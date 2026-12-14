@@ -32,7 +32,9 @@ models:
   reranker:
     name: BAAI/bge-reranker-v2-m3         # phải khớp docker-compose service reranker
     max_length: 1024
-  llm_chat: ${OLLAMA_MODEL:-qwen3.5:9b}
+  # "-text": bản bỏ projector đọc ảnh, compose tự tạo (docker/ollama/text_model.sh).
+  # IQ4_XS + reranker + embedding cùng nằm trên GPU 8 GB; phương án khác và VRAM: docs/GPU_8GB.md.
+  llm_chat: ${OLLAMA_MODEL:-qwen3.5:9b-iq4xs-text}
 
 embedding:
   query_timeout_s: 120
@@ -68,7 +70,7 @@ retrieval:
 reranking:
   timeout_s: 60
   doc_cap_chars: 1400                     # service rerank cắt ở 512 token (~1500 ký tự): 1400 + breadcrumb vẫn lọt
-  batch_size: 8                           # cặp tối đa mỗi lần gọi reranker (GPU dùng chung, lô lớn bị CUDA OOM); lỗi thì tự chia đôi lô
+  batch_size: 4                           # cặp tối đa mỗi lần gọi reranker; 4 chừa VRAM cho embedding (GPU 8 GB, docs/GPU_8GB.md); lỗi thì tự chia đôi lô
   batch_max_chars: 12000                  # tổng ký tự document tối đa mỗi lô
   max_doc_chars: 1500                     # cắt mỗi document trước khi gửi (service cắt ở 512 token)
   min_batch_pause_s: 0.0                  # nghỉ giữa các lô (giây)
@@ -81,11 +83,14 @@ llm:
     max_new_tokens: 1024
     temperature: 0.0
     seed: 42                              # cố định để cùng một câu hỏi ra cùng một câu trả lời
+    # Thư viện qwen3.5 đặt sẵn 1.5, GGUF tự tạo (IQ4_XS) thì không. Đo 2026-12-13 (183 câu): 0 và 1.5
+    # chất lượng ngang nhau (gold33 0,93; 0,87 trên 150 câu), 1.5 ít bị cắt ở max_new_tokens hơn (1 so với 5).
+    presence_penalty: 1.5
     keep_alive: "-1m"                     # giữ LLM trên GPU mãi; nạp lại sau khi embedding chiếm VRAM là tràn sang CPU
     history_turns: 3
     think: false                          # tắt chế độ suy nghĩ (qwen3.5:9b): trả lời thẳng, nhanh; model không có chế độ này bỏ qua
   context:
-    chars_per_token: 2.5                  # đo qwen2.5:7b 2026-10-05: ngữ cảnh QTKĐ 2,54 ký tự/token (LaTeX tốn token)
+    chars_per_token: 2.5                  # đo lại cho qwen3.5 2026-12-13 (docs/GPU_8GB.md): ngữ cảnh dài trung vị 2,51, thấp nhất 2,24
     prompt_reserve_tokens: 1200           # prompt hệ thống (~450 token) + câu hỏi + lịch sử; câu trả lời trừ riêng
     max_block_chars: 4000                 # trần mỗi nguồn trừ nguồn top; tổng ngữ cảnh vẫn ≤ total_context_chars
     min_block_chars: 600                  # chỗ giữ cho mỗi nguồn xếp dưới khi nguồn trên lấy ngân sách trước

@@ -35,7 +35,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from windows import components  # noqa: E402
+from windows import components, ollama_text  # noqa: E402
 from windows.common import (  # noqa: E402
     IS_WINDOWS,
     copy_tree,
@@ -278,7 +278,10 @@ def _prefetch_models(out: Path) -> None:
     )
     try:
         wait_for(lambda: http_ok("http://127.0.0.1:11435/api/tags"), what="Ollama", timeout_s=120)
-        run([ollama, "pull", components.OLLAMA_MODEL], env=ollama_env)
+        source = ollama_text.source_of(components.OLLAMA_MODEL)
+        run([ollama, "pull", source or components.OLLAMA_MODEL], env=ollama_env)
+        if source:
+            ollama_text.create_text_model(ollama, components.OLLAMA_MODEL, ollama_env)
     finally:
         if IS_WINDOWS:
             subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
