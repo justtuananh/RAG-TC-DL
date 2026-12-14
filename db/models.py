@@ -457,3 +457,26 @@ class KbTest(Base):
     answer = Column(Text, nullable=False, default="")
     codes = Column(Text, nullable=False, default="")
     note = Column(Text, nullable=False, default="")
+
+
+class ChatRouteLog(Base):
+    """Nhật ký định tuyến: mỗi câu hỏi chat một dòng (api/services/route_log.py)."""
+
+    __tablename__ = "chat_route_log"
+
+    id = Column(Integer, primary_key=True)
+    request_id = Column(String(36), nullable=False, index=True)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow, index=True)
+    user_id = Column(Integer, nullable=True)  # không khóa ngoại: tài khoản không bao giờ bị xóa
+    mode = Column(String(8), nullable=False, default="auto")
+    question = Column(Text, nullable=False, default="")
+    route = Column(String(40), nullable=False, default="")
+    family = Column(String(24), nullable=False, default="")
+    trace = Column(JSON, nullable=False, default=list)  # [{handler, outcome, reason, ms}]
+    doc_stems = Column(JSON, nullable=False, default=list)
+    facts = Column(JSON, nullable=False, default=list)  # [{id, version}]
+    scores = Column(JSON, nullable=False, default=dict)
+    flags = Column(JSON, nullable=False, default=dict)
+    answer_sha256 = Column(String(64), nullable=False, default="")
+    latency_ms = Column(Integer, nullable=False, default=0)
+    model = Column(String(80), nullable=False, default="")

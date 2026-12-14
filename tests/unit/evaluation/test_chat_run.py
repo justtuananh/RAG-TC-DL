@@ -40,3 +40,32 @@ def test_run_resumes_and_counts_unstable(tmp_path):
     rows = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
     assert [(r["row"], r["rep"]) for r in rows] == [(1, 0), (2, 0), (1, 1), (2, 1)]
     assert rows[0]["gold"] == "A" and rows[0]["route"] is None
+
+
+def test_cases_without_row_keep_their_mode(tmp_path):
+    seen = []
+
+    def ask(q, mode="auto"):
+        seen.append((q, mode))
+        return {"answer": q, "route": "rag.llm"}
+
+    chat_run.run(
+        [{"q": "a?"}, {"q": "b?", "mode": "calc"}], tmp_path / "o.jsonl", repeat=1, ask=ask
+    )
+
+    assert seen == [("a?", "auto"), ("b?", "calc")]
+
+
+def test_check_routes_reports_mismatches_and_skips_stubbed_cases(tmp_path):
+    out = tmp_path / "o.jsonl"
+    cases = [
+        {"q": "a?", "route": "rag"},
+        {"q": "b?", "route": "kb", "stub": {"kb": True}},
+        {"q": "c?", "route": "unit_convert"},
+    ]
+    routes = {"a?": "rag.llm", "b?": "rag.llm", "c?": "rag.llm"}
+    chat_run.run(cases, out, repeat=1, ask=lambda q: {"answer": q, "route": routes[q]})
+
+    wrong, checked = chat_run.check_routes(cases, out)
+
+    assert (wrong, checked) == ([(3, "unit_convert", "rag.llm")], 2)
