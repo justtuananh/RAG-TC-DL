@@ -1,0 +1,83 @@
+{"id": "C02", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "C03", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "C04", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "C05", "ok": false, "fail": "mat_don_vi", "note": "Số đúng (1,3) nhưng câu trả lời bỏ mất °C."}
+{"id": "C06", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "C08", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "C10", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "C11", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "C12", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "C15", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "V03", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "V04", "ok": false, "fail": "do_nguyen_van", "note": "Đổ nguyên văn mục tài liệu, không tính, không kết luận."}
+{"id": "V05", "ok": false, "fail": "do_nguyen_van", "note": "Đổ nguyên văn mục tài liệu, không tính, không kết luận."}
+{"id": "V06", "ok": false, "fail": "sai_dap_an", "note": "Trả 0,3 bar; quy định cho chất lỏng không nén, Pcd < 3 bar là 0,6 bar. Sai có trích nguồn."}
+{"id": "T01", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "T02", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "T03", "ok": false, "fail": "khong_tinh_ra_so", "note": "Chỉ nêu 5 %, không ra 1 bar."}
+{"id": "T04", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "T05", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "U01", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "U04", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "U05", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "U06", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "U07", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "U11", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "U12", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "U13", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "D01", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D02", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "D03", "ok": false, "fail": "sai_trich_dan", "note": "Đáp số -1,8 %RH đúng (mô hình tự tính), nhưng trích \"3 Phương tiện kiểm định\" cho công thức nằm ở 5.3.2."}
+{"id": "D04", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D06", "ok": false, "fail": "do_nguyen_van", "note": "Đổ nguyên văn mục tài liệu, không tính, không kết luận."}
+{"id": "D07", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D08", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D09", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D10", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D11", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D12", "ok": false, "fail": "khong_tinh_ra_so", "note": "Nêu công thức/thế số nhưng không ra đáp số."}
+{"id": "D14", "ok": false, "fail": "khong_tinh_ra_so", "note": "Nêu công thức/thế số nhưng không ra đáp số."}
+{"id": "D15", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D16", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D17", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D18", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D19", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D20", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "D21", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D22", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "D23", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D24", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "D25", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D27", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D28", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "D29", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "D30", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "D31", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D32", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D33", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D34", "ok": false, "fail": "khong_tinh_ra_so", "note": "Nêu công thức/thế số nhưng không ra đáp số."}
+{"id": "D35", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "D36", "ok": false, "fail": "khong_tinh_ra_so", "note": "Nêu công thức/thế số nhưng không ra đáp số."}
+{"id": "D37", "ok": false, "fail": "khong_tinh_ra_so", "note": "Nêu công thức/thế số nhưng không ra đáp số."}
+{"id": "D39", "ok": false, "fail": "khong_tim_thay", "note": "Hỏi lại \"H3000 hay 1.159\" rồi báo không tìm thấy; công thức nằm ở tài liệu ap-ke-pit-tong."}
+{"id": "D40", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "F05", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "F06", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "F08", "ok": false, "fail": "khong_tinh_ra_so", "note": "Nêu công thức/thế số nhưng không ra đáp số."}
+{"id": "F09", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "F10", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "F11", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "F13", "ok": false, "fail": "khong_tim_thay", "note": "Báo \"không tìm thấy\"."}
+{"id": "M01", "ok": false, "fail": "khong_hoi_lai", "note": "Báo \"không tìm thấy\" thay vì hỏi số liệu còn thiếu."}
+{"id": "M02", "ok": false, "fail": "khong_hoi_lai", "note": "Báo \"không tìm thấy\" thay vì hỏi số liệu còn thiếu."}
+{"id": "M03", "ok": false, "fail": "khong_hoi_lai", "note": "Báo \"không tìm thấy\" thay vì hỏi số liệu còn thiếu."}
+{"id": "M04", "ok": false, "fail": "khong_hoi_lai", "note": "Đổ nguyên văn tài liệu thay vì hỏi số liệu còn thiếu."}
+{"id": "M05", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "M06", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "M07", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "M08", "ok": false, "fail": "khong_hoi_lai", "note": "Báo \"không tìm thấy\" thay vì hỏi số liệu còn thiếu."}
+{"id": "M09", "ok": false, "fail": "khong_hoi_lai", "note": "Báo \"không tìm thấy\" thay vì hỏi số liệu còn thiếu."}
+{"id": "M10", "ok": false, "fail": "khong_hoi_lai", "note": "Báo \"không tìm thấy\" thay vì hỏi số liệu còn thiếu."}
+{"id": "R05", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "R07", "ok": false, "fail": "huong_dan_cong_thuc", "note": "Trả hướng dẫn \"mở Công thức và phê duyệt\"; chưa công thức nào được duyệt."}
+{"id": "P01", "ok": false, "fail": "sai_trich_dan", "note": "Công thức đúng nhưng trích [3] \"1 Phạm vi áp dụng\"; công thức nằm ở 5.3.2."}
