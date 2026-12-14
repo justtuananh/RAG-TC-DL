@@ -1,0 +1,30 @@
+# row	q25_7b,iq4xs,q4km (D đúng, P một phần, S sai, R từ chối nhầm, T từ chối đúng)	ghi chú (chấm tay)
+p3	SDD	7B liệt kê 3 bước kiểm tra thay vì 3 chế độ kiểm định
+p26	SDS	Bảng 3 ghi 4 phút; 7B nói 2 phút, Q4 chỉ đọc cột 40–63 bar
+p41	DDD
+p44	DDD
+p67	PRD	7B đúng 20 % nhưng gán sai tài liệu và chép đoạn lạc đề; IQ4 từ chối
+p74	DDD
+p81	DDD
+p97	DDD
+p104	DDD
+p105	DRD	IQ4 từ chối dù Q4 trả lời được
+p111	PDD	7B thiếu áp suất tương đối
+g112	PDD	7B bỏ mức chung 7 %
+g113	PPP	cả ba in cùng một mục 5 nguyên văn, thiếu thời gian thử 2 phút
+g121	DRD	IQ4 từ chối
+g126	TTT	câu yêu cầu tính: cả ba trả hướng dẫn mở bộ tính (không tự tính)
+g133	DPP	7B chép công thức (10); hai bản 9B trình bày công thức áp suất chuẩn
+b5	RRR	truy hồi không lấy được dòng cơ quan biên soạn
+b63	SRR	7B trả lời lạc đề; 9B từ chối
+b85	DDD
+b115	PDD	7B thiếu vế áp suất kiểm tra
+b122	DDD
+b165	DDD
+b168	DRR	chỉ 7B đưa được công thức kiểu A, hai bản 9B từ chối
+b169	PPP	cùng câu tất định, không nêu k = 2 cho ĐKĐBĐ mở rộng
+b175	SSS	cùng câu tất định: trả H3000 01 năm, đáp án là 02 năm (câu hỏi mơ hồ)
+b199	SSS	nhánh liệt kê danh mục bắt nhầm
+b200	PDD	7B thiếu các yêu cầu về nét, mặt kính, kim
+b274	RDD	7B nói tài liệu không nêu
+b290	DDD

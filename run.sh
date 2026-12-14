@@ -117,9 +117,14 @@ fi
 # ── 3b) Kéo model Ollama (OLLAMA_MODEL) nếu container đã lên nhưng thiếu model ─
 if ollama_up; then
   if ! curl -s --max-time 3 "http://localhost:11434/api/tags" | grep -q "\"name\":\"$OLLAMA_MODEL\""; then
-    info "Model '$OLLAMA_MODEL' chưa có trong container Ollama — kéo về (có thể lâu)…"
-    curl -s -X POST "http://localhost:11434/api/pull" -d "{\"name\":\"$OLLAMA_MODEL\"}" | tail -n 5 \
-      || warn "pull lỗi (tiếp tục)"
+    info "Model '$OLLAMA_MODEL' chưa có trong Ollama — kéo/tạo (có thể lâu)…"
+    # Script đọc qua stdin: chạy được cả với container tạo trước khi compose gắn script.
+    if docker compose exec -T ollama true >/dev/null 2>&1; then
+      docker compose exec -T ollama sh -s -- "$OLLAMA_MODEL" < docker/ollama/text_model.sh \
+        || warn "tạo model lỗi (tiếp tục)"
+    else
+      sh docker/ollama/text_model.sh "$OLLAMA_MODEL" || warn "tạo model lỗi (tiếp tục)"
+    fi
   fi
 fi
 

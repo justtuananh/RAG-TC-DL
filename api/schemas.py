@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, PrivateAttr
 
 
 class ChatMessage(BaseModel):
@@ -17,6 +17,20 @@ class ChatRequest(BaseModel):
     history: list[ChatMessage] = []
     # "calc": người dùng bật nút Tính toán, câu hỏi chỉ đi qua bộ tính (không trả lời bằng tài liệu).
     mode: Literal["auto", "calc"] = "auto"
+    # Chỉ máy chủ đặt (client không gửi được): câu này được ghi nhật ký định tuyến, của tài khoản nào.
+    _recorded: bool = PrivateAttr(default=False)
+    _record_user: int | None = PrivateAttr(default=None)
+
+    def record_route(self, user_id: int | None) -> None:
+        self._recorded, self._record_user = True, user_id
+
+    @property
+    def recorded(self) -> bool:
+        return self._recorded
+
+    @property
+    def record_user(self) -> int | None:
+        return self._record_user
 
 
 class RenameRequest(BaseModel):

@@ -87,6 +87,7 @@ def stream_ollama(messages: list[dict], *, model: str | None = None) -> Iterator
             "num_predict": chat.max_new_tokens,
             "temperature": chat.temperature,
             "seed": chat.seed,
+            "presence_penalty": chat.presence_penalty,
         },
     }
     resp = _open_chat_stream(native_chat_url(settings.llm_url("chat")), body, chat.timeout_s)
@@ -134,6 +135,7 @@ def chat_once(
             "num_predict": num_predict,
             "temperature": 0,
             "seed": chat.seed,
+            "presence_penalty": chat.presence_penalty,
         },
     }
     if json_mode:

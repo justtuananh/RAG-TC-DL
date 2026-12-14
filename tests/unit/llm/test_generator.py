@@ -242,3 +242,14 @@ def test_warns_when_prompt_fills_context(monkeypatch, tokens, warned):
     list(generator.stream_ollama([]))
     generator.chat_once([], num_predict=1024, timeout_s=5)
     assert len(hits) == (2 if warned else 0)
+
+
+def test_presence_penalty_from_settings_reaches_both_calls(monkeypatch, settings_override):
+    # Thư viện qwen3.5 đặt sẵn 1.5 trong modelfile, GGUF tự tạo thì không: gửi rõ để hai bản như nhau.
+    bodies = _capture(monkeypatch)
+    list(generator.stream_ollama([]))
+    generator.chat_once([], num_predict=5, timeout_s=5)
+    assert [b["options"]["presence_penalty"] for b in bodies] == [1.5, 1.5]
+    settings_override({"llm.chat.presence_penalty": 0.0})
+    list(generator.stream_ollama([]))
+    assert bodies[-1]["options"]["presence_penalty"] == 0.0
