@@ -84,7 +84,7 @@ def _reading_error(text):
     if (
         'sai so' not in text
         or 'van an toan' in text
-        or not re.search(r'tuyet doi|tuong doi|phan tram', text)
+        or not re.search(r'tuyet doi|tuong doi|phan tram|\btinh\b', text)
     ):
         return None
     pair = _reading_pair(text)
@@ -144,7 +144,7 @@ def _rule(question, retrieve, pattern):
 
 
 _DIFFERENCE = re.compile(
-    rf'\b(?:chenh lech|hieu)\s+(?:giua\s+)?({_NUM})\s*({_UNIT_TOKEN})?(?![\w/])'
+    rf'\b(?:chenh lech|do chenh|hieu)\s+(?:giua\s+)?({_NUM})\s*({_UNIT_TOKEN})?(?![\w/])'
     rf'\s+(?:va|voi)\s+({_NUM})\s*({_UNIT_TOKEN})?(?![\w/])'
 )
 

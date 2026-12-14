@@ -246,6 +246,7 @@ A lower layer never imports a higher one;
   Today it is used only as a gate: a confident `van_ban`/`tinh_toan` question skips the 877 registry listing.
   Train with `python -m intent_training.train` (GPU, real questions in `intent_training/data/train_real.jsonl` + template questions from `entities.json`), score with `python -m intent_training.evaluate` on the held-out `data/test.jsonl` (68 inspector questions + hand-written ones, never trained on).
   Changing a label or its description in settings means retraining.
+- `evaluation/calc_eval.py` + `evaluation/calc/` - formula-calculation harness: `extraction` (document formula → draft expression/units, no services) and `chat` (question with data → formula, variables, number, cited steps; needs Ollama). Keep the `holdout` split untuned. A formula answer carries `CalcOutcome.steps` (document formula, source, substitution) appended by the engine, not written by the LLM.
 - `evaluation/answer_eval.py` - answer-quality harness (coverage / citation / refusal / hallucination)
   against `evaluation/answer_set.jsonl`; `make answer-eval` needs Ollama + services.
 

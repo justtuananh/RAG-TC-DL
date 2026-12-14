@@ -59,3 +59,19 @@ def test_flow_rate_litre_per_minute_to_litre_per_hour():
 
 def test_flow_rate_is_not_convertible_to_a_pressure_unit():
     assert "không cùng loại" in unit_convert.try_convert("Đổi 200 L/min sang bar.").text
+
+
+@pytest.mark.parametrize(
+    "q,expected",
+    [
+        (
+            "Chuyển 36 m3/h sang L/min",
+            "36 m3/h = 600 L/min",
+        ),  # chữ số trong "m3" không phải số liệu
+        ("5 bar đổi ra kPa là bao nhiêu?", "5 bar = 500 kPa"),
+        ("Áp suất 4 MPa tương ứng bao nhiêu kPa?", "4 MPa = 4000 kPa"),
+    ],
+)
+def test_conversion_phrasings(q, expected):
+    out = unit_convert.try_convert(q)
+    assert out is not None and out.text.startswith(expected)

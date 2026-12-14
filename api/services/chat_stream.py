@@ -659,6 +659,10 @@ def _rag_events(
         body = "Kết quả tính bằng công thức đã được phê duyệt:\n" + calc.summary
     else:
         body = citations.add_citations(body, sources, doc_titles.title_for)
+    if calc_answer and calc.steps:
+        # Công thức gốc, nguồn và phép thay số do bộ tính viết: không phụ thuộc model có nêu hay không.
+        body = body.rstrip() + "\n\n" + calc.steps
+        yield _sse({"type": "delta", "text": "\n\n" + calc.steps})
     if REFUSAL_SENTENCE in body:
         _mark(info, info["route"], "tu_choi")
         info["flags"]["refusal"] = True

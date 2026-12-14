@@ -191,7 +191,7 @@ def _basic_calc(ctx: RouteContext) -> Decision | None:
     basic = basic_calc.try_basic_calc(ctx.expanded, retriever.retrieve)
     if basic is None:
         return None
-    if unit_convert.try_convert(ctx.expanded) is None and ctx.calc() is not None:
+    if unit_convert.try_convert(ctx.expanded) is None and _formula_applies(ctx.calc()):
         ctx.note("công thức đã duyệt thắng phép tính cơ bản")
         return None
     answer, hits = basic
@@ -201,6 +201,11 @@ def _basic_calc(ctx: RouteContext) -> Decision | None:
     if pending:
         answer = answer.rstrip() + "\n\n" + pending
     return Decision("basic_calc", "bieu_mau", answer, hits)
+
+
+def _formula_applies(calc: chat_calc.CalcOutcome | None) -> bool:
+    """Công thức chỉ khớp theo tên, không số liệu nào gán được: không được che kết quả của phép tính cơ bản."""
+    return calc is not None and (calc.kind != "ask" or calc.matched)
 
 
 def _limit_clarify(ctx: RouteContext) -> Decision | None:
@@ -226,6 +231,7 @@ def _recheck_answer(calc: chat_calc.CalcOutcome) -> str:
         + "\n\n".join(calc.summary.splitlines())
         + "\n\nKết quả do bộ tính xác định từ số liệu đầu vào, không theo con số nêu trong câu hỏi. "
         "Nếu vẫn thấy khác, hãy kiểm tra lại số liệu và đơn vị đầu vào."
+        + (f"\n\n{calc.steps}" if calc.steps else "")
     )
 
 
