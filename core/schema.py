@@ -376,14 +376,6 @@ class FaqSettings(_Section):
     answer_header_pattern: str = r"\bdap an\b"
 
 
-class KbAlias(_Section):
-    phrase: str
-    target: str
-    strip: bool = (
-        True  # False: chỉ dùng nhận quy trình, giữ lại trong câu (là một phần cách hỏi thông số)
-    )
-
-
 class KbSettings(_Section):
     """Bảng tri thức đã duyệt (query/kb_answer.py): câu hỏi thường gặp trả lời bằng câu mẫu, trước RAG."""
 
@@ -394,13 +386,8 @@ class KbSettings(_Section):
     files: list[str] = Field(default_factory=list)  # config/kb/*.json, đường dẫn từ gốc dự án
     reload_seconds: Annotated[int, Field(ge=1)] = 60  # đọc lại kho sau ngần này giây
     allow_draft: bool = False  # chỉ môi trường thử: dùng cả dòng nháp / chờ duyệt
-    min_score: Annotated[float, Field(ge=0, le=1)] = (
-        0.78  # cosine bge-m3 tối thiểu khi không khớp nguyên văn
-    )
-    min_margin: Annotated[float, Field(ge=0, le=1)] = 0.03  # cách ứng viên thứ hai tối thiểu
-    extra_aliases: list[KbAlias] = Field(
-        default_factory=list
-    )  # cách gọi quy trình thêm ngoài Sheet
+    filler_words: list[str] = Field(default_factory=list)  # từ đệm được phép còn lại trong câu
+    definition_patterns: list[str] = Field(default_factory=list)  # mẫu câu hỏi định nghĩa
 
 
 class DocSectionsSettings(_Section):

@@ -244,6 +244,66 @@
   ]
  ],
  [
+  "/api/kb/procedures",
+  [
+   "GET"
+  ]
+ ],
+ [
+  "/api/kb/facts",
+  [
+   "GET"
+  ]
+ ],
+ [
+  "/api/kb/facts/{fact_id}",
+  [
+   "PATCH"
+  ]
+ ],
+ [
+  "/api/kb/facts/{fact_id}/{action}",
+  [
+   "POST"
+  ]
+ ],
+ [
+  "/api/kb/aliases",
+  [
+   "GET"
+  ]
+ ],
+ [
+  "/api/kb/aliases",
+  [
+   "POST"
+  ]
+ ],
+ [
+  "/api/kb/aliases/{action}",
+  [
+   "POST"
+  ]
+ ],
+ [
+  "/api/kb/import",
+  [
+   "POST"
+  ]
+ ],
+ [
+  "/api/kb/report",
+  [
+   "POST"
+  ]
+ ],
+ [
+  "/api/kb/reports",
+  [
+   "GET"
+  ]
+ ],
+ [
   "/api/documents/{document_id}/formula-drafts",
   [
    "GET"

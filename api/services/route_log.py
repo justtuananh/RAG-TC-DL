@@ -75,6 +75,8 @@ def recorded(events: Iterator[str], ctx, info: dict) -> Iterator[str]:
         failed = data["type"] == "error"
         if not failed:
             data.update(route=info["route"], family=info["family"], request_id=request_id)
+            if "approved" in info["meta"]:  # bảng tri thức: giao diện phân biệt bản đã duyệt / nháp
+                data["approved"] = info["meta"]["approved"]
             event = f"data: {json.dumps(data, ensure_ascii=False)}\n\n"
         latency_ms = int((time.monotonic() - started) * 1000)
         try:
@@ -96,7 +98,12 @@ def _entry(ctx, info: dict, data: dict, request_id: str, latency_ms: int, failed
         "family": "tu_choi" if failed else info["family"],
         "trace": [asdict(step) for step in ctx.trace],
         "doc_stems": sorted({s["file_stem"] for s in sources}),
-        "facts": [{"id": i, "version": None} for i in info["meta"].get("fact_ids", [])],
+        "facts": [
+            {"id": i, "version": v}
+            for i, v in zip(
+                info["meta"].get("fact_ids", []), info["meta"].get("versions", []), strict=True
+            )
+        ],
         "scores": {"rerank": [s["rerank_score"] for s in sources]},
         "flags": {**info["flags"], **({"error": True} if failed else {})},
         "answer_sha256": "" if failed else hashlib.sha256(answer.encode()).hexdigest(),

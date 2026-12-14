@@ -483,7 +483,25 @@ def _index_markdown(file_stem: str, md_path: Path) -> None:
     _set_job(file_stem, "ready")
     _set_db_status(file_stem, IngestStatus.READY, "; ".join(errors) if errors else None)
     _invalidate_search_caches(touched)
+    _invalidate_kb(file_stem, markdown=text)
     _queue_summary(file_stem)
+
+
+def _invalidate_kb(file_stem: str, reason: str = "", markdown: str | None = None) -> None:
+    """Dòng bảng tri thức đã duyệt theo tài liệu này về chờ duyệt: ``markdown`` mới khác bản đã nạp, hoặc
+    tài liệu bị xóa / bị thay (``reason``). Lỗi chỉ ghi nhật ký: lúc đọc bảng vẫn so lại giá trị băm."""
+    from query import kb_store
+
+    try:
+        with SessionLocal() as db:
+            if markdown is None:
+                kb_store.invalidate_source(db, file_stem, reason)
+            else:
+                digest = hashlib.sha256(markdown.encode("utf-8")).hexdigest()
+                kb_store.invalidate_changed(db, file_stem, digest)
+            db.commit()
+    except Exception as e:  # noqa: BLE001 - bảng tri thức là lớp thêm, không chặn ingestion
+        logger.warning("Không đưa được bảng tri thức của %s về chờ duyệt: %s", file_stem, e)
 
 
 def _queue_summary(file_stem: str) -> None:
@@ -563,6 +581,7 @@ def _supersede(file_stem: str, newer_name: str) -> None:
     """Gỡ một phiên bản cũ khỏi chỉ mục; tệp gốc và Markdown giữ lại để khôi phục."""
     qdrant.delete_file_chunks(qdrant.get_client(), file_stem)
     _set_db_status(file_stem, IngestStatus.SUPERSEDED, f"Đã có phiên bản mới hơn: {newer_name}")
+    _invalidate_kb(file_stem, f"Đã có phiên bản mới hơn: {newer_name}")
 
 
 def _display_name(file_stem: str) -> str:
@@ -604,6 +623,7 @@ def delete_document(file_stem: str) -> None:
     đưa trở lại chỉ mục, để số QTKĐ đó không mất khỏi kho.
     """
     number = _delete_document_rows(file_stem)
+    _invalidate_kb(file_stem, "Tài liệu nguồn đã bị xóa")
     source_path = _find_source(file_stem)
     if source_path is not None:
         source_path.unlink()

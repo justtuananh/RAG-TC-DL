@@ -25,7 +25,7 @@ def kb(settings_override, monkeypatch):
     settings_override(
         {"kb.enabled": True, "kb.allow_draft": True, "kb.files": [KB_FILE], "kb.source": "files"}
     )
-    monkeypatch.setattr(kb_answer, "_markdown_for", lambda stem: _markdown_from_quotes())
+    monkeypatch.setattr(kb_answer, "markdown_for", lambda stem: _markdown_from_quotes())
     scores: dict[str, float] = {}
     monkeypatch.setattr(
         kb_answer, "_similarities", lambda text, phrases: [scores.get(p, 0.5) for p in phrases]
@@ -41,6 +41,10 @@ def kb(settings_override, monkeypatch):
         ("Van DN50, 7 MPa", {"dn": 50.0, "pcd": 70.0}),
         ("van DN ≤ 50 ở áp suất lớn hơn 63 bar", {"dn": 50.0, "pcd_gt": 63.0}),
         ("Van DN 100, áp suất chỉnh đặt 50 bar", {"dn": 100.0, "pcd": 50.0}),
+        ("van DN 50–65", {"dn": (50.0, 65.0)}),
+        ("DN 500 - 600, áp suất 1 400 bar", {"dn": (500.0, 600.0), "pcd": 1400.0}),
+        ("đường kính danh nghĩa 80, từ 40 đến 63 bar", {"dn": 80.0, "pcd": (40.0, 63.0)}),
+        ("áp suất làm việc 10 bar, chỉnh đặt 70 bar", {"unclear": {"pcd"}}),
         ("van chỉnh đặt 250 kPa", {"pcd": 2.5}),
         ("van có đường kính trong 12 mm", {"bore": 12.0}),
         ("môi chất là chất lỏng không chịu nén", {"incompressible": True}),
@@ -48,12 +52,12 @@ def kb(settings_override, monkeypatch):
         ("Chu kỳ kiểm định QTKĐ 1.061:2021", {}),
         (
             "van có DN từ 50 đến 65 và áp suất chỉnh đặt lớn hơn 63 bar",
-            {"dn": 65.0, "pcd_gt": 63.0},
+            {"dn": (50.0, 65.0), "pcd_gt": 63.0},
         ),
     ],
 )
 def test_read_conditions(question, expected):
-    assert kb_answer.read_conditions(question) == expected
+    assert kb_answer.read_conditions(question)[0] == expected
 
 
 def test_exact_phrase_answers_from_the_template_with_understanding_line(kb):
@@ -80,16 +84,21 @@ def test_answer_label_says_draft_when_rows_are_not_approved(kb):
     "question,minutes,cell",
     [
         (
-            "Thời gian thử thủy tĩnh tối thiểu của van DN ≤ 50 ở áp suất lớn hơn 63 bar?",
+            "Thời gian thử thủy tĩnh tối thiểu của van an toàn DN ≤ 50 ở áp suất lớn hơn 63 bar?",
             "3",
             "DN ≤ 50 · Lớn hơn 63 bar",
         ),
         (
-            "Van DN 100, áp suất chỉnh đặt 50 bar, thời gian thử bao lâu?",
+            "Van an toàn DN 100, áp suất chỉnh đặt 50 bar, thời gian thử bao lâu?",
             "4",
             "80 < DN ≤ 100 · Lớn hơn 40 đến 63 bar",
         ),
-        ("thời gian thử van DN 65, 7 MPa", "4", "50 < DN ≤ 65 · Lớn hơn 63 bar"),
+        ("thời gian thử van an toàn DN 65, 7 MPa", "4", "50 < DN ≤ 65 · Lớn hơn 63 bar"),
+        (
+            "Van an toàn DN 500 đến 600, áp suất chỉnh đặt trên 63 bar, thời gian thử?",
+            "24",
+            "500 < DN ≤ 600 · Lớn hơn 63 bar",
+        ),
     ],
 )
 def test_lookup_table_cell(kb, question, minutes, cell):
@@ -105,7 +114,9 @@ def test_lookup_missing_conditions_asks_back_without_guessing(kb):
 
 
 def test_lookup_outside_the_table_says_so(kb):
-    a = kb_answer.try_kb_answer("Van DN 700, áp suất chỉnh đặt 20 bar, thời gian thử bao lâu?")
+    a = kb_answer.try_kb_answer(
+        "Van an toàn DN 700, áp suất chỉnh đặt 20 bar, thời gian thử bao lâu?"
+    )
     assert a.behavior == "out_of_range"
     assert "DN 600" in a.text and "phút" not in a.text.split("DN 600")[0][-40:]
 
@@ -118,21 +129,17 @@ def test_group_without_conditions_gives_the_summary_row(kb):
 
 def test_group_with_a_condition_picks_the_matching_rows(kb):
     a = kb_answer.try_kb_answer(
-        "Van có áp suất chỉnh đặt 2 bar thì độ chênh áp cho phép bao nhiêu?"
+        "Van an toàn có áp suất chỉnh đặt 2 bar thì độ chênh áp cho phép bao nhiêu?"
     )
     assert a.fact_ids == ["1061-21"]
     assert "0,3 bar" in a.text and "0,6 bar" in a.text
 
 
-def test_set_pressure_term_names_the_procedure_without_being_stripped(kb):
-    a = kb_answer.try_kb_answer("Sai số cho phép của áp suất chỉnh đặt?")
-    assert a.fact_ids == ["1061-18"]
-    assert kb_answer.try_kb_answer("Áp suất chỉnh đặt là gì?").fact_ids == ["1061-32"]
-
-
 def test_calculation_on_a_given_set_pressure_is_left_to_the_formula_flow(kb):
     assert (
-        kb_answer.try_kb_answer("Van chỉnh đặt 10 bar thì sai số cho phép là bao nhiêu bar?")
+        kb_answer.try_kb_answer(
+            "Van an toàn chỉnh đặt 10 bar thì sai số cho phép là bao nhiêu bar?"
+        )
         is None
     )
     a = kb_answer.try_kb_answer("Sai số cho phép của áp suất chỉnh đặt van an toàn?")
@@ -151,18 +158,91 @@ def test_other_or_unknown_procedure_is_not_answered_from_this_table(kb, question
     assert kb_answer.try_kb_answer(question) is None
 
 
-def test_bare_word_van_names_the_procedure(kb):
-    kb["để bao lâu trước khi kiểm định"] = 0.92
-    a = kb_answer.try_kb_answer("Cần để van trong phòng bao lâu trước khi kiểm định?")
-    assert a.fact_ids == ["1061-08"] and "không quy định thời gian cụ thể" in a.text
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Cần để van trong phòng bao lâu trước khi kiểm định?",  # "van" trơn không phải tên quy trình
+        "Chu kỳ kiểm định van xả của áp kế pít tông?",
+        "Chu kỳ kiểm định đồng hồ đo nước có van một chiều?",
+        "Sai số cho phép của áp suất chỉnh đặt?",  # thuật ngữ không còn là tên quy trình
+        "Chu kỳ kiểm định van an toàn theo QTKĐ 1.061:2016?",  # năm khác là văn bản khác
+        "Chu kỳ kiểm định van an toàn theo TCVN 6165?",
+    ],
+)
+def test_procedure_must_be_named(kb, question):
+    assert kb_answer.try_kb_answer(question) is None
 
 
-def test_semantic_match_needs_score_and_margin(kb):
-    q = "Van an toàn mấy tháng phải kiểm định lại?"
-    kb.update({"chu kỳ": 0.93, "để bao lâu trước khi kiểm định": 0.74})
-    assert kb_answer.try_kb_answer(q).fact_ids == ["1061-02"]
-    kb.update({"để bao lâu trước khi kiểm định": 0.91})  # hai ứng viên sát nhau: để RAG
-    assert kb_answer.try_kb_answer(q) is None
+def test_similarity_never_answers_it_only_logs_the_candidate(kb):
+    kb["chu kỳ"] = 0.99
+    why: list[str] = []
+    assert kb_answer.try_kb_answer("Van an toàn dùng lâu chưa phải xem lại?", why.append) is None
+    assert "gần nhất 1061-02 «chu kỳ» 0.99" in why[-1]
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Van an toàn DN 65, chỉnh đặt 70 bar thử ở áp suất bao nhiêu?",  # hỏi áp suất, không hỏi thời gian
+        "Độ chênh áp cho phép của van an toàn tính bằng công thức nào?",
+        "Vì sao phải quy định độ chênh áp cho phép của van an toàn?",
+        "Chu kỳ kiểm định van an toàn không phải là 12 tháng đúng không?",
+        "Sai số của áp kế hiện số chuẩn dùng kiểm định van an toàn bằng bao nhiêu phần sai số cho phép của van?",
+        "Van an toàn DN 100 áp suất chỉnh đặt 50 bar, chu kỳ kiểm định?",  # điều kiện dòng không dùng
+    ],
+)
+def test_any_unexplained_word_or_number_goes_to_rag(kb, question):
+    assert kb_answer.try_kb_answer(question) is None
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Theo anh/chị, khái niệm độ chênh áp ở van an toàn được hiểu như thế nào?",
+        "Định nghĩa độ chênh áp của van an toàn?",
+        "Độ chênh áp của van an toàn là gì?",
+    ],
+)
+def test_definition_question_uses_only_the_definition_row(kb, question):
+    assert kb_answer.try_kb_answer(question).fact_ids == ["1061-31"]
+
+
+def test_definition_question_never_gets_a_value_row(kb):
+    assert kb_answer.try_kb_answer("Khái niệm chu kỳ kiểm định của van an toàn?") is None
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Van an toàn DN 100 áp suất làm việc 10 bar, chỉnh đặt 70 bar, thời gian thử?",
+        "Van an toàn DN 100, áp suất làm việc 50 bar, thời gian thử bao lâu?",
+        "Van an toàn DN 50 đến 80, áp suất chỉnh đặt 50 bar, thời gian thử bao lâu?",
+        "Van an toàn DN 100, chỉnh đặt 50 bar hay 70 bar, thời gian thử?",
+        "Van an toàn DN 100, chỉnh đặt trên 10 bar, thời gian thử bao lâu?",
+    ],
+)
+def test_ambiguous_conditions_ask_back(kb, question):
+    a = kb_answer.try_kb_answer(question)
+    assert a is None or a.behavior == "ask"
+    if a:
+        assert "phút" not in a.text.split("Nguồn")[0]
+
+
+def test_filler_words_never_include_words_that_change_the_meaning():
+    fillers = load_settings(REPO_ROOT / "config" / "settings.yaml", {"QDRANT_API_KEY": "x"}).kb
+    banned = [
+        "không",
+        "vì",
+        "vì sao",
+        "công thức",
+        "khái niệm",
+        "định nghĩa",
+        "chuẩn",
+        "áp kế",
+        "phần",
+    ]
+    padded = [f" {f} " for f in fillers.filler_words]
+    assert not [(b, f) for b in banned for f in padded if f" {b} " in f]
 
 
 def test_unknown_parameter_goes_to_rag(kb):
@@ -171,7 +251,7 @@ def test_unknown_parameter_goes_to_rag(kb):
 
 def test_rows_failing_the_load_checks_are_excluded(kb, monkeypatch):
     md = _markdown_from_quotes().replace("Chu kỳ kiểm định của Van an toàn là 12 tháng;", "")
-    monkeypatch.setattr(kb_answer, "_markdown_for", lambda stem: md)
+    monkeypatch.setattr(kb_answer, "markdown_for", lambda stem: md)
     kb_answer.load_kb.cache_clear()
     loaded = kb_answer.load_kb()
     assert "1061-02" not in loaded.facts
@@ -211,17 +291,18 @@ def test_approved_rows_return_to_review_when_the_source_document_changes(
     data = json.loads((REPO_ROOT / KB_FILE).read_text(encoding="utf-8"))
     md = _markdown_from_quotes()
     data["facts"] = [dict(f, status="approved") for f in data["facts"] if f["fact_id"] == "1061-02"]
+    data["aliases"] = [dict(a, status="approved") for a in data["aliases"]]
     data["doc_hash"] = kb_answer.doc_hash(md)
     path = tmp_path / "kb.json"
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     settings_override(
         {"kb.enabled": True, "kb.allow_draft": False, "kb.files": [str(path)], "kb.source": "files"}
     )
-    monkeypatch.setattr(kb_answer, "_markdown_for", lambda stem: md)
+    monkeypatch.setattr(kb_answer, "markdown_for", lambda stem: md)
     kb_answer.load_kb.cache_clear()
     a = kb_answer.try_kb_answer("Chu kỳ kiểm định van an toàn là bao lâu?")
     assert a.text.startswith("**Tra bảng đã duyệt**")
-    monkeypatch.setattr(kb_answer, "_markdown_for", lambda stem: md + "\nSửa đổi 2026.")
+    monkeypatch.setattr(kb_answer, "markdown_for", lambda stem: md + "\nSửa đổi 2026.")
     kb_answer.load_kb.cache_clear()
     assert kb_answer.try_kb_answer("Chu kỳ kiểm định van an toàn là bao lâu?") is None
     assert any("đã đổi" in p for p in kb_answer.load_kb().problems)
@@ -235,14 +316,14 @@ def test_two_different_parameters_go_to_rag(kb):
 
 
 def test_components_of_a_summary_row_give_the_summary(kb):
-    q = "Điều kiện nhiệt độ môi trường, độ ẩm, áp suất khí quyển khi kiểm định van an toàn là gì?"
+    q = "Nhiệt độ môi trường, độ ẩm, áp suất khí quyển khi kiểm định van an toàn là gì?"
     a = kb_answer.try_kb_answer(q)
     assert a.fact_ids == ["1061-07"] and "(65 ± 15) %" in a.text and "(20 ± 5) °C" in a.text
 
 
 def test_excluded_row_keeps_its_phrases_and_sends_the_question_to_rag(kb, monkeypatch):
     md = _markdown_from_quotes().replace("CHÚ THÍCH", "")  # 1061-13 không qua kiểm tra
-    monkeypatch.setattr(kb_answer, "_markdown_for", lambda stem: md)
+    monkeypatch.setattr(kb_answer, "markdown_for", lambda stem: md)
     kb_answer.load_kb.cache_clear()
     q = "Ẩm kế dùng trong kiểm định van an toàn có phạm vi đo và sai số cho phép là bao nhiêu?"
     assert "1061-13" not in kb_answer.load_kb().facts

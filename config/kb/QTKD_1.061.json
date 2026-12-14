@@ -74,7 +74,8 @@
    "source_ref": "Mục 5.1",
    "quote": "Phòng thí nghiệm phải thoáng khí, không có bụi, đủ sáng, không có chấn động và va đập.",
    "status": "draft",
-   "review_note": ""
+   "review_note": "",
+   "answer_type": "list"
   },
   {
    "fact_id": "1061-07",
@@ -87,7 +88,8 @@
    "quote": "Xem 1061-03 đến 1061-06",
    "status": "draft",
    "review_note": "Dòng tổng hợp: dùng khi câu hỏi không nêu riêng một điều kiện, để câu trả lời không thiếu ý.",
-   "is_summary": true
+   "is_summary": true,
+   "answer_type": "list"
   },
   {
    "fact_id": "1061-08",
@@ -123,7 +125,8 @@
    "source_ref": "Mục 3, Bảng 1",
    "quote": "Bảng 1 - Các phép kiểm định",
    "status": "draft",
-   "review_note": ""
+   "review_note": "",
+   "answer_type": "list"
   },
   {
    "fact_id": "1061-11",
@@ -162,7 +165,8 @@
    "source_ref": "Mục 4, Bảng 2 (dòng 3–6)",
    "quote": "Bảng 2 - Danh mục phương tiện kiểm định; CHÚ THÍCH: Các phương tiện đo trên phải được kiểm định hoặc hiệu chuẩn và còn trong thời hạn hiệu lực.",
    "status": "draft",
-   "review_note": ""
+   "review_note": "",
+   "answer_type": "list"
   },
   {
    "fact_id": "1061-14",
@@ -175,7 +179,8 @@
    "quote": "Xem 1061-11 đến 1061-13",
    "status": "draft",
    "review_note": "Dòng tổng hợp.",
-   "is_summary": true
+   "is_summary": true,
+   "answer_type": "list"
   },
   {
    "fact_id": "1061-15",
@@ -347,7 +352,8 @@
    "source_ref": "Mục 6",
    "quote": "Trong quá trình kiểm định, nếu một nội dung kiểm tra nào đó không đạt yêu cầu thì kết luận không đạt và không tiến hành kiểm tra các bước tiếp theo.",
    "status": "draft",
-   "review_note": ""
+   "review_note": "",
+   "answer_type": "procedure"
   },
   {
    "fact_id": "1061-27",
@@ -359,7 +365,8 @@
    "source_ref": "Mục 6.1",
    "quote": "Van an toàn phải ở tình trạng nguyên vẹn, có đầy đủ chi tiết và phụ tùng ...; Trên van an toàn phải có đầy đủ ký hiêu, mã hiệu quy định môi trường sử dụng, áp suất chỉnh đặt, áp suát thử, phải có chỗ niêm phong; ...",
    "status": "draft",
-   "review_note": "Nguyên văn có lỗi gõ «ký hiêu», «áp suát»."
+   "review_note": "Nguyên văn có lỗi gõ «ký hiêu», «áp suát».",
+   "answer_type": "list"
   },
   {
    "fact_id": "1061-28",
@@ -371,7 +378,8 @@
    "source_ref": "Mục 6.2.1",
    "quote": "Từ từ tăng áp suất tác động và van. Van phải đảm bảo kín ở áp suất nhỏ hơn áp suất chỉnh đặt và phải mở khi áp suất vượt quá áp suất chỉnh đặt. Sau đó từ từ giảm áp suất thì van phải có khả năng đóng kín trở lại khi áp suất hạ xuống dưới áp suất chỉnh đặt.",
    "status": "draft",
-   "review_note": ""
+   "review_note": "",
+   "answer_type": "procedure"
   },
   {
    "fact_id": "1061-29",
@@ -383,7 +391,8 @@
    "source_ref": "Mục 7",
    "quote": "Nếu sau khi kiểm định Van an toàn đạt các chỉ tiêu ... thì dán Tem kiểm định, dán Tem niêm phong (nếu cần); cấp Giấy chứng nhận kiểm định; ghi kết luận và đóng dấu nghiệp vụ vào lý lịch phương tiện đo;",
    "status": "draft",
-   "review_note": ""
+   "review_note": "",
+   "answer_type": "procedure"
   },
   {
    "fact_id": "1061-30",
@@ -395,7 +404,8 @@
    "source_ref": "Mục 7",
    "quote": "Nếu sau khi kiểm định Van an toàn không đạt một trong các chỉ tiêu ... thì cấp Biên bản kiểm định; ghi kết luận vào lý lịch phương tiện đo; xóa bỏ Tem kiểm định cũ (nếu có).",
    "status": "draft",
-   "review_note": ""
+   "review_note": "",
+   "answer_type": "procedure"
   },
   {
    "fact_id": "1061-31",
@@ -407,7 +417,8 @@
    "source_ref": "Mục 2",
    "quote": "Độ chênh áp (blowdown): là độ chênh lệch giữa áp suất chỉnh đặt và áp suất đóng, thường được biểu thị bằng một tỷ lệ phần trăm của áp suất chỉnh đặt, trừ trường hợp các áp suất nhỏ hơn 3 bar thì độ chênh áp được tính bằng bar.",
    "status": "draft",
-   "review_note": ""
+   "review_note": "",
+   "answer_type": "definition"
   },
   {
    "fact_id": "1061-32",
@@ -419,7 +430,8 @@
    "source_ref": "Mục 2",
    "quote": "Áp suất chỉnh đặt (set pressure): là áp suất được xác định trước tại đó một van an toàn trong điều kiện vận hành bắt đầu mở ra.",
    "status": "draft",
-   "review_note": ""
+   "review_note": "",
+   "answer_type": "definition"
   },
   {
    "fact_id": "1061-33",
@@ -1488,6 +1500,26 @@
    "phrase": "Quy trình được thay thế",
    "kind": "fact",
    "target": "1061-33"
+  },
+  {
+   "phrase": "mấy tháng phải kiểm định lại",
+   "kind": "fact",
+   "target": "1061-02"
+  },
+  {
+   "phrase": "phòng kiểm định cần đáp ứng yêu cầu gì",
+   "kind": "fact",
+   "target": "1061-06"
+  },
+  {
+   "phrase": "áp suất thử độ kín",
+   "kind": "fact",
+   "target": "1061-15"
+  },
+  {
+   "phrase": "kiểm tra đo lường bao nhiêu lần",
+   "kind": "fact",
+   "target": "1061-25"
   }
  ],
  "tests": [
