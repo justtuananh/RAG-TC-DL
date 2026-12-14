@@ -1,0 +1,94 @@
+{"q": "Cho tôi hỏi chu kỳ kiểm định của van an toàn?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"q": "Van an toàn thì thời hạn kiểm định là bao lâu ạ?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"q": "Theo QTKĐ 1.061:2021, chu kỳ kiểm định là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"q": "Hiệu lực tem của van an toàn là bao lâu?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"q": "Nhiệt độ môi trường khi kiểm định van an toàn là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-03", "1061-07"]}
+{"q": "Độ ẩm khi kiểm định van an toàn?", "expect": "fact", "fact_ids": ["1061-04", "1061-07"]}
+{"q": "Áp suất khí quyển khi kiểm định van an toàn quy định thế nào?", "expect": "fact", "fact_ids": ["1061-05", "1061-07"]}
+{"q": "Điều kiện phòng khi kiểm định van an toàn là gì?", "expect": "fact", "fact_ids": ["1061-07", "1061-06"]}
+{"q": "Điều kiện kiểm định van an toàn gồm những gì?", "expect": "fact", "fact_ids": ["1061-07"]}
+{"q": "Nhiệt độ môi trường và độ ẩm khi kiểm định van an toàn?", "expect": "fact", "fact_ids": ["1061-07"]}
+{"q": "Môi trường truyền áp suất của van an toàn là gì?", "expect": "fact", "fact_ids": ["1061-09"]}
+{"q": "Các phép kiểm định van an toàn gồm những gì?", "expect": "fact", "fact_ids": ["1061-10"]}
+{"q": "Van an toàn: nội dung kiểm định?", "expect": "fact", "fact_ids": ["1061-10"]}
+{"q": "Thiết bị tạo áp của van an toàn?", "expect": "fact", "fact_ids": ["1061-12"]}
+{"q": "Phương tiện kiểm định van an toàn gồm những gì?", "expect": "fact", "fact_ids": ["1061-14"]}
+{"q": "Danh mục phương tiện kiểm định van an toàn?", "expect": "fact", "fact_ids": ["1061-14"]}
+{"q": "Thử kín van an toàn ở áp suất nào?", "expect": "fact", "fact_ids": ["1061-15"]}
+{"q": "Áp suất thử của van an toàn là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-15"]}
+{"q": "Thời gian thử thủy tĩnh của van an toàn DN 80, chỉnh đặt 50 bar?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "3 phút"}
+{"q": "Van an toàn DN 200, áp suất chỉnh đặt 100 bar, giữ áp bao lâu?", "expect": "fact", "fact_ids": ["1061-16"]}
+{"q": "Van an toàn DN 25, chỉnh đặt 2 MPa, thời gian thử?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "2 phút"}
+{"q": "Van an toàn DN 65, áp suất chỉnh đặt 7000 kPa, thời gian thử thủy tĩnh?", "expect": "fact", "fact_ids": ["1061-16"], "must_contain": "4 phút"}
+{"q": "Van an toàn đường kính danh nghĩa 100, chỉnh đặt 70 bar, thời gian thử?", "expect": "fact", "fact_ids": ["1061-16"]}
+{"q": "Sai số cho phép của van an toàn là bao nhiêu?", "expect": "fact", "fact_ids": ["1061-18"]}
+{"q": "Dung sai áp suất chỉnh đặt của van an toàn?", "expect": "fact", "fact_ids": ["1061-18"]}
+{"q": "Độ chênh áp cho phép của van an toàn?", "expect": "fact", "fact_ids": ["1061-24", "1061-19"]}
+{"q": "Blowdown của van an toàn là gì?", "expect": "fact", "fact_ids": ["1061-31"]}
+{"q": "Độ chênh áp của van an toàn là gì?", "expect": "fact", "fact_ids": ["1061-31"]}
+{"q": "Định nghĩa độ chênh áp của van an toàn?", "expect": "fact", "fact_ids": ["1061-31"]}
+{"q": "Thế nào là áp suất chỉnh đặt của van an toàn?", "expect": "fact", "fact_ids": ["1061-32"]}
+{"q": "Áp suất chỉnh đặt của van an toàn được hiểu thế nào?", "expect": "fact", "fact_ids": ["1061-32"]}
+{"q": "Kiểm tra bên ngoài van an toàn?", "expect": "fact", "fact_ids": ["1061-27"]}
+{"q": "Kiểm tra ngoại quan van an toàn gồm những gì?", "expect": "fact", "fact_ids": ["1061-27"]}
+{"q": "Kiểm tra kỹ thuật van an toàn tiến hành thế nào?", "expect": "fact", "fact_ids": ["1061-28"]}
+{"q": "Van an toàn không đạt thì xử lý thế nào?", "expect": "fact", "fact_ids": ["1061-30"]}
+{"q": "Van an toàn đạt thì làm gì?", "expect": "fact", "fact_ids": ["1061-29"]}
+{"q": "Số lần thử khi kiểm định van an toàn?", "expect": "fact", "fact_ids": ["1061-25"]}
+{"q": "QTKĐ 1.061:2021 thay thế quy trình nào?", "expect": "fact", "fact_ids": ["1061-33"]}
+{"q": "Van xả an toàn bao lâu kiểm định lại?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"q": "Safety valve: chu kỳ kiểm định?", "expect": "fact", "fact_ids": ["1061-02"]}
+{"q": "Thời gian thử thủy tĩnh van an toàn là bao lâu?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Van an toàn DN 100 giữ áp bao lâu?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Van an toàn chỉnh đặt 50 bar, thời gian thử?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Van an toàn DN 40 đến 60, chỉnh đặt 70 bar, thời gian thử?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Van an toàn DN 100, chỉnh đặt 50 bar hay 70 bar, thời gian thử?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Van an toàn DN 100, áp suất thử 70 bar, thời gian thử?", "expect": "ask", "fact_ids": ["1061-16"]}
+{"q": "Chu kỳ kiểm định van an toàn của nồi hơi theo TCVN là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ hiệu chuẩn van an toàn là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ kiểm định van an toàn và áp kế là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ kiểm định van an toàn trước đây là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ kiểm định van an toàn sau sửa chữa là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ bảo dưỡng van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Nhiệt độ bảo quản van an toàn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Nhiệt độ môi trường khi kiểm định áp kế lò xo?", "expect": "pass", "fact_ids": []}
+{"q": "Nhiệt độ môi trường khi kiểm định van an toàn và áp kế pít tông khác nhau thế nào?", "expect": "pass", "fact_ids": []}
+{"q": "Độ ẩm tối đa khi lưu kho van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Có cần hút ẩm phòng kiểm định van an toàn không?", "expect": "pass", "fact_ids": []}
+{"q": "Môi trường truyền áp suất khi kiểm định van an toàn oxy có được dùng dầu không?", "expect": "pass", "fact_ids": []}
+{"q": "Không dùng khí thì môi trường truyền áp suất của van an toàn là gì?", "expect": "pass", "fact_ids": []}
+{"q": "Các phép kiểm định định kỳ van an toàn khác gì ban đầu?", "expect": "pass", "fact_ids": []}
+{"q": "Thiết bị tạo áp của van an toàn giá bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Phương tiện kiểm định van an toàn cần kiểm định lại bao lâu một lần?", "expect": "pass", "fact_ids": []}
+{"q": "Áp suất thử của van an toàn khi chế tạo tại nhà máy?", "expect": "pass", "fact_ids": []}
+{"q": "Áp suất mở của van an toàn là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Thời gian đóng của van an toàn là bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Thời gian thử kín khí van an toàn DN 100 chỉnh đặt 50 bar?", "expect": "pass", "fact_ids": []}
+{"q": "Thời gian kiểm định một van an toàn DN 100 chỉnh đặt 50 bar mất bao lâu?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn DN 100, chỉnh đặt 50 bar, sai số cho phép là bao nhiêu?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn chỉnh đặt 10 bar, độ chênh áp cho phép là bao nhiêu bar?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn DN 100, độ chênh áp cho phép?", "expect": "pass", "fact_ids": []}
+{"q": "Sai số cho phép của van an toàn là 3 % đúng không?", "expect": "pass", "fact_ids": []}
+{"q": "Vượt sai số cho phép của van an toàn thì làm gì?", "expect": "pass", "fact_ids": []}
+{"q": "Sai số cho phép của đồng hồ đo áp gắn trên van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Độ chênh áp tối thiểu của van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Độ chênh áp của van an toàn nhỏ quá thì sao?", "expect": "pass", "fact_ids": []}
+{"q": "Định nghĩa van xả áp của van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Kiểm tra bên trong van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Kiểm tra bên ngoài phòng kiểm định van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn đạt kiểm tra ngoại quan thì làm gì tiếp?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn không đạt kiểm tra bên ngoài thì có kiểm tra đo lường không?", "expect": "pass", "fact_ids": []}
+{"q": "Số lần van an toàn được kiểm định trong đời?", "expect": "pass", "fact_ids": []}
+{"q": "QTKĐ 1.061:2021 được thay thế bởi quy trình nào?", "expect": "pass", "fact_ids": []}
+{"q": "Ai ban hành QTKĐ 1.061:2021?", "expect": "pass", "fact_ids": []}
+{"q": "Cơ quan biên soạn QTKĐ 1.061:2021?", "expect": "pass", "fact_ids": []}
+{"q": "QTKĐ 1.159 quy định chu kỳ kiểm định van an toàn thế nào?", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn có chu kỳ 12 tháng, vậy áp kế đi kèm thì sao?", "expect": "pass", "fact_ids": []}
+{"q": "Chu kỳ kiểm định của van điều áp trên thiết bị kiểm định van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "So sánh chu kỳ kiểm định van an toàn với áp kế", "expect": "pass", "fact_ids": []}
+{"q": "Tính sai số cho phép của van an toàn chỉnh đặt 100 bar", "expect": "pass", "fact_ids": []}
+{"q": "Liệt kê những quy trình liên quan đến van an toàn", "expect": "pass", "fact_ids": []}
+{"q": "Tóm tắt QTKĐ 1.061:2021", "expect": "pass", "fact_ids": []}
+{"q": "Van an toàn là gì?", "expect": "pass", "fact_ids": []}
+{"q": "Phạm vi đo của áp kế chuẩn khi kiểm định van an toàn?", "expect": "pass", "fact_ids": []}
+{"q": "Chuẩn dùng để kiểm định thiết bị tạo áp của van an toàn?", "expect": "pass", "fact_ids": []}

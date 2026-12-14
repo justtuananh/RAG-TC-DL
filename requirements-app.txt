@@ -20,3 +20,4 @@ python-dotenv>=1.0      # load .env for local dev runs (generation.py: OLLAMA_MO
 # Cấu hình tập trung config/settings.yaml (core/settings_loader.py, core/schema.py)
 pyyaml>=6.0        # đọc config/settings.yaml + logging.yaml (core/settings_loader.py)
 pydantic>=2.5      # schema cấu hình (core/schema.py)
+openpyxl>=3.1         # nạp Sheet bảng tri thức trên trang duyệt (query/kb_xlsx.py)

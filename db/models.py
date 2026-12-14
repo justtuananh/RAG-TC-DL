@@ -413,6 +413,35 @@ class KbFact(Base):
     structure = Column(JSON, nullable=False, default=dict)
     reviewed_by = Column(String(50), nullable=True)
     reviewed_at = Column(DateTime, nullable=True)
+    version = Column(Integer, nullable=False, default=1)
+    edited_by = Column(String(50), nullable=True)  # người sửa gần nhất: không tự duyệt khi có ≥ 2 quản trị
+
+
+class KbFactHistory(Base):
+    """Bản cũ của một dòng tri thức trước mỗi lần đổi (sửa, nhập lại, duyệt, về chờ duyệt, gỡ)."""
+
+    __tablename__ = "kb_fact_history"
+
+    id = Column(Integer, primary_key=True)
+    fact_id = Column(String(32), nullable=False, index=True)
+    procedure = Column(String(64), nullable=False)
+    version = Column(Integer, nullable=False)
+    action = Column(String(24), nullable=False)
+    actor = Column(String(50), nullable=False)
+    snapshot = Column(JSON, nullable=False)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+
+class KbReport(Base):
+    """Người dùng bấm «Báo sai» một câu trả lời (``request_id`` của chat_route_log)."""
+
+    __tablename__ = "kb_report"
+
+    id = Column(Integer, primary_key=True)
+    request_id = Column(String(36), nullable=False, index=True)
+    note = Column(Text, nullable=False, default="")
+    reporter = Column(String(50), nullable=False)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
 
 
 class KbLookup(Base):
@@ -442,6 +471,8 @@ class KbAliasRow(Base):
     phrase = Column(Text, nullable=False)
     kind = Column(String(16), nullable=False)  # procedure / fact / group
     target = Column(String(64), nullable=False)
+    status = Column(String(16), nullable=False, default="draft")  # chỉ cách hỏi đã duyệt được dùng
+    reviewed_by = Column(String(50), nullable=True)
 
 
 class KbTest(Base):

@@ -111,6 +111,28 @@ export default function TaiLieu({ actions }: { actions: Actions }) {
           ]}
         />
       </Block>
+
+      <Block wide title="Bảng tri thức (câu trả lời mẫu đã duyệt)">
+        <p>
+          Quản trị mở nút <Ui>Bảng tri thức</Ui> ở trang Tài liệu. Chỉ dòng và cách hỏi <Ui>Đã duyệt</Ui> mới được dùng để trả lời, và chỉ khi bảng đang được bật
+          trên máy chủ.
+        </p>
+        <Steps
+          items={[
+            <>
+              Nạp Sheet (.xlsx) và chọn tài liệu nguồn, rồi bấm <Ui>Nhập</Ui>. Dòng không đổi giữ trạng thái; dòng đổi nội dung về <Ui>Chờ duyệt</Ui>.
+            </>,
+            <>
+              Đối chiếu câu trả lời mẫu với đoạn nguyên văn bên cạnh, rồi bấm <Ui>Duyệt</Ui> hoặc <Ui>Trả lại</Ui>. Dòng còn lỗi kiểm tra thì chưa duyệt được.
+            </>,
+            <>Duyệt các cách hỏi của quy trình và của từng dòng. Muốn bảng nhận thêm cách hỏi mới, thêm ở ô dưới mỗi dòng rồi duyệt.</>,
+            <>
+              Xem mục <Ui>Báo sai</Ui> để biết câu trả lời nào bị người dùng phản ánh.
+            </>,
+          ]}
+        />
+        <Note>Tài liệu nguồn đổi, bị xoá hay bị thay thì mọi dòng đã duyệt theo nó tự về chờ duyệt.</Note>
+      </Block>
     </>
   );
 }

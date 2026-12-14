@@ -2,6 +2,7 @@ import type { Message, Proc } from "../../types";
 import type { Actions } from "../../store/useAppStore";
 import Markdown from "../common/Markdown";
 import { StepList } from "./ProcessSteps";
+import { answerLabel } from "./answerLabel";
 import { COLOR } from "../../theme";
 import { IcBrand, IcCalculator, IcCheck, IcCopy, IcRefresh, IcThumbDown, IcThumbUp } from "../common/icons";
 
@@ -61,6 +62,7 @@ export default function MessageBubble({ message, index, isLast, proc, steps, act
   if (message.streaming && !md) return null;
 
   const isErr = !!message.error;
+  const label = message.streaming || isErr ? null : answerLabel(message);
   const showRegen = isLast && !proc && !message.streaming;
   const plain = md.replace(/<[^>]+>/g, "");
 
@@ -129,6 +131,15 @@ export default function MessageBubble({ message, index, isLast, proc, steps, act
             </div>
           )}
 
+          {label && (
+            <div
+              className="inline-flex items-center border"
+              style={{ ...label.tone, fontSize: "12.5px", fontWeight: 600, padding: "2px 9px", borderRadius: 9999, marginBottom: 9 }}
+            >
+              {label.text}
+            </div>
+          )}
+
           <Markdown className="md-answer">{withCiteButtons(md)}</Markdown>
 
           {/* Nguồn: chips */}
@@ -186,6 +197,16 @@ export default function MessageBubble({ message, index, isLast, proc, steps, act
             >
               <IcThumbDown size={14} style={message.feedback === "down" ? { fill: "currentColor", fillOpacity: 0.25 } : undefined} />
             </button>
+            {message.requestId && (
+              <button
+                onClick={() => actions.reportWrong(index)}
+                disabled={message.reported}
+                title={message.reported ? "Đã báo sai câu trả lời này" : "Gửi câu hỏi này cho quản trị rà soát"}
+                className="h-7 px-2 rounded-[7px] border-none bg-transparent font-sans text-[13px] font-semibold cursor-pointer text-icon-muted hover:bg-error-container hover:text-error disabled:cursor-default disabled:opacity-60"
+              >
+                {message.reported ? "Đã báo sai" : "Báo sai"}
+              </button>
+            )}
             {showRegen && (
               <button
                 onClick={() => actions.regenerate()}

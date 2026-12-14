@@ -23,6 +23,11 @@ export interface Message {
   error?: boolean;
   sources?: BackendSource[]; // nguồn của câu trả lời này (để lưu/khôi phục hội thoại)
   feedback?: "up" | "down"; // đánh giá của người dùng cho câu trả lời này (bấm lại để bỏ)
+  route?: string; // nhánh máy chủ đã đi (nhãn câu trả lời)
+  family?: string;
+  approved?: boolean; // bảng tri thức: false = dòng nháp
+  requestId?: string; // mã câu hỏi trong nhật ký, dùng cho «Báo sai»
+  reported?: boolean;
 }
 
 /** Nguồn trả về từ api/services/chat_stream.py (_build_sources_payload) */

@@ -164,14 +164,18 @@ def _faq(ctx: RouteContext) -> Decision | None:
 
 def _kb(ctx: RouteContext) -> Decision | None:
     # Nhận đúng câu người dùng gõ, trước khi thêm tên gọi đồng nghĩa.
-    table = kb_answer.try_kb_answer(ctx.message)
+    table = kb_answer.try_kb_answer(ctx.message, ctx.note)
     if table is None:
         return None
     if table.behavior == "ask":
         family = "hoi_lai"
     else:
         family = "tong_hop" if len(table.fact_ids) > 1 else "tra_bang"
-    meta = {"fact_ids": list(table.fact_ids)}
+    meta = {
+        "fact_ids": list(table.fact_ids),
+        "versions": list(table.versions),
+        "approved": table.approved,
+    }
     return Decision("kb", family, table.text, table.hits, meta)
 
 

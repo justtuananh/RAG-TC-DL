@@ -235,11 +235,19 @@ kb:                                       # bảng tri thức đã duyệt (quer
   files:
     - config/kb/QTKD_1.061.json           # scripts/kb_from_xlsx.py từ Sheet; scripts/kb_import.py nạp vào PostgreSQL
   allow_draft: ${KB_ALLOW_DRAFT:-false}   # chỉ môi trường thử: dùng cả dòng nháp; prod chỉ dùng dòng «Đã duyệt»
-  min_score: 0.78                         # cosine bge-m3 (câu đã bỏ tên quy trình, điều kiện) với cách hỏi
-  min_margin: ${KB_MIN_MARGIN:-0.03}                     # cách ứng viên thứ hai; 0,03 đạt 16/16 câu kiểm thử, không thêm câu nào trong bộ 116 so với 0,04
-  extra_aliases:                          # cách gọi quy trình ngoài Sheet
-    - {phrase: van, target: QTKĐ 1.061}   # "van" trơn trong câu hỏi = van an toàn (bảng chỉ có 1.061)
-    - {phrase: áp suất chỉnh đặt, target: QTKĐ 1.061, strip: false}   # chỉ tài liệu 1.061 dùng thuật ngữ này (đo 11/12/2026)
+  # Luật 3: ngoài tên quy trình, điều kiện kèm số và cách hỏi, câu hỏi chỉ được còn các từ này. CẤM thêm từ
+  # đổi nghĩa câu (không, vì sao, công thức, khái niệm, định nghĩa, chuẩn, áp kế, phần, tối đa, tối thiểu, sau).
+  filler_words:
+    [là, bao nhiêu, bao lâu, thế nào, như thế nào, ra sao, gì, nào, mấy, của, cho, thì, mà, và, với, ở, khi, khi kiểm định,
+     theo, quy trình, đối với, về, trong, được, phải, cần, có, giá trị, quy định, anh, chị, em, bạn, tôi, hỏi, xin,
+     vui lòng, cho biết, ạ, vậy, nhỉ, thế, cỡ, gồm, những, các, tiến hành]
+  # Luật 5: câu khớp một mẫu này là hỏi định nghĩa, chỉ dùng dòng ``answer_type: definition``.
+  definition_patterns:
+    - '\bkhái niệm\b'
+    - '\bđịnh nghĩa(?: là gì| (?:như )?thế nào)?\b'
+    - '\b(?:được )?hiểu (?:như )?(?:thế nào|là gì)\b'
+    - '\b(?:có )?nghĩa là gì\b'
+    - '\bthế nào là\b'
 
 faq:                                      # bộ câu hỏi - đáp án nạp sẵn: câu hỏi khớp một câu trong bộ thì trả đúng đáp án đó, trước mọi nhánh khác
   enabled: false                          # false = tắt hẳn, không trả lời theo bộ nào nữa

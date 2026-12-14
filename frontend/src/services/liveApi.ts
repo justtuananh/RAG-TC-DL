@@ -10,6 +10,10 @@ export interface SseEvent {
   text?: string;
   answer?: string;
   sources?: BackendSource[];
+  route?: string;
+  family?: string;
+  approved?: boolean;
+  request_id?: string;
 }
 
 export interface HistoryTurn {

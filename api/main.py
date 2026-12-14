@@ -26,6 +26,10 @@ Endpoints:
   POST   /api/registry/sources/{id}/approve|reject
   DELETE /api/registry/sources/{id}
   GET    /api/registry/gaps                           - quy trình có trong danh mục, kho chưa có văn bản
+  GET    /api/kb/procedures|facts|aliases             - trang duyệt bảng tri thức
+  PATCH  /api/kb/facts/{id}                           - sửa một dòng (về chờ duyệt)
+  POST   /api/kb/facts/{id}/approve|return, /api/kb/aliases[/approve|return], /api/kb/import
+  POST   /api/kb/report, GET /api/kb/reports          - «Báo sai»
 """
 
 from __future__ import annotations
@@ -36,7 +40,17 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.routes import approval_copies, auth, chat, documents, registry, summaries, system, users
+from api.routes import (
+    approval_copies,
+    auth,
+    chat,
+    documents,
+    kb,
+    registry,
+    summaries,
+    system,
+    users,
+)
 from api.spa import mount_spa
 from core.settings_loader import get_settings
 from core.startup import startup
@@ -53,6 +67,7 @@ _ROUTERS = (
     summaries,
     approval_copies,
     registry,
+    kb,
     formula_review,
 )
 

@@ -8,6 +8,8 @@ import DocRow from "./DocRow";
 import DocTableRow from "./DocTableRow";
 import DocViewerPanel from "./DocViewerPanel";
 import RegistryPanel from "./RegistryPanel";
+import KbReviewPanel from "./KbReviewPanel";
+import { canWrite } from "../../services/auth";
 
 type ViewMode = "table" | "cards";
 type StatusFilter = AppState["docStatusFilter"];
@@ -54,6 +56,8 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
   const [dragActive, setDragActive] = useState(false);
   const [view, setView] = useState<ViewMode>("table");
   const [registryOpen, setRegistryOpen] = useState(false);
+  const [kbOpen, setKbOpen] = useState(false);
+  const role = state.auth?.user?.role ?? null;
 
   const handleFiles = (files: FileList | null) => {
     const file = files?.[0];
@@ -118,6 +122,8 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
             onDirtyChange={actions.setFormulaDirty}
             onDownload={() => state.viewingDoc && actions.downloadDoc(state.viewingDoc.code)}
           />
+        ) : kbOpen ? (
+          <KbReviewPanel documents={state.documents} onClose={() => setKbOpen(false)} />
         ) : registryOpen ? (
           <RegistryPanel role={state.auth.user?.role ?? null} onClose={() => setRegistryOpen(false)} />
         ) : (
@@ -169,10 +175,19 @@ export default function DocsTab({ state, actions }: { state: AppState; actions: 
                   );
                 })}
               </div>
+              {canWrite(role) && (
+                <button
+                  onClick={() => setKbOpen(true)}
+                  title="Bảng tri thức: rà soát và duyệt câu trả lời mẫu, cách hỏi, báo sai"
+                  className="ml-auto h-8 px-[13px] border border-line rounded-[9px] bg-white font-sans text-[14.5px] font-semibold text-secondary cursor-pointer transition-colors hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                >
+                  Bảng tri thức
+                </button>
+              )}
               <button
                 onClick={() => setRegistryOpen(true)}
                 title="Sổ đăng ký danh mục 877: nạp và duyệt danh mục quy trình, năng lực, chuẩn mẫu"
-                className="ml-auto h-8 px-[13px] border border-line rounded-[9px] bg-white font-sans text-[14.5px] font-semibold text-secondary cursor-pointer transition-colors hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                className={`${canWrite(role) ? "" : "ml-auto "}h-8 px-[13px] border border-line rounded-[9px] bg-white font-sans text-[14.5px] font-semibold text-secondary cursor-pointer transition-colors hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand`}
               >
                 Danh mục 877
               </button>

@@ -61,6 +61,13 @@ export default function HoiDap({ examples, actions }: { examples: string[]; acti
         </div>
       </Block>
 
+      <Block title="Nhãn của câu trả lời">
+        <p>
+          <Ui>Tra bảng đã duyệt</Ui>, <Ui>Công thức đã duyệt</Ui> và <Ui>Trích nguyên văn tài liệu</Ui> là nội dung đã có sẵn; <Ui>AI tổng hợp, cần đối chiếu</Ui>{" "}
+          là câu do mô hình viết từ nguồn. Thấy câu trả lời sai, bấm <Ui>Báo sai</Ui> dưới câu đó để quản trị rà soát.
+        </p>
+      </Block>
+
       <Block title="Đọc và kiểm chứng nguồn">
         <p>
           Mỗi số [1], [2]… ứng với một đoạn trong tài liệu gốc. Bấm số để mở <Ui>Nguồn của câu trả lời</Ui> bên phải: đoạn được dùng để trả lời được tô sáng

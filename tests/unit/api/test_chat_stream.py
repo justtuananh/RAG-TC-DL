@@ -1072,7 +1072,7 @@ def test_knowledge_table_answer_is_returned_before_calc_and_retrieval(monkeypatc
     }
     seen = []
 
-    def fake(message):
+    def fake(message, note=None):
         seen.append(message)
         return KbAnswer("**Tra bảng đã duyệt**\n\n12 tháng", [hit], ["1061-02"], "answer")
 
@@ -1094,7 +1094,7 @@ def test_knowledge_table_answer_is_returned_before_calc_and_retrieval(monkeypatc
 def test_knowledge_table_none_falls_through(monkeypatch):
     from types import SimpleNamespace
 
-    monkeypatch.setattr(chat_stream.kb_answer, "try_kb_answer", lambda m: None)
+    monkeypatch.setattr(chat_stream.kb_answer, "try_kb_answer", lambda m, note=None: None)
     monkeypatch.setattr(chat_stream.faq, "try_faq_answer", lambda m: None)
     monkeypatch.setattr(
         chat_stream.standard_requirement,

@@ -2,11 +2,12 @@
 {"q": "Sai số là gì theo bộ câu hỏi?", "mode": "auto", "stub": {"faq": true}, "route": "faq"}
 {"q": "Câu hỏi trong bộ đáp án", "mode": "auto", "stub": {"faq": true}, "route": "faq"}
 {"q": "Chu kỳ kiểm định van an toàn là bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
-{"q": "Van an toàn mấy tháng phải kiểm định lại?", "mode": "auto", "stub": {"kb": true}, "route": "rag"}
-{"q": "Thời gian thử thủy tĩnh tối thiểu của van DN ≤ 50 ở áp suất lớn hơn 63 bar?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
-{"q": "Van DN 100, áp suất chỉnh đặt 50 bar, giữ áp thử bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Van an toàn mấy tháng phải kiểm định lại?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Thời gian thử thủy tĩnh tối thiểu của van an toàn DN ≤ 50 ở áp suất lớn hơn 63 bar?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Van an toàn DN 100, áp suất chỉnh đặt 50 bar, giữ áp bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
 {"q": "Thử thủy tĩnh van an toàn bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
-{"q": "Van DN 700, áp suất chỉnh đặt 20 bar thử bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
+{"q": "Cần để van trong phòng bao lâu trước khi kiểm định?", "mode": "auto", "stub": {"kb": true}, "route": "rag"}
+{"q": "Van an toàn DN 700, áp suất chỉnh đặt 20 bar, thời gian thử bao lâu?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
 {"q": "Điều kiện môi trường khi kiểm định van an toàn?", "mode": "auto", "stub": {"kb": true}, "route": "kb"}
 {"q": "Để kiểm định áp kế lò xo phạm vi đo (0 đến 10) bar, cấp chính xác 2 thì chuẩn mẫu phải có đặc tính đo lường như thế nào?", "mode": "auto", "route": "standard_requirement"}
 {"q": "Áp kế lò xo phạm vi đo (0 đến 60) bar cấp chính xác 1,6 khi kiểm định theo QTKĐ 1.160 cần chuẩn mẫu có đặc tính đo lường thế nào?", "mode": "auto", "route": "standard_requirement"}
