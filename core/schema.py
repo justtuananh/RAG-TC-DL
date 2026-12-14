@@ -135,6 +135,7 @@ class ChatLlmSettings(_Section):
     num_ctx: Positive
     max_new_tokens: Positive
     temperature: Temperature
+    seed: int = 42  # cùng câu hỏi ra cùng câu trả lời (kèm temperature 0)
     keep_alive: str
     history_turns: NonNegative
     think: bool = (
@@ -221,6 +222,16 @@ class NumberCheckSettings(_Section):
 
     enabled: bool = True
     max_regen: NonNegative = 1
+    pair_mode: Literal["warn", "enforce"] = "warn"  # warn: cặp số-đơn vị lạ chỉ ghi log
+    units: dict[str, list[str]] = Field(default_factory=dict)  # tên chuẩn -> các cách viết khác
+
+
+class RequiredPointRule(_Section):
+    """Ý bắt buộc của một loại câu hỏi (llm/required_points.py)."""
+
+    question_pattern: str
+    section_pattern: str
+    phrase_patterns: list[str]
 
 
 class CitationSettings(_Section):
@@ -239,6 +250,7 @@ class LlmSettings(_Section):
     context: ContextSettings
     rewrite: RewriteSettings = Field(default_factory=RewriteSettings)
     number_check: NumberCheckSettings = Field(default_factory=NumberCheckSettings)
+    required_points: list[RequiredPointRule] = Field(default_factory=list)  # [] = tắt
     citation: CitationSettings = Field(default_factory=CitationSettings)
     multi_document: MultiDocumentSettings = Field(default_factory=MultiDocumentSettings)
 

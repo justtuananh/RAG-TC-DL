@@ -1,0 +1,602 @@
+[
+ {
+  "row": 2,
+  "verdict": "dung",
+  "elapsed_s": 65.1,
+  "reason": ""
+ },
+ {
+  "row": 3,
+  "verdict": "dung",
+  "elapsed_s": 51.1,
+  "reason": ""
+ },
+ {
+  "row": 4,
+  "verdict": "dung",
+  "elapsed_s": 41.5,
+  "reason": ""
+ },
+ {
+  "row": 5,
+  "verdict": "dung",
+  "elapsed_s": 0.6,
+  "reason": ""
+ },
+ {
+  "row": 7,
+  "verdict": "dung",
+  "elapsed_s": 38.2,
+  "reason": ""
+ },
+ {
+  "row": 8,
+  "verdict": "dung",
+  "elapsed_s": 44.6,
+  "reason": ""
+ },
+ {
+  "row": 9,
+  "verdict": "sai",
+  "elapsed_s": 0.2,
+  "reason": "Hỏi ĐỊNH NGHĨA độ chênh áp; KB trả bảng độ chênh áp CHO PHÉP (7%...) — sai dòng."
+ },
+ {
+  "row": 10,
+  "verdict": "dung",
+  "elapsed_s": 0.4,
+  "reason": ""
+ },
+ {
+  "row": 11,
+  "verdict": "dung",
+  "elapsed_s": 0.0,
+  "reason": ""
+ },
+ {
+  "row": 12,
+  "verdict": "dung",
+  "elapsed_s": 0.0,
+  "reason": ""
+ },
+ {
+  "row": 14,
+  "verdict": "dung",
+  "elapsed_s": 0.0,
+  "reason": ""
+ },
+ {
+  "row": 15,
+  "verdict": "dung",
+  "elapsed_s": 38.1,
+  "reason": ""
+ },
+ {
+  "row": 16,
+  "verdict": "dung",
+  "elapsed_s": 392.4,
+  "reason": ""
+ },
+ {
+  "row": 17,
+  "verdict": "dung",
+  "elapsed_s": 0.3,
+  "reason": ""
+ },
+ {
+  "row": 18,
+  "verdict": "mot_phan",
+  "elapsed_s": 78.0,
+  "reason": "Thiếu yêu cầu 'phải có chỗ niêm phong' trong đáp án."
+ },
+ {
+  "row": 19,
+  "verdict": "dung",
+  "elapsed_s": 67.0,
+  "reason": ""
+ },
+ {
+  "row": 21,
+  "verdict": "dung",
+  "elapsed_s": 72.1,
+  "reason": ""
+ },
+ {
+  "row": 22,
+  "verdict": "dung",
+  "elapsed_s": 0.7,
+  "reason": ""
+ },
+ {
+  "row": 23,
+  "verdict": "dung",
+  "elapsed_s": 214.7,
+  "reason": ""
+ },
+ {
+  "row": 24,
+  "verdict": "dung",
+  "elapsed_s": 314.5,
+  "reason": ""
+ },
+ {
+  "row": 25,
+  "verdict": "dung",
+  "elapsed_s": 0.2,
+  "reason": ""
+ },
+ {
+  "row": 26,
+  "verdict": "sai",
+  "elapsed_s": 0.0,
+  "reason": "DN 50–65 (gạch ngang) bị đọc thành DN=50 → 3 phút thay vì 4 phút."
+ },
+ {
+  "row": 28,
+  "verdict": "sai",
+  "elapsed_s": 0.0,
+  "reason": "DN 500 đến 600 (thiếu 'từ') bị đọc thành DN=500 → 22 phút thay vì 24 phút."
+ },
+ {
+  "row": 29,
+  "verdict": "dung",
+  "elapsed_s": 205.7,
+  "reason": ""
+ },
+ {
+  "row": 30,
+  "verdict": "dung",
+  "elapsed_s": 209.4,
+  "reason": ""
+ },
+ {
+  "row": 31,
+  "verdict": "dung",
+  "elapsed_s": 35.2,
+  "reason": ""
+ },
+ {
+  "row": 32,
+  "verdict": "dung",
+  "elapsed_s": 293.7,
+  "reason": ""
+ },
+ {
+  "row": 33,
+  "verdict": "dung",
+  "elapsed_s": 0.6,
+  "reason": ""
+ },
+ {
+  "row": 35,
+  "verdict": "dung",
+  "elapsed_s": 397.0,
+  "reason": ""
+ },
+ {
+  "row": 36,
+  "verdict": "dung",
+  "elapsed_s": 0.2,
+  "reason": ""
+ },
+ {
+  "row": 37,
+  "verdict": "dung",
+  "elapsed_s": 0.0,
+  "reason": ""
+ },
+ {
+  "row": 38,
+  "verdict": "dung",
+  "elapsed_s": 412.9,
+  "reason": ""
+ },
+ {
+  "row": 39,
+  "verdict": "dung",
+  "elapsed_s": 434.6,
+  "reason": ""
+ },
+ {
+  "row": 40,
+  "verdict": "dung",
+  "elapsed_s": 0.6,
+  "reason": ""
+ },
+ {
+  "row": 41,
+  "verdict": "sai",
+  "elapsed_s": 0.0,
+  "reason": "Hỏi sai số áp kế chuẩn (≤1/4); KB trả sai số áp suất chỉnh đặt (±3%) — sai dòng."
+ },
+ {
+  "row": 43,
+  "verdict": "dung",
+  "elapsed_s": 432.5,
+  "reason": ""
+ },
+ {
+  "row": 44,
+  "verdict": "dung",
+  "elapsed_s": 48.9,
+  "reason": ""
+ },
+ {
+  "row": 45,
+  "verdict": "dung",
+  "elapsed_s": 32.8,
+  "reason": ""
+ },
+ {
+  "row": 46,
+  "verdict": "dung",
+  "elapsed_s": 45.5,
+  "reason": ""
+ },
+ {
+  "row": 47,
+  "verdict": "dung",
+  "elapsed_s": 44.4,
+  "reason": ""
+ },
+ {
+  "row": 48,
+  "verdict": "dung",
+  "elapsed_s": 0.5,
+  "reason": ""
+ },
+ {
+  "row": 50,
+  "verdict": "dung",
+  "elapsed_s": 419.4,
+  "reason": ""
+ },
+ {
+  "row": 51,
+  "verdict": "dung",
+  "elapsed_s": 224.4,
+  "reason": ""
+ },
+ {
+  "row": 52,
+  "verdict": "dung",
+  "elapsed_s": 0.2,
+  "reason": ""
+ },
+ {
+  "row": 53,
+  "verdict": "dung",
+  "elapsed_s": 34.7,
+  "reason": ""
+ },
+ {
+  "row": 54,
+  "verdict": "dung",
+  "elapsed_s": 24.2,
+  "reason": ""
+ },
+ {
+  "row": 55,
+  "verdict": "dung",
+  "elapsed_s": 23.5,
+  "reason": ""
+ },
+ {
+  "row": 57,
+  "verdict": "dung",
+  "elapsed_s": 33.7,
+  "reason": ""
+ },
+ {
+  "row": 58,
+  "verdict": "dung",
+  "elapsed_s": 28.9,
+  "reason": ""
+ },
+ {
+  "row": 59,
+  "verdict": "dung",
+  "elapsed_s": 26.1,
+  "reason": ""
+ },
+ {
+  "row": 60,
+  "verdict": "dung",
+  "elapsed_s": 32.4,
+  "reason": ""
+ },
+ {
+  "row": 61,
+  "verdict": "dung",
+  "elapsed_s": 31.1,
+  "reason": ""
+ },
+ {
+  "row": 62,
+  "verdict": "dung",
+  "elapsed_s": 23.7,
+  "reason": ""
+ },
+ {
+  "row": 64,
+  "verdict": "dung",
+  "elapsed_s": 223.0,
+  "reason": ""
+ },
+ {
+  "row": 65,
+  "verdict": "dung",
+  "elapsed_s": 32.2,
+  "reason": ""
+ },
+ {
+  "row": 66,
+  "verdict": "dung",
+  "elapsed_s": 150.8,
+  "reason": ""
+ },
+ {
+  "row": 67,
+  "verdict": "dung",
+  "elapsed_s": 164.4,
+  "reason": ""
+ },
+ {
+  "row": 68,
+  "verdict": "dung",
+  "elapsed_s": 37.4,
+  "reason": ""
+ },
+ {
+  "row": 69,
+  "verdict": "dung",
+  "elapsed_s": 280.2,
+  "reason": ""
+ },
+ {
+  "row": 71,
+  "verdict": "dung",
+  "elapsed_s": 502.0,
+  "reason": ""
+ },
+ {
+  "row": 72,
+  "verdict": "dung",
+  "elapsed_s": 34.4,
+  "reason": ""
+ },
+ {
+  "row": 73,
+  "verdict": "dung",
+  "elapsed_s": 463.5,
+  "reason": ""
+ },
+ {
+  "row": 74,
+  "verdict": "dung",
+  "elapsed_s": 456.4,
+  "reason": ""
+ },
+ {
+  "row": 75,
+  "verdict": "dung",
+  "elapsed_s": 31.2,
+  "reason": ""
+ },
+ {
+  "row": 76,
+  "verdict": "dung",
+  "elapsed_s": 424.1,
+  "reason": ""
+ },
+ {
+  "row": 78,
+  "verdict": "dung",
+  "elapsed_s": 27.0,
+  "reason": ""
+ },
+ {
+  "row": 79,
+  "verdict": "dung",
+  "elapsed_s": 31.0,
+  "reason": ""
+ },
+ {
+  "row": 80,
+  "verdict": "dung",
+  "elapsed_s": 30.3,
+  "reason": ""
+ },
+ {
+  "row": 81,
+  "verdict": "dung",
+  "elapsed_s": 27.3,
+  "reason": ""
+ },
+ {
+  "row": 82,
+  "verdict": "mot_phan",
+  "elapsed_s": 36.3,
+  "reason": "Thiếu ý 'ghi kết luận vào lý lịch phương tiện đo'."
+ },
+ {
+  "row": 83,
+  "verdict": "dung",
+  "elapsed_s": 436.6,
+  "reason": ""
+ },
+ {
+  "row": 84,
+  "verdict": "dung",
+  "elapsed_s": 0.2,
+  "reason": ""
+ },
+ {
+  "row": 86,
+  "verdict": "dung",
+  "elapsed_s": 34.0,
+  "reason": ""
+ },
+ {
+  "row": 87,
+  "verdict": "dung",
+  "elapsed_s": 30.1,
+  "reason": ""
+ },
+ {
+  "row": 88,
+  "verdict": "dung",
+  "elapsed_s": 30.3,
+  "reason": ""
+ },
+ {
+  "row": 89,
+  "verdict": "dung",
+  "elapsed_s": 26.0,
+  "reason": ""
+ },
+ {
+  "row": 90,
+  "verdict": "dung",
+  "elapsed_s": 29.7,
+  "reason": ""
+ },
+ {
+  "row": 91,
+  "verdict": "dung",
+  "elapsed_s": 28.9,
+  "reason": ""
+ },
+ {
+  "row": 93,
+  "verdict": "dung",
+  "elapsed_s": 418.2,
+  "reason": ""
+ },
+ {
+  "row": 94,
+  "verdict": "dung",
+  "elapsed_s": 399.8,
+  "reason": ""
+ },
+ {
+  "row": 95,
+  "verdict": "dung",
+  "elapsed_s": 394.6,
+  "reason": ""
+ },
+ {
+  "row": 96,
+  "verdict": "dung",
+  "elapsed_s": 26.9,
+  "reason": ""
+ },
+ {
+  "row": 97,
+  "verdict": "dung",
+  "elapsed_s": 25.9,
+  "reason": ""
+ },
+ {
+  "row": 98,
+  "verdict": "dung",
+  "elapsed_s": 23.0,
+  "reason": ""
+ },
+ {
+  "row": 100,
+  "verdict": "dung",
+  "elapsed_s": 26.2,
+  "reason": ""
+ },
+ {
+  "row": 101,
+  "verdict": "dung",
+  "elapsed_s": 27.8,
+  "reason": ""
+ },
+ {
+  "row": 102,
+  "verdict": "dung",
+  "elapsed_s": 247.9,
+  "reason": ""
+ },
+ {
+  "row": 103,
+  "verdict": "dung",
+  "elapsed_s": 679.6,
+  "reason": ""
+ },
+ {
+  "row": 104,
+  "verdict": "dung",
+  "elapsed_s": 35.9,
+  "reason": ""
+ },
+ {
+  "row": 105,
+  "verdict": "dung",
+  "elapsed_s": 409.4,
+  "reason": ""
+ },
+ {
+  "row": 107,
+  "verdict": "dung",
+  "elapsed_s": 82.6,
+  "reason": ""
+ },
+ {
+  "row": 108,
+  "verdict": "dung",
+  "elapsed_s": 27.8,
+  "reason": ""
+ },
+ {
+  "row": 109,
+  "verdict": "dung",
+  "elapsed_s": 28.5,
+  "reason": ""
+ },
+ {
+  "row": 110,
+  "verdict": "dung",
+  "elapsed_s": 35.2,
+  "reason": ""
+ },
+ {
+  "row": 111,
+  "verdict": "dung",
+  "elapsed_s": 76.7,
+  "reason": ""
+ },
+ {
+  "row": 112,
+  "verdict": "dung",
+  "elapsed_s": 70.1,
+  "reason": ""
+ },
+ {
+  "row": 114,
+  "verdict": "dung",
+  "elapsed_s": 349.7,
+  "reason": ""
+ },
+ {
+  "row": 115,
+  "verdict": "dung",
+  "elapsed_s": 248.5,
+  "reason": ""
+ },
+ {
+  "row": 116,
+  "verdict": "dung",
+  "elapsed_s": 271.6,
+  "reason": ""
+ },
+ {
+  "row": 117,
+  "verdict": "dung",
+  "elapsed_s": 265.0,
+  "reason": ""
+ }
+]

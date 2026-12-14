@@ -1,0 +1,42 @@
+"""Bộ chạy đo trong kho mã (evaluation/chat_run.py): chạy tiếp được, đếm câu không ổn định."""
+
+import json
+
+import pytest
+
+from evaluation import chat_run
+
+pytestmark = pytest.mark.unit
+
+CASES = [{"row": 1, "q": "a?", "gold": "A"}, {"row": 2, "q": "b?", "gold": "B"}]
+
+
+def test_parse_done_event():
+    lines = [
+        b'data: {"type": "status"}',
+        b"",
+        b'data: {"type": "done", "answer": "x", "sources": []}',
+    ]
+    assert chat_run.done_event(lines)["answer"] == "x"
+
+
+def test_error_event_raises():
+    with pytest.raises(RuntimeError, match="hỏng"):
+        chat_run.done_event([b'data: {"type": "error", "text": "h\xe1\xbb\x8fng"}'])
+
+
+def test_run_resumes_and_counts_unstable(tmp_path):
+    out = tmp_path / "out.jsonl"
+    seen = []
+
+    def ask(q):
+        seen.append(q)
+        return {"answer": f"{q}{len(seen) if q == 'b?' else ''}", "sources": []}
+
+    assert chat_run.run(CASES, out, repeat=2, ask=ask) == [2]  # câu 2 đổi câu trả lời giữa hai lần
+    assert len(seen) == 4
+    chat_run.run(CASES, out, repeat=2, ask=ask)
+    assert len(seen) == 4  # đã có đủ: không hỏi lại
+    rows = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
+    assert [(r["row"], r["rep"]) for r in rows] == [(1, 0), (2, 0), (1, 1), (2, 1)]
+    assert rows[0]["gold"] == "A" and rows[0]["route"] is None

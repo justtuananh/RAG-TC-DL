@@ -180,6 +180,9 @@ A lower layer never imports a higher one;
   The guide (`components/guide/`) has one part per task (bắt đầu, hỏi đáp, tính toán, tài liệu, công thức, câu hỏi thường gặp) listed in `guideParts.tsx`; `#huong-dan/<id>` opens a part from any screen (the formula panel links to `#huong-dan/cong-thuc`). Keep its text in line with what the screens actually do.
   `frontend-legacy/` is the earlier plain-JS React prototype, kept for reference. Quick local
   run of the api + Vite together: `./run.sh`. See `frontend/README.md`.
+- `llm/number_check.py` - numbers in an answer must be in the context sent to the model. `llm.number_check.pair_mode: warn` (default) flags a number that appears nowhere and only logs unseen (number, unit) pairs; `enforce` flags the pair itself (unit from the same expression, or from the header / caption of the table holding the number; no unit conversion).
+  `llm/required_points.py` (`llm.required_points`): an answer lacking a phrase its cited source states gets that source line appended verbatim.
+  Every Ollama call sends `temperature 0` and `llm.chat.seed`; a prompt that nearly fills `num_ctx` is logged.
 - `core/latex.py` - shared `fix_latex` normalizer (strip backticks around `$…$`; `\[…\]`/`\(…\)` →
   `$$…$$`/`$…$`; collapse `\\` → `\`) imported by **both** `ui/gradio_app.py` and the `api/`
   package (was duplicated); mirrored in the frontend as `liveApi.fixLatex`.

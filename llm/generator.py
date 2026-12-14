@@ -7,12 +7,15 @@ Một chỗ duy nhất map URL OpenAI-compat sang native và đọc cấu hình 
 from __future__ import annotations
 
 import json
+import logging
 import time
 from collections.abc import Iterator
 
 import requests
 
 from core.settings_loader import get_settings
+
+log = logging.getLogger(__name__)
 
 MAX_CHAT_ATTEMPTS = 2
 CHAT_RETRY_DELAY_S = 3.0
@@ -38,6 +41,15 @@ def _open_chat_stream(url: str, body: dict, timeout_s: float, *, stream: bool = 
                 raise
             time.sleep(CHAT_RETRY_DELAY_S)
     raise AssertionError("unreachable")  # pragma: no cover
+
+
+def _check_context(payload: dict, num_ctx: int, num_predict: int) -> None:
+    """Prompt gần lấp đầy num_ctx thì Ollama cắt nó từ đầu (mất system prompt, nguồn [1]): ghi cảnh báo."""
+    used = payload.get("prompt_eval_count")
+    if used and used >= num_ctx - num_predict:
+        log.warning(
+            "Ngữ cảnh sát num_ctx: %s token prompt / %s (chừa %s)", used, num_ctx, num_predict
+        )
 
 
 def native_chat_url(url: str) -> str:
@@ -74,6 +86,7 @@ def stream_ollama(messages: list[dict], *, model: str | None = None) -> Iterator
             "num_ctx": chat.num_ctx,
             "num_predict": chat.max_new_tokens,
             "temperature": chat.temperature,
+            "seed": chat.seed,
         },
     }
     resp = _open_chat_stream(native_chat_url(settings.llm_url("chat")), body, chat.timeout_s)
@@ -89,6 +102,7 @@ def stream_ollama(messages: list[dict], *, model: str | None = None) -> Iterator
             if delta:
                 yield delta
             if chunk.get("done"):
+                _check_context(chunk, chat.num_ctx, chat.max_new_tokens)
                 break
     finally:
         # Generator bị close (vd. lọc CJK ngắt sớm) -> đóng kết nối để Ollama ngừng sinh.
@@ -115,11 +129,18 @@ def chat_once(
         "stream": False,
         "keep_alive": chat.keep_alive,
         "think": chat.think,
-        "options": {"num_ctx": chat.num_ctx, "num_predict": num_predict, "temperature": 0},
+        "options": {
+            "num_ctx": chat.num_ctx,
+            "num_predict": num_predict,
+            "temperature": 0,
+            "seed": chat.seed,
+        },
     }
     if json_mode:
         body["format"] = "json"
     resp = _open_chat_stream(
         native_chat_url(settings.llm_url("chat")), body, timeout_s, stream=False
     )
-    return ((resp.json().get("message") or {}).get("content") or "").strip()
+    data = resp.json()
+    _check_context(data, chat.num_ctx, num_predict)
+    return ((data.get("message") or {}).get("content") or "").strip()
