@@ -30,7 +30,10 @@ from llm.guards import (
 )
 from llm.lang_guard import LANGUAGE_FALLBACK, CjkStreamGuard, strip_cjk
 from llm.prompt import build_messages
-from query import (
+
+# Một số bộ trả lời chỉ answer_router gọi; import ở đây để test patch được qua ``chat_stream.<module>``.
+from query import (  # noqa: F401
+    basic_calc,
     chat_calc,
     device_ambiguity,
     doc_catalog,
@@ -39,18 +42,14 @@ from query import (
     extractive,
     faq,
     history_context,
+    kb_answer,
+    limit_clarify,
     multi_document,
     object_scope,
     registry_answer,
-    table_lookup,
-)
-# Handler của answer_router gọi các bộ trả lời này; import ở đây để test patch qua ``chat_stream.<module>``.
-from query import (  # noqa: F401
-    basic_calc,
-    kb_answer,
-    limit_clarify,
     standard_requirement,
     synonyms,
+    table_lookup,
     unit_convert,
 )
 from retrieval import doc_pages, doc_scope, doc_titles, retriever, router
@@ -601,7 +600,9 @@ def _rag_events(
         # Model tự tính dù prompt cấm (7B cộng 10,2 + ... + 10,1 thành 52): không đưa kết quả đó ra.
         # Chỉ bộ tính Decimal với công thức đã duyệt được tính; quản trị thấy công thức chờ duyệt.
         logger.warning("Câu trả lời có phép tính của model, số không có trong nguồn: %s", computed)
-        pending = answer_router.pending_formula_answer(req.message, forced=True) if is_admin else None
+        pending = (
+            answer_router.pending_formula_answer(req.message, forced=True) if is_admin else None
+        )
         yield _sse({"type": "done", "answer": pending or CALCULATION_GUIDE, "sources": []})
         return
     body, bad_numbers = _verify_numbers(
