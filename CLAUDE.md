@@ -188,6 +188,7 @@ A lower layer never imports a higher one;
   `query/kb_store.py` keeps versions and history: an edit, a changed import or a changed source document sends a row back to review; aliases are approved separately.
   Admin review page "Bảng tri thức" in the Tài liệu tab (`api/routes/kb.py`, migration 021); any user can "Báo sai" an answer.
   Run `make kb-eval` after any change; the flag stays off until it passes with 0 wrong matches (`docs/experiments/2026-12-14-kb-gate.md`).
+- `query/units.py` - closed unit table on pint (Decimal, offline); user text never goes to pint directly (`kg/cm2` means kgf/cm², `r/min` counts revolutions). `calc.extended_units` (`CALC_EXTENDED_UNITS`, off by default) makes `query/unit_convert.py` use it (psi, mbar, °C/°F, r/min...); `evaluation/calc_ui/score.py` uses the same table.
 - `llm/number_check.py` - numbers in an answer must be in the context sent to the model. `llm.number_check.pair_mode: warn` (default) flags a number that appears nowhere and only logs unseen (number, unit) pairs; `enforce` flags the pair itself (unit from the same expression, or from the header / caption of the table holding the number; no unit conversion).
   `llm/required_points.py` (`llm.required_points`): an answer lacking a phrase its cited source states gets that source line appended verbatim.
   Every Ollama call sends `temperature 0` and `llm.chat.seed`; a prompt that nearly fills `num_ctx` is logged.

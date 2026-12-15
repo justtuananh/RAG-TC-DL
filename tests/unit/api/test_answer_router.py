@@ -96,3 +96,15 @@ def test_route_cases(case, monkeypatch, tmp_path):
     decision = answer_router.decide(_context(case["q"], mode=case["mode"]))
 
     assert decision.route == case["route"]
+
+
+def test_extended_units_conversion_skips_basic_calc(settings_override, monkeypatch):
+    settings_override({"calc.extended_units": True})
+
+    def never(*_args):
+        raise AssertionError("câu quy đổi không đi qua phép tính cơ bản")
+
+    monkeypatch.setattr(answer_router.basic_calc, "try_basic_calc", never)
+    ctx = _context("đổi 5 bar sang psi")
+    assert answer_router._basic_calc(ctx) is None
+    assert answer_router._unit_convert(ctx).route == "unit_convert"

@@ -312,8 +312,11 @@ và hai nửa có câu cùng công thức, nên "kín" chỉ có nghĩa là khô
 ### Bộ `evaluation/calc`
 
 Đề bài ghi 88 câu; file hiện có **94** (66 dev, 28 `holdout`) và lượt đo 2026-12-14 cũng dùng 94, nên dùng 94 và giữ
-nguyên cách chia của nó. Mốc qua API thật, 0 công thức duyệt: dev 22/66, giữ kín 9/28. Chỉ tiêu: dev ≥ 33/66, giữ kín
-≥ 11/28, nhóm không cần công thức không thấp hơn 22 và 9. Cần đưa bộ chấm qua API vào `evaluation/calc_eval.py`.
+nguyên cách chia của nó. Chấm bằng `evaluation/calc_api.py` qua API thật, 0 công thức duyệt, mốc dev 29/66, giữ kín
+11/28 ([đo mốc](../../experiments/2026-12-15-phieu-moc.md)). **Chỉ tiêu (owner chốt 2026-12-15): dev ≥ 40/66, giữ kín
+≥ 13/28.** Nhóm không cần công thức không thấp hơn mốc: `basic` 7 và 2, `convert` 4 và 1, `unsupported` 2 và 1,
+`trap` 8 và 5, `grouped` 2 và 2 (dev và giữ kín). Số 22/66 và 9/28 của lượt 2026-12-14 chấm bằng bộ khác, không dùng
+để so.
 
 ### Chỉ tiêu chặn: 0 con số sai được trả lời tự tin
 

@@ -13,15 +13,24 @@ import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from formula_lab.engine import UNITS as ENGINE_UNITS
 from formula_lab.engine import unit_info
+from query import units
 
 CASES = Path(__file__).with_name('cases.jsonl')
 SPLIT = Path(__file__).with_name('split.json')
-# Đơn vị engine không có nhưng câu trả lời hay dùng (về đơn vị gốc của engine).
-EXTRA = {
-    'mbar': ('pressure', 100),
-    'hPa': ('pressure', 100),
-    'psi': ('pressure', 6894.757293168),
+# Đơn vị engine không có nhưng câu trả lời hay dùng: hệ số lấy từ query/units.py, về đơn vị gốc của engine.
+BASE = {
+    'pressure': 'Pa',
+    'volume': 'mL',
+    'length': 'm',
+    'area': 'm2',
+    'mass': 'kg',
+    'time': 's',
+    'viscosity': 'Pa.s',
+    'speed': 'mm/min',
+    'flow': 'L/h',
+    'frequency': 'Hz',
 }
 UNITS = 'mm/min|mm/s|°C/mA|kg/cm2|kg/m3|Pa\\.s|mPa\\.s|MPa|kPa|hPa|mbar|mmHg|psi|Pa|bar|%RH|%|°C|°F|mA|mL|mm2|m2|mm|kg|Hz|min|s|L|g|m'
 NUMBER = re.compile(
@@ -74,8 +83,10 @@ def numbers(answer):
 
 
 def info(unit):
-    if unit in EXTRA:
-        return EXTRA[unit]
+    if unit not in ENGINE_UNITS:
+        name = units.lookup(unit)
+        if name and (base := BASE.get(units.dimension(name))):
+            return units.dimension(name), float(units.factor(name, base))
     found = unit_info(unit)
     return found and (found[0], float(found[1]))
 

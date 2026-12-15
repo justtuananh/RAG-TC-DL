@@ -325,6 +325,7 @@ class CalcSettings(_Section):
     convert_verbs: str = (
         r"quy đổi|chuyển đổi|đổi|chuyển"  # động từ đứng trước "<số> <đv> sang <đv>"
     )
+    extended_units: bool = False  # bảng đơn vị query/units.py (psi, mbar, kg/cm², °F, r/min...)
 
 
 class ObjectScopeSettings(_Section):
