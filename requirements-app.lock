@@ -40,6 +40,10 @@ ffmpy==1.0.0
     # via gradio
 filelock==4.0.5
     # via huggingface-hub
+flexcache==0.3
+    # via pint
+flexparser==0.4
+    # via pint
 fsspec==2026.9.0
     # via
     #   gradio-client
@@ -117,6 +121,10 @@ pandas==2.3.3
     # via gradio
 pillow==11.3.0
     # via gradio
+pint==0.24.4
+    # via -r requirements-app.txt
+platformdirs==4.15.1
+    # via pint
 portalocker==3.2.0
     # via qdrant-client
 protobuf==7.36.2
@@ -147,6 +155,7 @@ pytz==2026.4
     # via pandas
 pyyaml==6.0.3
     # via
+    #   -r requirements-app.txt
     #   gradio
     #   huggingface-hub
 qdrant-client==1.19.1
@@ -181,10 +190,13 @@ typing-extensions==4.16.0
     # via
     #   anyio
     #   fastapi
+    #   flexcache
+    #   flexparser
     #   gradio
     #   gradio-client
     #   grpcio
     #   huggingface-hub
+    #   pint
     #   pydantic
     #   pydantic-core
     #   starlette
