@@ -208,7 +208,7 @@ def _basic_calc(ctx: RouteContext) -> Decision | None:
         ctx.note("công thức đã duyệt thắng phép tính cơ bản")
         return None
     answer, hits = basic
-    if _phieu_on() and (unused := _unused_numbers(ctx)):
+    if _phieu_on() and (unused := _unused_numbers(ctx, answer)):
         ctx.yielded = (answer, hits)
         ctx.note(f"nhường phiếu tính: số {', '.join(unused)} chưa dùng")
         return None
@@ -224,12 +224,12 @@ def _phieu_on() -> bool:
     return get_settings().calc.phieu.enabled
 
 
-def _unused_numbers(ctx: RouteContext) -> list[str]:
+def _unused_numbers(ctx: RouteContext, answer: str) -> list[str]:
     def answer_of(question: str) -> str | None:
         found = basic_calc.try_basic_calc(question, lambda _q: [])
         return found[0] if found else None
 
-    return phieu_shortcut.unused_numbers(ctx.expanded, answer_of)
+    return phieu_shortcut.unused_numbers(ctx.expanded, answer_of, answer)
 
 
 def _formula_applies(calc: chat_calc.CalcOutcome | None) -> bool:
@@ -379,6 +379,10 @@ def _phieu_tiep(ctx: RouteContext) -> Decision | None:
 
 
 def _phieu(ctx: RouteContext) -> Decision | None:
+    # Bước 3: công thức đã duyệt khớp câu thì vẫn do nó xử lý (catalog phiếu chưa có công thức: bước 7).
+    if _formula_applies(ctx.calc()):
+        ctx.note("công thức đã duyệt khớp câu: để approved_formula")
+        return None
     out = phieu_flow.first(ctx.message, turn=len(_user_texts(ctx)), calc_mode=ctx.calc_mode)
     if out.kind == "passthrough":
         if out.reason != "cong_dong":

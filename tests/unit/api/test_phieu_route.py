@@ -160,3 +160,26 @@ def test_phieu_route_cases(case, enabled, monkeypatch):
     stub_model(monkeypatch, case["slip"])
     decision = answer_router.decide(context(case["q"], mode=case.get("mode", "auto")))
     assert decision.route == case["route"]
+
+
+def test_shortcut_answer_that_needs_sources_is_not_second_guessed(enabled, monkeypatch):
+    # Với truy hồi giả, phép tính cơ bản không ra đúng câu trả lời thật: không đo được thì đường tắt thắng.
+    monkeypatch.setattr(
+        answer_router.basic_calc,
+        "try_basic_calc",
+        lambda q, retrieve: (f"Có nguồn: {len(retrieve(q))}", []),
+    )
+    calls = stub_model(monkeypatch, SLIPS["ngoai"])
+    monkeypatch.setattr(answer_router.retriever, "retrieve", lambda q: [1, 2])
+    decision = answer_router.decide(context("Tính giới hạn tụt áp sau 5 phút của bàn 600 bar"))
+    assert decision.route == "basic_calc" and calls == []
+
+
+def test_approved_formula_keeps_its_question(enabled, monkeypatch):
+    calls = stub_model(monkeypatch, SLIPS["ngoai"])
+    outcome = answer_router.chat_calc.CalcOutcome(kind="ask", text="Hỏi lại số liệu.", matched=True)
+    monkeypatch.setattr(answer_router.chat_calc, "try_calc", lambda *a, **k: outcome)
+    decision = answer_router.decide(
+        context("Tính độ hồi sai nếu chiều tăng đọc 101, chiều giảm đọc 102")
+    )
+    assert decision.route == "approved_formula" and calls == []

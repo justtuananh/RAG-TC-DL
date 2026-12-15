@@ -23,11 +23,14 @@ def _skipped(text: str, start: int, end: int) -> bool:
     return bool(_LABEL.search(text[:start]) or _COUNT_AFTER.match(text, end))
 
 
-def unused_numbers(question: str, answer_of: Callable[[str], str | None]) -> list[str]:
-    """Các số trong câu mà ``answer_of`` không dùng. Rỗng khi không đo được (câu trả lời cần truy hồi)."""
+def unused_numbers(
+    question: str, answer_of: Callable[[str], str | None], expected: str
+) -> list[str]:
+    """Các số trong câu mà ``answer_of`` không dùng. ``expected``: câu trả lời thật của đường tắt.
+    Rỗng khi không đo được: ``answer_of`` (không truy hồi) không ra đúng ``expected``, tức câu trả lời cần nguồn."""
     text = _DOC_CODE.sub(lambda m: " " * len(m.group()), question)
     base = answer_of(question)
-    if base is None:
+    if base is None or base != expected:
         return []
     unused = []
     for m in _NUMBER_TOKEN.finditer(text):
