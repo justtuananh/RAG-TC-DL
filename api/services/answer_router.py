@@ -31,6 +31,8 @@ from query import (
     synonyms,
     unit_convert,
 )
+from query.phieu import flow as phieu_flow
+from query.phieu import shortcut as phieu_shortcut
 from retrieval import retriever
 
 logger = logging.getLogger(__name__)
@@ -53,6 +55,7 @@ class Decision:
     answer: str | None  # None khi family == "rag"
     hits: list[dict]
     meta: dict = field(default_factory=dict)
+    phieu_cho: dict | None = None  # phiếu chờ gửi lại giao diện (không ghi nhật ký)
 
 
 class RouteContext:
@@ -69,6 +72,8 @@ class RouteContext:
         self._expanded: str | None = None
         self._calc = _UNSET
         self._registry_plan = _UNSET
+        self.flags: dict = {}  # cờ ghi nhật ký (``chat_route_log.flags``)
+        self.yielded: tuple[str, list] | None = None  # câu trả lời đường tắt đã nhường cho phiếu
 
     @property
     def calc_mode(self) -> bool:
@@ -203,12 +208,28 @@ def _basic_calc(ctx: RouteContext) -> Decision | None:
         ctx.note("công thức đã duyệt thắng phép tính cơ bản")
         return None
     answer, hits = basic
+    if _phieu_on() and (unused := _unused_numbers(ctx)):
+        ctx.yielded = (answer, hits)
+        ctx.note(f"nhường phiếu tính: số {', '.join(unused)} chưa dùng")
+        return None
     # Quản trị vẫn được chỉ tới công thức chờ duyệt khớp câu hỏi: kết quả cơ bản trả lời ngay, còn link giúp
     # duyệt công thức của văn bản để lần sau tính đủ nguồn, điều kiện, hiệu chính.
     pending = pending_formula_answer(ctx.expanded, forced=ctx.calc_mode) if ctx.is_admin else None
     if pending:
         answer = answer.rstrip() + "\n\n" + pending
     return Decision("basic_calc", "bieu_mau", answer, hits)
+
+
+def _phieu_on() -> bool:
+    return get_settings().calc.phieu.enabled
+
+
+def _unused_numbers(ctx: RouteContext) -> list[str]:
+    def answer_of(question: str) -> str | None:
+        found = basic_calc.try_basic_calc(question, lambda _q: [])
+        return found[0] if found else None
+
+    return phieu_shortcut.unused_numbers(ctx.expanded, answer_of)
 
 
 def _formula_applies(calc: chat_calc.CalcOutcome | None) -> bool:
@@ -332,6 +353,44 @@ def _doc_overview(ctx: RouteContext) -> Decision | None:
     return _verbatim("doc_overview", "trich_nguyen_van", direct, ctx)
 
 
+def _user_texts(ctx: RouteContext) -> list[str]:
+    return [m.content for m in ctx.req.history if m.role == "user"]
+
+
+def _phieu_decision(ctx: RouteContext, out: phieu_flow.Outcome) -> Decision:
+    kinds = {"answer": ("phieu.answer", "bieu_mau"), "ask": ("phieu.ask", "hoi_lai")}
+    route, family = kinds.get(out.kind, ("phieu.refuse", "tu_choi"))
+    ctx.flags["phieu"] = {**out.flags, **({"shortcut_yield": True} if ctx.yielded else {})}
+    return Decision(
+        route, family, out.text, [], {"phieu": {"phep": out.flags.get("phep", "")}}, out.phieu_cho
+    )
+
+
+def _phieu_tiep(ctx: RouteContext) -> Decision | None:
+    """Trả lời của người dùng cho câu hỏi lại của phiếu tính (phiếu chờ do giao diện gửi lại, máy chủ kiểm lại)."""
+    last = ctx.req.history[-1] if ctx.req.history else None
+    if last is None or last.role != "assistant" or last.phieu is None:
+        return None
+    out = phieu_flow.follow(ctx.message, pending=last.phieu, user_texts=_user_texts(ctx))
+    if out is None:
+        ctx.note("bỏ phiếu đang chờ")
+        return None
+    return _phieu_decision(ctx, out)
+
+
+def _phieu(ctx: RouteContext) -> Decision | None:
+    out = phieu_flow.first(ctx.message, turn=len(_user_texts(ctx)), calc_mode=ctx.calc_mode)
+    if out.kind == "passthrough":
+        if out.reason != "cong_dong":
+            ctx.flags["phieu"] = {**out.flags, "ly_do": out.reason, "fallthrough": True}
+        if ctx.yielded:  # không lập được phiếu: chạy như khi tắt cờ
+            answer, hits = ctx.yielded
+            return Decision("phieu.shortcut_yield", "bieu_mau", answer, hits)
+        ctx.note(f"phiếu bỏ qua ({out.reason})")
+        return None
+    return _phieu_decision(ctx, out)
+
+
 def _rag(ctx: RouteContext) -> Decision:
     return Decision("rag", "rag", None, [])
 
@@ -363,12 +422,50 @@ CALC: tuple[tuple[str, Handler], ...] = (
     ("calc_no_formula", _calc_no_formula),
 )
 
+# Khi bật ``calc.phieu.enabled`` (spec phiếu tính mục 8): phiếu đứng trước công thức đã duyệt; đường tắt
+# quy đổi đơn vị đứng trước phép tính cơ bản và nhường phiếu khi còn số chưa dùng.
+AUTO_PHIEU: tuple[tuple[str, Handler], ...] = (
+    ("faq", _faq),
+    ("kb", _kb),
+    ("standard_requirement", _standard_requirement),
+    ("phieu_tiep", _phieu_tiep),
+    ("unit_convert", _unit_convert),
+    ("basic_calc", _basic_calc),
+    ("limit_clarify", _limit_clarify),
+    ("phieu", _phieu),
+    ("approved_formula", _approved_formula),
+    ("calculation_guide", _calculation_guide),
+    ("registry", _registry),
+    ("doc_catalog", _doc_catalog),
+    ("scope_listing", _scope_listing),
+    ("doc_sections", _doc_sections),
+    ("doc_overview", _doc_overview),
+    ("rag", _rag),
+)
+CALC_PHIEU: tuple[tuple[str, Handler], ...] = (
+    ("standard_requirement", _standard_requirement),
+    ("phieu_tiep", _phieu_tiep),
+    ("unit_convert", _unit_convert),
+    ("basic_calc", _basic_calc),
+    ("phieu", _phieu),
+    ("approved_formula", _approved_formula),
+    ("calc_no_formula", _calc_no_formula),
+)
+
+
+def handlers(calc_mode: bool) -> tuple[tuple[str, Handler], ...]:
+    """Danh sách handler của chế độ; cờ tắt thì đúng danh sách cũ."""
+    if _phieu_on():
+        return CALC_PHIEU if calc_mode else AUTO_PHIEU
+    return CALC if calc_mode else AUTO
+
+
 _OUTCOMES = {"hoi_lai": "ask", "tu_choi": "abstain"}
 
 
 def decide(ctx: RouteContext) -> Decision:
     """Xét lần lượt các handler của chế độ; không handler nào khớp thì đi RAG."""
-    for name, handler in CALC if ctx.calc_mode else AUTO:
+    for name, handler in handlers(ctx.calc_mode):
         ctx.note("")
         started = time.monotonic()
         decision = handler(ctx)

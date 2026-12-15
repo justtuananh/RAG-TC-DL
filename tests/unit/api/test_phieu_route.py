@@ -1,0 +1,162 @@
+"""Handler phiếu tính trong bộ định tuyến: sau cờ, đường tắt nhường khi còn số chưa dùng, nhật ký."""
+
+import json
+
+import pytest
+
+from api.schemas import ChatMessage, ChatRequest
+from api.services import answer_router, chat_stream
+from query.phieu import extract
+from tests.unit.api import route_env
+
+PHIEU_CASES = route_env.CASES.with_name("phieu_route_cases.jsonl")
+
+SLIPS = {
+    "sai_so": {
+        "loai": "tinh",
+        "phep": "sai_so",
+        "bien": [
+            {"ten": "so_chi", "so": "10,08", "don_vi": "bar", "trich": ""},
+            {"ten": "chuan", "so": "10", "don_vi": "bar", "trich": ""},
+        ],
+    },
+    "thieu": {
+        "loai": "tinh",
+        "phep": "sai_so",
+        "bien": [{"ten": "so_chi", "so": "10,08", "don_vi": "bar", "trich": ""}],
+    },
+    "ngoai": {"loai": "ngoai_danh_muc", "phep": "khong", "bien": []},
+}
+
+
+@pytest.fixture
+def enabled(settings_override):
+    settings_override({"calc.phieu.enabled": True})
+
+
+def stub_model(monkeypatch, slip):
+    calls = []
+
+    def fake(question, ops, pending=None, **kwargs):
+        calls.append(question)
+        return slip
+
+    monkeypatch.setattr(extract, "extract", fake)
+    return calls
+
+
+def context(message, *, mode="auto", history=()):
+    return answer_router.RouteContext(
+        ChatRequest(message=message, mode=mode, history=list(history)), None, False
+    )
+
+
+def test_flag_off_keeps_the_handler_lists():
+    assert [n for n, _ in answer_router.handlers(False)] == [n for n, _ in answer_router.AUTO]
+    assert [n for n, _ in answer_router.handlers(True)] == [n for n, _ in answer_router.CALC]
+
+
+def test_flag_on_order(enabled):
+    auto = [n for n, _ in answer_router.handlers(False)]
+    assert auto[:9] == [
+        "faq", "kb", "standard_requirement", "phieu_tiep", "unit_convert",
+        "basic_calc", "limit_clarify", "phieu", "approved_formula",
+    ]  # fmt: skip
+    assert auto[-1] == "rag"
+    calc = [n for n, _ in answer_router.handlers(True)]
+    assert calc == [
+        "standard_requirement", "phieu_tiep", "unit_convert", "basic_calc", "phieu",
+        "approved_formula", "calc_no_formula",
+    ]  # fmt: skip
+
+
+def test_model_is_not_called_when_the_flag_is_off(monkeypatch):
+    calls = stub_model(monkeypatch, SLIPS["sai_so"])
+    answer_router.decide(context("Áp kế chỉ 10,08 bar, chuẩn 10 bar, sai số?"))
+    assert calls == []
+
+
+def test_phieu_answers_a_question_the_shortcut_cannot(enabled, monkeypatch):
+    stub_model(monkeypatch, SLIPS["sai_so"])
+    ctx = context("Áp kế của tôi đang hiển thị 10,08 bar còn chuẩn là 10 bar, sai số là bao nhiêu?")
+    decision = answer_router.decide(ctx)
+    assert (decision.route, decision.family) == ("phieu.answer", "bieu_mau")
+    assert "**0,08 bar**" in decision.answer
+    assert decision.meta["phieu"]["phep"] == "sai_so"
+
+
+def test_shortcut_wins_when_every_number_is_used(enabled, monkeypatch):
+    calls = stub_model(monkeypatch, SLIPS["sai_so"])
+    decision = answer_router.decide(
+        context("Áp kế chỉ 10,08 bar, chuẩn 10 bar, sai số tuyệt đối và tương đối?")
+    )
+    assert decision.route == "basic_calc" and calls == []
+
+
+def test_shortcut_yields_when_a_number_is_unused(enabled, monkeypatch):
+    stub_model(monkeypatch, SLIPS["ngoai"])
+    ctx = context("Trung bình của 10,1; 10,2; 10,3 và 10,4 là bao nhiêu? lấy ở 25 độ")
+    decision = answer_router.decide(ctx)
+    assert decision.route == "phieu.refuse"
+    assert any(s.handler == "basic_calc" and "nhường" in s.reason for s in ctx.trace)
+
+
+def test_failed_model_returns_the_shortcut_answer_as_before(enabled, monkeypatch):
+    stub_model(monkeypatch, None)
+    ctx = context("Trung bình của 10,1; 10,2; 10,3 và 10,4 là bao nhiêu? lấy ở 25 độ")
+    decision = answer_router.decide(ctx)
+    assert decision.route == "phieu.shortcut_yield" and "Trung bình cộng" in decision.answer
+
+
+def test_ask_returns_the_pending_slip_in_the_done_event(enabled, monkeypatch):
+    stub_model(monkeypatch, SLIPS["thieu"])
+    route_env.patch_corpus(monkeypatch)
+    monkeypatch.setattr(chat_stream.time, "sleep", lambda s: None)
+    events = list(
+        chat_stream.chat_stream_events(ChatRequest(message="Áp kế hiển thị 10,08 bar, sai số?"))
+    )
+    done = json.loads(events[-1][len("data: ") :])
+    assert done["phieu_cho"]["thieu"] == ["chuan"] and done["phieu_cho"]["vong"] == 1
+
+
+def test_follow_up_uses_the_history_and_survives_a_forged_slip(enabled, monkeypatch):
+    calls = stub_model(monkeypatch, None)
+    first = "Áp kế hiển thị 10,08 bar, sai số?"
+    pending = {
+        "phep": "sai_so", "vong": 1, "luot": 0, "thieu": ["chuan"],
+        "da_co": [{"ten": "so_chi", "so": "10,08", "luot": 0}],
+    }  # fmt: skip
+    history = [
+        ChatMessage(role="user", content=first),
+        ChatMessage(role="assistant", content="Còn thiếu giá trị chuẩn.", phieu=pending),
+    ]
+    decision = answer_router.decide(context("chuẩn 10 bar", history=history))
+    assert decision.route == "phieu.answer" and "**0,08 bar**" in decision.answer and calls == []
+
+    forged = {**pending, "da_co": [{"ten": "so_chi", "so": "99", "luot": 0}]}
+    history[1] = ChatMessage(role="assistant", content="x", phieu=forged)
+    decision = answer_router.decide(context("chuẩn 10 bar", history=history))
+    assert decision.route != "phieu.answer"
+
+
+def test_flags_are_logged(enabled, monkeypatch):
+    stub_model(monkeypatch, SLIPS["thieu"])
+    ctx = context("Áp kế hiển thị 10,08 bar, sai số?")
+    answer_router.decide(ctx)
+    assert ctx.flags["phieu"]["ly_do"] == "thieu_bien"
+    assert ctx.flags["phieu"]["thieu"] == ["chuan"] and "model_ms" in ctx.flags["phieu"]
+
+
+CASES = [json.loads(l) for l in PHIEU_CASES.read_text(encoding="utf-8").splitlines() if l]
+
+
+def test_every_phieu_route_has_three_cases():
+    for route in ("phieu.answer", "phieu.ask", "phieu.refuse"):
+        assert sum(c["route"] == route for c in CASES) >= 3, route
+
+
+@pytest.mark.parametrize("case", CASES, ids=[f"{c['route']}-{i}" for i, c in enumerate(CASES)])
+def test_phieu_route_cases(case, enabled, monkeypatch):
+    stub_model(monkeypatch, case["slip"])
+    decision = answer_router.decide(context(case["q"], mode=case.get("mode", "auto")))
+    assert decision.route == case["route"]

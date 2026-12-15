@@ -10,6 +10,8 @@ from pydantic import BaseModel, PrivateAttr
 class ChatMessage(BaseModel):
     role: str  # "user" | "assistant"
     content: str
+    # Phiếu tính đang chờ số liệu (``done.phieu_cho`` của lượt trước); máy chủ kiểm lại, không tin.
+    phieu: dict | None = None
 
 
 class ChatRequest(BaseModel):

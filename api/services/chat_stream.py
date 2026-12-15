@@ -407,7 +407,12 @@ def chat_stream_events(
     """Định tuyến câu hỏi (``answer_router``) rồi phát SSE: câu tất định trả ngay, còn lại đi RAG."""
     ctx = answer_router.RouteContext(req, db, is_admin)
     decision = answer_router.decide(ctx)
-    info = {"route": decision.route, "family": decision.family, "meta": decision.meta, "flags": {}}
+    info = {
+        "route": decision.route,
+        "family": decision.family,
+        "meta": decision.meta,
+        "flags": ctx.flags,
+    }
     events = _decided_events(ctx, decision, info)
     if req.recorded:
         events = route_log.recorded(events, ctx, info)
@@ -430,7 +435,10 @@ def _decided_events(
         )
     else:
         sources = _build_sources_payload(decision.hits)
-        yield _sse({"type": "done", "answer": decision.answer, "sources": sources})
+        done = {"type": "done", "answer": decision.answer, "sources": sources}
+        if decision.phieu_cho:  # phiếu tính còn chờ số liệu: giao diện gửi lại ở lượt sau
+            done["phieu_cho"] = decision.phieu_cho
+        yield _sse(done)
 
 
 def _mark(info: dict, route: str, family: str) -> None:
