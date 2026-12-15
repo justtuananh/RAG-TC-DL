@@ -30,6 +30,7 @@ _ASK = {
 _REFUSE = {
     "ngoai_danh_muc": "Mình chưa hỗ trợ phép tính này, hoặc kho không có tài liệu về nó.",
     "khong_co_cong_thuc": "Chưa có công thức phù hợp để tính.",
+    "dai_luong_khac": "Mình chưa có phép tính đúng cho “{detail}”, và không thay bằng một phép gần giống (hiệu, trung bình...) vì sẽ ra con số sai nghĩa. Công thức của đại lượng này cần được duyệt trước khi tính; bạn xem công thức trong tài liệu.",
     "don_vi_khac_loai": "Không quy đổi được: {detail} không cùng loại đại lượng.",
     "mien_gia_tri": "Không tính được: {detail}",
 }

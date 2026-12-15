@@ -54,3 +54,10 @@ def test_empty_turn_slots_skipped():
     roles = [m["role"] for m in msgs]
     assert roles.count("assistant") == 0
     assert any(m["content"] == "chỉ user" for m in msgs)
+
+
+def test_system_prompt_picks_case_matching_all_conditions():
+    # V06: nguồn có mục chung (< 3 bar → 0,3) và mục riêng cho chất lỏng (0,6).
+    system = prompt.build_messages("hỏi", "NGỮ CẢNH", [])[0]["content"]
+    assert "ĐỦ các điều kiện của câu hỏi" in system
+    assert "KHÔNG dùng giá trị của mục chung hơn" in system
