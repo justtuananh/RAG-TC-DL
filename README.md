@@ -16,8 +16,8 @@ Windows không dùng Docker: xem [`windows/HUONG-DAN-CAI-DAT.md`](windows/HUONG-
 |---|---|---|
 | Frontend (React, nginx) | 3000 | Chat, tài liệu, rà soát và duyệt công thức |
 | API (FastAPI) | 8080 | Chat SSE, tài liệu, đăng nhập, sổ công thức |
-| Ollama (`qwen2.5:7b-instruct`) | 11434 | Sinh câu trả lời |
-| Embedding (`bge-m3`) / Reranker (`bge-reranker-v2-m3`) | 8010 / 8011 | Truy hồi |
+| Ollama (`qwen3.5:9b-iq4xs-text`, GPU) | 11434 | Sinh câu trả lời; `num_ctx` 8192, KV cache q8_0 |
+| Embedding (`bge-m3`, GPU) / Reranker (`bge-reranker-v2-m3`, GPU) | 8010 / 8011 | Truy hồi |
 | Qdrant | 6333 (chỉ local) | Vector store |
 | PostgreSQL | 5432 | Tài khoản, tài liệu, số QTKĐ |
 | Quyet-Small (trong API, CPU) | - | Phân loại câu hỏi; trọng số ở `models/quyet-qtkd/` |
@@ -26,19 +26,23 @@ Mọi tham số nằm trong `config/settings.yaml`; biến trong `.env` ghi đè
 
 ## Cài đặt (Docker)
 
-Yêu cầu: Docker Compose v2 kèm buildx/BuildKit (Dockerfile dùng `RUN --mount`; Arch: `pacman -S docker-buildx`), GPU NVIDIA + Container Toolkit (đích: RTX 5060 8 GB), RAM ≥ 16 GB, ~40 GB ổ đĩa.
+Yêu cầu: Docker Compose v2 kèm buildx/BuildKit (Dockerfile dùng `RUN --mount`; Arch: `pacman -S docker-buildx`), GPU NVIDIA **8 GB VRAM** + Container Toolkit (đích: RTX 5060 8 GB), RAM ≥ 16 GB, ~40 GB ổ đĩa.
 
 ```bash
 cp .env.example .env              # đặt QDRANT_API_KEY (bắt buộc); production: JWT_SECRET_KEY, POSTGRES_PASSWORD
 mkdir -p .formula-registry build/spike_a
 
 docker compose up -d ollama
-docker compose exec ollama ollama pull qwen2.5:7b-instruct   # tải model trước, ~4,7 GB
+make pull-model                                              # tải GGUF IQ4_XS (~6 GB) và tạo bản `-text`; cần .venv-dev
 docker compose up -d --build                                 # lần đầu 10–20 phút
 
 make db-upgrade                                              # tạo bảng (compose không tự chạy migration)
 docker compose exec api python scripts/create_admin.py      # tài khoản quản trị đầu tiên
 ```
+
+`make pull-model` đọc tên model từ `models.llm_chat` rồi chạy `docker/ollama/text_model.sh` trong container Ollama:
+tải `hf.co/unsloth/Qwen3.5-9B-GGUF:IQ4_XS`, chỉ giữ trọng số (bỏ projector đọc ảnh, bớt ~1,1 GB VRAM) và tạo `qwen3.5:9b-iq4xs-text`.
+Bỏ bước này cũng được: healthcheck của service `ollama` tự chạy script đó ở lần khởi động đầu (cần mạng; tối đa vài phút tới 10 phút).
 
 Bộ phân loại câu hỏi cần thư mục `models/quyet-qtkd/` (~1,3 GB, không có trong git), được mount vào API.
 Chép thư mục này từ máy đã huấn luyện, hoặc tự huấn luyện (mục "Phân loại câu hỏi" bên dưới), rồi `docker compose restart api`.
@@ -52,8 +56,31 @@ Mở http://localhost:3000 và đăng nhập.
 | `JWT_SECRET_KEY` | Bắt buộc khi `APP_ENV=production` (≥ 32 byte); để trống khi dev |
 | `POSTGRES_PASSWORD` | Production phải đổi khỏi mặc định |
 | `APP_UID`, `APP_GID` | Linux: theo `id -u` / `id -g` nếu khác 1000 |
+| `OLLAMA_MODEL` | Tuỳ chọn; để trống thì dùng `models.llm_chat` (`qwen3.5:9b-iq4xs-text`). Phương án dự phòng: `qwen3.5:9b-q3km-text`, `qwen3.5:4b-text` |
+| `EMBED_DEVICE` | Mặc định `cuda`; đặt `cpu` khi GPU kiêm màn hình |
 
-Máy không có GPU NVIDIA: chạy Ollama native, đặt `OLLAMA_URL=http://host.docker.internal:11434/v1/chat/completions`, bỏ khối `deploy.resources` trong `docker-compose.yml`.
+Cờ tính năng (đều **tắt** mặc định, đặt `true` trong `.env` rồi `docker compose up -d api`):
+
+| Biến | Tác dụng |
+|---|---|
+| `KB_ENABLED` | Bảng tri thức đã duyệt trả lời trước RAG. Chỉ bật khi `make kb-eval` đạt 0 khớp nhầm |
+| `CALC_PHIEU_ENABLED` | Phiếu tính trong chat (`query/phieu/`) |
+| `CALC_EXTENDED_UNITS` | Quy đổi đơn vị mở rộng (psi, mbar, °F, r/min...) |
+
+Các biến khác (`AUTH_ENABLED` mặc định `true`, `QUYET_ENABLED` mặc định `true`, `NUMBER_CHECK_PAIR_MODE` mặc định `warn`) xem `.env.example` và `config/settings.yaml`.
+
+Máy không có GPU NVIDIA: chạy Ollama native, đặt `OLLAMA_URL=http://host.docker.internal:11434/v1/chat/completions` (API tự chuyển sang `/api/chat`), bỏ khối `deploy.resources` trong `docker-compose.yml`. Embedding và reranker tự về CPU khi thiếu VRAM, nhưng chấm lại 60 ứng viên trên CPU chậm (~54 s mỗi câu).
+
+## GPU 8 GB: VRAM
+
+Cả ba model nằm trên GPU, nạp theo thứ tự Ollama → reranker (lô 4) → embedding; reranker và embedding chỉ lên GPU khi còn ≥ `GPU_MIN_FREE_MB` (1536 MiB) VRAM trống, không thì chạy CPU (log `embedding chạy CPU`).
+
+| Phép đo | VRAM |
+|---|---|
+| LLM + reranker + embedding (Modal L4 giới hạn 8000 MiB, mô phỏng 5060) | 7739 / 8000 MiB (~7,5 GiB), còn trống 260 MiB |
+| Đỉnh trên RTX 3060 Ti 8 GB thật: index 2494 chunk song song 6 câu hỏi | 7682 MiB |
+
+Rất sát giới hạn. **Chưa đo trên RTX 5060 thật.** Số liệu, phương án dự phòng (Q3_K_M, 4B) và cách chuyển: [`docs/GPU_8GB.md`](docs/GPU_8GB.md).
 
 ## Nạp tài liệu
 
@@ -131,11 +158,14 @@ Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công t
 
 | Lỗi | Xử lý |
 |---|---|
-| `qtkd-ollama` unhealthy, `dependency failed to start` | Model chưa tải xong: `ollama pull` rồi `docker compose up -d` |
+| `qtkd-ollama` unhealthy, `dependency failed to start` | Model chưa tải xong (cần mạng tới huggingface.co): `make pull-model` rồi `docker compose up -d` |
 | `relation "app_user" does not exist` | Chưa chạy `make db-upgrade` |
 | Build chết với `EOF` / `ReadTimeoutError` | `COMPOSE_PARALLEL_LIMIT=1 docker compose up -d --build`, chạy lại |
 | `api` không lên | `docker compose logs api`; production thiếu `JWT_SECRET_KEY` hoặc còn mật khẩu mặc định |
-| Chat chậm | Ollama chạy một phần trên CPU: `docker compose exec ollama ollama ps`, kiểm tra VRAM |
+| Chat chậm | Ollama chạy một phần trên CPU: `docker compose exec ollama ollama ps` phải báo `100% GPU`; không thì `docker compose restart ollama`, kiểm tra VRAM bằng `nvidia-smi` |
+| Log `embedding chạy CPU` / `reranker chạy CPU` | Không đủ VRAM trống lúc nạp (ngưỡng 1536 MiB): đóng tiến trình khác dùng GPU rồi khởi động lại service, hoặc chọn phương án nhỏ hơn trong `docs/GPU_8GB.md` |
+| `.env` cũ còn `OLLAMA_MODEL=qwen2.5:7b-instruct` | Giá trị trong `.env` thắng mặc định: xoá dòng đó rồi `make pull-model` |
+| Câu trả lời cụt hoặc mất nguồn khi hội thoại dài | Prompt vượt `num_ctx` 8192 thì Ollama cắt; mở hội thoại mới |
 | Log `Không nạp được mô hình phân loại câu hỏi Quyet` | Thiếu `models/quyet-qtkd/` hoặc gói `quyet`; chat vẫn chạy, chép mô hình vào rồi khởi động lại API |
 | Huấn luyện chạy rất chậm, GPU 0% | Đang dùng torch CPU: chạy bằng `.venv-train`, kiểm tra `torch.cuda.is_available()` |
 
