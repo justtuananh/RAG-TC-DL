@@ -64,3 +64,22 @@ BASIC: tuple[Op, ...] = (
         "basic",
     ),
 )
+
+# Phép có kết luận đạt/không đạt: giới hạn lấy từ nguồn truy hồi, không có nguồn thì không kết luận.
+VERDICT: tuple[Op, ...] = (
+    Op(
+        "van_an_toan",
+        "sai số áp suất chỉnh đặt của van an toàn và kết luận đạt/không đạt (QTKĐ 1.061)",
+        (Var("pcd", "áp suất chỉnh đặt"), Var("pm", "áp suất mở van")),
+        "verdict",
+    ),
+    Op(
+        "tut_ap_ban_tao_ap",
+        "độ tụt áp sau 5 phút của bàn tạo áp so với giới hạn cho phép (QTKĐ 1.062)",
+        (Var("pmax", "giới hạn áp suất làm việc tối đa"), Var("tut", "độ tụt áp đo được")),
+        "verdict",
+        ignore=("5 phút", "5 min"),
+    ),
+)
+
+OPS: tuple[Op, ...] = BASIC + VERDICT

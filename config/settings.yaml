@@ -217,6 +217,10 @@ calc:                                     # tính trong chat bằng công thức
     cues:                                 # từ gợi ý vai trò của biến dễ tráo; ngược hoặc không có thì hỏi lại
       so_chi: [chỉ, đọc, hiển thị, đo được, hiện]
       chuan: [chuẩn, giá trị thật, thực tế, giá trị đúng]
+      pcd: [chỉnh đặt, đặt, pcd]
+      pm: [mở, pm]
+      pmax: [làm việc tối đa, giới hạn, tối đa]
+      tut: [tụt, giảm, sụt]
 
 object_scope:                             # hỏi quy trình/điều kiện kiểm định của đối tượng không có trong tiêu đề/phạm vi áp dụng các QTKĐ -> từ chối
   enabled: true

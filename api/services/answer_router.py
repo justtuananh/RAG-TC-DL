@@ -362,7 +362,12 @@ def _phieu_decision(ctx: RouteContext, out: phieu_flow.Outcome) -> Decision:
     route, family = kinds.get(out.kind, ("phieu.refuse", "tu_choi"))
     ctx.flags["phieu"] = {**out.flags, **({"shortcut_yield": True} if ctx.yielded else {})}
     return Decision(
-        route, family, out.text, [], {"phieu": {"phep": out.flags.get("phep", "")}}, out.phieu_cho
+        route,
+        family,
+        out.text,
+        out.hits,
+        {"phieu": {"phep": out.flags.get("phep", "")}},
+        out.phieu_cho,
     )
 
 
@@ -371,7 +376,9 @@ def _phieu_tiep(ctx: RouteContext) -> Decision | None:
     last = ctx.req.history[-1] if ctx.req.history else None
     if last is None or last.role != "assistant" or last.phieu is None:
         return None
-    out = phieu_flow.follow(ctx.message, pending=last.phieu, user_texts=_user_texts(ctx))
+    out = phieu_flow.follow(
+        ctx.message, pending=last.phieu, user_texts=_user_texts(ctx), retrieve=retriever.retrieve
+    )
     if out is None:
         ctx.note("bỏ phiếu đang chờ")
         return None
@@ -383,7 +390,12 @@ def _phieu(ctx: RouteContext) -> Decision | None:
     if _formula_applies(ctx.calc()):
         ctx.note("công thức đã duyệt khớp câu: để approved_formula")
         return None
-    out = phieu_flow.first(ctx.message, turn=len(_user_texts(ctx)), calc_mode=ctx.calc_mode)
+    out = phieu_flow.first(
+        ctx.message,
+        turn=len(_user_texts(ctx)),
+        calc_mode=ctx.calc_mode,
+        retrieve=retriever.retrieve,
+    )
     if out.kind == "passthrough":
         if out.reason != "cong_dong":
             ctx.flags["phieu"] = {**out.flags, "ly_do": out.reason, "fallthrough": True}
