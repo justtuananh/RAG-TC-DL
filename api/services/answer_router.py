@@ -16,6 +16,7 @@ from urllib.parse import quote
 from sqlalchemy.orm import Session
 
 from api.schemas import ChatRequest
+from core.settings_loader import get_settings
 from llm.guards import CALC_MODE_NO_FORMULA, CALCULATION_GUIDE, is_calculation_request
 from query import (
     basic_calc,
@@ -192,6 +193,9 @@ def _basic_calc(ctx: RouteContext) -> Decision | None:
     # Phép tính cơ bản (trung bình, hiệu...) chỉ là lưới đỡ khi KHÔNG có công thức đã duyệt: công thức
     # đã duyệt của văn bản được nêu (QTKĐ 1.021: t̄c) giữ nguồn, điều kiện, số hiệu chính của nó. Câu quy đổi
     # đơn vị thuần không bao giờ đi qua kho công thức.
+    if get_settings().calc.extended_units and unit_convert.try_convert(ctx.expanded) is not None:
+        ctx.note("câu quy đổi đơn vị: nhường unit_convert")
+        return None
     basic = basic_calc.try_basic_calc(ctx.expanded, retriever.retrieve)
     if basic is None:
         return None

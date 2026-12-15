@@ -100,8 +100,8 @@ def convert(value: Decimal, src: str, dst: str) -> Decimal:
     if src == dst:
         return value
     if cat_src == "frequency":  # "1 / minute" là đơn vị kèm số, không phải tên đơn vị đích
-        per_second = {"Hz": Decimal(1), "r/min": Decimal(1) / Decimal(60)}
-        return value * per_second[src] / per_second[dst]
+        per_minute = {"Hz": Decimal(60), "r/min": Decimal(1)}
+        return value * per_minute[src] / per_minute[dst]
     registry = _registry()
     return registry.Quantity(value, expr_src).to(expr_dst).magnitude
 

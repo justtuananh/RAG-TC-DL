@@ -208,6 +208,7 @@ calc:                                     # tính trong chat bằng công thức
   timeout_s: 60
   convert_enabled: true                   # "<số> <đv> sang <đv>" thuần túy: trả lời tất định bằng bảng UNITS, không qua LLM
   convert_verbs: 'quy đổi|chuyển đổi|đổi|chuyển'
+  extended_units: ${CALC_EXTENDED_UNITS:-false}   # bảng đơn vị query/units.py (psi, mbar, kg/cm², °F, r/min...) cho câu quy đổi
 
 object_scope:                             # hỏi quy trình/điều kiện kiểm định của đối tượng không có trong tiêu đề/phạm vi áp dụng các QTKĐ -> từ chối
   enabled: true

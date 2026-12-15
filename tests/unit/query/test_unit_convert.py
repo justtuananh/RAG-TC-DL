@@ -75,3 +75,51 @@ def test_flow_rate_is_not_convertible_to_a_pressure_unit():
 def test_conversion_phrasings(q, expected):
     out = unit_convert.try_convert(q)
     assert out is not None and out.text.startswith(expected)
+
+
+@pytest.mark.parametrize("q", ["25 psi là bao nhiêu bar", "350 kPa bằng mấy bar", "36 °C sang °F"])
+def test_extended_units_off_by_default(q):
+    assert unit_convert.try_convert(q) is None
+
+
+@pytest.fixture
+def extended(settings_override):
+    settings_override({"calc.extended_units": True})
+
+
+@pytest.mark.parametrize(
+    "q,expected",
+    [
+        ("350 kPa bằng mấy bar", "350 kPa = 3,5 bar"),
+        ("1013,25 mbar đổi ra kPa được bao nhiêu", "1013,25 mbar = 101,325 kPa"),
+        ("5 kg/cm2 bằng bao nhiêu kPa", "5 kgf/cm2 = 490,3325 kPa"),
+        ("12 mPa.s đổi sang Pa.s", "12 mPa.s = 0,012 Pa.s"),
+        ("1500 r/min ứng với bao nhiêu Hz", "1500 r/min = 25 Hz"),
+        ("25 psi là bao nhiêu bar", "25 psi = 1,723689 bar"),
+        ("Đổi 0,001 Pa sang MPa", "0,001 Pa = 0,000000001 MPa"),
+        ("Đổi -5 bar sang kPa", "-5 bar = -500 kPa"),
+        ("-5 độ C bằng bao nhiêu độ F", "-5 °C = 23 °F"),
+        ("Đổi 98,6 độ F sang oC", "98,6 °F = 37 °C"),
+    ],
+)
+def test_extended_conversion(extended, q, expected):
+    out = unit_convert.try_convert(q)
+    assert out is not None and out.text.startswith(expected)
+
+
+def test_extended_states_the_kgf_reading(extended):
+    assert "kg/cm² là kgf/cm²" in unit_convert.try_convert("Đổi 5 kg/cm² sang bar").text
+
+
+def test_extended_temperature_shows_the_formula(extended):
+    assert "°F = °C × 9/5 + 32" in unit_convert.try_convert("Đổi 36 °C sang °F").text
+    assert "°C = (°F − 32) × 5/9" in unit_convert.try_convert("Đổi 97 °F sang °C").text
+
+
+def test_extended_dimension_mismatch(extended):
+    assert "không cùng loại" in unit_convert.try_convert("Đổi 5 bar sang lít").text
+
+
+@pytest.mark.parametrize("q", ["Đổi 5 M sang cm", "Đổi 5 mPa sang kPa", "Đổi 5 %RH sang %"])
+def test_extended_unknown_unit_falls_through(extended, q):
+    assert unit_convert.try_convert(q) is None
