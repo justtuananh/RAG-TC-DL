@@ -19,6 +19,7 @@
 - Chữ cho người dùng viết tiếng Việt; LaTeX công thức giữ nguyên văn.
 - Nửa **kín** (`evaluation/calc_ui/split.json`): không đọc câu trả lời từng câu khi sửa mã, không lấy làm ví dụ trong prompt, bảng từ hay test; chỉ báo số theo nhóm.
 - Lượt gọi phiếu dùng đúng model và `num_ctx` của chat.
+- Chỉ tiêu bộ `evaluation/calc` (owner chốt 2026-12-15, chấm bằng `calc_api`): dev ≥ 40/66, giữ kín ≥ 13/28 (mốc 29 và 11).
 
 ## Quyết định owner (2026-12-15, mục 17 của spec)
 
