@@ -11,7 +11,7 @@ from decimal import Decimal, InvalidOperation
 
 from core.settings_loader import get_settings
 from formula_lab.engine import Invalid
-from query import units
+from query import basic_calc, units
 from query.chat_calc import _DOC_CODE, _NUMBER_TOKEN, _UNCLEAR_SIGN, _written_unit
 from query.numbers import dot_style, is_ambiguous_dot, normalize_dotted, normalize_minus
 from query.phieu import answer
@@ -254,6 +254,9 @@ def check(question: str, phieu: dict | None, ops: tuple[Op, ...]) -> Verdict:
     text = _DOC_CODE.sub(lambda m: " " * len(m.group()), normalize_minus(question))
     raws = _NUMBER_TOKEN.findall(text)
     style = dot_style(raws, text)
+    if isinstance(op, Op) and op.id == "trung_binh" and not basic_calc.mean_is_asked(question):
+        # Model hay chọn phép gần nhất ("độ lệch chuẩn" -> trung bình): danh mục không có phép được hỏi.
+        return Verdict("refuse", op, reason="ngoai_danh_muc")
     if op == "khong":
         reason = "ngoai_danh_muc" if phieu["loai"] == "ngoai_danh_muc" else "khong_co_cong_thuc"
         return Verdict("refuse", reason=reason)

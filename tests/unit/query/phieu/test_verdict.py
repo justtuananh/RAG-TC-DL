@@ -105,3 +105,16 @@ def test_both_paths_give_the_same_result():
         q, slip("van_an_toan", ("pcd", "100", "bar"), ("pm", "102,5", "bar")), source(VALVE_RULE)
     )
     assert old in new.text
+
+
+def test_mean_is_not_computed_when_another_quantity_is_asked():
+    q = "Tính độ lệch chuẩn Sc của các số đọc 599,5; 599,7; 599,6 °C tại điểm kiểm tra của lò nhiệt"
+    s = slip("trung_binh", ("x", "599,5", "°C"), ("x", "599,7", "°C"), ("x", "599,6", "°C"))
+    out = run(q, s, lambda q: [])
+    assert (out.kind, out.reason) == ("refuse", "ngoai_danh_muc")
+
+
+def test_mean_still_answers_when_the_mean_is_asked():
+    q = "Tính trung bình của các số đọc 599,5; 599,7; 599,6 °C"
+    s = slip("trung_binh", ("x", "599,5", "°C"), ("x", "599,7", "°C"), ("x", "599,6", "°C"))
+    assert run(q, s, lambda q: []).kind == "answer"

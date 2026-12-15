@@ -366,6 +366,11 @@ def _asks_other_quantity(text):
     return bool(questions) and not any(_MEAN_WORD.search(c) for c in questions)
 
 
+def mean_is_asked(message):
+    """Câu hỏi đúng là hỏi trung bình (không phải đại lượng khác mà "trung bình" chỉ là bổ ngữ)."""
+    return not _asks_other_quantity(_fold(message))
+
+
 def _lead_adjacent(head):
     """Ngay trước dãy có dấu hiệu "đây là các giá trị" (xem ``_MEAN_LEAD_ADJACENT``/``_MEAN_LEAD_NARROW``)."""
     if _MEAN_LEAD_ADJACENT.search(head):
