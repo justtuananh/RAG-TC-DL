@@ -22,12 +22,15 @@ thật, không gọi thẳng pipeline. TCVN 6165 đang lỗi nạp nên không c
 | `run_ui.py` | Playwright: đăng nhập, gõ từng câu, mỗi câu một hội thoại mới, ghi trả lời, nguồn, nhánh, thời gian, ảnh |
 | `score.py` | chấm tự động, `manual.jsonl` ghi đè |
 | `results.jsonl`, `manual.jsonl` | lượt đo 2026-12-14 và chấm tay |
+| `split.json` | nửa dev / nửa kín, cố định ngày 2026-12-15 (trong mỗi nhóm, `id` tăng dần, xen kẽ). Không tinh chỉnh theo nửa kín, không đọc câu trả lời từng câu của nó |
 
 ```bash
 python -m evaluation.calc_ui.verify
 pip install playwright && playwright install chromium   # trên máy chạy đo
 python evaluation/calc_ui/run_ui.py --user <viewer thử> --out kq.jsonl --shots /tmp/anh < mat_khau.txt
-python -m evaluation.calc_ui.score kq.jsonl [--manual cham_tay.jsonl]
+python -m evaluation.calc_ui.score kq.jsonl [--manual cham_tay.jsonl] [--split dev|kin]
+# cùng 110 câu qua API, không cần trình duyệt (hoặc --set calc cho bộ evaluation/calc)
+python -m evaluation.calc_api --set calc_ui --out kq.jsonl --url http://127.0.0.1:8080 --token-file token
 ```
 
 Tạo tài khoản viewer riêng cho mỗi lượt, xong xoá tài khoản và các dòng `chat_route_log` của nó.

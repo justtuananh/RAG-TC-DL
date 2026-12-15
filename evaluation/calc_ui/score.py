@@ -1,6 +1,9 @@
 """Chấm results.jsonl theo cases.jsonl; `manual.jsonl` (chấm tay) ghi đè kết quả tự động.
 
-python -m evaluation.calc_ui.score evaluation/calc_ui/results.jsonl [--manual .../manual.jsonl]
+python -m evaluation.calc_ui.score evaluation/calc_ui/results.jsonl [--manual .../manual.jsonl] [--split dev|kin]
+
+`split.json` chia cố định nửa dev / nửa kín (docs/superpowers/specs/2026-12-15-phieu-tinh-design.md mục 13).
+Nửa kín chỉ báo số theo nhóm, không nêu câu nào đạt hay trượt.
 """
 
 import argparse
@@ -13,6 +16,7 @@ from pathlib import Path
 from formula_lab.engine import unit_info
 
 CASES = Path(__file__).with_name('cases.jsonl')
+SPLIT = Path(__file__).with_name('split.json')
 # Đơn vị engine không có nhưng câu trả lời hay dùng (về đơn vị gốc của engine).
 EXTRA = {
     'mbar': ('pressure', 100),
@@ -79,7 +83,8 @@ def info(unit):
 def has_value(answer, expected, unit):
     want, target = float(expected), info(unit)
     for value, got in numbers(answer):
-        if got and got != unit:
+        # unit rỗng: câu không đòi đơn vị, chỉ so con số
+        if unit and got and got != unit:
             source = info(got)
             if unit == '1' and got == '%':
                 value /= 100
@@ -129,48 +134,81 @@ def load(path):
     return [json.loads(x) for x in Path(path).read_text(encoding='utf-8').splitlines() if x.strip()]
 
 
+def load_split():
+    """{id: 'dev' | 'kin'}"""
+    halves = json.loads(SPLIT.read_text(encoding='utf-8'))
+    return {cid: half for half, ids in halves.items() for cid in ids}
+
+
+def summarize(cases, rows, manual, split, grader=grade):
+    """[(id, nhóm, nửa, đạt, lỗi đầu tiên | 'tay' khi người chấm cho đạt)] cho các câu có kết quả."""
+    out = []
+    for case in cases:
+        row = rows.get(case['id'])
+        if not row:
+            continue
+        ok, fails = grader(case, row)
+        hand = manual.get(case['id'])
+        if hand:
+            fail = 'tay' if hand['ok'] else hand['fail']
+            ok = hand['ok']
+        else:
+            fail = '' if ok else fails[0]
+        out.append((case['id'], case['group'], split.get(case['id'], 'dev'), ok, fail))
+    return out
+
+
+def report(graded):
+    for cid, _group, half, ok, fail in graded:
+        if half == 'kin':
+            continue
+        if not ok:
+            print(f'TRƯỢT {cid:5} {fail}')
+        elif fail == 'tay':
+            print(f'ĐẠT (tay) {cid}')
+    halves = [h for h in ('dev', 'kin') if any(g[2] == h for g in graded)]
+    for half in halves:
+        total, passed, kinds = Counter(), Counter(), Counter()
+        for _cid, group, h, ok, fail in graded:
+            if h == half:
+                total[group] += 1
+                passed[group] += ok
+                if not ok:
+                    kinds[fail] += 1
+        print(f'\n| {half} | Số câu | Đạt |\n|---|---|---|')
+        for g in total:
+            print(f'| {g} | {total[g]} | {passed[g]} ({passed[g] / total[g]:.0%}) |')
+        n, ok = sum(total.values()), sum(passed.values())
+        print(f'| tổng | {n} | {ok} ({ok / n:.0%}) |')
+        if half == 'dev':
+            print('Lỗi: ' + ', '.join(f'{k} {v}' for k, v in kinds.most_common()))
+
+
+def latency(rows):
+    seconds = sorted(r['seconds'] for r in rows if 'seconds' in r)
+    if not seconds:
+        return
+    p90 = seconds[min(len(seconds) - 1, int(0.9 * len(seconds)))]
+    print(f'\nĐộ trễ: trung vị {statistics.median(seconds)} s, p90 {p90} s, max {seconds[-1]} s')
+    by_route = defaultdict(list)
+    for r in rows:
+        by_route[r.get('family') or r.get('route') or '?'].append(r.get('seconds', 0))
+    for name, xs in by_route.items():
+        print(f'- {name}: {len(xs)} câu, trung vị {statistics.median(xs)} s')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('results')
     parser.add_argument('--manual', help='jsonl {"id", "ok": bool, "fail": str, "note": str}')
+    parser.add_argument('--split', choices=['dev', 'kin'])
     args = parser.parse_args()
     rows = {r['id']: r for r in load(args.results)}
     manual = {m['id']: m for m in load(args.manual)} if args.manual else {}
-    total, auto, final, kinds = Counter(), Counter(), Counter(), defaultdict(Counter)
-    for case in load(CASES):
-        row = rows.get(case['id'])
-        if not row:
-            continue
-        ok, fails = grade(case, row)
-        hand = manual.get(case['id'])
-        group = case['group']
-        total[group] += 1
-        auto[group] += ok
-        final[group] += hand['ok'] if hand else ok
-        if not (hand['ok'] if hand else ok):
-            fail = hand['fail'] if hand else fails[0]
-            kinds[fail][group] += 1
-            print(f"TRƯỢT {case['id']:5} {fail:18} {row.get('route', '')}")
-        elif hand:
-            print(f"ĐẠT (tay) {case['id']:5} {','.join(fails)}")
-    print('\n| Nhóm | Số câu | Đúng (tự động) | Đúng (sau chấm tay) |\n|---|---|---|---|')
-    for g in total:
-        print(f'| {g} | {total[g]} | {auto[g]} | {final[g]} ({final[g] / total[g]:.0%}) |')
-    n = sum(total.values())
-    print(
-        f'| tổng | {n} | {sum(auto.values())} | {sum(final.values())} ({sum(final.values()) / n:.0%}) |'
-    )
-    print('\n| Lỗi | Số câu |\n|---|---|')
-    for name, c in sorted(kinds.items(), key=lambda kv: -sum(kv[1].values())):
-        print(f'| {name} | {sum(c.values())} ({", ".join(f"{g} {v}" for g, v in c.items())}) |')
-    seconds = sorted(r['seconds'] for r in rows.values() if 'seconds' in r)
-    by_route = defaultdict(list)
-    for r in rows.values():
-        by_route[r.get('family') or r.get('route') or '?'].append(r.get('seconds', 0))
-    p90 = seconds[min(len(seconds) - 1, int(0.9 * len(seconds)))]
-    print(f'\nĐộ trễ: trung vị {statistics.median(seconds)} s, p90 {p90} s, max {seconds[-1]} s')
-    for name, xs in by_route.items():
-        print(f'- {name}: {len(xs)} câu, trung vị {statistics.median(xs)} s')
+    split = load_split()
+    cases = [c for c in load(CASES) if args.split in (None, split[c['id']])]
+    report(summarize(cases, rows, manual, split))
+    latency(list(rows.values()))
 
 
 if __name__ == '__main__':
