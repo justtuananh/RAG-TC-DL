@@ -12,14 +12,14 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from decimal import Context, Decimal
+from decimal import Decimal
 from functools import lru_cache
 
 from core.settings_loader import get_settings
 from formula_lab.engine import UNITS, Invalid
 from query import units
 from query.chat_calc import _fmt
-from query.numbers import NUMBER, normalize
+from query.numbers import NUMBER, format_plain, format_significant, normalize
 
 _NON_UNITS = {"1", "%", "delta_degC"}
 # Lưu lượng chỉ phục vụ quy đổi nên để ở đây, không thêm vào bảng UNITS dùng chung của sổ công thức.
@@ -35,7 +35,6 @@ _END = r"(?![\w/.]*\w)"  # đơn vị không được dính tiếp chữ/số/'/
 _NUMBER_ANY = re.compile(rf"(?<![A-Za-z])(?:{NUMBER})")  # "3" trong "m3/h" không phải số liệu
 
 
-_SIGNIFICANT = Context(prec=7)
 _KGF_WRITTEN = {"kg/cm2", "kg/cm²"}
 _TEMPERATURE_FORMULA = {("°C", "°F"): "°F = °C × 9/5 + 32", ("°F", "°C"): "°C = (°F − 32) × 5/9"}
 
@@ -126,12 +125,12 @@ def _convert_extended(message: str) -> Conversion | None:
         result = units.convert(num, src, dst)
     except Invalid:
         return _mismatch(src, dst)
-    text = f"{_plain(num)} {src} = {_rounded(result)} {dst}"
+    text = f"{format_plain(num)} {src} = {format_significant(result)} {dst}"
     factor = units.factor(src, dst)
     if factor is None:
         text += f" ({_TEMPERATURE_FORMULA[src, dst]})."
     else:
-        text += f" (hệ số: 1 {src} = {_rounded(factor)} {dst})."
+        text += f" (hệ số: 1 {src} = {format_significant(factor)} {dst})."
     if _KGF_WRITTEN & {m.group(2).lower(), m.group(3).lower()}:
         text += " (hiểu kg/cm² là kgf/cm²)"
     return Conversion(text)
@@ -139,13 +138,3 @@ def _convert_extended(message: str) -> Conversion | None:
 
 def _mismatch(src: str, dst: str) -> Conversion:
     return Conversion(f"Không quy đổi được: {src} và {dst} không cùng loại đại lượng.")
-
-
-def _plain(d: Decimal) -> str:
-    """Số kiểu Việt, không dạng mũ, không cắt chữ số (khác ``_fmt``: 1e-9 không thành 0)."""
-    text = format(d, "f")
-    return (text.rstrip("0").rstrip(".") if "." in text else text).replace(".", ",")
-
-
-def _rounded(d: Decimal) -> str:
-    return _plain(_SIGNIFICANT.plus(d))

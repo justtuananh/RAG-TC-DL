@@ -119,7 +119,7 @@ Cờ bật: nhận mọi cách viết của `units.spellings()`, thêm "bằng m
 **Produces:**
 ```python
 @dataclass(frozen=True)
-class Var: key: str; label: str; unit: str | None; series: bool = False; cues: tuple[str, ...] = ()
+class Var: key: str; label: str; unit: str | None = None; series: bool = False; tolerance: bool = False  # từ gợi ý vai trò ở calc.phieu.cues
 @dataclass(frozen=True)
 class Op: id: str; title: str; variables: tuple[Var, ...]; kind: str  # basic | verdict | formula
 BASIC: tuple[Op, ...]   # sai_so, chenh_lech, trung_binh, phan_tram, ti_so, doi_don_vi

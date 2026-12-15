@@ -12,7 +12,7 @@ Nhóm nghìn luôn có đúng 3 chữ số và không bắt đầu bằng 0, nê
 from __future__ import annotations
 
 import re
-from decimal import Decimal
+from decimal import Context, Decimal
 
 _SPACES = "   "
 _GROUPED = rf"[1-9]\d{{0,2}}(?:(?:[{_SPACES}]\d{{3}})+|(?:\.\d{{3}})+)(?:,\d+)?"
@@ -129,3 +129,14 @@ def format_decimal(d: Decimal) -> str:
         return format(d.to_integral_value(), "f")
     q = Decimal(10) ** (-6 if abs(d) >= 1 else -8)
     return format(d.quantize(q), "f").rstrip("0").rstrip(".").replace(".", ",")
+
+
+def format_plain(d: Decimal) -> str:
+    """Số kiểu Việt, không dạng mũ, không cắt chữ số (khác ``format_decimal``: 1e-9 không thành 0)."""
+    text = format(d, "f")
+    return (text.rstrip("0").rstrip(".") if "." in text else text).replace(".", ",")
+
+
+def format_significant(d: Decimal, digits: int = 7) -> str:
+    """Như ``format_plain``, làm tròn còn ``digits`` chữ số có nghĩa."""
+    return format_plain(Context(prec=digits).plus(d))
