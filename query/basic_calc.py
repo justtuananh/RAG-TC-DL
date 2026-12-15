@@ -366,6 +366,11 @@ def _asks_other_quantity(text):
     return bool(questions) and not any(_MEAN_WORD.search(c) for c in questions)
 
 
+def mean_is_asked(message):
+    """Câu hỏi đúng là hỏi trung bình (không phải đại lượng khác mà "trung bình" chỉ là bổ ngữ)."""
+    return not _asks_other_quantity(_fold(message))
+
+
 def _lead_adjacent(head):
     """Ngay trước dãy có dấu hiệu "đây là các giá trị" (xem ``_MEAN_LEAD_ADJACENT``/``_MEAN_LEAD_NARROW``)."""
     if _MEAN_LEAD_ADJACENT.search(head):
@@ -507,6 +512,63 @@ def try_basic_calc(message, retrieve):
         )
 
 
+def valve_verdict(pm, pcd, unit, retrieve):
+    """Sai số áp suất chỉnh đặt của van an toàn và kết luận. ``pm`` và ``pcd`` cùng đơn vị ``unit``.
+
+    Giới hạn ("± X % áp suất chỉnh đặt, không nhỏ hơn ± Y bar") chỉ lấy từ nguồn truy hồi; không có nguồn thì
+    không kết luận.
+    """
+    diff = expression('a-b', {'a': pm, 'b': pcd})
+    percent = expression('d/p*100', {'d': diff, 'p': pcd})
+    answer = f"Sai số áp suất chỉnh đặt: **{_fmt(diff)} {unit}**.\n\nSai số tương đối: **{_fmt(percent)} %**."
+    rule, refs = _rule(
+        'Theo QTKĐ 1.061 sai số áp suất chỉnh đặt van an toàn cho phép không nhỏ hơn',
+        retrieve,
+        rf'sai so ap suat chinh dat[^\n]*?±\s*({_NUM})\s*%[^\n]*?khong nho hon\s*±\s*({_NUM})\s*bar',
+    )
+    if not rule:
+        return (
+            answer + '\n\nChưa đủ nguồn xác định giới hạn cho phép để kết luận đạt/không đạt.',
+            refs,
+        )
+    rate, floor = [number(normalize(x)) for x in rule.groups()]
+    limit = max(
+        expression('p*r/100', {'p': pcd, 'r': rate}),
+        expression(
+            'f*a/b', {'f': floor, 'a': Decimal(UNITS['bar'][1]), 'b': Decimal(UNITS[unit][1])}
+        ),
+    )
+    verdict = 'Đạt' if abs(diff) <= limit else 'Không đạt'
+    answer += f"\n\nGiới hạn: ±{_fmt(rate)} % áp suất chỉnh đặt, nhưng không nhỏ hơn ±{_fmt(floor)} bar [1]; tại điểm này là ±{_fmt(limit)} {unit}. **{verdict}**."
+    return answer, refs
+
+
+def pressure_drop_verdict(maximum, unit, drop, retrieve):
+    """Độ tụt áp cho phép của bàn tạo áp sau 5 phút (% giới hạn áp suất làm việc tối đa, lấy từ nguồn).
+
+    ``drop``: độ tụt đo được cùng đơn vị; có thì kết luận đạt/không đạt, không có thì chỉ nêu giới hạn.
+    """
+    match, refs = _rule(
+        'Theo QTKĐ 1.062 độ tụt áp sau 5 phút không vượt quá giới hạn áp suất làm việc tối đa',
+        retrieve,
+        rf'(?:do )?tut ap[^\n]*?khong (?:duoc )?vuot qua\s*({_NUM})\s*%[^\n]*?gioi han ap suat lam viec toi da',
+    )
+    if not match:
+        return (
+            'Chưa tìm thấy nguồn xác nhận tỷ lệ độ tụt áp cho phép. Vui lòng cung cấp tỷ lệ hoặc tài liệu phù hợp.',
+            [],
+        )
+    rate = number(normalize(match[1]))
+    if maximum <= 0 or rate < 0:
+        return 'Không tính được: giới hạn áp suất phải dương và tỷ lệ không âm.', []
+    result = expression('x*r/100', {'x': maximum, 'r': rate})
+    answer = f"Theo nguồn, độ tụt áp không vượt quá {_fmt(rate)} % giới hạn áp suất làm việc tối đa [1].\n\n{_fmt(rate)} % × {_fmt(maximum)} {unit} = **{_fmt(result)} {unit}**."
+    if drop is not None:
+        verdict = 'Đạt' if drop <= result else 'Không đạt'
+        answer += f"\n\nĐộ tụt áp đo được {_fmt(drop)} {unit} so với giới hạn {_fmt(result)} {unit}: **{verdict}**."
+    return answer, refs
+
+
 def _try_basic_calc(message, retrieve):
     """(câu trả lời, nguồn truy hồi) hoặc None nếu ngoài phép tính hỗ trợ."""
     text = _fold(message)
@@ -558,27 +620,7 @@ def _try_basic_calc(message, retrieve):
                 [],
             )
         pm = expression('x*a/b', {'x': pm, 'a': Decimal(UNITS[pu][1]), 'b': Decimal(UNITS[cu][1])})
-        diff = expression('a-b', {'a': pm, 'b': pcd})
-        percent = expression('d/p*100', {'d': diff, 'p': pcd})
-        answer = f"Sai số áp suất chỉnh đặt: **{_fmt(diff)} {cu}**.\n\nSai số tương đối: **{_fmt(percent)} %**."
-        rule, refs = _rule(
-            'Theo QTKĐ 1.061 sai số áp suất chỉnh đặt van an toàn cho phép không nhỏ hơn',
-            retrieve,
-            rf'sai so ap suat chinh dat[^\n]*?±\s*({_NUM})\s*%[^\n]*?khong nho hon\s*±\s*({_NUM})\s*bar',
-        )
-        if rule:
-            rate, floor = [number(normalize(x)) for x in rule.groups()]
-            limit = max(
-                expression('p*r/100', {'p': pcd, 'r': rate}),
-                expression(
-                    'f*a/b', {'f': floor, 'a': Decimal(UNITS['bar'][1]), 'b': Decimal(UNITS[cu][1])}
-                ),
-            )
-            verdict = 'Đạt' if abs(diff) <= limit else 'Không đạt'
-            answer += f"\n\nGiới hạn: ±{_fmt(rate)} % áp suất chỉnh đặt, nhưng không nhỏ hơn ±{_fmt(floor)} bar [1]; tại điểm này là ±{_fmt(limit)} {cu}. **{verdict}**."
-        else:
-            answer += '\n\nChưa đủ nguồn xác định giới hạn cho phép để kết luận đạt/không đạt.'
-        return answer, refs
+        return valve_verdict(pm, pcd, cu, retrieve)
     tolerance = re.search(rf'({_NUM})\s*%', text)
     percent_of = re.search(rf'{_NUM}\s*%\s*cua\b', text)
     if (
@@ -603,23 +645,6 @@ def _try_basic_calc(message, retrieve):
         pressure = [(v, u) for v, u, _ in quantities if UNITS[u][0] == 'pressure']
         if len(pressure) != 1:
             return None
-        match, refs = _rule(
-            'Theo QTKĐ 1.062 độ tụt áp sau 5 phút không vượt quá giới hạn áp suất làm việc tối đa',
-            retrieve,
-            rf'(?:do )?tut ap[^\n]*?khong (?:duoc )?vuot qua\s*({_NUM})\s*%[^\n]*?gioi han ap suat lam viec toi da',
-        )
-        if not match:
-            return (
-                'Chưa tìm thấy nguồn xác nhận tỷ lệ độ tụt áp cho phép. Vui lòng cung cấp tỷ lệ hoặc tài liệu phù hợp.',
-                [],
-            )
-        rate = number(normalize(match[1]))
         value, unit = pressure[0]
-        if value <= 0 or rate < 0:
-            return 'Không tính được: giới hạn áp suất phải dương và tỷ lệ không âm.', []
-        result = expression('x*r/100', {'x': value, 'r': rate})
-        return (
-            f"Theo nguồn, độ tụt áp không vượt quá {_fmt(rate)} % giới hạn áp suất làm việc tối đa [1].\n\n{_fmt(rate)} % × {_fmt(value)} {unit} = **{_fmt(result)} {unit}**.",
-            refs,
-        )
+        return pressure_drop_verdict(value, unit, None, retrieve)
     return None

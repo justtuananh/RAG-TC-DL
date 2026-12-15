@@ -15,12 +15,14 @@ from core.settings_loader import get_settings
 from query import chat_calc
 from query.chat_calc import _DOC_CODE, _NUMBER_TOKEN
 from query.phieu import answer, check, extract
-from query.phieu.catalog import BASIC, Op
+from query.phieu import verdict as verdict_text
+from query.phieu.catalog import OPS, Op
 
 MAX_ROUNDS = 2
 _VERDICT_WORDS = re.compile(r"\bđạt\s+không\b", re.I)
 _MAX_ITEMS = 20
 Extractor = Callable[..., "dict | None"]
+Retrieve = Callable[[str], list]
 
 
 @dataclass(frozen=True)
@@ -30,6 +32,7 @@ class Outcome:
     reason: str = ""
     flags: dict = field(default_factory=dict)
     phieu_cho: dict | None = None  # phiếu chờ gửi lại cho giao diện (chỉ khi còn hỏi tiếp được)
+    hits: list = field(default_factory=list)  # nguồn trích giới hạn của câu có kết luận
 
 
 def _numbers(text: str) -> list[str]:
@@ -62,11 +65,19 @@ def _flags(verdict: check.Verdict, *, model_ms: int, rounds: int) -> dict:
 
 
 def _outcome(
-    verdict: check.Verdict, *, model_ms: int, rounds: int, pending: dict | None
+    verdict: check.Verdict,
+    *,
+    model_ms: int,
+    rounds: int,
+    pending: dict | None,
+    retrieve: Retrieve | None = None,
 ) -> Outcome:
     flags = _flags(verdict, model_ms=model_ms, rounds=rounds)
     if verdict.status == "passthrough":
         return Outcome("passthrough", reason=verdict.reason, flags=flags)
+    if verdict.status == "compute" and verdict.op.kind == "verdict":
+        text, hits = verdict_text.render(verdict, retrieve or (lambda _q: []))
+        return Outcome("answer", text, "", flags, hits=hits)
     text = answer.render(verdict, unreviewed=False)
     if verdict.status == "ask":
         return Outcome("ask", text, verdict.reason, flags, pending)
@@ -80,14 +91,15 @@ def first(
     turn: int,
     calc_mode: bool = False,
     extractor: Extractor | None = None,
+    retrieve: Retrieve | None = None,
 ) -> Outcome:
     """Lượt đầu của một phép tính. ``turn``: số thứ tự của câu này trong các lượt người dùng."""
     if not gate_open(question, calc_mode=calc_mode):
         return Outcome("passthrough", reason="cong_dong")
     started = time.monotonic()
-    slip = (extractor or extract.extract)(question, BASIC)
+    slip = (extractor or extract.extract)(question, OPS)
     model_ms = int((time.monotonic() - started) * 1000)
-    verdict = check.check(question, slip, BASIC)
+    verdict = check.check(question, slip, OPS)
     pending = None
     if verdict.status == "ask" and verdict.reason == "thieu_bien" and verdict.op:
         pending = {
@@ -97,7 +109,7 @@ def first(
             "da_co": [{"ten": v.key, "so": v.raw, "luot": turn} for v in verdict.values],
             "thieu": [v.key for v in verdict.missing],
         }
-    return _outcome(verdict, model_ms=model_ms, rounds=1, pending=pending)
+    return _outcome(verdict, model_ms=model_ms, rounds=1, pending=pending, retrieve=retrieve)
 
 
 # ── Hỏi lại ──────────────────────────────────────────────────────────────────
@@ -107,7 +119,7 @@ def _valid(pending: object, user_texts: list[str]) -> tuple[Op, list[dict]] | No
     """Phiếu chờ đã khai đúng: phép trong danh mục, mỗi số nằm trong đúng lượt nó khai."""
     if not isinstance(pending, dict):
         return None
-    op = next((o for o in BASIC if o.id == pending.get("phep")), None)
+    op = next((o for o in OPS if o.id == pending.get("phep")), None)
     rounds, items, missing = pending.get("vong"), pending.get("da_co"), pending.get("thieu")
     if op is None or rounds not in range(1, MAX_ROUNDS + 1):
         return None
@@ -141,6 +153,7 @@ def follow(
     pending: object,
     user_texts: list[str],
     extractor: Extractor | None = None,
+    retrieve: Retrieve | None = None,
 ) -> Outcome | None:
     """Trả lời của người dùng cho câu hỏi lại. ``None``: bỏ phiếu chờ, câu đi đường bình thường."""
     parsed = _valid(pending, user_texts)
@@ -162,7 +175,7 @@ def follow(
         known = [f"{i['ten']}={i['so']}" for i in items]
         started = time.monotonic()
         model = (extractor or extract.extract)(
-            message, BASIC, pending={"phep": op.id, "da_co": known, "thieu": missing}
+            message, OPS, pending={"phep": op.id, "da_co": known, "thieu": missing}
         )
         model_ms = int((time.monotonic() - started) * 1000)
         if not isinstance(model, dict) or model.get("phep") != op.id:
@@ -187,7 +200,7 @@ def follow(
         }
     order = sorted(texts)
     combined = " ".join([texts[t] for t in order] + [message])
-    verdict = check.check(combined, slip, BASIC)
+    verdict = check.check(combined, slip, OPS)
     if verdict.status == "passthrough":
         return None
     resumed = {"phep": op.id, "luot": turn, "vong": rounds + 1}
@@ -208,8 +221,10 @@ def follow(
         else:  # hỏi lại vì số/đơn vị chưa rõ: giữ nguyên phiếu chờ cũ
             resumed["da_co"] = items
             resumed["thieu"] = missing
-        return _outcome(verdict, model_ms=model_ms, rounds=rounds + 1, pending=resumed)
-    out = _outcome(verdict, model_ms=model_ms, rounds=rounds + 1, pending=None)
+        return _outcome(
+            verdict, model_ms=model_ms, rounds=rounds + 1, pending=resumed, retrieve=retrieve
+        )
+    out = _outcome(verdict, model_ms=model_ms, rounds=rounds + 1, pending=None, retrieve=retrieve)
     if verdict.status == "ask":  # hết số lượt hỏi: nói rõ còn thiếu gì rồi dừng
         wanted = [m.key for m in verdict.missing] or missing
         left = [v.label for v in op.variables if v.key in wanted]

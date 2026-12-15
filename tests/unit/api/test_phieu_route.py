@@ -183,3 +183,29 @@ def test_approved_formula_keeps_its_question(enabled, monkeypatch):
         context("Tính độ hồi sai nếu chiều tăng đọc 101, chiều giảm đọc 102")
     )
     assert decision.route == "approved_formula" and calls == []
+
+
+def test_pressure_drop_verdict_goes_through_the_router_with_its_source(enabled, monkeypatch):
+    slip = {
+        "loai": "tinh",
+        "phep": "tut_ap_ban_tao_ap",
+        "bien": [
+            {"ten": "pmax", "so": "600", "don_vi": "bar", "trich": ""},
+            {"ten": "tut", "so": "28", "don_vi": "bar", "trich": ""},
+        ],
+    }
+    stub_model(monkeypatch, slip)
+    route_env.patch_corpus(monkeypatch)
+    hit = {
+        "payload": {
+            "text": "Độ tụt áp không được vượt quá 5% giới hạn áp suất làm việc tối đa.",
+            "file_stem": "QTKD_1.062",
+            "section_path": "5.3",
+        }
+    }
+    monkeypatch.setattr(answer_router.retriever, "retrieve", lambda q: [hit])
+    decision = answer_router.decide(
+        context("Bàn tạo áp làm việc tối đa 600 bar, sau 5 phút tụt 28 bar, đạt không?")
+    )
+    assert decision.route == "phieu.answer" and decision.hits == [hit]
+    assert "**Đạt**" in decision.answer

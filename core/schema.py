@@ -308,6 +308,10 @@ class PhieuSettings(_Section):
     cues: dict[str, list[str]] = {
         "so_chi": ["chỉ", "đọc", "hiển thị", "đo được", "hiện"],
         "chuan": ["chuẩn", "giá trị thật", "thực tế", "giá trị đúng"],
+        "pcd": ["chỉnh đặt", "đặt", "pcd"],
+        "pm": ["mở", "pm"],
+        "pmax": ["làm việc tối đa", "giới hạn", "tối đa"],
+        "tut": ["tụt", "giảm", "sụt"],
     }
 
 
