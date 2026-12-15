@@ -21,6 +21,9 @@ class Op:
     variables: tuple[Var, ...]
     kind: str  # basic | verdict | formula
     ignore: tuple[str, ...] = ()  # cụm số phép này đã cố định ("5 phút")
+    answers: tuple[
+        str, ...
+    ] = ()  # tên "độ ..." phép này tính ra (regex, chữ thường); "sai số", "trung bình" không cần khai
 
 
 BASIC: tuple[Op, ...] = (
@@ -29,12 +32,14 @@ BASIC: tuple[Op, ...] = (
         "sai số tuyệt đối và tương đối giữa số chỉ và giá trị chuẩn",
         (Var("so_chi", "số chỉ"), Var("chuan", "giá trị chuẩn")),
         "basic",
+        answers=(r"độ (?:sai )?lệch(?! chuẩn)",),
     ),
     Op(
         "chenh_lech",
         "chênh lệch giữa hai giá trị",
         (Var("a", "giá trị thứ nhất"), Var("b", "giá trị thứ hai")),
         "basic",
+        answers=(r"độ chênh(?: lệch)?(?! áp)",),
     ),
     Op(
         "trung_binh",
@@ -72,6 +77,7 @@ VERDICT: tuple[Op, ...] = (
         "sai số áp suất chỉnh đặt của van an toàn và kết luận đạt/không đạt (QTKĐ 1.061)",
         (Var("pcd", "áp suất chỉnh đặt"), Var("pm", "áp suất mở van")),
         "verdict",
+        answers=(r"độ chênh áp", r"độ lệch"),
     ),
     Op(
         "tut_ap_ban_tao_ap",
@@ -79,6 +85,7 @@ VERDICT: tuple[Op, ...] = (
         (Var("pmax", "giới hạn áp suất làm việc tối đa"), Var("tut", "độ tụt áp đo được")),
         "verdict",
         ignore=("5 phút", "5 min"),
+        answers=(r"độ (?:tụt|giảm|sụt) áp",),
     ),
 )
 

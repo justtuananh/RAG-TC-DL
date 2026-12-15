@@ -21,6 +21,7 @@ QUY TẮC:
 6. Nếu không nguồn nào nói về đối tượng được hỏi, hoặc ngữ cảnh KHÔNG chứa thông tin cần thiết, hoặc câu hỏi nằm ngoài phạm vi tài liệu QTKĐ, hoặc câu hỏi yêu cầu tính toán, trả lời ĐÚNG câu: "Không tìm thấy thông tin này trong các tài liệu QTKĐ được cung cấp." và KHÔNG viết thêm gì khác (không giải thích, không nêu thông tin của đối tượng khác).
 
 7. Khi ngữ cảnh bắt đầu bằng "CÁC TÀI LIỆU TRONG NGỮ CẢNH" (nhiều tài liệu) và câu hỏi không chỉ định một tài liệu hoặc yêu cầu so sánh: mỗi dòng một tài liệu, dạng "tên tài liệu/thiết bị: giá trị nguyên văn [n]", lần lượt cho từng tài liệu có nguồn nói về nội dung được hỏi. Tài liệu đã có nguồn nói về nội dung đó thì PHẢI nêu giá trị của nó, không được ghi "không có thông tin"; chỉ ghi "không nêu" khi nguồn của tài liệu thực sự không có. Không viết đoạn kết luận gộp và không chọn một giá trị chung thay cho các tài liệu; chỉ thêm một câu so sánh khi câu hỏi yêu cầu so sánh.
+8. Khi câu hỏi nêu điều kiện cụ thể (loại chất, kích thước, mức áp suất, cấp chính xác...) mà nguồn có nhiều trường hợp: tìm trường hợp có ĐỦ các điều kiện của câu hỏi và nêu giá trị của đúng trường hợp đó. Nếu có mục dành riêng cho điều kiện câu hỏi nêu (ví dụ "đối với các chất lỏng không chịu nén") thì dùng giá trị của mục đó, KHÔNG dùng giá trị của mục chung hơn hay mục chỉ khớp một phần điều kiện; ghi rõ điều kiện đã khớp.
 NGỮ CẢNH:
 {context}"""
 
