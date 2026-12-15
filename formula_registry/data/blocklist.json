@@ -1,0 +1,158 @@
+[
+ {
+  "key": "462e997fee6bdedfd7e2a947d4a14c84793b40145fddf978400f921f3f3d147c",
+  "document_id": "2023._QTKD_1.190_2023_DPI_610_ND_24.01.24",
+  "fid": "F003",
+  "reason": "Cả số hạng ẩm cũng bị chia 1000 (tử 3,484 4·Pat tính theo Pa): hiệu chính ẩm gần như mất, ρa lệch khoảng 0,5 %. Gợi ý tự động còn đọc \"3,484 4\" thành 3,484 × 4: nếu duyệt phải gõ tay 3.4844."
+ },
+ {
+  "key": "f054690b96f0b1430577ae5d1632601a4c03d1ea874c5379cd878cd99de4b4ff",
+  "document_id": "2023._QTKD_1.190_2023_DPI_610_ND_24.01.24",
+  "fid": "F012",
+  "reason": "Mẫu số ghi nΣ{x² − (Σx)²}; chuẩn là nΣx² − (Σx)²."
+ },
+ {
+  "key": "0487898383a49f1ba142cbf7f3e5af4f1f196a4fa469e15185f90afb70ef0c3d",
+  "document_id": "2023._QTKD_1.190_2023_DPI_610_ND_24.01.24",
+  "fid": "F013",
+  "reason": "Mẫu số ghi nΣ{x² − (Σx)²}; chuẩn là nΣx² − (Σx)²."
+ },
+ {
+  "key": "1ef4c7d664ceada08b2fb1123584b21f7918e17ec9ac1dec30168a436cb958cf",
+  "document_id": "2023._QTKD_1.190_2023_DPI_610_ND_24.01.24",
+  "fid": "F014",
+  "reason": "Thiếu bình phương: phải là Σ(y − a − bx)² / (n − 2)."
+ },
+ {
+  "key": "efb56165e9ef4a94e14a8e880843affb850467a32d08abe88f4bf975690ba489",
+  "document_id": "2023._QTKD_1.190_2023_DPI_610_ND_24.01.24",
+  "fid": "F040",
+  "reason": "Ghi max{b_up − b_down}; đại lượng là giá trị lớn nhất của hai chiều, khả năng thiếu dấu phẩy."
+ },
+ {
+  "key": "29cbe7e594bc9df366bbecc1c47e80742ccd54a37492fa9e69f858a80f1d5c99",
+  "document_id": "2023._QTKD_1.190_2023_DPI_610_ND_24.01.24",
+  "fid": "F044",
+  "reason": "Ghi max{b_up − b_down}; đại lượng là giá trị lớn nhất của hai chiều, khả năng thiếu dấu phẩy."
+ },
+ {
+  "key": "7278fca7a4adcdbc4d859add51e855647ef251ecc44fbe97a288632f3e8ea746",
+  "document_id": "2023._QTKD_1.190_2023_DPI_610_ND_24.01.24",
+  "fid": "F049",
+  "reason": "uc xuất hiện ở cả hai vế: trong căn phải là uch (độ không đảm bảo của chuẩn)."
+ },
+ {
+  "key": "f3526229f2823f276baecb21a00dc11a2304e6f02ed5e85e36ff8b6b0626f2d6",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F011",
+  "reason": "Tài liệu viết P×A0×(g0/g)×(…): vế phải ra lực (N), không ra kg (thiếu chia cho gia tốc); tài liệu còn ghi đơn vị A0 là Pa và khối lượng riêng là kg/cm3. Ca đo D31/H17 tính đúng theo chữ tài liệu (ra khoảng 100 \"kg\" thay vì khoảng 10 kg). KHÔNG duyệt trước khi người đo lường xác nhận."
+ },
+ {
+  "key": "67c201fd6569195ba26d105decae5482dd5ea85eb1f83eb0c1d011a0f9da0a43",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F027",
+  "reason": "Với Pa tính bằng hPa như tài liệu ghi, hệ số đúng là 0,34848 chứ không phải 3,4848: tính theo tài liệu ra khoảng 12 kg/m3 thay vì 1,2 kg/m3."
+ },
+ {
+  "key": "1e35068600455532c58b52511171a1543341498a05e9885bc3f0c97093ee942c",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F050",
+  "reason": "Số trừ ghi ΣX·ΣY², bình phương tối thiểu chuẩn là ΣX·ΣXY."
+ },
+ {
+  "key": "bb332acd0973a09d1bdb999eddc4f18d446c7674b1bc948f575288a379479d28",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F051",
+  "reason": "Ghi nΣX·ΣY, chuẩn là nΣXY."
+ },
+ {
+  "key": "e514a0cb046a3986a501081f4f720e389ca73dcfda8a06b916a4339f9016b70e",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F067",
+  "reason": "u1 = p0,s + u(ps)/ps × p: cần đối chiếu (thành phần cố định + tỉ lệ); người đo lường xác nhận ký hiệu p0,s."
+ },
+ {
+  "key": "cbecfba69aabb95794e82dedc6edbbf6193357ab0a12998887b9d16c53a256e6",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F070",
+  "reason": "Tài liệu nối hai thừa số bằng dấu cộng; các thành phần tương ứng ở F105-F109 và QTKĐ 1.160/1.190 là phép nhân."
+ },
+ {
+  "key": "86faef04b5e3bb4318d6e5d30eb24f2916289198d617b20f23156f7004a59fa5",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F072",
+  "reason": "Tài liệu nối hai thừa số bằng dấu cộng; các thành phần tương ứng ở F105-F109 và QTKĐ 1.160/1.190 là phép nhân."
+ },
+ {
+  "key": "ec73916a864a8ea3aff7ac444a1a14a265c14f1a77f8fefcf97b723a92051548",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F074",
+  "reason": "Tài liệu nối hai thừa số bằng dấu cộng; các thành phần tương ứng ở F105-F109 và QTKĐ 1.160/1.190 là phép nhân."
+ },
+ {
+  "key": "dc251c600d399a7da3b63f7b76f29ea417fa10b33cfb9e88fd829673b6725d61",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F097",
+  "reason": "u12: nhân A0s·k/Ms với U(ρf)/k khó khớp thứ nguyên với áp suất; người đo lường xác nhận."
+ },
+ {
+  "key": "4673a2e3e0181411e87ffca3e34b823b11e93b8c4ddcd79dfdced1c0824cc294",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F105",
+  "reason": "Nối bằng dấu cộng, cần là phép nhân (so u2 của QTKĐ 1.190)."
+ },
+ {
+  "key": "3b5af08f32e6297a207959191a1fe9b5e6e9b3ed0dcbb54e59636c7643d81740",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F114",
+  "reason": "Chia Δt cho √2, trong khi F078 (cùng loại, phía chuẩn) chia 2: xác nhận hệ số."
+ },
+ {
+  "key": "805da4b4e7b0a757fef78264307702af55809824f5c85599514f667aab4964d1",
+  "document_id": "QTKD_1.159_2021_ND_FINAL",
+  "fid": "F127",
+  "reason": "Tổng i = 16..25 đặt tên u_s, trong khi F128 cộng u_s và u_t: khả năng phải là u_t."
+ },
+ {
+  "key": "f2cb505ce4c3eae6f84fc4629c9779d2c7a38871f4f49d73d1558e401fe4bae8",
+  "document_id": "QTKD_1.160_2021_ND_FINAL",
+  "fid": "F003",
+  "reason": "Cả số hạng ẩm cũng bị chia 1000 (tử 3,484 4·Pat tính theo Pa): hiệu chính ẩm gần như mất, ρa lệch khoảng 0,5 %. Gợi ý tự động còn đọc \"3,484 4\" thành 3,484 × 4: nếu duyệt phải gõ tay 3.4844."
+ },
+ {
+  "key": "0dafc0b2d70aea7a985c13fff430c0b78f8841e2296bd7134cb4344326dfa1b8",
+  "document_id": "QTKD_1.160_2021_ND_FINAL",
+  "fid": "F011",
+  "reason": "Mẫu số ghi nΣ{x² − (Σx)²}; chuẩn là nΣx² − (Σx)²."
+ },
+ {
+  "key": "1ebb1403e0ad3fd0a242fb692e687907f4ab922b303a8849f86e26620c3dac86",
+  "document_id": "QTKD_1.160_2021_ND_FINAL",
+  "fid": "F012",
+  "reason": "Mẫu số ghi nΣ{x² − (Σx)²}; chuẩn là nΣx² − (Σx)²."
+ },
+ {
+  "key": "fc610f26d02350e925161444d17d514703f4d57edb5b27c654dfcd0e15fb5259",
+  "document_id": "QTKD_1.160_2021_ND_FINAL",
+  "fid": "F013",
+  "reason": "Thiếu bình phương: phải là Σ(y − a − bx)² / (n − 2)."
+ },
+ {
+  "key": "914257fd2bf3a6ac3894e2d9e26e849b68725583039bd71d1e27436ef144016a",
+  "document_id": "QTKD_1.160_2021_ND_FINAL",
+  "fid": "F039",
+  "reason": "Ghi max{b_up − b_down}; đại lượng là giá trị lớn nhất của hai chiều, khả năng thiếu dấu phẩy."
+ },
+ {
+  "key": "b0add97060341b659322d13342a9ec251e7680f35e125b3a6b8adb5793b41f25",
+  "document_id": "QTKD_1.160_2021_ND_FINAL",
+  "fid": "F043",
+  "reason": "Ghi max{b_up − b_down}; đại lượng là giá trị lớn nhất của hai chiều, khả năng thiếu dấu phẩy."
+ },
+ {
+  "key": "33632b430eec6da7b411654e169d4e7f632ec19744b9b15e076d3549743dbeee",
+  "document_id": "QTKD_1.160_2021_ND_FINAL",
+  "fid": "F048",
+  "reason": "uc xuất hiện ở cả hai vế: trong căn phải là uch (độ không đảm bảo của chuẩn)."
+ }
+]

@@ -73,6 +73,13 @@ def generate(document_id: str, _user: AppUser = Depends(require_admin)):
     return call(generate_from_docx, source, document_id)
 
 
+@router.post('/documents/{document_id}/formula-drafts/machine-check')
+def machine_check_document(document_id: str, _user: AppUser = Depends(require_admin)):
+    """Kiểm máy mọi bản nháp của tài liệu; lưu kết quả, không đổi trạng thái duyệt."""
+    passed, total = call(Registry().check_machine, document_id)
+    return {'passed': passed, 'total': total}
+
+
 @router.get('/formula-drafts/{id}')
 def detail(id: str):
     return call(Registry().get, id)

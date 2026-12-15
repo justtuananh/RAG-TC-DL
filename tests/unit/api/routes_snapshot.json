@@ -316,6 +316,12 @@
   ]
  ],
  [
+  "/api/documents/{document_id}/formula-drafts/machine-check",
+  [
+   "POST"
+  ]
+ ],
+ [
   "/api/formula-drafts/{id}",
   [
    "GET"

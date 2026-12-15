@@ -216,6 +216,9 @@ A lower layer never imports a higher one;
   `proposal.latex` holds a reviewer-corrected formula; `source.latex` always stays the verbatim extraction.
   `POST /api/formula-drafts/{id}/dismiss` (admin) marks a formula that needs no calculation as rejected with `review.decision = "dismiss"`; saving the draft again brings it back to review.
   Units: `formula_lab/engine.py` `unit_info()` accepts the `UNITS` table (incl. °C, %RH) and reviewer-typed custom units, which only match themselves (no conversion).
+  Machine check (`formula_registry/machine_check.py`, `dimension.py`, spec 2026-12-15 section 10): `Registry.check_machine` stores `machine_check` on each unapproved draft (M1 source intact + verbatim LaTeX, M2 expression = analysis of the LaTeX, M3 labels/units from the document and in the unit table, M4 dimension + scale factor, M5 test cases, M6 not in `formula_registry/data/blocklist.json` (26 suspect formulas, keyed by sha256(document_id + normalized LaTeX)) and not rejected).
+  A pass never approves anything: `status` stays `pending_review`, `Registry.machine_checked()` / `compute_unreviewed()` are separate from `approved()` / `compute()` and the chat does not use them yet; an edit, a changed document or a new `CHECKER_VERSION` voids the result.
+  `python -m formula_registry.machine_report` checks the whole registry and prints the pass count; admins see the result per formula and run it from the document's "⋯" menu.
   `formula_lab/` holds the experiments and benchmarks that chose this approach (`TC_DL/TIEN_DO_NGHIEN_CUU_CONG_THUC.md`); only `engine.py` and `data/` are runtime code.
 - `retrieval/doc_profile.py` + `query/doc_overview.py` - document profile built from the Markdown: code (QTKĐ/TCVN), title, verbatim "Phạm vi áp dụng", section list and device-model keywords.
   The router pins a question to a document by TCVN/ISO code or model keyword through it.

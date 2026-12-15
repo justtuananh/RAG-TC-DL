@@ -11,6 +11,7 @@ from pathlib import Path
 from core.settings_loader import get_settings
 from formula_lab.engine import calculate
 
+from . import machine_check
 from .validation import executable_spec, validate, validate_shape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +83,7 @@ class Registry:
         if not self._fresh(record):
             value['status'] = 'stale'
         value['validation_errors'] = validate(value['proposal'])
+        value['machine_check_valid'] = machine_check.is_valid(record)
         return value
 
     def add(self, source_path, document_id, source_hash, candidates):
@@ -323,6 +325,82 @@ class Registry:
                 source_hash=record['source']['sha256'],
                 approved_by=record['review']['reviewer'],
                 approved_at=record['review']['at'],
+            )
+            return result
+
+    # ── Kiểm máy (spec phiếu tính mục 10): chỉ đánh dấu, không đổi trạng thái duyệt ─────────────────────────────
+
+    @staticmethod
+    def _markdown(document_id):
+        from ingestion.spike_a import _safe
+
+        path = Path(get_settings().paths.markdown_dir)
+        if not path.is_absolute():
+            path = ROOT / path
+        try:
+            return (path / (_safe(document_id) + '.md')).read_text(encoding='utf-8')
+        except OSError:
+            return None
+
+    def check_machine(self, document_id=None):
+        """Kiểm máy mọi bản nháp chưa duyệt (của một tài liệu hoặc cả kho), lưu kết quả; trả (đạt, tổng)."""
+        passed = total = 0
+        with self.connection() as db:
+            query = 'SELECT record FROM formulas' + (' WHERE document_id=?' if document_id else '')
+            rows = [
+                json.loads(r[0]) for r in db.execute(query, (document_id,) if document_id else ())
+            ]
+            by_doc = {}
+            for record in rows:
+                by_doc.setdefault(record['source']['document_id'], []).append(record)
+            for doc, records in by_doc.items():
+                markdown = self._markdown(doc)
+                siblings = {r['source']['fid']: r['source']['latex'] for r in records}
+                for record in records:
+                    if record['status'] == 'approved':
+                        continue  # đã có người duyệt: kiểm máy không còn ý nghĩa
+                    record['machine_check'] = machine_check.run(
+                        record, fresh=self._fresh(record), markdown=markdown, siblings=siblings
+                    )
+                    self._write(db, record)
+                    total += 1
+                    passed += record['machine_check']['passed']
+        return passed, total
+
+    def machine_checked(self):
+        """Bản nháp chưa duyệt, nguồn còn nguyên, kiểm máy còn hiệu lực và đạt, không trong danh sách chặn.
+
+        Chat dùng cùng với nhãn "chưa duyệt"; ``approved()`` vẫn chỉ gồm công thức đã có người duyệt."""
+        return [
+            self._public(r)
+            for r in self._all()
+            if r['status'] == 'pending_review'
+            and self._fresh(r)
+            and machine_check.is_valid(r)
+            and not machine_check.is_blocked(r['source']['document_id'], r['source']['latex'])
+        ]
+
+    def compute_unreviewed(self, id, revision, inputs, confirmations):
+        """Tính bằng công thức chưa duyệt nhưng đã kiểm máy; kết quả mang ``unreviewed: True``. ``compute`` không đổi."""
+        with self.connection() as db:
+            record = self._load(db, id)
+            self._editable(record, revision)
+            if (
+                record['status'] != 'pending_review'
+                or not machine_check.is_valid(record)
+                or machine_check.is_blocked(
+                    record['source']['document_id'], record['source']['latex']
+                )
+            ):
+                raise Conflict('Công thức chưa qua kiểm máy hoặc đang bị chặn.')
+            result = calculate(
+                executable_spec(record['proposal'], id, revision), inputs, confirmations
+            )
+            result.update(
+                source=record['source']['file'],
+                source_hash=record['source']['sha256'],
+                unreviewed=True,
+                machine_checked_at=record['machine_check']['at'],
             )
             return result
 
