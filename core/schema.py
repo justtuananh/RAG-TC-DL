@@ -297,6 +297,20 @@ class ApiSettings(_Section):
     cors_origins: tuple[str, ...]
 
 
+class PhieuSettings(_Section):
+    """Phiếu tính (query/phieu): model lập phiếu JSON, mã tất định kiểm và tính. Mặc định tắt."""
+
+    enabled: bool = False
+    unreviewed_formulas: bool = False  # dùng công thức chưa duyệt đã qua kiểm máy
+    num_predict: Positive = 700
+    timeout_s: PositiveFloat = 30
+    # từ gợi ý vai trò theo khoá biến, chỉ cho biến dễ tráo nhau (số chỉ / chuẩn)
+    cues: dict[str, list[str]] = {
+        "so_chi": ["chỉ", "đọc", "hiển thị", "đo được", "hiện"],
+        "chuan": ["chuẩn", "giá trị thật", "thực tế", "giá trị đúng"],
+    }
+
+
 class CalcSettings(_Section):
     """Tính trong chat bằng công thức ĐÃ DUYỆT (formula_registry); công thức nháp không bao giờ được dùng."""
 
@@ -326,6 +340,7 @@ class CalcSettings(_Section):
         r"quy đổi|chuyển đổi|đổi|chuyển"  # động từ đứng trước "<số> <đv> sang <đv>"
     )
     extended_units: bool = False  # bảng đơn vị query/units.py (psi, mbar, kg/cm², °F, r/min...)
+    phieu: PhieuSettings = PhieuSettings()
 
 
 class ObjectScopeSettings(_Section):

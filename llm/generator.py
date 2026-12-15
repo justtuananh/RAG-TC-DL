@@ -119,9 +119,11 @@ def chat_once(
     timeout_s: float,
     json_mode: bool = False,
     model: str | None = None,
+    schema: dict | None = None,
+    presence_penalty: float | None = None,
 ) -> str:
     """Một lượt gọi Ollama native /api/chat KHÔNG stream, nhiệt độ 0: trích số liệu, viết lại
-    câu hỏi. ``json_mode`` ép đầu ra là JSON hợp lệ. Lỗi mạng/HTTP -> ngoại lệ cho nơi gọi xử lý."""
+    câu hỏi. ``json_mode`` ép đầu ra là JSON hợp lệ, ``schema`` ép đúng lược đồ. Lỗi mạng/HTTP -> ngoại lệ cho nơi gọi xử lý."""
     settings = get_settings()
     chat = settings.llm.chat
     body: dict = {
@@ -135,10 +137,14 @@ def chat_once(
             "num_predict": num_predict,
             "temperature": 0,
             "seed": chat.seed,
-            "presence_penalty": chat.presence_penalty,
+            "presence_penalty": (
+                chat.presence_penalty if presence_penalty is None else presence_penalty
+            ),
         },
     }
-    if json_mode:
+    if schema is not None:
+        body["format"] = schema
+    elif json_mode:
         body["format"] = "json"
     resp = _open_chat_stream(
         native_chat_url(settings.llm_url("chat")), body, timeout_s, stream=False

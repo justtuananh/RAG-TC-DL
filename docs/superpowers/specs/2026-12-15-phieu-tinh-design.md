@@ -107,7 +107,7 @@ bằng chứng (model không luôn chép liền mạch).
    ngược với biến model gán (bảng từ gợi ý theo biến, trong `settings.yaml`). Ngược hoặc cả hai đều không có gợi ý →
    hỏi "10,08 hay 10 là giá trị chuẩn?". `Ký hiệu = số` đọc tất định (`_scan_assigned`) thắng model; lệch nhau → hỏi lại.
 6. **Đủ biến**: thiếu → hỏi lại đúng biến thiếu. `ngoai_danh_muc` kèm `phep` khác `khong` được coi là `tinh`
-   (model hay nhầm khi câu chưa có số).
+   khi câu **chưa có số** (model hay nhầm lúc đó); câu đã có số thì tin lời từ chối.
 7. **Miền giá trị**: engine từ chối (mẫu bằng 0, ngoài min/max) → nêu lý do, không tính.
 8. **Kết luận**: chỉ phép có hàm kết luận và trích được giới hạn từ nguồn mới ghi Đạt/Không đạt. Còn lại, câu hỏi
    "có đạt không" nhận con số (nếu tính được) và câu "chưa đủ nguồn xác định giới hạn". Câu nêu thiết bị/quy trình không
