@@ -436,6 +436,10 @@ def _decided_events(
     else:
         sources = _build_sources_payload(decision.hits)
         done = {"type": "done", "answer": decision.answer, "sources": sources}
+        if ctx.flags.get("phieu", {}).get(
+            "unreviewed"
+        ):  # câu trả lời dùng công thức chưa duyệt (đã kiểm máy)
+            done["unreviewed"] = True
         if decision.phieu_cho:  # phiếu tính còn chờ số liệu: giao diện gửi lại ở lượt sau
             done["phieu_cho"] = decision.phieu_cho
         yield _sse(done)

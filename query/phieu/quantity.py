@@ -40,6 +40,17 @@ def _norm(text: str) -> str:
     return unicodedata.normalize("NFC", text).lower().strip()
 
 
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[^\W\d_]+", _norm(text)))
+
+
+def _formula_words(op: Op) -> set[str]:
+    record = op.formula["proposal"]
+    return _words(record["title"]) | _words(
+        " ".join(v.get("label", "") for v in record["variables"])
+    )
+
+
 def asked(question: str) -> list[str]:
     """Các cụm đại lượng người hỏi muốn tính (chữ thường, đã cắt phần "của/khi/với...")."""
     text = _norm(question)
@@ -55,6 +66,8 @@ def asked(question: str) -> list[str]:
 def mismatch(question: str, op: Op) -> str | None:
     """Cụm đại lượng được hỏi mà ``op`` không tính ra, hoặc ``None`` nếu mọi cụm đều khớp / không đọc được."""
     for phrase in asked(question):
+        if op.formula is not None and _words(phrase) <= _formula_words(op):
+            continue  # đại lượng được hỏi nằm trong tên / nhãn biến của chính công thức
         if any(re.match(pattern, phrase) for pattern in op.answers) and not _NAMED.search(phrase):
             continue
         if _NAMED.search(phrase):

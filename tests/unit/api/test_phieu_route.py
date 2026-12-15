@@ -58,15 +58,18 @@ def test_flag_off_keeps_the_handler_lists():
 
 def test_flag_on_order(enabled):
     auto = [n for n, _ in answer_router.handlers(False)]
-    assert auto[:9] == [
+    assert auto[:8] == [
         "faq", "kb", "standard_requirement", "phieu_tiep", "unit_convert",
-        "basic_calc", "limit_clarify", "phieu", "approved_formula",
+        "basic_calc", "limit_clarify", "phieu",
     ]  # fmt: skip
+    assert (
+        "approved_formula" not in auto
+    )  # công thức đã nằm trong danh mục phiếu: một lượt gọi model
     assert auto[-1] == "rag"
     calc = [n for n, _ in answer_router.handlers(True)]
     assert calc == [
         "standard_requirement", "phieu_tiep", "unit_convert", "basic_calc", "phieu",
-        "approved_formula", "calc_no_formula",
+        "calc_no_formula",
     ]  # fmt: skip
 
 
@@ -175,14 +178,70 @@ def test_shortcut_answer_that_needs_sources_is_not_second_guessed(enabled, monke
     assert decision.route == "basic_calc" and calls == []
 
 
-def test_approved_formula_keeps_its_question(enabled, monkeypatch):
-    calls = stub_model(monkeypatch, SLIPS["ngoai"])
-    outcome = answer_router.chat_calc.CalcOutcome(kind="ask", text="Hỏi lại số liệu.", matched=True)
-    monkeypatch.setattr(answer_router.chat_calc, "try_calc", lambda *a, **k: outcome)
+FORMULA = {
+    "id": "f1",
+    "revision": 1,
+    "status": "approved",
+    "source": {
+        "document_id": "DOC_1",
+        "file": "DOC_1.docx",
+        "fid": "F001",
+        "latex": r"\Delta P_{cd} = P_{m} - P_{cd}",
+        "section": "6.3 Kiểm tra đo lường",
+    },
+    "proposal": {
+        "title": "F001 — Sai số áp suất chỉnh đặt",
+        "expression": "pm-pcd",
+        "unit": "Pa",
+        "variables": [
+            {"key": "pm", "label": "Áp suất mở van", "unit": "Pa"},
+            {"key": "pcd", "label": "Áp suất chỉnh đặt", "unit": "Pa"},
+        ],
+        "conditions": [{"key": "applicability", "label": "Cùng điểm đo."}],
+        "test_cases": [],
+    },
+}
+FORMULA_SLIP = {
+    "loai": "tinh",
+    "phep": "ct:f1",
+    "bien": [
+        {"ten": "pm", "so": "4,2", "don_vi": "bar", "trich": ""},
+        {"ten": "pcd", "so": "4", "don_vi": "bar", "trich": ""},
+    ],
+}
+
+
+def with_formulas(monkeypatch, approved=(), checked=()):
+    answer_router._FORMULA_CACHE.clear()
+    monkeypatch.setattr(answer_router, "_formula_records", lambda: (list(approved), list(checked)))
+    monkeypatch.setattr(answer_router, "_document_hits", lambda q, doc: [])
+
+
+def test_approved_formula_is_answered_by_the_slip_with_one_model_call(enabled, monkeypatch):
+    calls = stub_model(monkeypatch, FORMULA_SLIP)
+    with_formulas(monkeypatch, approved=[FORMULA])
     decision = answer_router.decide(
-        context("Tính độ hồi sai nếu chiều tăng đọc 101, chiều giảm đọc 102")
+        context("Tính sai số áp suất chỉnh đặt khi áp suất mở van 4,2 bar, áp suất chỉnh đặt 4 bar")
     )
-    assert decision.route == "approved_formula" and calls == []
+    assert (decision.route, decision.family) == ("phieu.answer", "bieu_mau")
+    assert "**20000 Pa**" in decision.answer
+    assert "⚠" not in decision.answer  # đã duyệt: không có dòng cảnh báo
+    assert len(calls) == 1  # approved_formula (lần gọi model thứ hai) đã tắt
+
+
+def test_unreviewed_formula_needs_the_flag_and_is_labelled(enabled, settings_override, monkeypatch):
+    stub_model(monkeypatch, FORMULA_SLIP)
+    pending = dict(FORMULA, status="pending_review")
+    question = "Tính sai số áp suất chỉnh đặt khi áp suất mở van 4,2 bar, áp suất chỉnh đặt 4 bar"
+    # cờ riêng tắt: bản chưa duyệt không vào danh mục
+    with_formulas(monkeypatch, checked=[pending])
+    answer_router.decide(context(question))
+    assert not answer_router._formula_ops(question)
+    settings_override({"calc.phieu.enabled": True, "calc.phieu.unreviewed_formulas": True})
+    with_formulas(monkeypatch, checked=[pending])
+    decision = answer_router.decide(context(question))
+    assert decision.route == "phieu.answer" and decision.answer.startswith("⚠")
+    assert "CHƯA được người duyệt" in decision.answer
 
 
 def test_pressure_drop_verdict_goes_through_the_router_with_its_source(enabled, monkeypatch):

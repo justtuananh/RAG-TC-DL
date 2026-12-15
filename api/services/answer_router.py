@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from api.schemas import ChatRequest
 from core.settings_loader import get_settings
+from formula_registry.store import Registry
 from llm.guards import CALC_MODE_NO_FORMULA, CALCULATION_GUIDE, is_calculation_request
 from query import (
     basic_calc,
@@ -32,6 +33,7 @@ from query import (
     unit_convert,
 )
 from query.phieu import flow as phieu_flow
+from query.phieu import formulas as phieu_formulas
 from query.phieu import shortcut as phieu_shortcut
 from retrieval import retriever
 
@@ -204,7 +206,7 @@ def _basic_calc(ctx: RouteContext) -> Decision | None:
     basic = basic_calc.try_basic_calc(ctx.expanded, retriever.retrieve)
     if basic is None:
         return None
-    if unit_convert.try_convert(ctx.expanded) is None and _formula_applies(ctx.calc()):
+    if unit_convert.try_convert(ctx.expanded) is None and _formula_wins(ctx):
         ctx.note("công thức đã duyệt thắng phép tính cơ bản")
         return None
     answer, hits = basic
@@ -230,6 +232,11 @@ def _unused_numbers(ctx: RouteContext, answer: str) -> list[str]:
         return found[0] if found else None
 
     return phieu_shortcut.unused_numbers(ctx.expanded, answer_of, answer)
+
+
+def _formula_wins(ctx: RouteContext) -> bool:
+    """Công thức đã duyệt khớp câu (đường cũ). Khi bật phiếu, công thức nằm trong danh mục phiếu: không gọi model hai lần."""
+    return not _phieu_on() and _formula_applies(ctx.calc())
 
 
 def _formula_applies(calc: chat_calc.CalcOutcome | None) -> bool:
@@ -275,6 +282,16 @@ def _calc_hits(calc: chat_calc.CalcOutcome) -> list[dict]:
     return [h for h in hits if h.get("payload", {}).get("file_stem") in stems]
 
 
+def _document_hits(question: str, document_id: str) -> list[dict]:
+    """Nguồn của câu trả lời công thức: đoạn trong chính tài liệu chứa công thức đã tính."""
+    try:
+        hits = retriever.retrieve_pinned(question, [document_id])
+    except Exception as exc:  # noqa: BLE001 - không có nguồn vẫn trả kết quả tính
+        logger.warning("Không tìm được nguồn cho công thức đã tính: %s", exc)
+        return []
+    return [h for h in hits if h.get("payload", {}).get("file_stem") == document_id]
+
+
 def _approved_formula(ctx: RouteContext) -> Decision | None:
     """Tính toán chỉ bằng công thức ĐÃ DUYỆT (bộ tính Decimal): hỏi lại số liệu, số liệu không hợp lệ,
     tính lại thì trả lời ngay; kết quả tính bình thường đi tiếp để RAG diễn đạt."""
@@ -293,7 +310,7 @@ def _approved_formula(ctx: RouteContext) -> Decision | None:
 
 
 def _calculation_guide(ctx: RouteContext) -> Decision | None:
-    if ctx.calc() is not None or not is_calculation_request(ctx.expanded):
+    if (not _phieu_on() and ctx.calc() is not None) or not is_calculation_request(ctx.expanded):
         return None
     if chat_calc.is_method_question(ctx.expanded):
         return None
@@ -303,7 +320,7 @@ def _calculation_guide(ctx: RouteContext) -> Decision | None:
 
 
 def _calc_no_formula(ctx: RouteContext) -> Decision | None:
-    if ctx.calc() is not None:
+    if not _phieu_on() and ctx.calc() is not None:
         return None
     pending = pending_formula_answer(ctx.expanded, forced=True) if ctx.is_admin else None
     return Decision("calc_no_formula", "tu_choi", pending or CALC_MODE_NO_FORMULA, [])
@@ -357,15 +374,55 @@ def _user_texts(ctx: RouteContext) -> list[str]:
     return [m.content for m in ctx.req.history if m.role == "user"]
 
 
+_FORMULA_CACHE: dict = {}
+_FORMULA_TTL_S = 20.0
+
+
+def _formula_records() -> tuple[list[dict], list[dict]]:
+    """(đã duyệt, đã kiểm máy chưa duyệt) của kho công thức; đọc lại sau ``_FORMULA_TTL_S`` giây."""
+    now = time.monotonic()
+    hit = _FORMULA_CACHE.get("v")
+    if hit and now - hit[0] < _FORMULA_TTL_S:
+        return hit[1]
+    try:
+        registry = Registry()
+        value = (
+            registry.approved(),
+            registry.machine_checked() if get_settings().calc.phieu.unreviewed_formulas else [],
+        )
+    except Exception as exc:  # noqa: BLE001 - kho công thức hỏng: phiếu chỉ còn phép cơ bản
+        logger.warning("Không đọc được kho công thức cho phiếu tính: %s", exc)
+        value = ([], [])
+    _FORMULA_CACHE["v"] = (now, value)
+    return value
+
+
+def _formula_ops(question: str) -> tuple:
+    approved, checked = _formula_records()
+    return phieu_formulas.select(
+        question, approved, checked, allow_unreviewed=get_settings().calc.phieu.unreviewed_formulas
+    )
+
+
+def _all_formula_ops() -> tuple:
+    approved, checked = _formula_records()
+    return tuple(phieu_formulas.to_op(r, unreviewed=False) for r in approved) + tuple(
+        phieu_formulas.to_op(r, unreviewed=True) for r in checked
+    )
+
+
 def _phieu_decision(ctx: RouteContext, out: phieu_flow.Outcome) -> Decision:
     kinds = {"answer": ("phieu.answer", "bieu_mau"), "ask": ("phieu.ask", "hoi_lai")}
     route, family = kinds.get(out.kind, ("phieu.refuse", "tu_choi"))
     ctx.flags["phieu"] = {**out.flags, **({"shortcut_yield": True} if ctx.yielded else {})}
+    hits = out.hits
+    if out.kind == "answer" and out.flags.get("document") and not hits:
+        hits = _document_hits(ctx.expanded, out.flags["document"])
     return Decision(
         route,
         family,
         out.text,
-        out.hits,
+        hits,
         {"phieu": {"phep": out.flags.get("phep", "")}},
         out.phieu_cho,
     )
@@ -377,7 +434,11 @@ def _phieu_tiep(ctx: RouteContext) -> Decision | None:
     if last is None or last.role != "assistant" or last.phieu is None:
         return None
     out = phieu_flow.follow(
-        ctx.message, pending=last.phieu, user_texts=_user_texts(ctx), retrieve=retriever.retrieve
+        ctx.message,
+        pending=last.phieu,
+        user_texts=_user_texts(ctx),
+        retrieve=retriever.retrieve,
+        formula_ops=_all_formula_ops(),
     )
     if out is None:
         ctx.note("bỏ phiếu đang chờ")
@@ -386,15 +447,12 @@ def _phieu_tiep(ctx: RouteContext) -> Decision | None:
 
 
 def _phieu(ctx: RouteContext) -> Decision | None:
-    # Bước 3: công thức đã duyệt khớp câu thì vẫn do nó xử lý (catalog phiếu chưa có công thức: bước 7).
-    if _formula_applies(ctx.calc()):
-        ctx.note("công thức đã duyệt khớp câu: để approved_formula")
-        return None
     out = phieu_flow.first(
         ctx.message,
         turn=len(_user_texts(ctx)),
         calc_mode=ctx.calc_mode,
         retrieve=retriever.retrieve,
+        formula_ops=_formula_ops(ctx.expanded),
     )
     if out.kind == "passthrough":
         if out.reason != "cong_dong":
@@ -449,7 +507,6 @@ AUTO_PHIEU: tuple[tuple[str, Handler], ...] = (
     ("basic_calc", _basic_calc),
     ("limit_clarify", _limit_clarify),
     ("phieu", _phieu),
-    ("approved_formula", _approved_formula),
     ("calculation_guide", _calculation_guide),
     ("registry", _registry),
     ("doc_catalog", _doc_catalog),
@@ -464,7 +521,6 @@ CALC_PHIEU: tuple[tuple[str, Handler], ...] = (
     ("unit_convert", _unit_convert),
     ("basic_calc", _basic_calc),
     ("phieu", _phieu),
-    ("approved_formula", _approved_formula),
     ("calc_no_formula", _calc_no_formula),
 )
 

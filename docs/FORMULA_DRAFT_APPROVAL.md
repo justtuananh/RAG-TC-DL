@@ -15,7 +15,7 @@ Người duyệt ghi vào hồ sơ là tài khoản đang đăng nhập.
 
 1. Khi xử lý DOCX, hệ thống trích từng công thức kèm vị trí và đoạn văn quanh nó, rồi lưu một bản nháp "Chờ duyệt" trước bước embedding.
    Tài liệu lỗi embedding vẫn mở được phần rà soát.
-   Không bản nháp nào được tự duyệt hay tự chạy.
+   Không bản nháp nào được tự duyệt. Bản nháp chỉ được tính khi cờ `calc.phieu.unreviewed_formulas` bật **và** đã qua kiểm máy (mục dưới); câu trả lời luôn ghi rõ "chưa duyệt".
 2. Mỗi bản nháp đã được gợi ý sẵn từ LaTeX và các dòng "trong đó" của tài liệu (`formula_registry/analyze.py`): biểu thức tính, biến, ý nghĩa, đơn vị và tên.
    Gợi ý chỉ để người duyệt sửa, không thay việc đối chiếu.
 3. Màn hình mặc định chỉ để xem: mỗi công thức một dòng; bấm vào để xem công thức, bảng biến và nguồn.
@@ -109,3 +109,13 @@ Bằng chứng kiểm thử trong `build/formula-review/`: báo cáo backfill, k
 ### Hồi quy sau review mã
 
 Ca đối chứng dùng sai số tương đối `1e-9` theo đáp án, không dùng ngưỡng tuyệt đối chung cho mọi đơn vị; đáp án bằng 0 yêu cầu kết quả bằng 0. Chuyển màn hình, mở hội thoại hoặc rời tài liệu khi còn chỉnh sửa công thức phải xác nhận bỏ thay đổi. Tên biến/điều kiện hợp lệ như `constructor` được xử lý như khóa dữ liệu. Các kiểm thử hồi quy này không thay thế đánh giá độc lập.
+
+
+## Kiểm máy và công thức chưa duyệt
+
+`python -m formula_registry.machine_report` (hoặc ⋯ → **Kiểm máy các bản nháp**) chạy sáu kiểm tra tự động cho từng bản nháp chưa duyệt:
+nguồn còn nguyên và LaTeX có trong Markdown (M1), biểu thức khớp phân tích từ LaTeX (M2), nhãn và đơn vị lấy từ tài liệu (M3), thứ nguyên và hệ số thang khớp đơn vị kết quả (M4),
+ví dụ số chạy lại đúng (M5), không nằm trong danh sách chặn `formula_registry/data/blocklist.json` và chưa bị từ chối (M6).
+Đạt kiểm máy **không** phải là duyệt: `status` vẫn là chờ duyệt, và máy không bắt được dấu sai hay hệ số gõ sai ngay trong tài liệu gốc.
+Sửa bản nháp, đổi tài liệu hoặc đổi phiên bản bộ kiểm làm kết quả mất hiệu lực. Trong chat, công thức chỉ đã kiểm máy chỉ được dùng sau cờ riêng, câu trả lời mở đầu bằng dòng ⚠ và có nhãn
+"Công thức chưa duyệt (đã kiểm máy)". Muốn chặn một công thức, từ chối nó (✕ hoặc **Từ chối**) hoặc thêm vào danh sách chặn.
