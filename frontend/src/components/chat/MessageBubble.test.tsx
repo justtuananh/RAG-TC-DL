@@ -16,6 +16,11 @@ describe("nhãn câu trả lời", () => {
     [{ route: "approved_formula" }, "Công thức đã duyệt"],
     [{ route: "rag.llm", family: "rag" }, "AI tổng hợp, cần đối chiếu"],
     [{ route: "doc_sections", family: "trich_nguyen_van" }, "Trích nguyên văn tài liệu"],
+    [{ route: "phieu.answer", family: "bieu_mau", markdown: "x = **2**." }, "Tính từ số liệu của bạn"],
+    [{ route: "phieu.answer", family: "bieu_mau", markdown: "Giới hạn 5 bar: **Đạt**." }, "Tính từ số liệu của bạn: Đạt"],
+    [{ route: "phieu.answer", family: "bieu_mau", markdown: "Giới hạn: **Không đạt**." }, "Tính từ số liệu của bạn: Không đạt"],
+    [{ route: "phieu.answer", family: "bieu_mau", unreviewed: true }, "Công thức chưa duyệt (đã kiểm máy), cần đối chiếu"],
+    [{ route: "phieu.ask", family: "hoi_lai" }, "Cần thêm số liệu để tính"],
   ])("%o", (extra, text) => {
     expect(answerLabel(bot(extra))?.text).toBe(text);
   });

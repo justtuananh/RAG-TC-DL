@@ -14,11 +14,15 @@ export interface SseEvent {
   family?: string;
   approved?: boolean;
   request_id?: string;
+  phieu_cho?: Record<string, unknown>;
+  unreviewed?: boolean;
 }
 
 export interface HistoryTurn {
   role: "user" | "assistant";
   content: string;
+  /** Phiếu tính đang chờ của lượt trợ lý trước (chỉ lượt cuối). */
+  phieu?: Record<string, unknown>;
 }
 
 /** SSE generator: POST {message, history, mode} → yield từng event đã parse. */

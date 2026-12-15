@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AppState, DocItem } from "../types";
 import type { Actions } from "./useAppStore";
-import { useAppStore } from "./useAppStore";
+import { toHistory, useAppStore } from "./useAppStore";
 
 // Store tài liệu: sau khi xoá thành công phải NẠP LẠI danh sách (backend có thể
 // khôi phục một tài liệu khác về xử lý), và toast báo lỗi phải mang loại "error".
@@ -172,5 +172,23 @@ describe("useAppStore - tài liệu (live)", () => {
       await new Promise((r) => setTimeout(r, 60));
     });
     expect(mocks.streamChat.mock.calls[mocks.streamChat.mock.calls.length - 1][2]).toMatchObject({ mode: "calc" });
+  });
+});
+
+describe("toHistory: phiếu tính chờ số liệu", () => {
+  const pending = { phep: "sai_so", vong: 1 };
+  const user = { role: "user" as const, text: "Áp kế chỉ 10,2 bar. Tính sai số" };
+  const bot = { role: "bot" as const, markdown: "Còn thiếu giá trị chuẩn.", phieu: pending };
+
+  it("gửi lại phiếu ở lượt trợ lý ngay trước câu mới", () => {
+    expect(toHistory([user, bot])).toEqual([
+      { role: "user", content: user.text },
+      { role: "assistant", content: bot.markdown, phieu: pending },
+    ]);
+  });
+
+  it("phiếu của lượt cũ hơn không gửi lại", () => {
+    const hist = toHistory([user, bot, { role: "user", text: "chuẩn 10 bar" }, { role: "bot", markdown: "Kết quả." }]);
+    expect(hist.some((h) => "phieu" in h)).toBe(false);
   });
 });
