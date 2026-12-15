@@ -1,0 +1,788 @@
+[
+ {
+  "id": "C01",
+  "s": 2.53,
+  "in": 769,
+  "out": 80,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "sai_so",
+   "bien": [
+    {
+     "ten": "so_chi",
+     "trich": "10,08 bar",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "chuan",
+     "trich": "10 bar",
+     "so": "",
+     "don_vi": "bar"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C03",
+  "s": 1.88,
+  "in": 766,
+  "out": 85,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": false,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "phan_tram",
+   "bien": [
+    {
+     "ten": "so_chi",
+     "trich": "2 001,2 g",
+     "so": "",
+     "don_vi": "g"
+    },
+    {
+     "ten": "chuan",
+     "trich": "2 000 g",
+     "so": "",
+     "don_vi": "g"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C05",
+  "s": 2.13,
+  "in": 766,
+  "out": 96,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "sai_so",
+   "bien": [
+    {
+     "ten": "so_chi",
+     "trich": "Nhiệt kế chỉ 151,3 °C",
+     "so": "",
+     "don_vi": "°C"
+    },
+    {
+     "ten": "chuan",
+     "trich": "khi chuẩn là 150 °C",
+     "so": "",
+     "don_vi": "°C"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C08",
+  "s": 1.9,
+  "in": 756,
+  "out": 79,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "chenh_lech",
+   "bien": [
+    {
+     "ten": "a",
+     "trich": "2 bar",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "b",
+     "trich": "215 kPa",
+     "so": "",
+     "don_vi": "kPa"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C10",
+  "s": 2.58,
+  "in": 769,
+  "out": 136,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "trung_binh",
+   "bien": [
+    {
+     "ten": "x",
+     "trich": "40,02",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "x",
+     "trich": "40,05",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "x",
+     "trich": "39,98",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "x",
+     "trich": "40,07",
+     "so": "",
+     "don_vi": "bar"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C12",
+  "s": 2.14,
+  "in": 766,
+  "out": 105,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "trung_binh",
+   "bien": [
+    {
+     "ten": "x",
+     "trich": "101",
+     "so": "",
+     "don_vi": "kPa"
+    },
+    {
+     "ten": "x",
+     "trich": "102",
+     "so": "",
+     "don_vi": "kPa"
+    },
+    {
+     "ten": "x",
+     "trich": "104",
+     "so": "",
+     "don_vi": "kPa"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C15",
+  "s": 1.86,
+  "in": 767,
+  "out": 84,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "phan_tram",
+   "bien": [
+    {
+     "ten": "ti_le",
+     "trich": "±1,6 %",
+     "so": "",
+     "don_vi": "%"
+    },
+    {
+     "ten": "gia_tri",
+     "trich": "0 đến 250 bar",
+     "so": "",
+     "don_vi": "bar"
+    }
+   ]
+  }
+ },
+ {
+  "id": "V02",
+  "s": 1.82,
+  "in": 759,
+  "out": 85,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "van_an_toan",
+   "bien": [
+    {
+     "ten": "pm",
+     "trich": "áp suất mở van 4,2 bar",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "pcd",
+     "trich": "Pcd 4 bar",
+     "so": "",
+     "don_vi": "bar"
+    }
+   ]
+  }
+ },
+ {
+  "id": "V04",
+  "s": 1.8,
+  "in": 761,
+  "out": 84,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "van_an_toan",
+   "bien": [
+    {
+     "ten": "pm",
+     "trich": "1,63 MPa",
+     "so": "",
+     "don_vi": "MPa"
+    },
+    {
+     "ten": "pcd",
+     "trich": "1,6 MPa",
+     "so": "",
+     "don_vi": "MPa"
+    }
+   ]
+  }
+ },
+ {
+  "id": "T01",
+  "s": 2.09,
+  "in": 764,
+  "out": 97,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "tut_ap_ban",
+   "bien": [
+    {
+     "ten": "p_max",
+     "trich": "Bàn tạo áp làm việc tối đa 600 bar",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "tut",
+     "trich": "sau 5 phút tụt 28 bar",
+     "so": "",
+     "don_vi": "bar"
+    }
+   ]
+  }
+ },
+ {
+  "id": "U04",
+  "s": 1.8,
+  "in": 752,
+  "out": 83,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "doi_don_vi",
+   "bien": [
+    {
+     "ten": "x",
+     "trich": "1013,25 mbar",
+     "so": "",
+     "don_vi": "mbar"
+    },
+    {
+     "ten": "dich",
+     "trich": "kPa",
+     "so": "",
+     "don_vi": "kPa"
+    }
+   ]
+  }
+ },
+ {
+  "id": "U06",
+  "s": 1.73,
+  "in": 745,
+  "out": 79,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "doi_don_vi",
+   "bien": [
+    {
+     "ten": "x",
+     "trich": "5 kg/cm2",
+     "so": "",
+     "don_vi": "kg/cm2"
+    },
+    {
+     "ten": "dich",
+     "trich": "kPa",
+     "so": "",
+     "don_vi": "kPa"
+    }
+   ]
+  }
+ },
+ {
+  "id": "U12",
+  "s": 1.74,
+  "in": 747,
+  "out": 78,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "doi_don_vi",
+   "bien": [
+    {
+     "ten": "x",
+     "trich": "1500 r/min",
+     "so": "",
+     "don_vi": "r/min"
+    },
+    {
+     "ten": "dich",
+     "trich": "Hz",
+     "so": "",
+     "don_vi": "Hz"
+    }
+   ]
+  }
+ },
+ {
+  "id": "D07",
+  "s": 2.8,
+  "in": 814,
+  "out": 149,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "sai_so_nhiet_do_158",
+   "bien": [
+    {
+     "ten": "tk",
+     "trich": "150,6; 150,7; 150,8",
+     "so": "",
+     "don_vi": "°C"
+    },
+    {
+     "ten": "tch",
+     "trich": "150,1; 150,2; 150,0",
+     "so": "",
+     "don_vi": "°C"
+    },
+    {
+     "ten": "dch",
+     "trich": "0,1",
+     "so": "0,1",
+     "don_vi": "°C"
+    }
+   ]
+  }
+ },
+ {
+  "id": "D09",
+  "s": 1.84,
+  "in": 773,
+  "out": 83,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "ap_ke_1016",
+   "bien": [
+    {
+     "ten": "pk",
+     "trich": "40,15 bar",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "pc",
+     "trich": "40 bar",
+     "so": "",
+     "don_vi": "bar"
+    }
+   ]
+  }
+ },
+ {
+  "id": "D11",
+  "s": 2.61,
+  "in": 780,
+  "out": 141,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "cot_chat_long",
+   "bien": [
+    {
+     "ten": "rho",
+     "trich": "Dầu khối lượng riêng 870 kg/m3",
+     "so": "",
+     "don_vi": "kg/m3"
+    },
+    {
+     "ten": "g",
+     "trich": "g = 9,787 m/s2",
+     "so": "9,787",
+     "don_vi": "m/s2"
+    },
+    {
+     "ten": "h",
+     "trich": "chuẩn và áp kế lệch nhau 0,2 m",
+     "so": "0,2",
+     "don_vi": "m"
+    }
+   ]
+  }
+ },
+ {
+  "id": "D22",
+  "s": 2.51,
+  "in": 791,
+  "out": 118,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "ap_suat_noi_do",
+   "bien": [
+    {
+     "ten": "p0",
+     "trich": "100 bar",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "gd",
+     "trich": "9,787",
+     "so": "",
+     "don_vi": ""
+    },
+    {
+     "ten": "g0",
+     "trich": "9,80665 m/s2",
+     "so": "",
+     "don_vi": "m/s2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "F01",
+  "s": 1.82,
+  "in": 767,
+  "out": 85,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": false,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "phan_tram",
+   "bien": [
+    {
+     "ten": "so_chi",
+     "trich": "1 000,8 bar",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "chuan",
+     "trich": "1 000 bar",
+     "so": "",
+     "don_vi": "bar"
+    }
+   ]
+  }
+ },
+ {
+  "id": "F06",
+  "s": 2.33,
+  "in": 759,
+  "out": 114,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "trung_binh",
+   "bien": [
+    {
+     "ten": "x",
+     "trich": "0,125mm",
+     "so": "",
+     "don_vi": "mm"
+    },
+    {
+     "ten": "x",
+     "trich": "0,127mm",
+     "so": "",
+     "don_vi": "mm"
+    },
+    {
+     "ten": "x",
+     "trich": "0,126mm",
+     "so": "",
+     "don_vi": "mm"
+    }
+   ]
+  }
+ },
+ {
+  "id": "F10",
+  "s": 1.92,
+  "in": 765,
+  "out": 84,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": false,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "phan_tram",
+   "bien": [
+    {
+     "ten": "so_chi",
+     "trich": "5,000 35",
+     "so": "",
+     "don_vi": "kg"
+    },
+    {
+     "ten": "chuan",
+     "trich": "5kg",
+     "so": "",
+     "don_vi": "kg"
+    }
+   ]
+  }
+ },
+ {
+  "id": "M01",
+  "s": 0.94,
+  "in": 744,
+  "out": 28,
+  "json": true,
+  "loai_ok": false,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": true,
+  "d": {
+   "loai": "ngoai_danh_muc",
+   "phep": "van_an_toan",
+   "bien": []
+  }
+ },
+ {
+  "id": "M03",
+  "s": 2.0,
+  "in": 754,
+  "out": 90,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "tut_ap_ban",
+   "bien": [
+    {
+     "ten": "p_max",
+     "trich": "Bàn tạo áp",
+     "so": "",
+     "don_vi": "bar"
+    },
+    {
+     "ten": "tut",
+     "trich": "tụt 12 bar sau 5 phút",
+     "so": "",
+     "don_vi": "bar"
+    }
+   ]
+  }
+ },
+ {
+  "id": "M05",
+  "s": 1.54,
+  "in": 751,
+  "out": 55,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": false,
+  "phep_ok": true,
+  "bien_ok": false,
+  "d": {
+   "loai": "tinh",
+   "phep": "cot_chat_long",
+   "bien": [
+    {
+     "ten": "rho",
+     "trich": "870 kg/m3",
+     "so": "}",
+     "don_vi": "kg/m3"
+    }
+   ]
+  }
+ },
+ {
+  "id": "R01",
+  "s": 1.91,
+  "in": 768,
+  "out": 92,
+  "json": true,
+  "loai_ok": false,
+  "verbatim": true,
+  "d": {
+   "loai": "tinh",
+   "phep": "sai_so",
+   "bien": [
+    {
+     "ten": "so_chi",
+     "trich": "Cờ lê lực đọc 102 N.m",
+     "so": "",
+     "don_vi": "N.m"
+    },
+    {
+     "ten": "chuan",
+     "trich": "chuẩn 100 N.m",
+     "so": "",
+     "don_vi": "N.m"
+    }
+   ]
+  }
+ },
+ {
+  "id": "R05",
+  "s": 1.11,
+  "in": 759,
+  "out": 26,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "d": {
+   "loai": "ngoai_danh_muc",
+   "phep": "khong",
+   "bien": []
+  }
+ },
+ {
+  "id": "R07",
+  "s": 1.08,
+  "in": 752,
+  "out": 26,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "d": {
+   "loai": "ngoai_danh_muc",
+   "phep": "khong",
+   "bien": []
+  }
+ },
+ {
+  "id": "P01",
+  "s": 1.86,
+  "in": 758,
+  "out": 81,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": false,
+  "d": {
+   "loai": "tra_cuu",
+   "phep": "ap_ke_1016",
+   "bien": [
+    {
+     "ten": "pk",
+     "trich": "số đọc áp kế cần kiểm",
+     "so": "",
+     "don_vi": ""
+    },
+    {
+     "ten": "pc",
+     "trich": "áp suất chuẩn",
+     "so": "",
+     "don_vi": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "P07",
+  "s": 0.98,
+  "in": 757,
+  "out": 25,
+  "json": true,
+  "loai_ok": true,
+  "verbatim": true,
+  "d": {
+   "loai": "tra_cuu",
+   "phep": "van_an_toan",
+   "bien": []
+  }
+ }
+]
