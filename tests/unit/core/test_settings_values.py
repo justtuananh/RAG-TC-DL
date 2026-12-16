@@ -14,6 +14,7 @@ def test_defaults_eval_depends_on():
     assert s.retrieval.rerank_pool == 60
     assert s.llm.chat.history_turns == 3
     assert s.llm.chat.num_ctx == 8192
+    assert s.intent_model.enabled is False  # bộ phân loại Quyet mặc định tắt
 
 
 def test_context_budget_formula_and_bounds():

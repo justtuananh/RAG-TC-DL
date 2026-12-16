@@ -2,7 +2,7 @@
 
 Historical snapshot at commitf20fe2d3. See [continuation report](accuracy95-continuation-report.md) for subsequent observed progress.
 
-Branch: `fix/accuracy95`, based on T12 `d53ae236`. Candidate code lives at `/home/hiennt/stg/accuracy95-work`. No merge, push or production deployment was performed. Only the isolated API on port18081 was restarted for this final round.
+Branch: `fix/accuracy95`, based on T12 `d53ae236`. Candidate code lives at `<worktree>/accuracy95-work`. No merge, push or production deployment was performed. Only the isolated API on port18081 was restarted for this final round.
 
 ## Scope and measurement limits
 
@@ -32,7 +32,7 @@ r6 reruns only D05 and D13:
 - D05: **correct (local author grading)**. States replacement of dirty/contaminated fluid and includes the manufacturer-equivalent-fluid CHÚ THÍCH.
 - D13: **partial (local author grading)**. Full relevant table is present, and ±10s now correctly carries its measurement-error introduction. Still does not explicitly select3min for accuracy0.02/5MPa and requests clarification. It is not counted as fixed.
 
-Remaining noncalculation failures need further retrieval/selection work rather than more arbitrary threshold changes: B02, B04, B14, B18, D13, G06, G09, G11, G18. Ten calculation failures (E02,E06,E07,E11,E15,E17,E18,E19,Q48,Q52) remain behind formula approval. Isolated registry status counts: {'pending_review': 180}. No formulas were approved or approval safeguards bypassed. Expert preparation remains at `/home/hiennt/projects/aime-eval/DUYET_CONG_THUC_NHOM_E.md`.
+Remaining noncalculation failures need further retrieval/selection work rather than more arbitrary threshold changes: B02, B04, B14, B18, D13, G06, G09, G11, G18. Ten calculation failures (E02,E06,E07,E11,E15,E17,E18,E19,Q48,Q52) remain behind formula approval. Isolated registry status counts: {'pending_review': 180}. No formulas were approved or approval safeguards bypassed. Expert preparation remains at `<aime-eval>/DUYET_CONG_THUC_NHOM_E.md`.
 
 The refusal fallback can replace an initially streamed refusal in the final done answer; raw r6 preserves both fields for review. This final round grades the final answer consistently with the existing benchmark.
 
@@ -56,4 +56,4 @@ Unchanged SHA256 values, verified against baseline:
 - split.json: `25ce73b0e578c56f7f1d3eadfdc57384227ce8d5b2fb2e8bbfd335ffa1be46ed`
 - score.py: `cdd54e9daf59651dacfd66445195ab855d2e452bd597b36a9c80622b54e4e1a0`
 
-Artifacts under `/home/hiennt/projects/aime-eval/vong_fix/rounds/`: r1/r3/r4 retain raw runs and prior independent labels; r5 preserves the rejected variant; r6 contains input.json, run.jsonl and explicitly labelled labels-local.json; accuracy95-design contains failure-ledger.json, unit-final.log, unit-final.xml and this report. The benchmark labels/scorer/gold were not modified.
+Artifacts under `<aime-eval>/vong_fix/rounds/`: r1/r3/r4 retain raw runs and prior independent labels; r5 preserves the rejected variant; r6 contains input.json, run.jsonl and explicitly labelled labels-local.json; accuracy95-design contains failure-ledger.json, unit-final.log, unit-final.xml and this report. The benchmark labels/scorer/gold were not modified.

@@ -25,7 +25,7 @@
 - Không loại "truong hop" khỏi nhánh mục đích: "QTKĐ 1.061:2021 áp dụng cho những trường hợp kiểm định nào?" được trả đúng bằng Phạm vi áp dụng.
 - Chuỗi hiển thị/comment miền nghiệp vụ bằng tiếng Việt.
 - Test backend chạy trong Docker (Python host 3.10 quá cũ):
-  `docker run --rm -v /home/hiennt/projects/RAG-TC-DL:/src:ro -w /src --entrypoint sh qtkd-app:local -c "pip install -q -r requirements-dev.txt; python -m pytest <đường dẫn> -p no:cacheprovider"`
+  `docker run --rm -v <repo>:/src:ro -w /src --entrypoint sh qtkd-app:local -c "pip install -q -r requirements-dev.txt; python -m pytest <đường dẫn> -p no:cacheprovider"`
 - Làm trên nhánh `fix/nhanh-nhanh-bat-nham` tách từ `main`.
 
 ## Review Focus

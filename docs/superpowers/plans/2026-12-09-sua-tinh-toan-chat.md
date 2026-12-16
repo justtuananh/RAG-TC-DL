@@ -33,7 +33,7 @@ Kèm theo là bộ test hồi quy ở mức module và mức `chat_stream`, rồ
 - Lệnh test (repo mount chỉ đọc), dùng ở mọi bước "Run":
   `docker run --rm -v "$PWD":/src:ro -w /src --entrypoint sh qtkd-app:local -c "pip install -q -r requirements-dev.txt; python -m pytest -p no:cacheprovider -q <đường dẫn test>"`
   Lệnh này gọi tắt là `DTEST <đường dẫn test>`.
-- Làm trong worktree `/home/hiennt/stg/tinh-toan-chat`, nhánh `fix/tinh-toan-chat` tách từ `origin/main` (a0c0b1b7). Chạy `DTEST` từ thư mục worktree. Không commit `test-case/`, `build/`, `TC_DL/`.
+- Làm trong worktree `<worktree>/tinh-toan-chat`, nhánh `fix/tinh-toan-chat` tách từ `origin/main` (a0c0b1b7). Chạy `DTEST` từ thư mục worktree. Không commit `test-case/`, `build/`, `TC_DL/`.
 
 ## Review Focus
 

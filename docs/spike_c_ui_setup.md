@@ -83,7 +83,7 @@ curl http://localhost:11434/v1/embeddings \
 ### 3.1 Clone
 
 ```bash
-cd /Users/mac/Desktop/AI4TA
+cd ~/AI4TA
 git clone https://github.com/Cinnamon/kotaemon.git
 cd kotaemon
 ```
@@ -102,7 +102,7 @@ cd kotaemon
 ### 3.3 Cài dependencies
 
 ```bash
-cd /Users/mac/Desktop/AI4TA/kotaemon
+cd ~/AI4TA/kotaemon
 uv sync --python 3.10
 # Tạo .venv với Python 3.10, cài toàn bộ deps (~5-10 phút lần đầu)
 ```
@@ -111,7 +111,7 @@ Deps quan trọng được cài: `gradio==4.39.0`, `chromadb`, `lancedb`, `llama
 
 ### 3.4 Tạo file .env
 
-Tạo `/Users/mac/Desktop/AI4TA/kotaemon/.env` (từ `.env.example`):
+Tạo `~/AI4TA/kotaemon/.env` (từ `.env.example`):
 
 ```bash
 # Bắt buộc: Local Ollama LLM
@@ -130,7 +130,7 @@ OPENAI_API_KEY=sk-dummy-key-not-used
 ### 3.5 Khởi động
 
 ```bash
-cd /Users/mac/Desktop/AI4TA/kotaemon
+cd ~/AI4TA/kotaemon
 source .venv/bin/activate   # hoặc dùng uv run
 python app.py
 ```

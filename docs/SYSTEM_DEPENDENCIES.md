@@ -15,7 +15,8 @@ SQLite, Decimal và AST dùng thư viện chuẩn, không thêm database server 
 
 ## Bộ phân loại câu hỏi Quyet-Small
 
-Runtime chạy Quyet trên CPU: torch bản CPU (`2.15.0`, index `download.pytorch.org/whl/cpu`) rồi `requirements-quyet.txt` (`quyet==1.2.0`, kéo theo `transformers`, `safetensors`).
+Bộ phân loại **tắt mặc định** (`intent_model.enabled: ${QUYET_ENABLED:-false}`); không cần mô hình hay gói `quyet` cho cấu hình chuẩn.
+Khi bật `QUYET_ENABLED=true`, runtime chạy Quyet trên CPU: torch bản CPU (`2.15.0`, index `download.pytorch.org/whl/cpu`) rồi `requirements-quyet.txt` (`quyet==1.2.0`, kéo theo `transformers`, `safetensors`).
 Image API cài đúng hai bước này; trọng số đã fine-tune không nằm trong image mà mount từ `./models` (`paths.intent_model_dir`, `QUYET_MODEL_DIR`).
 Thiếu gói hoặc thiếu thư mục mô hình thì `query/intent_model.py` tự tắt và ghi một cảnh báo; chat chạy như cũ.
 
@@ -41,7 +42,7 @@ Python lock được resolve trên Linux/Python3.12; không tuyên bố đã ki�
 
 ## Dữ liệu cần sao lưu
 
-Sao lưu cùng lúc `TC_DL/`, `build/spike_a/`, `models/quyet-qtkd/` (hoặc huấn luyện lại) và thư mục registry trên host (`FORMULA_REGISTRY_DIR`, mặc định `.formula-registry/`). Dừng API trước khi sao chép nguồn và SQLite để tránh lấy hai thời điểm khác nhau; khởi động lại sau sao lưu. Không dùng bản DB test tạm thay DB thật.
+Sao lưu cùng lúc `TC_DL/`, `build/spike_a/`, `models/quyet-qtkd/` (tuỳ chọn, nếu dùng bộ phân loại) và thư mục registry trên host (`FORMULA_REGISTRY_DIR`, mặc định `.formula-registry/`). Dừng API trước khi sao chép nguồn và SQLite để tránh lấy hai thời điểm khác nhau; khởi động lại sau sao lưu. Không dùng bản DB test tạm thay DB thật.
 
 `FORMULA_REGISTRY_DB` trong container luôn trỏ `/app/.formula-registry/registry.sqlite3`; biến `.env` cho host là `FORMULA_REGISTRY_DIR`. Đổi host directory phải di chuyển DB hiện có có chủ đích, nếu không sẽ mở registry trống. Đường dẫn nguồn nằm trong repo lưu tương đối, nguồn ngoài repo cần giữ đường dẫn hoặc tạo lại nháp từ nguồn mới.
 

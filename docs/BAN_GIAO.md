@@ -64,7 +64,7 @@ Sau đó quản trị tạo tiếp tài khoản `viewer`/`admin` trong tab "Qu�
 | Chỉ mục Qdrant `qdrant_storage/` | bind mount | **Có** | `make reindex` (≈ 3 phút trên GPU, cần embedding chạy), hoặc nạp snapshot trong gói |
 | CSDL PostgreSQL (volume `postgres_storage`): sổ tài liệu, số QTKĐ, bảng tri thức đã duyệt (30 dòng duyệt, 3 nháp), tóm tắt đã duyệt, danh mục | volume Docker | **Một phần**: `make db-upgrade` tạo bảng rỗng; `make migrate-documents`, `make seed-knowledge`, `python scripts/kb_import.py config/kb/*.json` nạp lại bản **nháp**; **trạng thái đã duyệt phải lấy từ gói** | Gói `postgres.dump` (đã bỏ tài khoản và nhật ký) |
 | Sổ công thức `.formula-registry/registry.sqlite3` (195 bản ghi; công thức đã duyệt) | bind mount | **Không** (duyệt là việc của người) | Gói. Phải nạp cùng lúc với CSDL (cùng id tài liệu) |
-| Mô hình phân loại `models/quyet-qtkd/` (~1,3 GB) | bind mount, `.gitignore` | Huấn luyện lại được | **Gói không có**: máy bên giao hiện không còn thư mục này. Tùy chọn; thiếu thì chat chạy như cũ, chỉ không có bước phân loại (README, mục "Phân loại câu hỏi") |
+| Mô hình phân loại `models/quyet-qtkd/` (~1,3 GB) | bind mount, `.gitignore` | Huấn luyện lại được | **Gói không có** và bước phân loại **tắt mặc định** (`QUYET_ENABLED=false`); không cần mô hình. Muốn bật thì xem README, mục "Phân loại câu hỏi" |
 | Model chat Ollama `qwen3.5:9b-iq4xs-text` (~6 GB) | volume `ollama_data` | Có | lệnh ở mục 2 (cần mạng) |
 | Trọng số bge-m3, bge-reranker | nằm trong image | Có | `docker compose build` (cần mạng lần đầu) |
 | `approval_copies/` (bản cứng phê duyệt), `registry_sources/` (file danh mục 877) | bind mount | Không | Gói, nếu bên giao có dùng (hiện rỗng) |
@@ -109,7 +109,7 @@ Bộ kiểm hồi quy không cần dịch vụ: `make check` (cần `.venv-dev`,
 | `KB_ENABLED` | `false` | Bảng tri thức trả lời trước RAG. Cổng nghiệm thu đạt trên 30 dòng đã duyệt (0 khớp nhầm, `docs/experiments/2026-12-14-kb-gate.md`) nhưng chưa bật cho người dùng |
 | `CALC_PHIEU_ENABLED` | `false` | **Phiếu tính TẮT.** Còn chưa đạt chỉ tiêu (mục 9) |
 | `CALC_EXTENDED_UNITS` | `false` | Đổi đơn vị mở rộng (psi, mbar, °F, r/min). Chỉ bật cùng phiếu tính |
-| `QUYET_ENABLED` | `true` | Phân loại câu hỏi; tự tắt nếu thiếu `models/quyet-qtkd/` |
+| `QUYET_ENABLED` | `false` | **Bước phân loại câu hỏi TẮT.** Không kèm `models/quyet-qtkd/`; chỉ bật `true` khi có mô hình |
 | `NUMBER_CHECK_PAIR_MODE` | `warn` | Kiểm số-đơn vị trong câu trả lời: chỉ ghi log |
 | `APP_ENV` | `production` (do `init_env.sh` đặt) | Production bắt buộc `JWT_SECRET_KEY` ≥ 32 byte và mật khẩu CSDL khác mặc định |
 
@@ -118,8 +118,8 @@ Nhánh "model quyết định" của bên giao chưa merge và **không có** tr
 ## 8. Sao lưu và khôi phục
 
 Sao lưu = chạy lại `scripts/handover/export.sh` (cùng gói, dùng được làm bản sao lưu định kỳ; **không** chứa tài khoản nên khôi phục xong phải tạo lại tài khoản).
-Cần sao lưu đầy đủ kể cả tài khoản: dùng `scripts/backup_system.sh` (xem `docs/BACKUP_OPERATION.md`; script ghi cứng đường dẫn máy của bên giao, sửa dòng `cd` và tên container trước khi dùng).
-Thứ cần giữ: CSDL, `.formula-registry/`, `TC_DL/`, `build/spike_a/`, `approval_copies/`, `registry_sources/`, `.env` (cất riêng, có mật khẩu), `models/quyet-qtkd/`.
+Cần sao lưu đầy đủ kể cả tài khoản: dùng `scripts/backup_system.sh` (xem `docs/BACKUP_OPERATION.md`; script tự lấy thư mục repo theo vị trí của chính nó, sửa tên container `qtkd-postgres` trước khi dùng nếu khác).
+Thứ cần giữ: CSDL, `.formula-registry/`, `TC_DL/`, `build/spike_a/`, `approval_copies/`, `registry_sources/`, `.env` (cất riêng, có mật khẩu), và `models/quyet-qtkd/` nếu dùng bộ phân loại (tuỳ chọn).
 
 Khôi phục lên máy mới: làm lại mục 2, rồi `import.sh` với gói mới nhất (mục 5). Trước khi mở lại cho người dùng, chạy `smoke.sh`.
 Nâng cấp mã: `git pull --rebase --autostash` (sau khi nạp gói, `git status` báo vài tệp dữ liệu trong `TC_DL/` và `build/spike_a/` khác bản trong git: đó là dữ liệu của bên giao, đừng `git checkout` chúng), rồi `docker compose up -d --build` và `make db-upgrade`; dữ liệu nằm trong volume/bind mount nên được giữ.
@@ -144,7 +144,7 @@ Giới hạn:
 - Prompt vượt `num_ctx` 8192 thì Ollama cắt: hội thoại dài làm câu trả lời cụt; mở hội thoại mới.
 - Tính toán theo công thức tài liệu chỉ chạy với công thức **đã duyệt**; bản cài mới từ gói có 195 bản ghi (đa số chờ duyệt).
 - Hỏi về van điều áp, van xả của áp kế pít tông, chu kỳ nhiều thiết bị cùng tên có thể trả sai thiết bị (ghi trong `2026-12-14-kb-trial.md`).
-- Mô hình phân loại câu hỏi không kèm gói (mục 4).
+- Bước phân loại câu hỏi tắt mặc định và không kèm mô hình trong gói (mục 4, 7).
 - Chưa thử khôi phục đồng bộ toàn hệ thống trên máy tách biệt cho `backup_system.sh`; `export.sh`/`import.sh` đã thử trên bản clone sạch (2026-12-16): nạp gói, 2494 điểm Qdrant, 17 tài liệu, 195 công thức, truy hồi và một câu hỏi đáp không LLM đều đạt. Phần LLM (Ollama) và GPU **chưa thử trong lượt này** (máy thử hết VRAM, embedding/reranker chạy CPU); phần đó dựa trên số đo ở `docs/GPU_8GB.md`.
 - Windows native có bộ cài riêng (`windows/`), không thuộc phạm vi tài liệu này.
 
