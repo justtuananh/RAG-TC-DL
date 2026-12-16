@@ -1,6 +1,6 @@
 # Accuracy95 continuation: evidence preserved through ranking
 
-2026-11-06. Worktree `/home/hiennt/stg/accuracy95-work`, branch `fix/accuracy95`, continuation after `f20fe2d3`. No merge, push, production deployment, shared service restart or formula approval was performed. Only the isolated API on18081 was restarted.
+2026-11-06. Worktree `<worktree>/accuracy95-work`, branch `fix/accuracy95`, continuation after `f20fe2d3`. No merge, push, production deployment, shared service restart or formula approval was performed. Only the isolated API on18081 was restarted.
 
 ## Observed progress
 
@@ -43,7 +43,7 @@ Latency observations apply only to the newly tested failed subsets:
 
 ## Artifacts
 
-All paths are under `/home/hiennt/projects/aime-eval/vong_fix/rounds/`:
+All paths are under `<aime-eval>/vong_fix/rounds/`:
 
 - `accuracy95-failures-r7` through `accuracy95-failures-r10`: input.json, filtered gold, raw run.jsonl and labels-independent-root.json.
 - `accuracy95-design/trace-next.json`: diagnostic retrieval/confidence/evidence scores for5stillfailedquestions; no full benchmark inference.

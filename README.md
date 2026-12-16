@@ -5,7 +5,7 @@ Trợ lý tra cứu quy trình kiểm định (QTKĐ) bằng tiếng Việt, ch�
 - **Hỏi đáp:** trả lời kèm trích dẫn nguồn, công thức hiển thị đúng như tài liệu gốc.
 - **Tính toán:** chỉ dùng công thức đã được quản trị phê duyệt. LLM không tự tạo phép tính.
 - **Tài liệu:** tải lên `.docx`, `.doc`, `.pdf`; công thức MathType / Equation Editor được bóc thành LaTeX.
-- **Phân loại câu hỏi:** mô hình Quyet-Small đã fine-tune xếp câu hỏi vào nhóm dữ liệu cần tra (văn bản, danh mục, tài liệu thiết bị, tính toán) trước khi tìm kiếm.
+- **Phân loại câu hỏi (tuỳ chọn):** mô hình Quyet-Small đã fine-tune xếp câu hỏi vào nhóm dữ liệu cần tra (văn bản, danh mục, tài liệu thiết bị, tính toán) trước khi tìm kiếm; **tắt mặc định** (`QUYET_ENABLED=false`).
 
 Lần cài đầu cần mạng để tải thư viện và model; sau đó vận hành offline.
 Windows không dùng Docker: xem [`windows/HUONG-DAN-CAI-DAT.md`](windows/HUONG-DAN-CAI-DAT.md).
@@ -20,7 +20,7 @@ Windows không dùng Docker: xem [`windows/HUONG-DAN-CAI-DAT.md`](windows/HUONG-
 | Embedding (`bge-m3`, GPU) / Reranker (`bge-reranker-v2-m3`, GPU) | 8010 / 8011 | Truy hồi |
 | Qdrant | 6333 (chỉ local) | Vector store |
 | PostgreSQL | 5432 | Tài khoản, tài liệu, số QTKĐ |
-| Quyet-Small (trong API, CPU) | - | Phân loại câu hỏi; trọng số ở `models/quyet-qtkd/` |
+| Quyet-Small (trong API, CPU, tuỳ chọn) | - | Phân loại câu hỏi; **tắt mặc định**, trọng số ở `models/quyet-qtkd/` |
 
 Mọi tham số nằm trong `config/settings.yaml`; biến trong `.env` ghi đè theo mẫu `${TÊN:-mặc_định}`.
 
@@ -44,9 +44,9 @@ docker compose exec api python scripts/create_admin.py      # tài khoản quả
 tải `hf.co/unsloth/Qwen3.5-9B-GGUF:IQ4_XS`, chỉ giữ trọng số (bỏ projector đọc ảnh, bớt ~1,1 GB VRAM) và tạo `qwen3.5:9b-iq4xs-text`.
 Bỏ bước này cũng được: healthcheck của service `ollama` tự chạy script đó ở lần khởi động đầu (cần mạng; tối đa vài phút tới 10 phút).
 
-Bộ phân loại câu hỏi cần thư mục `models/quyet-qtkd/` (~1,3 GB, không có trong git), được mount vào API.
-Chép thư mục này từ máy đã huấn luyện, hoặc tự huấn luyện (mục "Phân loại câu hỏi" bên dưới), rồi `docker compose restart api`.
-Thiếu thư mục thì chat vẫn chạy, chỉ không có bước phân loại.
+Bộ phân loại câu hỏi **tắt mặc định** (`QUYET_ENABLED=false`) và không kèm mô hình; chat chạy bình thường.
+Muốn bật: có thư mục `models/quyet-qtkd/` (~1,3 GB, không có trong git, mount vào API), chép từ máy đã huấn luyện hoặc tự huấn luyện (mục "Phân loại câu hỏi" bên dưới), đặt `QUYET_ENABLED=true` trong `.env`, rồi `docker compose restart api`.
+Thiếu thư mục hoặc gói `quyet` thì bước phân loại tự tắt, chat vẫn chạy như cũ.
 
 Mở http://localhost:3000 và đăng nhập.
 
@@ -66,8 +66,9 @@ Cờ tính năng (đều **tắt** mặc định, đặt `true` trong `.env` r�
 | `KB_ENABLED` | Bảng tri thức đã duyệt trả lời trước RAG. Chỉ bật khi `make kb-eval` đạt 0 khớp nhầm |
 | `CALC_PHIEU_ENABLED` | Phiếu tính trong chat (`query/phieu/`) |
 | `CALC_EXTENDED_UNITS` | Quy đổi đơn vị mở rộng (psi, mbar, °F, r/min...) |
+| `QUYET_ENABLED` | Bộ phân loại câu hỏi Quyet-Small (cần `models/quyet-qtkd/`); **tắt mặc định** |
 
-Các biến khác (`AUTH_ENABLED` mặc định `true`, `QUYET_ENABLED` mặc định `true`, `NUMBER_CHECK_PAIR_MODE` mặc định `warn`) xem `.env.example` và `config/settings.yaml`.
+Các biến khác (`AUTH_ENABLED` mặc định `true`, `NUMBER_CHECK_PAIR_MODE` mặc định `warn`) xem `.env.example` và `config/settings.yaml`.
 
 Máy không có GPU NVIDIA: chạy Ollama native, đặt `OLLAMA_URL=http://host.docker.internal:11434/v1/chat/completions` (API tự chuyển sang `/api/chat`), bỏ khối `deploy.resources` trong `docker-compose.yml`. Embedding và reranker tự về CPU khi thiếu VRAM, nhưng chấm lại 60 ứng viên trên CPU chậm (~54 s mỗi câu).
 
@@ -107,9 +108,10 @@ Tài liệu → chọn DOCX → **Công thức và phê duyệt**.
 Sửa định nghĩa thu hồi phê duyệt; đổi hoặc xoá tài liệu nguồn làm công thức hết hiệu lực.
 Nhật ký duyệt không thay thế phê duyệt chuyên môn.
 
-## Phân loại câu hỏi (Quyet-Small)
+## Phân loại câu hỏi (Quyet-Small, tuỳ chọn — tắt mặc định)
 
-Trước khi tìm kiếm, API cho mô hình Quyet-Small (328M tham số, chạy CPU, khoảng 1 giây/câu) phân loại câu hỏi theo hai tầng.
+Mặc định `QUYET_ENABLED=false` và không kèm mô hình; bật bằng `QUYET_ENABLED=true` khi đã có `models/quyet-qtkd/`.
+Khi bật, trước khi tìm kiếm, API cho mô hình Quyet-Small (328M tham số, chạy CPU, khoảng 1 giây/câu) phân loại câu hỏi theo hai tầng.
 Mô hình chỉ chọn nhãn trong danh sách cố định, không sinh văn bản và không đưa ra kết luận đạt/không đạt.
 
 | Nhóm (tầng 1) | Dữ liệu cần tra | Dạng câu hỏi (tầng 2) |
@@ -121,7 +123,7 @@ Mô hình chỉ chọn nhãn trong danh sách cố định, không sinh văn b�
 | `khac` | Ngoài lĩnh vực | - |
 
 Hiện kết quả phân loại dùng để chặn một lỗi: câu hỏi `van_ban` hoặc `tinh_toan` có độ tin cậy từ `intent_model.min_confidence` (0,6) không bị danh mục 877 trả lời thay.
-Nhãn, mô tả và ngưỡng nằm trong `intent_model:` của `config/settings.yaml`; tắt bằng `QUYET_ENABLED=false`.
+Nhãn, mô tả và ngưỡng nằm trong `intent_model:` của `config/settings.yaml`; bật bằng `QUYET_ENABLED=true` (mặc định tắt).
 Đổi nhãn hoặc mô tả thì phải huấn luyện lại.
 
 Kết quả hiện tại trên bộ chấm giữ riêng 173 câu (68 câu kiểm định viên + câu tự soạn, không dùng để huấn luyện):
@@ -154,7 +156,7 @@ Mô hình gốc `chinhnc/Quyet-1.0-Small` theo giấy phép Apache-2.0: giữ `L
 | `make rebuild` | Build lại sạch |
 | `make index` / `make reindex` | Index Markdown trong `build/spike_a/` vào Qdrant |
 
-Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công thức), `qdrant_storage/`, `build/spike_a/`, volume `postgres_storage`, `models/quyet-qtkd/` (hoặc huấn luyện lại).
+Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công thức), `qdrant_storage/`, `build/spike_a/`, volume `postgres_storage`, và `models/quyet-qtkd/` nếu dùng bộ phân loại (tuỳ chọn).
 
 | Lỗi | Xử lý |
 |---|---|
@@ -166,7 +168,7 @@ Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công t
 | Log `embedding chạy CPU` / `reranker chạy CPU` | Không đủ VRAM trống lúc nạp (ngưỡng 1536 MiB): đóng tiến trình khác dùng GPU rồi khởi động lại service, hoặc chọn phương án nhỏ hơn trong `docs/GPU_8GB.md` |
 | `.env` cũ còn `OLLAMA_MODEL=qwen2.5:7b-instruct` | Giá trị trong `.env` thắng mặc định: xoá dòng đó rồi `make pull-model` |
 | Câu trả lời cụt hoặc mất nguồn khi hội thoại dài | Prompt vượt `num_ctx` 8192 thì Ollama cắt; mở hội thoại mới |
-| Log `Không nạp được mô hình phân loại câu hỏi Quyet` | Thiếu `models/quyet-qtkd/` hoặc gói `quyet`; chat vẫn chạy, chép mô hình vào rồi khởi động lại API |
+| Log `Không nạp được mô hình phân loại câu hỏi Quyet` (chỉ khi bật `QUYET_ENABLED=true`) | Thiếu `models/quyet-qtkd/` hoặc gói `quyet`; chat vẫn chạy, chép mô hình vào rồi khởi động lại API (hoặc để `QUYET_ENABLED=false`) |
 | Huấn luyện chạy rất chậm, GPU 0% | Đang dùng torch CPU: chạy bằng `.venv-train`, kiểm tra `torch.cuda.is_available()` |
 
 ## Phát triển
@@ -175,7 +177,7 @@ Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công t
 python3.12 -m venv .venv-dev
 .venv-dev/bin/python -m pip install -r requirements-app.txt -r requirements-dev.txt
 .venv-dev/bin/python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-.venv-dev/bin/python -m pip install -r requirements-quyet.txt   # bộ phân loại câu hỏi (tùy chọn)
+.venv-dev/bin/python -m pip install -r requirements-quyet.txt   # bộ phân loại câu hỏi (tùy chọn, mặc định tắt)
 (cd frontend && npm ci)
 ./run.sh --no-docker            # api :8080 + Vite :5173 (các dịch vụ model vẫn chạy bằng Docker)
 ```

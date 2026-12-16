@@ -42,7 +42,7 @@ Ruff check, Ruff format and `git diff --check` passed. The API reported healthy 
 
 ## Evidence and integrity
 
-Under `/home/hiennt/projects/aime-eval/vong_fix/rounds/`:
+Under `<aime-eval>/vong_fix/rounds/`:
 
 - `accuracy95-design/trace-d13-current.json`: retrieved parents, confidence filtering and evidence scores before the cell resolver.
 - `accuracy95-failures-r13`: retained pre-SI-review variant.

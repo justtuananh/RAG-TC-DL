@@ -34,7 +34,7 @@ Changed-file Ruffcheck/Ruffformat and `git diff --check` passed.55targeted parse
 
 ## Evidence
 
-Under `/home/hiennt/projects/aime-eval/vong_fix/rounds/`:
+Under `<aime-eval>/vong_fix/rounds/`:
 
 - `accuracy95-failures-r11`: rejected verbalization-only variant.
 - `accuracy95-failures-r12`: raw answer/input, gold filtered to B14 and `labels-independent-root.json`.
