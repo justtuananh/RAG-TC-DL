@@ -193,3 +193,62 @@ def test_digit_groups_are_one_number(latex, expression):
 @pytest.mark.parametrize("latex", [r"y=10 20", r"y=10\; 20×x", r"y=2,5 100×x", r"y=1000 500"])
 def test_two_separate_numbers_are_never_joined_or_multiplied(latex):
     assert not analyze(latex)["expression"]
+
+
+def test_definitions_keep_vietnamese_identifier_and_joined_subscripts():
+    # "CPTĐ" phải về cùng khoá "cptd" mà _Parser sinh ra; "tk, tg/g" là một ký hiệu có chỉ số.
+    defs = definitions(
+        'trong đó:\nCPTĐ- Giá trị đọc của phương tiện đo, pH;\ntk, tg/g - giá trị đọc, °C\n'
+    )
+    assert defs['cptd'][:2] == ('Giá trị đọc của phương tiện đo', 'pH')
+    assert defs['tktgg'][:2] == ('Giá trị đọc', '°C')
+
+
+def test_subscript_punctuation_and_sample_standard_deviation():
+    # QTKĐ 1.158: t_{ch(tg/g),i}; QTKĐ 1.092: S = sqrt(sum Δ_i² / (n-1)).
+    context = (
+        'trong đó:\n$t_{ch(tg/g),i}$ là giá trị nhiệt độ đọc trên chuẩn tại lần đo thứ i, °C;\n'
+        'trong đó:\n$ \\Delta_{i} $ - sai lệch giữa giá trị đo lần thứ i và giá trị trung bình\n'
+    )
+    found = analyze(r'\overline{t_{ch(tg/g)}} = \frac{\sum_{i = 1}^{n}t_{ch(tg/g),i}}{n}', context)
+    assert found['expression'] == 'mean(t_chtgg)'
+    assert found['unit'] == '°C' and found['variables'][0]['unit'] == '°C'
+
+    mean = analyze(r'\overline{t_{ch(tg/g)}}', '')
+    assert mean['expression'] == ''
+    rss = analyze(r'S(\Delta)= \sqrt{\frac{\sum_{i=1}^{n}{\Delta_{i}^{2}}}{n-1}}', context)
+    assert rss['expression'] == 'rss(delta)/sqrt(n-1)'
+    assert rss['variables'][0]['kind'] == 'series' and rss['variables'][0]['label']
+
+
+def test_delta_symbol_uses_definition_written_without_greek_letter():
+    # QTKĐ 1.133/1.158: văn xuôi ghi "ch - số hiệu chính ..." cho δch.
+    context = (
+        'trong đó:\nch - số hiệu chính của chuẩn nếu có, °C;\n'
+        '$t_{ch}$ - giá trị nhiệt độ đọc trên chuẩn, °C\n'
+    )
+    found = analyze(r'\Delta = t_{ch} + \delta_{ch}', context)
+    assert found['expression'] == 't_ch+delta_ch'
+    assert [v['unit'] for v in found['variables']] == ['°C', '°C']
+
+
+def test_symbol_after_formula_is_used_when_rhs_is_cut_at_an_operator():
+    # QTKĐ 1.062: .docx tách mẫu số "t" ra ngoài đối tượng công thức ("... / $ t (1)").
+    context = (
+        '$ Q=(V_{FD}×60)/ $ t (1)\n\nTrong đó: Q - Lưu lượng chất lỏng, L/min\n\n'
+        'VFD - Thể tích hiển thị, L\n\nt - Thời gian cấp phát, s\n'
+    )
+    found = analyze(r'Q=(V_{FD}×60)/', context)
+    assert found['expression'] == '(v_fd*60)/t'
+    assert found['unit'] == 'L/min'
+    assert [(v['key'], v['unit']) for v in found['variables']] == [
+        ('t', 's'),
+        ('v_fd', 'L'),
+    ]
+
+
+def test_more_units_from_documents():
+    assert analyze(r'\Delta P = p_1 - p_2 , mbar', '')['unit'] == 'mbar'
+    assert analyze(r'\Delta t = t_1 - t_2 , 1/oC', '')['unit'] == '1/°C'
+    found = analyze(r'V=V_{n}-V', 'trong đó:\nV - thể tích, cm3\n')
+    assert found['unit'] == 'cm3'
