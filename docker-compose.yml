@@ -36,7 +36,7 @@ services:
   #    can run natively (dev-local mode via run.sh) instead of in Docker. ─────
   postgres:
     image: postgres:16-alpine
-    container_name: qtkd-postgres
+    container_name: ${QTKD_PREFIX:-qtkd}-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-qtkd}
       POSTGRES_USER: ${POSTGRES_USER:-qtkd_user}
@@ -55,9 +55,9 @@ services:
   # ── Vector Database ─────────────────────────────────────────────────────────
   qdrant:
     image: qdrant/qdrant:v1.10.1
-    container_name: qtkd-qdrant
+    container_name: ${QTKD_PREFIX:-qtkd}-qdrant
     ports:
-      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
     environment:
       QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?Cần đặt QDRANT_API_KEY trong .env}
     volumes:
@@ -77,8 +77,8 @@ services:
       args:
         MODE: embedding
         EMBEDDING_MODEL: BAAI/bge-m3
-    image: qtkd-embedding:local
-    container_name: qtkd-embedding
+    image: ${QTKD_PREFIX:-qtkd}-embedding:local
+    container_name: ${QTKD_PREFIX:-qtkd}-embedding
     environment:
       MODE: embedding
       EMBEDDING_MODEL: BAAI/bge-m3
@@ -99,7 +99,7 @@ services:
       # từ huggingface.co mỗi lần container khởi động.
       - hf_cache_embedding:/root/.cache/huggingface
     ports:
-      - "8010:8010"
+      - "${EMBED_PORT:-8010}:8010"
     restart: unless-stopped
     # Nạp SAU reranker: thứ tự giành VRAM trên GPU 8 GB là Ollama, reranker, embedding.
     depends_on:
@@ -127,8 +127,8 @@ services:
       args:
         MODE: reranker
         RERANKER_MODEL: BAAI/bge-reranker-v2-m3
-    image: qtkd-reranker:local
-    container_name: qtkd-reranker
+    image: ${QTKD_PREFIX:-qtkd}-reranker:local
+    container_name: ${QTKD_PREFIX:-qtkd}-reranker
     environment:
       MODE: reranker
       RERANKER_MODEL: BAAI/bge-reranker-v2-m3
@@ -144,7 +144,7 @@ services:
     volumes:
       - hf_cache_reranker:/root/.cache/huggingface
     ports:
-      - "8011:8011"
+      - "${RERANK_PORT:-8011}:8011"
     restart: unless-stopped
     # Chấm 60 ứng viên trên CPU mất ~54 s mỗi câu hỏi, nên reranker được phần VRAM còn dư
     # sau Ollama (server.py tự về CPU nếu thiếu). Bật SONG SONG với Ollama (service_started):
@@ -170,9 +170,9 @@ services:
   # ── LLM: Ollama (qwen3.5:9b-iq4xs-text) ────────────────────────────────────
   ollama:
     image: ollama/ollama:latest
-    container_name: qtkd-ollama
+    container_name: ${QTKD_PREFIX:-qtkd}-ollama
     ports:
-      - "11434:11434"
+      - "${OLLAMA_PORT:-11434}:11434"
     volumes:
       - ollama_data:/root/.ollama
       - ./docker/ollama/text_model.sh:/opt/qtkd/text_model.sh:ro
@@ -231,14 +231,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: qtkd-app:local
-    container_name: qtkd-api
+    image: ${QTKD_PREFIX:-qtkd}-app:local
+    container_name: ${QTKD_PREFIX:-qtkd}-api
     # Chạy bằng UID/GID của người dùng host (không phải root): tệp ghi vào TC_DL/,
     # build/spike_a/ và .formula-registry/ phải ghi lại được khi chạy API trên host
     # (run-dev.sh). Sổ công thức thuộc root từng làm xoá/tải lên tài liệu hỏng.
     user: "${APP_UID:-1000}:${APP_GID:-1000}"
     ports:
-      - "8080:8080"
+      - "${API_PORT:-8080}:8080"
     volumes:
       # Writable (not :ro like the `app`/`indexer` services) — the upload
       # feature saves .docx here and writes extracted .md/assets/report here.
@@ -298,10 +298,10 @@ services:
     build:
       context: frontend
       dockerfile: Dockerfile
-    image: qtkd-frontend:local
-    container_name: qtkd-frontend
+    image: ${QTKD_PREFIX:-qtkd}-frontend:local
+    container_name: ${QTKD_PREFIX:-qtkd}-frontend
     ports:
-      - "3000:80"
+      - "${FRONTEND_PORT:-3000}:80"
     depends_on:
       api:
         condition: service_healthy
@@ -309,8 +309,8 @@ services:
 
   # ── One-time Indexer (chạy: make index) ────────────────────────────────────
   indexer:
-    image: qtkd-app:local   # reuse image built by `api` service
-    container_name: qtkd-indexer
+    image: ${QTKD_PREFIX:-qtkd}-app:local   # reuse image built by `api` service
+    container_name: ${QTKD_PREFIX:-qtkd}-indexer
     volumes:
       - ./build/spike_a:/app/build/spike_a:ro
     environment:

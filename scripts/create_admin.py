@@ -81,7 +81,7 @@ def create_admin(args: argparse.Namespace | None = None) -> None:
         if full_name is None:
             # Không hỏi khi đã có --username: bộ cài chạy không tương tác.
             full_name = None if args.username else input("Full Name (optional): ")
-        full_name = full_name.strip() or None
+        full_name = (full_name or "").strip() or None
 
         password = _read_password(args.password_stdin)
         if len(password) < 8:
