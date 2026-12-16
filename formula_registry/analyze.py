@@ -13,7 +13,7 @@ import ast
 import re
 import unicodedata
 
-from formula_lab.engine import UNITS
+from formula_lab.engine import REGISTRY_UNITS as UNITS
 
 from .validation import FUNCTIONS
 
@@ -92,7 +92,24 @@ _UNIT_ALIASES = {
     'giây': 's',
     'phút': 'min',
     'pa·s': 'Pa.s',
+    'pa · s': 'Pa.s',
+    'pa.s': 'Pa.s',
     'mpa·s': 'mPa.s',
+    'cst': 'cSt',
+    'mm²/s': 'mm2/s',
+    'mm2/s': 'mm2/s',
+    '°c-1': '1/°C',
+    '°c⁻¹': '1/°C',
+    'oc-1': '1/°C',
+    '1/°c': '1/°C',
+    'ºc': '°C',
+    'ºc-1': '1/°C',
+    '1/oc': '1/°C',
+    '1/ºc': '1/°C',
+    'g/cm³': 'g/cm3',
+    'kgf/cm²': 'kgf/cm2',
+    'kg/cm2': 'kgf/cm2',
+    'kg/cm²': 'kgf/cm2',
 }
 # Đơn vị ngoài bảng của bộ tính mà tài liệu dùng: gợi ý đúng như tài liệu viết (đơn vị tự nhập, không quy đổi).
 _CUSTOM_UNITS = {
@@ -155,11 +172,36 @@ def _text(tokens):
             out.append(GREEK_NAME[t])
         elif re.fullmatch(r'[A-Za-z0-9]+', _ascii(t)):  # chỉ số tiếng Việt: "đ", "PTĐ"
             out.append(_ascii(t))
-        elif t in (',', '.'):
+        elif t in (
+            ',',
+            '.',
+            '(',
+            ')',
+            '/',
+        ):  # "t_{ch(tg/g)}": dấu câu trong chỉ số, không thuộc tên biến
             continue
         else:
             raise _Unsupported(t)
     return ''.join(out)
+
+
+def _text_parts(tokens):
+    """Các phần của một nhóm chỉ số, tách ở dấu phẩy ngoài ngoặc ("k, tg/g" -> "k", "tgg")."""
+    parts, buf, depth = [], [], 0
+    for tok in tokens:
+        if tok in ('(', '['):
+            depth += 1
+        elif tok in (')', ']'):
+            depth = max(0, depth - 1)
+        if tok == ',' and depth == 0:
+            if buf:
+                parts.append(_text(buf))
+            buf = []
+        else:
+            buf.append(tok)
+    if buf:
+        parts.append(_text(buf))
+    return [part for part in parts if part]
 
 
 class _Symbol:
@@ -320,7 +362,15 @@ class _Parser:
             self.take()
             if self.peek() == '[':
                 raise _Unsupported('căn bậc n')
-            return f'sqrt({self.parse_group()})'
+            group = self.group_tokens()
+            rss = self._rss_over(group)
+            if rss:
+                return rss
+            p = self.sub_parser(group)
+            out = p.full()
+            if p.peek() is not None:
+                raise _Unsupported(p.peek())
+            return f'sqrt({out})'
         if tok in ('\\pi', 'π'):
             self.take()
             return '3.141592653589793'
@@ -360,7 +410,7 @@ class _Parser:
                 sym = inner
         while self.peek() == '_':
             self.take()
-            sym.subs.append(_text(self.group_tokens()))
+            sym.subs.extend(_text_parts(self.group_tokens()))
         return sym
 
     def symbol_atom(self):
@@ -376,6 +426,55 @@ class _Parser:
             return None
         key = p._sum_over(den_tokens)
         return f'mean({key})' if key and p.peek() is None else None
+
+    def _rss_over(self, group):
+        """``\\sqrt{\\frac{\\sum_{i=1}^{n} x_{i}^{2}}{n-1}}`` -> ``rss(x)/sqrt(n-1)`` (độ lệch chuẩn mẫu)."""
+        if not group or group[0] != '\\frac':
+            return None
+        p = self.sub_parser(group)
+        p.take('\\frac')
+        num_tokens = p.group_tokens()
+        den_tokens = p.group_tokens()
+        if p.peek() is not None:
+            return None
+        num = self.sub_parser(num_tokens)
+        if num.peek() != '\\sum':
+            return None
+        num.take('\\sum')
+        index = upper = None
+        for _ in range(2):
+            if num.peek() == '_':
+                num.take()
+                lower = num.group_tokens()
+                if lower and re.fullmatch(r'[a-z]', lower[0]):
+                    index = lower[0]
+            elif num.peek() == '^':
+                num.take()
+                upper = _text(num.group_tokens())
+        if not index or not upper:
+            return None
+        body_tokens = num.group_tokens() if num.peek() == '{' else [num.take()]
+        if num.peek() is not None:
+            return None
+        body = self.sub_parser(body_tokens)
+        sym = body.read_symbol()
+        if body.peek() != '^':
+            return None
+        body.take('^')
+        power = body.group_tokens() if body.peek() == '{' else [body.take()]
+        if body.peek() is not None or power != ['2']:
+            return None
+        joined = next((s for s in sym.subs if len(s) <= 3 and s.endswith(index)), None)
+        if joined is None:
+            return None
+        subs = [joined[:-1] if s == joined else s for s in sym.subs]
+        key = _Symbol(sym.base, subs, sym.bar).key()
+        self.symbols[key] = (sym, 'series')
+        den = [t for t in den_tokens if t not in ('{', '}')]
+        den = ['-' if t in ('−', '–') else t for t in den]
+        if den != [upper, '-', '1']:
+            return None
+        return f'rss({key})/sqrt({upper}-1)'
 
     def _mean_after(self, num_tokens, den_tokens):
         """``\\frac{1}{n} \\sum_{i=1}^{n} x_{i}`` -> ``mean(x)``."""
@@ -509,16 +608,26 @@ def definitions(context, siblings=None):
                 continue
             sym_text = m['sym'].strip()
             names = [sym_text] if sym_text.startswith('$') else re.split(r'\s*,\s*', sym_text)
+
+            def plain_match(name_):
+                value = re.sub(r'[\s_{},./()]', '', name_).lower()
+                for g, name in GREEK_NAME.items():
+                    value = value.replace(g.lower(), name)
+                return _ascii(value)  # "CPTĐ" -> "cptd", như khoá do _Parser sinh ra
+
             matches = []
             for name_ in names:
                 if name_.startswith('$'):
                     match = _symbol_match(name_.strip('$'))
                 else:
-                    match = re.sub(r'[\s_{}]', '', name_).lower()
-                    for g, name in GREEK_NAME.items():
-                        match = match.replace(g.lower(), name)
+                    match = plain_match(name_)
                 if match and re.fullmatch(r'[a-z0-9]+', match):
                     matches.append(match)
+            # "tk, tg/g - ..." là một ký hiệu có chỉ số chứa dấu phẩy ("t_{k,tg/g}"), không phải hai ký hiệu.
+            if not sym_text.startswith('$') and ',' in sym_text:
+                joined = plain_match(sym_text)
+                if joined and re.fullmatch(r'[a-z0-9]+', joined) and joined not in matches:
+                    matches.append(joined)
             if not matches:
                 continue
             rest = m['rest']
@@ -534,6 +643,41 @@ def definitions(context, siblings=None):
             for match in matches:
                 found.setdefault(match, (meaning, unit_raw, unit_key(unit_raw)))
     return found
+
+
+def _defined(defs, sym):
+    """Định nghĩa của một ký hiệu, chịu được chỉ số cụ thể khi tài liệu định nghĩa chỉ số chạy ``i``/``j``.
+
+    "Δ₁, Δ₂" dùng định nghĩa của "Δᵢ" ("Δi - Sai số đo, bar") vì tài liệu chỉ viết một lần cho cả dãy.
+    "t̄ch" (gạch trên) dùng định nghĩa của "tch,i" khi tài liệu chỉ định nghĩa số hạng có chỉ số.
+    Không đoán gì thêm: chỉ đổi chỉ số cuối là số thành đúng ký tự chỉ số mà tài liệu dùng.
+    """
+    return _lookup(defs, sym.match(), allow_index=bool(sym.bar))
+
+
+def _lookup(defs, match, *, allow_index=False):
+    """(ý nghĩa, đơn vị gốc, khoá đơn vị) của dạng so khớp, có phép lùi chỉ số số -> i/j -> bỏ chỉ số."""
+    if not match:
+        return ('', '', '')
+    if match in defs:
+        return defs[match]
+    tail = re.fullmatch(r'(.*?)(\d+)', match)
+    if tail:
+        for index in ('i', 'j'):
+            if tail[1] + index in defs:
+                return defs[tail[1] + index]
+        if tail[1] and tail[1] in defs:  # "Δ₁" dùng định nghĩa của "Δ"
+            return defs[tail[1]]
+    if allow_index:
+        for index in ('i', 'j'):
+            if match + index in defs:  # t̄ch dùng định nghĩa của tch,i
+                return defs[match + index]
+    if match.startswith('delta') and match[5:] in defs:
+        # Tài liệu viết "ch - số hiệu chính..." cho ký hiệu δch/Δch đã mất chữ Hy Lạp khi trích văn xuôi.
+        value = defs[match[5:]]
+        if any(k in value[0].lower() for k in ('hiệu chính', 'sai số', 'sai lệch', 'chênh lệch')):
+            return value
+    return ('', '', '')
 
 
 def _around(context, latex):
@@ -609,10 +753,12 @@ def analyze(latex, context='', siblings=None):
         defs.setdefault(key, value)
 
     lhs_match = _symbol_match(lhs) if lhs else None
-    if lhs_match and lhs_match in defs:
-        meaning, _raw, unit = defs[lhs_match]
-        result['title'] = meaning
-        result['unit'] = unit
+    if lhs_match:
+        barred = bool(re.search(r'\\(?:overline|bar)\b', lhs))
+        meaning, _raw, unit = _lookup(defs, lhs_match, allow_index=barred)
+        if meaning or unit:
+            result['title'] = meaning
+            result['unit'] = unit
     # Dòng dẫn ngay trước công thức ("Áp suất thủy tĩnh:") là tên rõ nhất; không có thì dùng định nghĩa vế trái.
     result['title'] = _lead_in(before) or result['title']
     if not trailing and at >= 0:
@@ -621,6 +767,13 @@ def analyze(latex, context='', siblings=None):
     result['unit'] = result['unit'] or trailing
     if percent and not result['unit']:
         result['unit'] = '%'
+    if at >= 0 and rhs.rstrip().endswith(('/', '*', '+', '−', '-', '×', '·')):
+        # "Q = (V_FD×60)/ $ t": trong .docx mẫu số t bị tách khỏi đối tượng công thức.
+        tail = context[at + len(latex) :]
+        m = re.match(r'\s*\$\s*([A-Za-z](?:_\{?[A-Za-z0-9]+\}?)?)(?=\s|\(|,|;|\.|\n|$)', tail)
+        if m:
+            rhs = rhs.rstrip() + m[1]
+            result['notes'].append(f'Bổ sung ký hiệu {m[1]} đứng ngay sau công thức vào vế phải.')
     rhs = _join_digit_groups(rhs)
     parser = _Parser(_tokens(rhs))
     try:
@@ -644,7 +797,7 @@ def analyze(latex, context='', siblings=None):
         sym, kind = parser.symbols.get(key, (None, 'scalar'))
         meaning, _raw, unit = ('', '', '')
         if sym is not None:
-            meaning, _raw, unit = defs.get(sym.match(), ('', '', ''))
+            meaning, _raw, unit = _defined(defs, sym)
         variable = dict(key=key, label=meaning, unit=unit)
         if kind == 'series':
             variable.update(kind='series', min_items=parser.series_n.get(key, 1), max_items=100)

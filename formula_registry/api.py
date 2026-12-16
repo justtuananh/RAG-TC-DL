@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 from auth import get_current_user, require_admin
 from db.models import AppUser
-from formula_lab.engine import UNITS, Invalid
+from formula_lab.engine import REGISTRY_UNITS, Invalid
 
 from .analyze import analyze
 from .drafts import generate_from_docx
@@ -60,7 +60,7 @@ def call(fn, *args):
 
 @router.get('/documents/{document_id}/formula-drafts')
 def drafts(document_id: str):
-    return {'drafts': Registry().list(document_id), 'units': sorted(UNITS)}
+    return {'drafts': Registry().list(document_id), 'units': sorted(REGISTRY_UNITS)}
 
 
 @router.post('/documents/{document_id}/formula-drafts/generate')

@@ -16,7 +16,8 @@ from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
-from formula_lab.engine import UNITS, Invalid, calculate
+from formula_lab.engine import REGISTRY_UNITS as UNITS
+from formula_lab.engine import Invalid, calculate
 
 from . import dimension
 from .analyze import analyze

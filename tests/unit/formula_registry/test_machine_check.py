@@ -160,6 +160,33 @@ def test_consistent_expressions_pass(expression, units, result):
 
 
 @pytest.mark.parametrize(
+    'expression, units, result',
+    [
+        ('a/b', {'a': 'cSt', 'b': 'mm2/s'}, '1'),  # cùng loại độ nhớt động học, hệ số khớp
+        ('x', {'x': 'cm3'}, 'mL'),  # 1 cm³ = 1 mL
+        ('x', {'x': 'mbar'}, 'hPa'),
+        ('k*m*d', {'k': '1/°C', 'm': '°C', 'd': '°C'}, '°C'),
+        ('g*1000', {'g': 'g/cm3'}, 'kg/m3'),
+    ],
+)
+def test_document_units_dimensions_are_consistent(expression, units, result):
+    dimension.check(expression, units, result)
+
+
+@pytest.mark.parametrize(
+    'expression, units, result',
+    [
+        ('x', {'x': 'cSt'}, 'Pa.s'),  # độ nhớt động học khác độ nhớt động lực
+        ('a/b', {'a': 'L/min', 'b': 'L/h'}, '1'),  # thiếu hệ số 60
+        ('x', {'x': '1/°C'}, '°C'),  # nghịch đảo nhiệt độ khác nhiệt độ
+    ],
+)
+def test_new_document_units_still_reject_wrong_dimension(expression, units, result):
+    with pytest.raises(dimension.Mismatch):
+        dimension.check(expression, units, result)
+
+
+@pytest.mark.parametrize(
     'expression, units, result, why',
     [
         (

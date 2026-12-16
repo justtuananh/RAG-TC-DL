@@ -44,6 +44,31 @@ UNITS.update(
     }
 )
 
+# Đơn vị tài liệu dùng nhưng bảng UNITS của chat phổ thông chưa có: chỉ sổ công thức/kiểm máy dùng bản này
+# để không đổi hành vi basic_calc/chat_calc/unit_convert khi các cờ mới còn tắt. Cùng loại thì hệ số phải cùng
+# gốc để calculate() quy đổi đúng.
+REGISTRY_EXTRA_UNITS = {
+    'hPa': ('pressure', '100'),
+    'mbar': ('pressure', '100'),
+    'psi': ('pressure', '6894.757293168361336722673443'),
+    'mmHg': ('pressure', '133.322387415'),
+    'kgf/cm2': ('pressure', '98066.5'),
+    'h': ('time', '3600'),
+    'g/cm3': ('density', '1000'),
+    'N': ('force', '1'),
+    'N/m': ('surface_tension', '1'),
+    'cSt': ('kinematic_viscosity', '1'),  # 1 cSt = 1 mm²/s = 1e-6 m²/s
+    'mm2/s': ('kinematic_viscosity', '1'),
+    'Hz': ('frequency', '1'),
+    'r/min': ('rotation_rate', '1'),  # vòng/phút; khác Hz (đếm vòng, không phải radian)
+    'L/h': ('flow_rate', '1'),
+    'L/min': ('flow_rate', '60'),  # 1 L/min = 60 L/h
+    'cm3': ('volume', '1'),  # 1 cm³ = 1 mL
+    'pH': ('ph', '1'),
+    '1/°C': ('inverse_temperature', '1'),
+}
+REGISTRY_UNITS = {**UNITS, **REGISTRY_EXTRA_UNITS}
+
 
 # Đơn vị người rà soát tự nhập khi danh sách thiếu ("N.m", "vòng/phút", "Ω"): không quy đổi được,
 # chỉ khớp đúng chính nó (số liệu phải nhập đúng đơn vị đó). Không khoảng trắng, không ký tự mã.
@@ -56,6 +81,8 @@ def unit_info(unit):
         return None
     if unit in UNITS:
         return UNITS[unit]
+    if unit in REGISTRY_EXTRA_UNITS:
+        return REGISTRY_EXTRA_UNITS[unit]
     if CUSTOM_UNIT.fullmatch(unit):
         return ('custom:' + unit, '1')
     return None

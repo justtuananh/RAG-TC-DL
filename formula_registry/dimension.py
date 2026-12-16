@@ -13,7 +13,7 @@ import ast
 import math
 from fractions import Fraction
 
-from formula_lab.engine import UNITS
+from formula_lab.engine import REGISTRY_UNITS as UNITS
 
 # Loại đơn vị của engine -> (số mũ M, L, T, Θ, hệ số của đơn vị gốc của loại đó sang SI)
 _KIND = {
@@ -33,6 +33,14 @@ _KIND = {
     'area': ((0, 2, 0, 0), Fraction(1)),
     'mass': ((1, 0, 0, 0), Fraction(1)),
     'inverse_pressure': ((-1, 1, 2, 0), Fraction(1)),
+    'kinematic_viscosity': ((0, 2, -1, 0), Fraction(1, 10**6)),  # cSt = mm²/s
+    'frequency': ((0, 0, -1, 0), Fraction(1)),  # Hz
+    'rotation_rate': ((0, 0, -1, 0), Fraction(1, 60)),  # r/min
+    'flow_rate': ((0, 3, -1, 0), Fraction(1, 3_600_000)),  # L/h; L/min = 60 L/h
+    'ph': ((0, 0, 0, 0), Fraction(1)),  # pH: thang log, chỉ cộng/trừ với chính nó
+    'inverse_temperature': ((0, 0, 0, -1), Fraction(1)),  # 1/°C
+    'force': ((1, 1, -2, 0), Fraction(1)),  # N
+    'surface_tension': ((1, 0, -2, 0), Fraction(1)),  # N/m
 }
 _NONE = (0, 0, 0, 0)
 # Số thuần: không mang đơn vị. Hằng số vật lý biết rõ: (giá trị, dim, hệ số SI).

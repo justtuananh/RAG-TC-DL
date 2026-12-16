@@ -213,14 +213,16 @@ def templates():
     return result
 
 
-def register_extraction(source_path, document_id, source_hash, entry, markdown, registry=None):
+def register_extraction(
+    source_path, document_id, source_hash, entry, markdown, registry=None, *, use_templates=True
+):
     if Path(source_path).suffix.lower() != '.docx':
         return {
             'created': 0,
             'supported': False,
             'message': 'Hiện tạo bản nháp tự động từ DOCX; PDF chưa có định vị công thức để duyệt.',
         }
-    known = templates()
+    known = templates() if use_templates else {}
     candidates = []
     formulas = list(entry.get('formula_detail', []))
     # Previously reviewed prose rules may be proposed only for their exact source hash.
@@ -318,7 +320,7 @@ def register_extraction(source_path, document_id, source_hash, entry, markdown, 
     return {'created': created, 'candidates': len(candidates), 'supported': True}
 
 
-def generate_from_docx(source_path, document_id, registry=None):
+def generate_from_docx(source_path, document_id, registry=None, *, use_templates=True):
     """Backfill already-uploaded files without re-embedding or changing extraction artifacts."""
     import tempfile
 
@@ -331,4 +333,12 @@ def generate_from_docx(source_path, document_id, registry=None):
     with tempfile.TemporaryDirectory(prefix='formula-drafts-') as temp:
         entry = process_one(source_path, Path(temp))
         markdown = (Path(temp) / (_safe(source_path.stem) + '.md')).read_text(encoding='utf-8')
-        return register_extraction(source_path, document_id, source_hash, entry, markdown, registry)
+        return register_extraction(
+            source_path,
+            document_id,
+            source_hash,
+            entry,
+            markdown,
+            registry,
+            use_templates=use_templates,
+        )
