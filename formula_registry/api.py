@@ -99,7 +99,8 @@ def analyze_draft(id: str, req: AnalyzeRequest, _user: AppUser = Depends(require
         d['source']['fid']: d['source']['latex']
         for d in registry.list(record['source']['document_id'])
     }
-    return analyze(req.latex, record['source'].get('context', ''), siblings)
+    document = Registry._markdown(record['source']['document_id'])
+    return analyze(req.latex, record['source'].get('context', ''), siblings, document=document)
 
 
 class DismissRequest(Request):

@@ -252,3 +252,79 @@ def test_more_units_from_documents():
     assert analyze(r'\Delta t = t_1 - t_2 , 1/oC', '')['unit'] == '1/°C'
     found = analyze(r'V=V_{n}-V', 'trong đó:\nV - thể tích, cm3\n')
     assert found['unit'] == 'cm3'
+
+
+def test_prose_definition_and_unit_from_terminology_section():
+    # QTKĐ 1.062: Vmin chỉ được định nghĩa trong mục "Thuật ngữ và định nghĩa", ngoài ngữ cảnh công thức.
+    document = (
+        'Lượng cấp phát tối thiểu: Là lượng cấp phát bảo đảm một chu kỳ buồng lường, '
+        'ký hiệu Vmin tính bằng lít (L).\n\n'
+        '6.3.3 Xác định sai số tại lượng cấp phát tối thiểu\n\n'
+        '$ E_{min}=0,01×V_{min} $ (3)\n\nTrong đó: Emin - Độ lệch thể tích quy định nhỏ nhất, L\n'
+    )
+    context = 'Trong đó: Emin - Độ lệch thể tích quy định nhỏ nhất, L\n'
+    found = analyze(r'E_{min}=0,01×V_{min}', context, document=document)
+    assert found['unit'] == 'L'
+    assert found['variables'][0]['label'] == 'Lượng cấp phát tối thiểu'
+    assert found['variables'][0]['unit'] == 'L'
+
+
+def test_formula_lead_in_defines_averaged_symbol_and_units():
+    # QTKĐ 1.044: v̄k được đặt tên ở dòng dẫn của công thức (2), không có dòng "v_k - ...".
+    document = (
+        'Tốc độ quay trung bình của takhomet cần kiểm xác định theo biểu thức:\n\n'
+        '$ \\overline{v_{k}}=\\frac{\\sum_{i=1}^{n}{v_{i}}}{n} $ , r/min (2)\n\n'
+        'Trong đó: $v_{i}$ - giá trị tốc độ vòng quay lần đọc thứ i, r/min; n - số lần đọc.\n\n'
+        '- Sai số đo tốc độ được xác định như sau:\n\n'
+        '$ \\Delta=\\overline{v_{k}}-v_{c} $ , r/min (3)\n\n'
+        'trong đó: $v_{c}$ - giá trị tốc độ chuẩn, r/min.\n'
+    )
+    context = 'trong đó: $v_{c}$ - giá trị tốc độ chuẩn, r/min.'
+    found = analyze(r'\Delta=\overline{v_{k}}-v_{c}', context, document=document)
+    assert found['unit'] == 'r/min'
+    labels = {v['key']: (v['label'], v['unit']) for v in found['variables']}
+    assert labels['v_k_tb'] == ('Tốc độ quay trung bình của takhomet cần kiểm', 'r/min')
+    assert labels['v_c'] == ('Giá trị tốc độ chuẩn', 'r/min')
+
+
+def test_case_sensitive_symbols_and_relative_error_unit():
+    # Δ (sai số đo, bar) khác δ (sai số tương đối, %); P khác p.
+    document = (
+        'Trong đó:\n$\\Delta$ - Sai số đo, bar;\n$P$ - Giá trị áp suất danh nghĩa, bar.\n\n'
+        'Sai số tương đối $\\delta$ được tính theo công thức sau:\n\n'
+        '$\\delta = \\frac{\\Delta}{P} \\times 100$\n'
+    )
+    found = analyze(r'\delta = \frac{\Delta}{P} \times 100', '', document=document)
+    assert found['unit'] == '%'
+    variables = {v['key']: (v['label'], v['unit']) for v in found['variables']}
+    assert variables == {
+        'delta': ('Sai số đo', 'bar'),
+        'p': ('Giá trị áp suất danh nghĩa', 'bar'),
+    }
+
+
+def test_units_propagate_through_other_document_formulas_and_counts_are_dimensionless():
+    # QTKĐ 1.092: Δ_i không ghi đơn vị ở dòng định nghĩa; Δ = t_ci - t̄c và t̄c = mean(t_ci) cho °C.
+    document = (
+        'Giá trị trung bình số đọc nhiệt độ:\n\n'
+        '$\\overline{t}_{c} = \\frac{\\sum_{i=1}^{n}{t_{ci}}}{n}$ (1)\n\n'
+        'trong đó: $t_{ci}$ - số đọc của lần đo thứ i, °C; n - số lần đọc.\n\n'
+        '$ \\Delta_{i} $ - sai lệch giữa giá trị nhiệt độ đo lần thứ i và giá trị trung bình\n\n'
+        '$ \\Delta = \\left( t_{ci}- \\overline{t_{c}} \\right) $ (3)\n\n'
+        '$ S\\left( \\Delta \\right)= \\sqrt{\\frac{\\sum_{i=1}^{n}{\\Delta_{i}^{2}}}{n-1}} $ (2)\n'
+    )
+    found = analyze(
+        r'S\left( \Delta \right)= \sqrt{\frac{\sum_{i=1}^{n}{\Delta_{i}^{2}}}{n-1}}',
+        'trong đó: n - số lần đọc.',
+        document=document,
+    )
+    assert found['unit'] == '°C'
+    variables = {v['key']: v for v in found['variables']}
+    assert variables['delta']['unit'] == '°C' and variables['delta']['kind'] == 'series'
+    assert variables['n']['label'] == 'Số lần đọc' and variables['n']['unit'] == '1'
+
+
+def test_alternative_units_from_document_and_unclear_density_unit_not_guessed():
+    assert unit_key('kPa/MPa') == 'kPa'
+    assert unit_key('kPa hoặc MPa') == 'kPa'
+    assert unit_key('kg/cm3') == ''
