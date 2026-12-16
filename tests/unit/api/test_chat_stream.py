@@ -527,7 +527,8 @@ def test_calc_follow_up_cites_the_formula_document(monkeypatch):
     assert {s['file_stem'] for s in events[-1]['sources']} == {'T09'}
 
 
-def test_recheck_answer_is_deterministic(monkeypatch):
+def test_recheck_answer_is_deterministic(monkeypatch, settings_override):
+    settings_override({"calc.phieu.enabled": False})
     """Báo tính sai: trả kết quả của bộ tính, không qua model (model hay nhận số người dùng nêu là đúng)."""
     from query.chat_calc import CalcOutcome
 
@@ -761,7 +762,10 @@ class MeanRegistry:
         return {"status": "ok", "value": "10.24", "unit": "°C"}
 
 
-def test_approved_mean_formula_of_the_named_document_wins_over_basic_calc(monkeypatch):
+def test_approved_mean_formula_of_the_named_document_wins_over_basic_calc(
+    monkeypatch, settings_override
+):
+    settings_override({"calc.phieu.enabled": False})
     """Không patch basic_calc: câu trung bình nêu QTKĐ 1.021 đi qua công thức đã duyệt của văn bản đó."""
     registry = MeanRegistry([_temperature_mean()])
     monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: registry)
@@ -833,7 +837,8 @@ def test_admin_gets_the_basic_mean_and_the_pending_formula_link(monkeypatch):
     assert "**10,24**" in answer and "chờ phê duyệt" in answer and "#cong-thuc/" in answer
 
 
-def test_greek_question_reaches_the_approved_formula(monkeypatch):
+def test_greek_question_reaches_the_approved_formula(monkeypatch, settings_override):
+    settings_override({"calc.phieu.enabled": False})
     _forbid_model(monkeypatch)
     monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([_gamma()]))
 
@@ -870,7 +875,8 @@ def test_greek_question_without_approved_formula_still_guides(monkeypatch):
     assert events[-1]["answer"] == CALCULATION_GUIDE
 
 
-def test_mean_modifier_question_reaches_the_approved_gamma_formula(monkeypatch):
+def test_mean_modifier_question_reaches_the_approved_gamma_formula(monkeypatch, settings_override):
+    settings_override({"calc.phieu.enabled": False})
     """I1: "sai số trung bình lớn nhất/nhỏ nhất" là bổ ngữ; basic_calc không trả trung bình 0,15 %."""
     monkeypatch.setattr(chat_stream.chat_calc, "Registry", lambda: GammaRegistry([_gamma()]))
     monkeypatch.setattr(
@@ -927,7 +933,8 @@ def _forbid_document_answers(monkeypatch):
     monkeypatch.setattr(chat_stream.retriever, "retrieve", forbidden)
 
 
-def test_calc_mode_computes_without_document_branches(monkeypatch):
+def test_calc_mode_computes_without_document_branches(monkeypatch, settings_override):
+    settings_override({"calc.phieu.enabled": False})
     from query.chat_calc import CalcOutcome
 
     _forbid_document_answers(monkeypatch)

@@ -3,7 +3,7 @@
 Trợ lý tra cứu quy trình kiểm định (QTKĐ) bằng tiếng Việt, chạy hoàn toàn offline.
 
 - **Hỏi đáp:** trả lời kèm trích dẫn nguồn, công thức hiển thị đúng như tài liệu gốc.
-- **Tính toán:** chỉ dùng công thức đã được quản trị phê duyệt. LLM không tự tạo phép tính.
+- **Tính toán:** phiếu tính để model lập phiếu còn mã tất định kiểm số và tính; công thức tài liệu chỉ dùng bản đã được quản trị phê duyệt. LLM không tự tạo phép tính.
 - **Tài liệu:** tải lên `.docx`, `.doc`, `.pdf`; công thức MathType / Equation Editor được bóc thành LaTeX.
 - **Phân loại câu hỏi (tuỳ chọn):** mô hình Quyet-Small đã fine-tune xếp câu hỏi vào nhóm dữ liệu cần tra (văn bản, danh mục, tài liệu thiết bị, tính toán) trước khi tìm kiếm; **tắt mặc định** (`QUYET_ENABLED=false`).
 
@@ -59,16 +59,39 @@ Mở http://localhost:3000 và đăng nhập.
 | `OLLAMA_MODEL` | Tuỳ chọn; để trống thì dùng `models.llm_chat` (`qwen3.5:9b-iq4xs-text`). Phương án dự phòng: `qwen3.5:9b-q3km-text`, `qwen3.5:4b-text` |
 | `EMBED_DEVICE` | Mặc định `cuda`; đặt `cpu` khi GPU kiêm màn hình |
 
-Cờ tính năng (đều **tắt** mặc định, đặt `true` trong `.env` rồi `docker compose up -d api`):
+## Cờ tính năng
 
-| Biến | Tác dụng |
-|---|---|
-| `KB_ENABLED` | Bảng tri thức đã duyệt trả lời trước RAG. Chỉ bật khi `make kb-eval` đạt 0 khớp nhầm |
-| `CALC_PHIEU_ENABLED` | Phiếu tính trong chat (`query/phieu/`) |
-| `CALC_EXTENDED_UNITS` | Quy đổi đơn vị mở rộng (psi, mbar, °F, r/min...) |
-| `QUYET_ENABLED` | Bộ phân loại câu hỏi Quyet-Small (cần `models/quyet-qtkd/`); **tắt mặc định** |
+Cờ tính năng đọc từ biến môi trường trong `.env` (hoặc môi trường tiến trình), ghi đè mặc định `${TÊN:-mặc_định}` trong `config/settings.yaml`; sửa xong chạy `docker compose up -d api` (hoặc `docker compose restart api`). **Giá trị đã đặt trong `.env` cũ luôn thắng mặc định**: xóa dòng cũ hoặc đặt lại `true`/`false` nếu muốn theo mặc định mới.
 
-Các biến khác (`AUTH_ENABLED` mặc định `true`, `NUMBER_CHECK_PAIR_MODE` mặc định `warn`) xem `.env.example` và `config/settings.yaml`.
+| Biến | Mặc định | Tác dụng | Khi nào bật / tắt | Lưu ý, rủi ro |
+|---|---|---|---|---|
+| `CALC_EXTENDED_UNITS` | `true` (**bật**) | Quy đổi đơn vị thuần túy dùng bảng mở rộng `query/units.py`: psi, mbar, mmHg, `kg/cm²` (hiểu là kgf/cm²), °C/°F, `mPa.s`, `r/min` ↔ Hz, `mm/min`, `m3/h`, `L/min`… Trả lời tất định, không qua LLM. | Để `true` (mặc định) cho câu quy đổi thông thường. Đặt `false` để quay lại bảng cơ bản cũ. | Chỉ áp dụng câu quy đổi thuần túy (một số liệu, một đơn vị nguồn, một đơn vị đích); câu có đại lượng thứ hai hoặc nêu phép kiểm định không bị bắt. |
+| `CALC_PHIEU_ENABLED` | `true` (**bật**) | Phiếu tính trong chat (`query/phieu/`): model chỉ lập phiếu JSON (phép, số, đơn vị, trích), mã tất định kiểm lại từng số/đơn vị rồi tính bằng Decimal, hỏi lại khi thiếu số hoặc từ chối khi không chắc; thay nhánh công thức cũ khi bật. Gồm phép cơ bản, kết luận Đạt/Không đạt khi có nguồn giới hạn, và công thức tài liệu đã duyệt. | Để `true` (mặc định). Đặt `false` để quay lại đường cũ `basic_calc` / `approved_formula` / `calculation_guide` như trước. | Câu có số/động từ tính gọi thêm model nên chậm hơn câu tra cứu có số (đo ~4,1 → 5,5 s); model lỗi hoặc không lập được phiếu thì rơi về đường cũ. Công thức tài liệu chỉ dùng bản đã duyệt (xem `CALC_UNREVIEWED_FORMULAS`). Số đo mới nhất: `calc_ui` dev 29/57, kín 24/53; `calc` dev 32/66 (chỉ tiêu ≥ 40/66 **chưa đạt**), kín 13/28. |
+| `CALC_UNREVIEWED_FORMULAS` | `false` (**tắt**) | Khi bật, thêm công thức chưa được người duyệt nhưng đã qua kiểm máy M1–M6 vào danh mục của phiếu tính; câu trả lời luôn mở đầu bằng dòng ⚠ «CHƯA được người duyệt» và `done.unreviewed`. | Giữ `false`; **chỉ bật sau khi duyệt tay công thức** (và chấp nhận nhãn cảnh báo). | Rủi ro chọn nhầm công thức cùng họ (`E`/`EFD`, `Δ`/`δ`…) hoặc công thức có hằng số/đơn vị chưa chắc; bản thân kiểm máy không thay thế phê duyệt chuyên môn. |
+| `KB_ENABLED` | `false` (**tắt**) | Bảng tri thức đã duyệt (`kb_*`) trả lời trước RAG bằng câu mẫu, không qua LLM. | Chỉ bật khi dữ liệu bảng đã được duyệt trên trang «Bảng tri thức» và `make kb-eval` đạt 0 khớp nhầm; chưa đủ dữ liệu/duyệt thì để tắt. | Cần migration 019; dòng nháp không được dùng (trừ `KB_ALLOW_DRAFT`). Cổng nghiệm thu đạt trên 30 dòng mẫu nhưng chưa bật cho người dùng. |
+| `KB_ALLOW_DRAFT` | `false` (**tắt**) | Cho bảng tri thức dùng cả dòng nháp/chờ duyệt; `make kb-eval` cũng đặt biến này khi chấm. | Chỉ bật trong môi trường thử/eval; production để `false`. | Rủi ro: trả câu chưa được duyệt cho người dùng. |
+| `QUYET_ENABLED` | `false` (**tắt**) | Bộ phân loại câu hỏi Quyet-Small chạy CPU (~1,3 GB RAM); cần `models/quyet-qtkd/` (không có trong git) và gói `quyet`. | Giữ `false`: đã bỏ bước phân loại khỏi luồng chat chính; hiện chỉ còn dùng làm cổng chặn nhánh danh mục 877 cho nhóm `van_ban`/`tinh_toan`. Chỉ bật khi có đủ mô hình và gói. | Thiếu mô hình/gói `quyet` thì tự tắt và ghi cảnh báo, chat chạy như cũ; bật cần tải thêm mô hình và thời gian khởi động. |
+| `AUTH_ENABLED` | `true` (**bật**) | Bắt buộc đăng nhập mọi route API trừ `/api/health` và `/api/auth/login`; phân vai trò `viewer`/`admin`. | Để `true` khi mở mạng/production; chỉ tắt cho thử nghiệm cục bộ. | Tắt = mọi người dùng là quản trị viên cục bộ, không cần đăng nhập — rủi ro toàn quyền. |
+| `ROUTING_LOG_ENABLED` | `true` (**bật**) | Ghi mỗi câu hỏi qua API một dòng vào `chat_route_log` (nhánh, handler đã xét, tài liệu, cờ kiểm tra, thời gian) và dọn dòng cũ hơn 180 ngày. | Tắt nếu không muốn lưu nhật ký định tuyến. | Cần migration 020; lỗi ghi log không làm hỏng câu trả lời. |
+| `ROUTING_LOG_STORE_QUESTION` | `true` (**bật**) | Lưu nguyên văn câu hỏi trong `chat_route_log`. | Đặt `false` nếu câu hỏi có thể chứa nội dung nhạy cảm; khi đó chỉ lưu metadata. | Chỉ có tác dụng khi `ROUTING_LOG_ENABLED=true`. |
+| `NUMBER_CHECK_PAIR_MODE` | `warn` | Kiểm cặp số–đơn vị trong câu trả lời LLM: `warn` chỉ ghi log cặp chưa thấy, `enforce` coi là số lạ. | Để `warn` khi vận hành mới; dùng `enforce` khi muốn siết kiểm số. | `enforce` có thể thay câu trả lời bằng hướng dẫn nếu đơn vị/bảng chưa khai trong `llm.number_check.units`. |
+| `KB_SOURCE` | `db` | Nguồn bảng tri thức: `db` (bảng `kb_*`) hoặc `files` (đọc các JSON trong `config/kb/`). | `db` khi dùng PostgreSQL; `files` cho eval/không có DB. | Chỉ có tác dụng khi `KB_ENABLED=true`. |
+
+Một số công tắc RAG/LLM nằm thẳng trong `config/settings.yaml` (không có biến môi trường riêng; sửa rồi khởi động lại API):
+
+| Khóa | Mặc định | Tác dụng |
+|---|---|---|
+| `calc.enabled` | `true` | Bật nhánh tính toán trong chat |
+| `calc.convert_enabled` | `true` | Quy đổi đơn vị thuần túy tất định, không qua LLM |
+| `llm.rewrite.enabled` | `true` | Viết lại câu tiếp theo thiếu chủ ngữ thành câu độc lập trước truy hồi |
+| `llm.multi_document.enabled` | `true` | Trả lời chung trước rồi chỉ hỏi riêng tài liệu chưa được trích dẫn |
+| `llm.multi_document.extractive_enabled` | `true` | Dùng đoạn trích thay cho câu sinh khi đủ phủ từ khóa |
+| `llm.number_check.enabled` | `true` | Đối chiếu số liệu trong câu trả lời với ngữ cảnh nguồn |
+| `llm.citation.enabled` | `true` | Gắn khối «Nguồn:» tất định khi câu trả lời thiếu trích dẫn |
+| `faq.enabled` | `false` | Bộ câu hỏi–đáp nạp sẵn trả lời trước mọi nhánh |
+| `doc_summary.enabled` | `true` | Sinh và dùng tóm tắt tài liệu đã được duyệt (`generate_on_ingest`, `use_in_chat`) |
+
+Các biến môi trường còn lại (kết nối, model, cổng, đường dẫn…) xem `.env.example` và `config/settings.yaml`.
 
 Máy không có GPU NVIDIA: chạy Ollama native, đặt `OLLAMA_URL=http://host.docker.internal:11434/v1/chat/completions` (API tự chuyển sang `/api/chat`), bỏ khối `deploy.resources` trong `docker-compose.yml`. Embedding và reranker tự về CPU khi thiếu VRAM, nhưng chấm lại 60 ứng viên trên CPU chậm (~54 s mỗi câu).
 
@@ -96,6 +119,8 @@ Rất sát giới hạn. **Chưa đo trên RTX 5060 thật.** Số liệu, phư�
 Mỗi số QTKĐ chỉ giữ một phiên bản: bản ban hành mới hơn thắng, bản cũ thành `superseded`.
 
 ## Công thức: rà soát, duyệt, tính
+
+Mặc định `CALC_PHIEU_ENABLED=true`: chat dùng phiếu tính cho phép tính cơ bản và công thức tài liệu **đã duyệt** (công thức chưa duyệt chỉ vào danh mục khi bật `CALC_UNREVIEWED_FORMULAS`, mặc định tắt).
 
 Tài liệu → chọn DOCX → **Công thức và phê duyệt**.
 

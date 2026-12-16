@@ -51,7 +51,8 @@ def context(message, *, mode="auto", history=()):
     )
 
 
-def test_flag_off_keeps_the_handler_lists():
+def test_flag_off_keeps_the_handler_lists(settings_override):
+    settings_override({"calc.phieu.enabled": False})
     assert [n for n, _ in answer_router.handlers(False)] == [n for n, _ in answer_router.AUTO]
     assert [n for n, _ in answer_router.handlers(True)] == [n for n, _ in answer_router.CALC]
 
@@ -73,7 +74,8 @@ def test_flag_on_order(enabled):
     ]  # fmt: skip
 
 
-def test_model_is_not_called_when_the_flag_is_off(monkeypatch):
+def test_model_is_not_called_when_the_flag_is_off(monkeypatch, settings_override):
+    settings_override({"calc.phieu.enabled": False})
     calls = stub_model(monkeypatch, SLIPS["sai_so"])
     answer_router.decide(context("Áp kế chỉ 10,08 bar, chuẩn 10 bar, sai số?"))
     assert calls == []

@@ -208,9 +208,9 @@ calc:                                     # tính trong chat bằng công thức
   timeout_s: 60
   convert_enabled: true                   # "<số> <đv> sang <đv>" thuần túy: trả lời tất định bằng bảng UNITS, không qua LLM
   convert_verbs: 'quy đổi|chuyển đổi|đổi|chuyển'
-  extended_units: ${CALC_EXTENDED_UNITS:-false}   # bảng đơn vị query/units.py (psi, mbar, kg/cm², °F, r/min...) cho câu quy đổi
-  phieu:                                  # phiếu tính (query/phieu), chưa nối vào chat
-    enabled: ${CALC_PHIEU_ENABLED:-false}
+  extended_units: ${CALC_EXTENDED_UNITS:-true}    # bảng đơn vị query/units.py (psi, mbar, kg/cm², °F, r/min...) cho câu quy đổi; mặc định bật
+  phieu:                                  # phiếu tính (query/phieu), đã nối vào chat; mặc định bật
+    enabled: ${CALC_PHIEU_ENABLED:-true}
     unreviewed_formulas: ${CALC_UNREVIEWED_FORMULAS:-false}
     num_predict: 700
     timeout_s: 30

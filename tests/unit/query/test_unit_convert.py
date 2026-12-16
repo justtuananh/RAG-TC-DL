@@ -77,8 +77,24 @@ def test_conversion_phrasings(q, expected):
     assert out is not None and out.text.startswith(expected)
 
 
-@pytest.mark.parametrize("q", ["25 psi là bao nhiêu bar", "350 kPa bằng mấy bar", "36 °C sang °F"])
-def test_extended_units_off_by_default(q):
+@pytest.mark.parametrize(
+    "q,expected",
+    [
+        ("25 psi là bao nhiêu bar", "25 psi = 1,723689 bar"),
+        ("350 kPa bằng mấy bar", "350 kPa = 3,5 bar"),
+        ("Đổi 36 °C sang °F", "36 °C = 96,8 °F"),
+    ],
+)
+def test_extended_units_on_by_default(q, expected):
+    out = unit_convert.try_convert(q)
+    assert out is not None and out.text.startswith(expected)
+
+
+@pytest.mark.parametrize(
+    "q", ["25 psi là bao nhiêu bar", "350 kPa bằng mấy bar", "Đổi 36 °C sang °F"]
+)
+def test_extended_units_can_be_turned_off(q, settings_override):
+    settings_override({"calc.extended_units": False})
     assert unit_convert.try_convert(q) is None
 
 

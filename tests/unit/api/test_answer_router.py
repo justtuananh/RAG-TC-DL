@@ -48,7 +48,9 @@ def test_route_order():
     assert [name for name, _ in answer_router.CALC] == CALC_ORDER
 
 
-def test_first_match_wins(monkeypatch):
+def test_first_match_wins(monkeypatch, settings_override):
+    settings_override({"calc.phieu.enabled": False})
+
     def skip(ctx):
         ctx.note("không khớp")
 
@@ -72,7 +74,8 @@ def test_first_match_wins(monkeypatch):
     ]
 
 
-def test_no_handler_matches_falls_to_rag(monkeypatch):
+def test_no_handler_matches_falls_to_rag(monkeypatch, settings_override):
+    settings_override({"calc.phieu.enabled": False})
     monkeypatch.setattr(answer_router, "CALC", (("a", lambda ctx: None),))
 
     decision = answer_router.decide(_context("Câu hỏi", mode="calc"))
