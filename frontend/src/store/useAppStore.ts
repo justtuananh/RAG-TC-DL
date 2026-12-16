@@ -166,11 +166,16 @@ function snippetOf(md: string): string {
     .slice(0, 90);
 }
 /** Dựng history gửi backend từ các lượt TRƯỚC (timing-independent). */
-function toHistory(prior: Message[]): HistoryTurn[] {
+export function toHistory(prior: Message[]): HistoryTurn[] {
   const hist: HistoryTurn[] = [];
   for (const m of prior) {
     if (m.role === "user" && m.text) hist.push({ role: "user", content: m.text });
     else if (m.role === "bot" && m.markdown && !m.error) hist.push({ role: "assistant", content: m.markdown });
+  }
+  // Phiếu chờ chỉ có nghĩa ở lượt trợ lý ngay trước câu mới; máy chủ vẫn kiểm lại mọi số.
+  const last = prior[prior.length - 1];
+  if (last?.role === "bot" && last.phieu && !last.error && hist[hist.length - 1]?.role === "assistant") {
+    hist[hist.length - 1] = { ...hist[hist.length - 1], phieu: last.phieu };
   }
   return hist;
 }
@@ -348,6 +353,8 @@ export function useAppStore(): { state: AppState; actions: Actions } {
                   family: ev.family,
                   approved: ev.approved,
                   requestId: ev.request_id,
+                  phieu: ev.phieu_cho ?? null,
+                  unreviewed: ev.unreviewed,
                 };
                 break;
               }

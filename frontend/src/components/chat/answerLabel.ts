@@ -12,6 +12,12 @@ export function answerLabel(message: Message): { text: string; tone: Tone } | nu
     return message.approved ? { text: "Tra bảng đã duyệt", tone: GREEN } : { text: "Tra bảng (bản nháp, chưa duyệt)", tone: AMBER };
   }
   if (route === "approved_formula") return { text: "Công thức đã duyệt", tone: GREEN };
+  if (route === "phieu.answer") {
+    if (message.unreviewed) return { text: "Công thức chưa duyệt (đã kiểm máy), cần đối chiếu", tone: AMBER };
+    const verdict = /\*\*(Không đạt|Đạt)\*\*\.?\s*$/.exec(message.markdown ?? "")?.[1];
+    return { text: verdict ? `Tính từ số liệu của bạn: ${verdict}` : "Tính từ số liệu của bạn", tone: verdict === "Không đạt" ? AMBER : GREEN };
+  }
+  if (route === "phieu.ask") return { text: "Cần thêm số liệu để tính", tone: AMBER };
   if (route === "rag.llm") return { text: "AI tổng hợp, cần đối chiếu", tone: AMBER };
   const verbatim =
     family === "trich_nguyen_van" || family === "danh_muc" || route === "rag.table_cell" || route === "rag.extractive" || route === "rag.reference";

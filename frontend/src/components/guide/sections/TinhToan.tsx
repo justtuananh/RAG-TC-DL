@@ -57,6 +57,18 @@ export default function TinhToan() {
         </Note>
       </Block>
 
+      <Block title="Phiếu tính (khi quản trị bật)">
+        <p>
+          Với phiếu tính, trợ lý ghi lại &ldquo;Hiểu đề&rdquo;: số nào là đại lượng nào, kèm đơn vị, rồi mới tính. Nếu thiếu số hoặc chưa rõ số nào là đại lượng
+          nào, trợ lý hỏi lại; bạn chỉ cần trả lời đúng phần còn thiếu ở câu kế tiếp. Với van an toàn và độ tụt áp của bàn tạo áp, câu trả lời có kết luận{" "}
+          <Ui>Đạt</Ui> / <Ui>Không đạt</Ui> theo giới hạn trích từ tài liệu; không tìm được giới hạn thì chỉ nêu con số.
+        </p>
+        <Note kind="warn">
+          Đại lượng có công thức riêng mà hệ thống chưa có phép tính đúng (ví dụ độ hồi trễ, độ đồng đều nhiệt độ) bị từ chối, không tính bằng phép gần giống.
+          Nhãn <Ui>Công thức chưa duyệt (đã kiểm máy)</Ui> nghĩa là kết quả dùng công thức chưa có người duyệt: hãy đối chiếu với tài liệu trước khi dùng.
+        </Note>
+      </Block>
+
       <Block wide title="Tính thử trên trang Công thức">
         <Steps
           items={[

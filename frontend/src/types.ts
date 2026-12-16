@@ -28,7 +28,13 @@ export interface Message {
   approved?: boolean; // bảng tri thức: false = dòng nháp
   requestId?: string; // mã câu hỏi trong nhật ký, dùng cho «Báo sai»
   reported?: boolean;
+  /** Phiếu tính còn chờ số liệu (`done.phieu_cho`); gửi lại ở lượt sau, máy chủ kiểm lại. */
+  phieu?: PhieuCho | null;
+  /** Câu trả lời tính bằng công thức chưa người duyệt (đã kiểm máy). */
+  unreviewed?: boolean;
 }
+
+export type PhieuCho = Record<string, unknown>;
 
 /** Nguồn trả về từ api/services/chat_stream.py (_build_sources_payload) */
 export interface BackendSource {
