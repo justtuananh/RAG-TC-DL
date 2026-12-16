@@ -145,7 +145,7 @@ Giới hạn:
 - Tính toán theo công thức tài liệu chỉ chạy với công thức **đã duyệt**; bản cài mới từ gói có 195 bản ghi (đa số chờ duyệt).
 - Hỏi về van điều áp, van xả của áp kế pít tông, chu kỳ nhiều thiết bị cùng tên có thể trả sai thiết bị (ghi trong `2026-12-14-kb-trial.md`).
 - Mô hình phân loại câu hỏi không kèm gói (mục 4).
-- Chưa thử khôi phục đồng bộ toàn hệ thống trên máy tách biệt cho `backup_system.sh`; quy trình `export.sh`/`import.sh` ở tài liệu này đã thử cài sạch (xem mục 10).
+- Chưa thử khôi phục đồng bộ toàn hệ thống trên máy tách biệt cho `backup_system.sh`; `export.sh`/`import.sh` đã thử trên bản clone sạch (2026-12-16): nạp gói, 2494 điểm Qdrant, 17 tài liệu, 195 công thức, truy hồi và một câu hỏi đáp không LLM đều đạt. Phần LLM (Ollama) và GPU **chưa thử trong lượt này** (máy thử hết VRAM, embedding/reranker chạy CPU); phần đó dựa trên số đo ở `docs/GPU_8GB.md`.
 - Windows native có bộ cài riêng (`windows/`), không thuộc phạm vi tài liệu này.
 
 ## 10. Khắc phục sự cố nhanh
@@ -158,5 +158,6 @@ Giới hạn:
 | `api` không lên, production | `docker compose logs api`: thiếu/yếu `JWT_SECRET_KEY` hoặc mật khẩu CSDL mặc định |
 | Đổi `POSTGRES_PASSWORD` sau khi đã tạo volume không có tác dụng | mật khẩu gắn với volume lần đầu: giữ nguyên hoặc xóa volume (mất dữ liệu) |
 | Chat chậm | `docker compose exec ollama ollama ps` phải `100% GPU`; log `embedding chạy CPU` nghĩa là thiếu VRAM |
-| Cổng bị chiếm | đặt `FRONTEND_PORT`, `API_PORT`... trong `.env` |
+| Cổng bị chiếm | đặt `FRONTEND_PORT`, `API_PORT`... trong `.env` (smoke test sẽ báo OK giả nếu cổng đó đang do chương trình khác phục vụ: kiểm `docker compose ps`) |
+| Không xóa được `qdrant_storage/` | Qdrant ghi bằng root: dùng `docker compose down` rồi xóa bằng `sudo`, hoặc `docker run --rm -v $PWD/qdrant_storage:/d --entrypoint sh qdrant/qdrant:v1.10.1 -c 'rm -rf /d/*'` |
 | Thêm vấn đề khác | README mục "Vận hành", `docs/GPU_8GB.md` |
