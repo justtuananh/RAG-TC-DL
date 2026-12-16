@@ -58,6 +58,9 @@ def configure(monkeypatch, case: dict, registry_db: Path) -> None:
         "KB_ENABLED": "true" if stub.get("kb") else "false",
         "KB_SOURCE": "files",
         "KB_ALLOW_DRAFT": "true",
+        # Bộ route_cases ghi theo cờ tính tắt; nhánh phiếu tính có bộ ca riêng (test_phieu_route).
+        "CALC_PHIEU_ENABLED": "false",
+        "CALC_EXTENDED_UNITS": "false",
     }
     for name, value in env.items():
         if value is not None:

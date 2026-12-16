@@ -298,9 +298,9 @@ class ApiSettings(_Section):
 
 
 class PhieuSettings(_Section):
-    """Phiếu tính (query/phieu): model lập phiếu JSON, mã tất định kiểm và tính. Mặc định tắt."""
+    """Phiếu tính (query/phieu): model lập phiếu JSON, mã tất định kiểm và tính. Mặc định bật."""
 
-    enabled: bool = False
+    enabled: bool = True
     unreviewed_formulas: bool = False  # dùng công thức chưa duyệt đã qua kiểm máy
     num_predict: Positive = 700
     timeout_s: PositiveFloat = 30
@@ -343,7 +343,7 @@ class CalcSettings(_Section):
     convert_verbs: str = (
         r"quy đổi|chuyển đổi|đổi|chuyển"  # động từ đứng trước "<số> <đv> sang <đv>"
     )
-    extended_units: bool = False  # bảng đơn vị query/units.py (psi, mbar, kg/cm², °F, r/min...)
+    extended_units: bool = True  # bảng đơn vị query/units.py (psi, mbar, kg/cm², °F, r/min...)
     phieu: PhieuSettings = PhieuSettings()
 
 

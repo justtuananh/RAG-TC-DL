@@ -107,9 +107,12 @@ Bộ kiểm hồi quy không cần dịch vụ: `make check` (cần `.venv-dev`,
 |---|---|---|
 | `AUTH_ENABLED` | `true` | Bắt buộc đăng nhập. Đừng tắt khi mở ra mạng |
 | `KB_ENABLED` | `false` | Bảng tri thức trả lời trước RAG. Cổng nghiệm thu đạt trên 30 dòng đã duyệt (0 khớp nhầm, `docs/experiments/2026-12-14-kb-gate.md`) nhưng chưa bật cho người dùng |
-| `CALC_PHIEU_ENABLED` | `false` | **Phiếu tính TẮT.** Còn chưa đạt chỉ tiêu (mục 9) |
-| `CALC_EXTENDED_UNITS` | `false` | Đổi đơn vị mở rộng (psi, mbar, °F, r/min). Chỉ bật cùng phiếu tính |
+| `KB_ALLOW_DRAFT` | `false` | Cho bảng tri thức dùng cả dòng nháp; chỉ môi trường thử/eval |
+| `CALC_PHIEU_ENABLED` | `true` | **Phiếu tính BẬT mặc định** (quyết định owner 2026-12-16). Tắt `false` để quay lại đường cũ; số đo và rủi ro xem README mục "Cờ tính năng" |
+| `CALC_EXTENDED_UNITS` | `true` | **Quy đổi đơn vị mở rộng BẬT mặc định** (psi, mbar, kg/cm², °F, r/min...); tắt `false` để dùng bảng cơ bản cũ |
+| `CALC_UNREVIEWED_FORMULAS` | `false` | **Công thức chưa duyệt tay trong phiếu tính TẮT.** Chỉ bật sau khi duyệt tay; có rủi ro chọn nhầm công thức cùng họ |
 | `QUYET_ENABLED` | `false` | **Bước phân loại câu hỏi TẮT.** Không kèm `models/quyet-qtkd/`; chỉ bật `true` khi có mô hình |
+| `ROUTING_LOG_ENABLED` | `true` | Ghi nhật ký định tuyến vào `chat_route_log`; `ROUTING_LOG_STORE_QUESTION=false` để không lưu câu hỏi |
 | `NUMBER_CHECK_PAIR_MODE` | `warn` | Kiểm số-đơn vị trong câu trả lời: chỉ ghi log |
 | `APP_ENV` | `production` (do `init_env.sh` đặt) | Production bắt buộc `JWT_SECRET_KEY` ≥ 32 byte và mật khẩu CSDL khác mặc định |
 
@@ -136,13 +139,13 @@ Số đo lấy từ `docs/experiments/` và `docs/GPU_8GB.md` (máy chủ RTX 30
 | Phân loại câu hỏi (173 câu giữ riêng) | đúng nhóm 97,7 %, đủ nhãn 94,8 % | README |
 | Bảng tri thức (cờ tắt) | 0 khớp nhầm trên 959 câu; 16/16 câu kiểm thử | `2026-12-14-kb-gate.md` |
 | Tính toán cơ bản và công thức trên chat, phiếu **tắt** | `calc_ui` 27/110 (25 %) lúc chưa có phiếu | `2026-12-14-calc-ui.md` |
-| Phiếu tính **bật** (chưa nên bật) | `calc_ui` dev 29/57, kín 23/53; `calc` dev 29/66 (chỉ tiêu ≥ 40/66 **chưa đạt**), kín 12/28; câu sai tự tin nửa dev: 0, nửa kín còn ít nhất 3 | `2026-12-15-phieu-chan-sai.md` |
+| Phiếu tính **bật mặc định** (owner chốt 2026-12-16) | `calc_ui` dev 29/57, kín 24/53; `calc` dev 32/66 (chỉ tiêu ≥ 40/66 **chưa đạt**), kín 13/28; nửa kín còn rủi ro chọn nhầm công thức cùng họ | `2026-12-16-phieu-buoc9-van-xuoi.md`, `2026-12-15-phieu-chan-sai.md` |
 | Độ trễ | nhánh bảng tri thức 30-50 ms; RAG 2,4-6,8 s, chậm nhất 12,9 s; phiếu tính làm câu tra cứu có số chậm hơn (4,1 → 5,5 s) | `2026-12-14-kb-trial.md`, `2026-12-15-phieu-may-that.md` |
 
 Giới hạn:
 - VRAM sát giới hạn: embedding chỉ lên GPU khi còn ≥ 1536 MiB trống, không thì chạy CPU (không lỗi, chậm hơn). Chấm lại 60 ứng viên bằng reranker trên CPU mất ~54 s/câu.
 - Prompt vượt `num_ctx` 8192 thì Ollama cắt: hội thoại dài làm câu trả lời cụt; mở hội thoại mới.
-- Tính toán theo công thức tài liệu chỉ chạy với công thức **đã duyệt**; bản cài mới từ gói có 195 bản ghi (đa số chờ duyệt).
+- Tính toán theo công thức tài liệu chỉ chạy với công thức **đã duyệt**; bản cài mới từ gói có 195 bản ghi (đa số chờ duyệt). `CALC_PHIEU_ENABLED` và `CALC_EXTENDED_UNITS` bật mặc định; `CALC_UNREVIEWED_FORMULAS` vẫn tắt cho tới khi duyệt tay.
 - Hỏi về van điều áp, van xả của áp kế pít tông, chu kỳ nhiều thiết bị cùng tên có thể trả sai thiết bị (ghi trong `2026-12-14-kb-trial.md`).
 - Bước phân loại câu hỏi tắt mặc định và không kèm mô hình trong gói (mục 4, 7).
 - Chưa thử khôi phục đồng bộ toàn hệ thống trên máy tách biệt cho `backup_system.sh`; `export.sh`/`import.sh` đã thử trên bản clone sạch (2026-12-16): nạp gói, 2494 điểm Qdrant, 17 tài liệu, 195 công thức, truy hồi và một câu hỏi đáp không LLM đều đạt. Phần LLM (Ollama) và GPU **chưa thử trong lượt này** (máy thử hết VRAM, embedding/reranker chạy CPU); phần đó dựa trên số đo ở `docs/GPU_8GB.md`.

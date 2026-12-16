@@ -182,7 +182,8 @@ def test_followup_count_is_capped(monkeypatch):
     assert len(seen) == cap
 
 
-def test_unknown_document_code_uses_one_pass(monkeypatch):
+def test_unknown_document_code_uses_one_pass(monkeypatch, settings_override):
+    settings_override({"calc.phieu.enabled": False})
     seen = _patch(monkeypatch, set(), [])
     _general(monkeypatch, "Tài liệu không nêu QCVN 01:2008.")
 

@@ -15,6 +15,17 @@ def test_defaults_eval_depends_on():
     assert s.llm.chat.history_turns == 3
     assert s.llm.chat.num_ctx == 8192
     assert s.intent_model.enabled is False  # bộ phân loại Quyet mặc định tắt
+    assert s.calc.extended_units is True  # quy đổi đơn vị mở rộng mặc định bật
+    assert s.calc.phieu.enabled is True  # phiếu tính mặc định bật
+    assert s.calc.phieu.unreviewed_formulas is False  # chưa duyệt tay: mặc định tắt
+    assert s.kb.enabled is False
+    assert s.kb.allow_draft is False
+
+
+def test_calc_flag_defaults_can_be_turned_off_from_env():
+    s = load_settings(env={"CALC_EXTENDED_UNITS": "false", "CALC_PHIEU_ENABLED": "false"})
+    assert s.calc.extended_units is False
+    assert s.calc.phieu.enabled is False
 
 
 def test_context_budget_formula_and_bounds():
