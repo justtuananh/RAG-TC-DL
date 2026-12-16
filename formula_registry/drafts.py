@@ -251,6 +251,11 @@ def register_extraction(
         ]
         if no_equation:
             template = None
+        found = (
+            analyze(latex, context, siblings, document=markdown)
+            if latex and not no_equation
+            else None
+        )
         if template:
             card, spec, labels = template
             proposal = {
@@ -263,6 +268,22 @@ def register_extraction(
             warnings.append(
                 'Gợi ý từ định nghĩa đã đối chiếu kỹ thuật cho đúng hash tài liệu; không kế thừa phê duyệt.'
             )
+            # Template lab cũ có thể dùng nhãn/khoá khác văn bản hiện tại; nếu bộ phân tích đọc đủ
+            # biểu thức, đơn vị và nhãn từ chính tài liệu thì ưu tiên nguồn tài liệu, template chỉ giữ tên/điều kiện.
+            if (
+                found
+                and found['expression']
+                and found['unit']
+                and found['variables']
+                and all(v.get('label') and v.get('unit') for v in found['variables'])
+            ):
+                proposal['expression'] = found['expression']
+                proposal['unit'] = found['unit']
+                proposal['variables'] = found['variables']
+                warnings.append(
+                    'Biểu thức, biến và đơn vị cập nhật theo định nghĩa trong tài liệu hiện tại; '
+                    'template cũ chỉ giữ tên và điều kiện.'
+                )
             if formula.get('kind') == 'prose-rule':
                 warnings.append(
                     'Quy tắc định lượng từ lời văn; Pxxx là mã lab, không phải số phương trình in trong nguồn.'
@@ -280,8 +301,8 @@ def register_extraction(
                 'Giữ để đối chiếu với tài liệu; nếu không cần tính thì từ chối.'
             )
         else:
-            # Biểu thức, biến, ý nghĩa và đơn vị nhận diện từ công thức + phần "trong đó" của tài liệu.
-            found = analyze(latex, context, siblings)
+            # Biểu thức, biến, ý nghĩa và đơn vị nhận diện từ công thức + tài liệu (ngữ cảnh, văn xuôi, bảng).
+            found = found or analyze(latex, context, siblings, document=markdown)
             expression, variables = found['expression'], found['variables']
             if not expression:
                 expression, variables = simple_expression(latex)

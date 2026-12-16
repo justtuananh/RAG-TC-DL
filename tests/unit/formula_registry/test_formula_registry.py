@@ -613,3 +613,47 @@ def test_pending_skips_drafts_whose_source_changed(env):
     source, registry, draft = env
     source.write_bytes(source.read_bytes() + b'changed')
     assert registry.pending() == []
+
+
+def test_stale_lab_template_is_replaced_by_current_document_analysis(tmp_path, monkeypatch):
+    """Template lab cũ (nhãn bias) không thắng định nghĩa đọc được từ tài liệu hiện tại."""
+    import hashlib
+
+    from formula_registry import drafts
+
+    monkeypatch.setenv('FORMULA_REGISTRY_DB', str(tmp_path / 'registry.sqlite3'))
+    source = tmp_path / 'demo.docx'
+    source.write_bytes(b'x')
+    sha = hashlib.sha256(b'x').hexdigest()
+    markdown = (
+        'Sai số được xác định bằng công thức (5):\n\n'
+        '$ \\Delta P=\\left| ρ \\right|+U $\n\n'
+        'trong đó: ρ - Độ lệch, Pa; U - Độ không đảm bảo đo mở rộng, Pa.\n'
+    )
+    entry = dict(
+        formula_detail=[
+            dict(fid='F005', kind='omml', latex=r'\Delta P=\left| ρ \right|+U', section='5')
+        ]
+    )
+    card = {'formulas': [{'fid': 'F005', 'kind': 'omml'}]}
+    spec = {
+        'title': 'Template cũ',
+        'expression': 'abs(bias)+u',
+        'unit': 'Pa',
+        'variables': [
+            {'key': 'bias', 'label': 'Độ lệch rho', 'unit': 'Pa'},
+            {'key': 'u', 'label': 'Độ không đảm bảo đo mở rộng U', 'unit': 'Pa'},
+        ],
+        'conditions': ['expanded_k2'],
+    }
+    monkeypatch.setattr(
+        drafts, 'templates', lambda: {(sha, 'F005'): (card, spec, {'expanded_k2': 'k = 2'})}
+    )
+    registry = Registry()
+    drafts.register_extraction(source, 'demo', sha, entry, markdown, registry)
+    proposal = registry.list('demo')[0]['proposal']
+    assert proposal['title'] == 'Template cũ'
+    assert proposal['conditions'] == [dict(key='expanded_k2', label='k = 2')]
+    assert proposal['expression'] == 'abs(rho)+u'
+    assert [v['key'] for v in proposal['variables']] == ['rho', 'u']
+    assert [v['label'] for v in proposal['variables']] == ['Độ lệch', 'Độ không đảm bảo đo mở rộng']

@@ -100,7 +100,7 @@ def run(record: dict, *, fresh: bool, markdown: str | None, siblings: dict[str, 
         results.append(_item('M1', True))
 
     # M2: biểu thức có cùng cấu trúc với kết quả phân tích từ LaTeX nguyên văn (không tính tên biến), không sửa tay
-    found = analyze(source['latex'], source.get('context', ''), siblings)
+    found = analyze(source['latex'], source.get('context', ''), siblings, document=markdown)
     expression = proposal.get('expression', '')
     align: dict[str, str] = {}  # tên biến trong bản nháp -> tên biến của bộ phân tích
     try:

@@ -12,6 +12,7 @@ from __future__ import annotations
 import ast
 import re
 import unicodedata
+from functools import lru_cache
 
 from formula_lab.engine import REGISTRY_UNITS as UNITS
 
@@ -52,8 +53,41 @@ _GREEK = {
     'Psi': 'Ψ',
     'Omega': 'Ω',
 }
-GREEK_NAME = {v: k.lower().removeprefix('var') for k, v in _GREEK.items()}
-GREEK_NAME.update({'∆': 'delta', 'µ': 'mu', '∂': 'partial'})  # ∂: QTKĐ 1.141 ghi số hiệu chính
+_GREEK_EXACT = {
+    'α': 'alpha',
+    'β': 'beta',
+    'γ': 'gamma',
+    'δ': 'delta',
+    'ε': 'epsilon',
+    'ζ': 'zeta',
+    'η': 'eta',
+    'θ': 'theta',
+    'κ': 'kappa',
+    'λ': 'lambda',
+    'μ': 'mu',
+    'ν': 'nu',
+    'ξ': 'xi',
+    'ρ': 'rho',
+    'σ': 'sigma',
+    'τ': 'tau',
+    'φ': 'phi',
+    'χ': 'chi',
+    'ψ': 'psi',
+    'ω': 'omega',
+    'Γ': 'Gamma',
+    'Δ': 'Delta',
+    'Θ': 'Theta',
+    'Λ': 'Lambda',
+    'Σ': 'Sigma',
+    'Φ': 'Phi',
+    'Ψ': 'Psi',
+    'Ω': 'Omega',
+    '∆': 'Delta',
+    'µ': 'mu',
+    '∂': 'partial',  # QTKĐ 1.141 ghi số hiệu chính
+}
+# Bảng công khai dùng chung với query/chat_calc: tên ký hiệu viết thường (Δ và δ đều "delta").
+GREEK_NAME = {ch: name.lower() for ch, name in _GREEK_EXACT.items()}
 _TIMES = {'\\times', '\\cdot', '×', '·', '∙', '*'}
 _MINUS = {'-', '−', '–'}
 _SKIP = {
@@ -160,6 +194,21 @@ def _ascii(token):
     return ''.join(c for c in plain if unicodedata.category(c) != 'Mn')
 
 
+def _canonical_name(name):
+    """Tên ký hiệu trong văn xuôi -> dạng so khớp của ``_Symbol.match()``, giữ hoa/thường.
+
+    Bỏ khoảng trắng, ``_{}``, dấu câu trong chỉ số; đổi chữ Hy Lạp sang tên ASCII cùng hoa/thường
+    (Δ -> Delta, δ -> delta); đổi chữ Việt có dấu về chữ không dấu (CPTĐ -> CPTD).
+    """
+    out = []
+    for ch in re.sub(r'[\s_{},./()]', '', name or ''):
+        if ch in _GREEK_EXACT:
+            out.append(_GREEK_EXACT[ch])
+        else:
+            out.append(_ascii(ch))
+    return ''.join(out)
+
+
 def _text(tokens):
     """Chữ thuần của một nhóm chỉ số: ``{ref}`` -> "ref", ``{ch1}`` -> "ch1", ``\\text{max}`` -> "max"."""
     out = []
@@ -167,9 +216,9 @@ def _text(tokens):
         if t in ('{', '}') or t in ('\\text', '\\mathrm', '\\rm', '\\mathit'):
             continue
         if t.startswith('\\') and t[1:] in _GREEK:
-            out.append(GREEK_NAME[_GREEK[t[1:]]])
-        elif t in GREEK_NAME:
-            out.append(GREEK_NAME[t])
+            out.append(_GREEK_EXACT[_GREEK[t[1:]]])
+        elif t in _GREEK_EXACT:
+            out.append(_GREEK_EXACT[t])
         elif re.fullmatch(r'[A-Za-z0-9]+', _ascii(t)):  # chỉ số tiếng Việt: "đ", "PTĐ"
             out.append(_ascii(t))
         elif t in (
@@ -216,8 +265,11 @@ class _Symbol:
         return '_'.join(p.lower() for p in parts if p)
 
     def match(self):
-        """Dạng so khớp với ký hiệu viết thường trong "trong đó" ("tref", "ti", "Δt"): bỏ _ { } và gạch trên."""
-        return (self.base + ''.join(self.subs)).replace('_', '').lower()
+        """Dạng so khớp giữ hoa/thường trong "trong đó" ("tref", "ti", "Δt"): bỏ _ { } và gạch trên.
+
+        Giữ hoa/thường để phân biệt Δ/δ, P/p, R/r; ``_lookup`` vẫn có phép lùi không phân biệt hoa/thường.
+        """
+        return (self.base + ''.join(self.subs)).replace('_', '')
 
 
 class _Parser:
@@ -394,19 +446,19 @@ class _Parser:
                 raise _Unsupported('gạch trên trên cả biểu thức')
             sym.bar = True
         elif tok.startswith('\\') and tok[1:] in _GREEK:
-            sym = _Symbol(GREEK_NAME[_GREEK[tok[1:]]])
-        elif tok in GREEK_NAME:
-            sym = _Symbol(GREEK_NAME[tok])
+            sym = _Symbol(_GREEK_EXACT[_GREEK[tok[1:]]])
+        elif tok in _GREEK_EXACT:
+            sym = _Symbol(_GREEK_EXACT[tok])
         elif re.fullmatch(r'[A-Za-z]+', tok):  # một chữ, hoặc một từ viết liền ("driftvalue")
             sym = _Symbol(tok)
         else:
             raise _Unsupported(tok)
         # Δ/δ đứng sát một ký hiệu (Δt, δt_1) là một đại lượng, không phải tích.
-        if sym.base in ('delta',) and not sym.bar and self.peek() and self.peek() != '_':
+        if sym.base.lower() == 'delta' and not sym.bar and self.peek() and self.peek() != '_':
             nxt = self.peek()
             if re.fullmatch(r'[A-Za-z]+', nxt) or nxt in _BAR:
                 inner = self.read_symbol()
-                inner.base = f'delta_{inner.base}'
+                inner.base = f'{sym.base}_{inner.base}'
                 sym = inner
         while self.peek() == '_':
             self.take()
@@ -536,19 +588,23 @@ def _split_equation(latex):
     return latex[: at[0]].strip(), latex[at[0] + 1 :].strip()
 
 
-# ── phần "trong đó" ─────────────────────────────────────────────────────────
+# ── phần "trong đó", văn xuôi và bảng ký hiệu ───────────────────────────────
 
 _PLACEHOLDER = re.compile(r'⟦(F\d+)⟧(?:\s*\$[^$]*\$)?')
-_DEF_LINE = re.compile(
-    r'^\s*[-–•+]?\s*(?P<sym>\$[^$]+\$|[^\s:–—,-]{1,16}(?:\s*,\s*[^\s:–—,-]{1,16})+|[^\s:–—-]{1,16}(?:\s*[^\s:–—-]{1,4})?)'
-    r'\s*(?:[-–—:]|là)\s+(?P<rest>.+?)\s*[.;]?\s*$'
+_UNIT_TAIL = re.compile(r'[,;]\s*(?:đơn vị(?: tính)?(?: là)?\s*)?\(?([^,;()]{1,16})\)?\s*[.;]?\s*$')
+_UNIT_PAREN = re.compile(r'\(([^()]{1,16})\)\s*[.;]?\s*$')
+_MATH_SPAN = re.compile(r'\$([^$\n]+)\$|\$\$([^$]+)\$\$', re.S)
+_COUNT_MEANING = re.compile(
+    r'^(?:số\s+(?:lần|điểm|phép|chu kỳ|mẫu)|số lượng(?: lần)?)\b', re.IGNORECASE
 )
-_UNIT_TAIL = re.compile(r'[,;]\s*(?:đơn vị(?: tính)?(?: là)?\s*)?\(?([^,;()]{1,12})\)?\s*[.;]?\s*$')
-_UNIT_PAREN = re.compile(r'\(([^()]{1,12})\)\s*[.;]?\s*$')
 
 
 def unit_key(text):
-    """Đơn vị trong tài liệu ("°C", "kg/m³", "(Pa)") -> khoá engine, hoặc '' nếu không hỗ trợ."""
+    """Đơn vị trong tài liệu ("°C", "kg/m³", "(Pa)") -> khoá engine, hoặc '' nếu không hỗ trợ.
+
+    Tài liệu ghi đơn vị theo lựa chọn cùng loại ("kPa/MPa", "kPa hoặc MPa", "kPa, MPa") thì chọn đơn vị
+    đầu tiên để dùng làm đơn vị chuẩn của công thức; engine vẫn quy đổi số liệu nhập từ đơn vị kia.
+    """
     raw = (text or '').strip().strip('()[].').strip()
     if not raw:
         return ''
@@ -560,7 +616,60 @@ def unit_key(text):
     for key in UNITS:
         if key.lower() == raw.lower():
             return key
-    return _CUSTOM_UNITS.get(raw.lower(), '')
+    custom = _CUSTOM_UNITS.get(raw.lower(), '')
+    if custom:
+        return custom
+    for sep in ('/', ' hoặc ', ',', ' hay '):
+        if sep in raw:
+            parts = [part.strip() for part in raw.split(sep) if part.strip()]
+            if len(parts) < 2:
+                continue
+            resolved = [unit_key(part) for part in parts]
+            if all(resolved) and len({UNITS.get(key, (key,))[0] for key in resolved}) == 1:
+                return resolved[0]
+    return ''
+
+
+# Từ chỉ đơn vị viết bằng tiếng Việt trong câu định nghĩa ("tính bằng lít (L)").
+_PROSE_UNITS = {
+    'lít': 'L',
+    'lít trên phút': 'L/min',
+    'lít trên giờ': 'L/h',
+    'mét': 'm',
+    'milimét': 'mm',
+    'xentimét': 'cm',
+    'giây': 's',
+    'phút': 'min',
+    'giờ': 'h',
+    'kilôgam': 'kg',
+    'gam': 'g',
+    'phần trăm': '%',
+    'vòng trên phút': 'r/min',
+    'vòng/phút': 'r/min',
+}
+
+
+def _unit_from_prose(text):
+    """Đơn vị trong câu "tính bằng lít (L)", "tính bằng lít trên phút (L/min)" -> (gốc, khoá)."""
+    chunk = (text or '').strip().rstrip('.;').strip()
+    if not chunk:
+        return '', ''
+    # Ưu tiên mã đơn vị trong ngoặc: "lít (L)", "lít trên phút (L/min)".
+    for inner in re.findall(r'\(([^()]{1,16})\)', chunk):
+        key = unit_key(inner)
+        if key:
+            return inner.strip(), key
+    key = unit_key(chunk)
+    if key:
+        return chunk, key
+    words = _PROSE_UNITS.get(chunk.lower().strip())
+    if words and words in UNITS:
+        return chunk, words
+    # "lít trên phút" hoặc "một tỷ lệ phần trăm"
+    for phrase, unit in sorted(_PROSE_UNITS.items(), key=lambda item: -len(item[0])):
+        if phrase in chunk.lower() and unit in UNITS:
+            return chunk, unit
+    return '', ''
 
 
 def _symbol_match(latex):
@@ -571,6 +680,24 @@ def _symbol_match(latex):
         return sym.match() if p.peek() is None else None
     except _Unsupported:
         return None
+
+
+def _plain_match(name):
+    """Tên ký hiệu trong văn xuôi -> dạng so khớp giữ hoa/thường, hoặc '' nếu không giống ký hiệu."""
+    text = (name or '').strip()
+    if not text or len(text) > 16:
+        return ''
+    if any(
+        ch in text for ch in 'ạảãàáâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹ'
+    ):
+        return ''  # chữ Việt có dấu không phải ký hiệu toán
+    first = text[0]
+    if not (first.isalpha() or first in _GREEK_EXACT):
+        return ''
+    if any(not (ch.isalnum() or ch in _GREEK_EXACT or ch in '_./-') for ch in text):
+        return ''
+    value = _canonical_name(text)
+    return value if re.fullmatch(r'[A-Za-z0-9]+', value) else ''
 
 
 def _segments(line):
@@ -592,9 +719,106 @@ def _segments(line):
     return [s.strip() for s in out if s.strip()]
 
 
-def definitions(context, siblings=None):
-    """Dòng định nghĩa ký hiệu ("trong đó: ...", mục "Tham số", "x - ...", "x: ...") ->
-    {dạng so khớp: (ý nghĩa, đơn vị gốc, khoá đơn vị)}. Ký hiệu gặp trước được giữ."""
+def _split_definition(segment):
+    """Tách "ký hiệu - nghĩa" / "ký hiệu: nghĩa" / "ký hiệu là nghĩa" ở mức ngoài math và ngoặc."""
+    math = depth = 0
+    for i, ch in enumerate(segment):
+        if ch == '$':
+            math = not math
+            continue
+        if math:
+            continue
+        if ch in '([':
+            depth += 1
+        elif ch in ')]':
+            depth = max(0, depth - 1)
+        if depth:
+            continue
+        if ch == ':':
+            return segment[:i], segment[i + 1 :]
+        if ch in '–—' and 0 < i < len(segment) - 1:
+            return segment[:i], segment[i + 1 :]
+        if ch == '-' and (i + 1 == len(segment) or segment[i + 1].isspace()):
+            return segment[:i], segment[i + 1 :]
+        if segment[i : i + 4].lower() == ' là ':
+            return segment[:i], segment[i + 4 :]
+    return None, None
+
+
+def _split_top_level_commas(latex):
+    out, buf, depth = [], [], 0
+    for ch in latex:
+        if ch in '{([ ' and ch != ' ':
+            depth += 1
+        elif ch in '})]':
+            depth = max(0, depth - 1)
+        if ch == ',' and depth == 0:
+            out.append(''.join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    out.append(''.join(buf))
+    return [piece.strip() for piece in out if piece.strip()]
+
+
+def _math_symbols(text):
+    """Các ký hiệu trong phần ký hiệu của một dòng định nghĩa (math span hoặc chữ thường)."""
+    matches = []
+    spans = list(_MATH_SPAN.finditer(text))
+    if spans:
+        for index, span in enumerate(spans):
+            latex = (span[1] or span[2] or '').strip()
+            # Dấu hiệu thừa khi trích .docx ("$\Delta$ $ Δ_i $ - ..."): hai math span cách nhau chỉ
+            # bằng khoảng trắng, cái sau thường là ký hiệu rời của cùng đối tượng; chỉ lấy cái đầu.
+            if index > 0:
+                gap = text[spans[index - 1].end() : span.start()]
+                if not re.search(r'[,;]|\bvà\b', gap):
+                    continue
+            whole = _symbol_match(latex)
+            pieces = [latex] if whole else _split_top_level_commas(latex)
+            for piece in pieces:
+                match = _symbol_match(piece.strip())
+                if match and re.fullmatch(r'[A-Za-z0-9]+', match) and match not in matches:
+                    matches.append(match)
+        plain = _MATH_SPAN.sub(' ', text)
+    else:
+        plain = text
+    plain = plain.strip(' ,;')
+    if not plain:
+        return matches
+    names = [name.strip() for name in re.split(r'\s*,\s*|\s+và\s+|\s+', plain) if name.strip()]
+    for name in names:
+        match = _plain_match(name)
+        if match and match not in matches:
+            matches.append(match)
+    # "tk, tg/g - ..." là một ký hiệu có chỉ số chứa dấu phẩy ("t_{k,tg/g}").
+    joined = _plain_match(re.sub(r'[\s,]+', '', plain))
+    if joined and joined not in matches:
+        matches.append(joined)
+    return matches
+
+
+def _put_definition(found, match, value):
+    found.setdefault(match, value)
+
+
+def _lower_view(found):
+    """Bản xem theo chữ thường cho API công khai ``definitions`` (giữ khoá gốc, thêm bí danh chữ thường)."""
+    out = dict(found)
+    for key, value in found.items():
+        out.setdefault(key.lower(), value)
+    return out
+
+
+def _entry(meaning, unit_raw='', unit=''):
+    meaning = meaning.strip().rstrip('.;,')
+    if meaning:
+        meaning = meaning[0].upper() + meaning[1:]
+    return meaning, unit_raw, unit
+
+
+def _structured_definitions(context, siblings=None):
+    """Dòng định nghĩa ký hiệu trong ngữ cảnh ("trong đó: ...", "x - ...", "x: ...") -> khoá giữ hoa/thường."""
     found = {}
     siblings = siblings or {}
     for line in (context or '').splitlines():
@@ -603,34 +827,13 @@ def definitions(context, siblings=None):
             segment = _PLACEHOLDER.sub(
                 lambda m: f'${siblings[m[1]]}$' if siblings.get(m[1]) else m[0], segment
             )
-            m = _DEF_LINE.match(segment)
-            if not m:
+            sym_text, rest = _split_definition(segment)
+            if sym_text is None:
                 continue
-            sym_text = m['sym'].strip()
-            names = [sym_text] if sym_text.startswith('$') else re.split(r'\s*,\s*', sym_text)
-
-            def plain_match(name_):
-                value = re.sub(r'[\s_{},./()]', '', name_).lower()
-                for g, name in GREEK_NAME.items():
-                    value = value.replace(g.lower(), name)
-                return _ascii(value)  # "CPTĐ" -> "cptd", như khoá do _Parser sinh ra
-
-            matches = []
-            for name_ in names:
-                if name_.startswith('$'):
-                    match = _symbol_match(name_.strip('$'))
-                else:
-                    match = plain_match(name_)
-                if match and re.fullmatch(r'[a-z0-9]+', match):
-                    matches.append(match)
-            # "tk, tg/g - ..." là một ký hiệu có chỉ số chứa dấu phẩy ("t_{k,tg/g}"), không phải hai ký hiệu.
-            if not sym_text.startswith('$') and ',' in sym_text:
-                joined = plain_match(sym_text)
-                if joined and re.fullmatch(r'[a-z0-9]+', joined) and joined not in matches:
-                    matches.append(joined)
+            matches = _math_symbols(sym_text.strip())
             if not matches:
                 continue
-            rest = m['rest']
+            rest = rest.strip()
             unit_raw = ''
             um = _UNIT_TAIL.search(rest) or _UNIT_PAREN.search(rest)
             if um and unit_key(um[1]):
@@ -639,10 +842,373 @@ def definitions(context, siblings=None):
             meaning = rest.strip().rstrip('.;,')
             if not meaning:
                 continue
-            meaning = meaning[0].upper() + meaning[1:]
+            unit = unit_key(unit_raw)
+            if not unit and _COUNT_MEANING.match(meaning):
+                unit = '1'  # số lần đọc / số điểm: đại lượng đếm, không thứ nguyên
+            value = _entry(meaning, unit_raw, unit)
             for match in matches:
-                found.setdefault(match, (meaning, unit_raw, unit_key(unit_raw)))
+                _put_definition(found, match, value)
     return found
+
+
+def definitions(context, siblings=None):
+    """Dòng định nghĩa ký hiệu -> {dạng so khớp chữ thường: (ý nghĩa, đơn vị gốc, khoá đơn vị)}."""
+    return _lower_view(_structured_definitions(context, siblings))
+
+
+def _prose_definitions(text, siblings=None):
+    """Định nghĩa trong văn xuôi: "Lượng cấp phát tối thiểu: Là ..., ký hiệu Vmin tính bằng lít (L)."."""
+    found = {}
+    text = _PLACEHOLDER.sub(
+        lambda m: f'${siblings[m[1]]}$' if siblings and siblings.get(m[1]) else m[0], text or ''
+    )
+    symbol_re = re.compile(
+        r'(?:ký hiệu(?: là)?|gọi là|được ký hiệu(?: là)?)\s*'
+        r'(?P<sym>\$[^$\n]+\$|[A-Za-zĐđΔδΩω][A-Za-z0-9ĐđΔδΩω_]{0,12})'
+    )
+    for raw_line in text.splitlines():
+        line = re.sub(r'^\s*[-–•+]\s*', '', raw_line.strip())
+        if not line or line.startswith('|'):
+            continue
+        # (1) Thuật ngữ: "Thuật ngữ: Là ... ký hiệu X tính bằng đơn vị (MÃ)."
+        m = re.match(r'^(?P<term>[^:.;\n]{2,120}):\s*(?P<rest>.+)$', line)
+        if m:
+            term = m['term'].strip().strip('*_ ')
+            rest = m['rest'].strip()
+            symbols = []
+            for sm in symbol_re.finditer(rest):
+                sym = sm['sym'].strip('$ ')
+                if sym.startswith('$') or len(sym) <= 16:
+                    match = _symbol_match(sym) if '$' in sm['sym'] else _plain_match(sym)
+                    if match and re.fullmatch(r'[A-Za-z0-9]+', match):
+                        symbols.append(match)
+            if not symbols:
+                # "Lượng cấp phát tối thiểu Vmin: Là ..."
+                tail = re.search(r'(?P<label>.+?)\s+(?P<sym>[A-Za-z][A-Za-z0-9_]{1,12})$', term)
+                if tail and rest.lower().startswith('là '):
+                    match = _plain_match(tail['sym'])
+                    if match:
+                        term = tail['label'].strip()
+                        symbols.append(match)
+            if symbols:
+                unit_raw = ''
+                um = re.search(r'tính bằng\s+(?P<unit>[^.;]+)', rest, re.IGNORECASE)
+                if um:
+                    unit_raw, unit = _unit_from_prose(um['unit'])
+                else:
+                    unit_raw = ''
+                    unit = ''
+                if not unit:
+                    um = _UNIT_TAIL.search(rest) or _UNIT_PAREN.search(rest)
+                    if um and unit_key(um[1]):
+                        unit_raw = um[1].strip()
+                        unit = unit_key(unit_raw)
+                if unit not in UNITS:
+                    unit = ''
+                value = _entry(term, unit_raw, unit)
+                for match in symbols:
+                    _put_definition(found, match, value)
+                continue
+        # (2) Nhãn đứng trước ký hiệu trong câu: "Sai số tương đối $\delta$ được tính theo công thức sau:".
+        for sm in re.finditer(
+            r'(?P<label>[^.;:\n]{2,100}?)\s+(?P<sym>\$[^$\n]+\$)\s+'
+            r'(?:được\s+)?(?:tính|xác định|gọi|ký hiệu)',
+            line,
+            re.IGNORECASE,
+        ):
+            label = sm['label'].strip().strip('*-–— ')
+            match = _symbol_match(sm['sym'].strip('$ '))
+            if match and re.fullmatch(r'[A-Za-z0-9]+', match):
+                _put_definition(found, match, _entry(label))
+    return found
+
+
+def _table_definitions(text, siblings=None):
+    """Bảng ký hiệu Markdown có cột "Ký hiệu" và cột "Ý nghĩa"/"Đơn vị"."""
+    found = {}
+    lines = (text or '').splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        if not line.startswith('|'):
+            i += 1
+            continue
+        block = []
+        while i < len(lines) and lines[i].strip().startswith('|'):
+            block.append(lines[i].strip())
+            i += 1
+        if len(block) < 3:
+            continue
+        header = [c.strip().lower() for c in block[0].strip('|').split('|')]
+        sym_col = next((j for j, h in enumerate(header) if 'ký hiệu' in h), None)
+        if sym_col is None:
+            continue
+        unit_col = next((j for j, h in enumerate(header) if 'đơn vị' in h), None)
+        meaning_col = next(
+            (
+                j
+                for j, h in enumerate(header)
+                if j != sym_col
+                and any(w in h for w in ('ý nghĩa', 'diễn giải', 'nội dung', 'mô tả'))
+            ),
+            None,
+        )
+        if unit_col is None and meaning_col is None:
+            continue
+        for row in block[2:]:
+            cells = [c.strip() for c in row.strip('|').split('|')]
+            if sym_col >= len(cells) or set(cells[0]) <= {'-', ':', ' '}:
+                continue
+            sym_cell = cells[sym_col]
+            spans = re.findall(r'\$([^$]+)\$', sym_cell)
+            matches = []
+            for piece in spans or [sym_cell]:
+                match = _symbol_match(piece) if spans else _plain_match(piece)
+                if match and re.fullmatch(r'[A-Za-z0-9]+', match):
+                    matches.append(match)
+            if not matches:
+                continue
+            meaning = (
+                cells[meaning_col] if meaning_col is not None and meaning_col < len(cells) else ''
+            )
+            unit_raw = cells[unit_col] if unit_col is not None and unit_col < len(cells) else ''
+            unit = unit_key(unit_raw)
+            if not meaning and not unit:
+                continue
+            for match in matches:
+                _put_definition(found, match, _entry(meaning or unit_raw, unit_raw, unit))
+    return found
+
+
+def _lead_in_text(before):
+    """Dòng dẫn ngay trước một công thức trong văn bản ("Tốc độ quay trung bình ... :")."""
+    text = before or ''
+    tail = text.rsplit('\n', 1)[-1]
+    if not tail.strip() or re.fullmatch(r'[\s|:-]*', tail):
+        text = text[: len(text) - len(tail)]
+    elif re.search(r'\$|⟦|\|', tail):
+        text = text[: len(text) - len(tail)]
+    lines = [x.strip() for x in text.splitlines() if x.strip()]
+    while lines and (lines[-1].startswith('|') or re.fullmatch(r'[\s|=:-]*', lines[-1])):
+        lines.pop()
+    if not lines:
+        return ''
+    last = re.sub(r'^[-–•+]\s*', '', lines[-1]).strip().strip('*_ ')
+    if '$' in last or '⟦' in last or len(last) > 180:
+        return ''
+    if not last.endswith(':') and not re.search(r'(?:sau|biểu thức|công thức)\s*$', last, re.I):
+        return ''
+    last = re.sub(
+        r'\s+(?:được\s+)?(?:xác định|tính(?: toán)?)\s+(?:theo\s+)?'
+        r'(?:biểu thức|công thức)\s*(?:sau)?\s*:?\s*$',
+        '',
+        last,
+        flags=re.I,
+    )
+    last = re.sub(
+        r'\s+(?:theo\s+)?(?:biểu thức|công thức)\s*(?:sau)?\s*:?\s*$', '', last, flags=re.I
+    )
+    last = re.sub(r'\s*:\s*$', '', last).strip()
+    last = re.sub(r'^(?:Xác định|Tính|Xác định lại)\s+', '', last, flags=re.I)
+    return last if 3 <= len(last) <= 160 else ''
+
+
+def _trailing_unit_after(text):
+    m = re.match(r'\s*\$?\s*,\s*([^\s,;()$]{1,16})(?=\s*(?:[$(,;.]|hoặc|$))', text or '')
+    return unit_key(m[1]) if m else ''
+
+
+def _formula_definitions(text, siblings=None):
+    """Định nghĩa ký hiệu từ chính công thức + dòng dẫn/đơn vị sau công thức trong tài liệu."""
+    found = {}
+    text = text or ''
+    spans = [(m.start(), m.end(), (m[1] or m[2] or '').strip()) for m in _MATH_SPAN.finditer(text)]
+    if siblings:
+        for m in re.finditer(r'⟦(F\d+)⟧', text):
+            latex = siblings.get(m[1], '')
+            if latex:
+                spans.append((m.start(), m.end(), latex))
+    for start, end, latex in sorted(spans):
+        lhs, _rhs = _split_equation(_EQUATION_NUMBER.sub('', latex))
+        if not lhs:
+            continue
+        match = _symbol_match(lhs.strip())
+        if not match or not re.fullmatch(r'[A-Za-z0-9]+', match):
+            continue
+        label = _lead_in_text(text[:start])
+        unit = _trailing_unit_after(text[end:])
+        if not label and not unit:
+            continue
+        _put_definition(found, match, _entry(label, unit, unit))
+    return found
+
+
+# ── lan truyền đơn vị qua các công thức trong tài liệu ──────────────────────
+
+
+def _document_formulas(text, siblings=None):
+    """Các công thức có "=" trong tài liệu -> (ký hiệu vế trái, biểu thức, biến [(khoá, ký hiệu)])."""
+    text = text or ''
+    spans = [(m.start(), m.end(), (m[1] or m[2] or '').strip()) for m in _MATH_SPAN.finditer(text)]
+    if siblings:
+        for m in re.finditer(r'⟦(F\d+)⟧', text):
+            latex = siblings.get(m[1], '')
+            if latex:
+                spans.append((m.start(), m.end(), latex))
+    out = []
+    for _start, _end, latex in sorted(spans):
+        if len(latex) > 2000 or '=' not in latex:
+            continue
+        lhs, rhs = _split_equation(_EQUATION_NUMBER.sub('', latex))
+        if not lhs:
+            continue
+        match = _symbol_match(lhs.strip())
+        if not match or not re.fullmatch(r'[A-Za-z0-9]+', match):
+            continue
+        rhs = _join_digit_groups(rhs)
+        try:
+            parser = _Parser(_tokens(rhs))
+            if _ADJACENT_NUMBERS.search(rhs):
+                raise _Unsupported('hai số đứng cạnh nhau')
+            expr = parser.full()
+        except (_Unsupported, SyntaxError, RecursionError):
+            continue
+        variables = []
+        for key in _variables_from_expression(expr):
+            sym, kind = parser.symbols.get(key, (None, 'scalar'))
+            if sym is not None:
+                variables.append((key, sym.match()))
+        out.append((match, expr, variables))
+    return out
+
+
+def _same_unit_linear(expr):
+    """Biểu thức chỉ cộng/trừ/nhân chia với hằng số: mọi biến và kết quả cùng một đơn vị."""
+    try:
+        tree = ast.parse(expr, mode='eval')
+    except SyntaxError:
+        return False
+
+    def kind(node):
+        if isinstance(node, ast.Expression):
+            return kind(node.body)
+        if isinstance(node, ast.Name):
+            return 'var'
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return 'const'
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+            return kind(node.operand)
+        if isinstance(node, ast.BinOp):
+            left, right = kind(node.left), kind(node.right)
+            if left is None or right is None:
+                return None
+            if isinstance(node.op, (ast.Add, ast.Sub)):
+                return 'const' if left == right == 'const' else 'var'
+            if isinstance(node.op, ast.Mult):
+                if left == right == 'const':
+                    return 'const'
+                return 'var' if {left, right} == {'var', 'const'} else None
+            if isinstance(node.op, ast.Div):
+                if right != 'const':
+                    return None
+                return left
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id in ('abs', 'mean', 'rss') and len(node.args) == 1:
+                return kind(node.args[0])
+        return None
+
+    return kind(tree) == 'var'
+
+
+def _match_unit(match, defs):
+    return _lookup(defs, match)[2]
+
+
+def _get_def(defs, key):
+    if key in defs:
+        return defs[key]
+    lowered = key.lower()
+    for name, value in defs.items():
+        if name.lower() == lowered:
+            return value
+    return None
+
+
+def _enrich_units(defs, text, siblings=None):
+    """Điền đơn vị còn thiếu từ các công thức khác của tài liệu (cùng phép phân tích thứ nguyên)."""
+    formulas = _document_formulas(text, siblings) if (text or siblings) else []
+    if not formulas:
+        return defs
+
+    def set_unit(match, unit):
+        if not unit or unit not in UNITS or not match:
+            return False
+        value = _get_def(defs, match)
+        meaning, raw, old = value if value else ('', '', '')
+        if old == unit or old in UNITS:
+            return False
+        new_value = (meaning, raw or unit, unit)
+        defs[match] = new_value
+        return True
+
+    for _ in range(4):
+        changed = False
+        # 1) Đơn vị số hạng chạy: "Δ_{name} - ..." dùng lại đơn vị của ký hiệu gốc "Δ".
+        for match, value in list(defs.items()):
+            if value[2] or len(match) < 2 or match[-1] not in 'ij':
+                continue
+            base = _get_def(defs, match[:-1])
+            if base and base[2]:
+                if set_unit(match, base[2]):
+                    changed = True
+        for lhs_match, expr, variables in formulas:
+            lhs_unit = _match_unit(lhs_match, defs)
+            units = {key: _match_unit(sym, defs) for key, sym in variables}
+            # 2) Công thức tuyến tính cùng đơn vị: biến/biến kết quả dùng chung một đơn vị.
+            if _same_unit_linear(expr):
+                known_units = [u for u in [lhs_unit] + list(units.values()) if u in UNITS]
+                if known_units and len(set(known_units)) == 1:
+                    shared = known_units[0]
+                    if not lhs_unit:
+                        if set_unit(lhs_match, shared):
+                            changed = True
+                    for key, sym in variables:
+                        if not units.get(key):
+                            if set_unit(sym, shared):
+                                changed = True
+            # 3) Kết quả chưa có đơn vị nhưng mọi biến đã có: suy ra bằng thứ nguyên.
+            if not lhs_unit and units and all(u in UNITS for u in units.values()):
+                try:
+                    from .dimension import Mismatch, quantity_of, unit_quantity
+
+                    dim, factor = quantity_of(expr, units)
+                    candidates = []
+                    seen = set()
+                    for unit in list(units.values()) + list(UNITS):
+                        if unit in seen or unit not in UNITS:
+                            continue
+                        seen.add(unit)
+                        u_dim, u_factor = unit_quantity(unit)
+                        if u_dim == dim and abs(float(u_factor - factor)) <= 1e-9 * max(
+                            abs(float(factor)), 1e-300
+                        ):
+                            candidates.append(unit)
+                    label = (_get_def(defs, lhs_match) or ('',))[0]
+                    if len(candidates) == 1:
+                        chosen = candidates[0]
+                    elif '%' in candidates and re.search(
+                        r'tương đối|phần trăm|tỷ lệ|tỷ số|%', label, re.I
+                    ):
+                        chosen = '%'
+                    else:
+                        chosen = ''
+                    if chosen and set_unit(lhs_match, chosen):
+                        changed = True
+                except (Mismatch, ValueError, KeyError):
+                    pass
+        if not changed:
+            break
+    return defs
 
 
 def _defined(defs, sym):
@@ -659,24 +1225,44 @@ def _lookup(defs, match, *, allow_index=False):
     """(ý nghĩa, đơn vị gốc, khoá đơn vị) của dạng so khớp, có phép lùi chỉ số số -> i/j -> bỏ chỉ số."""
     if not match:
         return ('', '', '')
-    if match in defs:
-        return defs[match]
+
+    def exact_or_ci(key):
+        if key in defs:
+            return defs[key]
+        lowered = key.lower()
+        found = [value for name, value in defs.items() if name.lower() == lowered]
+        return found[0] if len(found) == 1 else (found[0] if found else None)
+
+    value = exact_or_ci(match)
+    if value is not None:
+        if not value[2] and len(match) > 1 and match[-1] in 'ij':
+            base = exact_or_ci(match[:-1])
+            if base and base[2]:
+                return (value[0], base[1], base[2])
+        return value
     tail = re.fullmatch(r'(.*?)(\d+)', match)
     if tail:
+        base = tail[1]
         for index in ('i', 'j'):
-            if tail[1] + index in defs:
-                return defs[tail[1] + index]
-        if tail[1] and tail[1] in defs:  # "Δ₁" dùng định nghĩa của "Δ"
-            return defs[tail[1]]
+            candidate = exact_or_ci(base + index)
+            if candidate is not None:
+                return candidate
+        if base:
+            candidate = exact_or_ci(base)
+            if candidate is not None:  # "Δ₁" dùng định nghĩa của "Δ"
+                return candidate
     if allow_index:
         for index in ('i', 'j'):
-            if match + index in defs:  # t̄ch dùng định nghĩa của tch,i
-                return defs[match + index]
-    if match.startswith('delta') and match[5:] in defs:
-        # Tài liệu viết "ch - số hiệu chính..." cho ký hiệu δch/Δch đã mất chữ Hy Lạp khi trích văn xuôi.
-        value = defs[match[5:]]
-        if any(k in value[0].lower() for k in ('hiệu chính', 'sai số', 'sai lệch', 'chênh lệch')):
-            return value
+            candidate = exact_or_ci(match + index)
+            if candidate is not None:  # t̄ch dùng định nghĩa của tch,i
+                return candidate
+    lower = match.lower()
+    if lower.startswith('delta') and len(lower) > 5:
+        candidate = exact_or_ci(match[5:]) if len(match) > 5 else None
+        if candidate is not None and any(
+            k in candidate[0].lower() for k in ('hiệu chính', 'sai số', 'sai lệch', 'chênh lệch')
+        ):
+            return candidate
     return ('', '', '')
 
 
@@ -723,8 +1309,69 @@ def _variables_from_expression(expression):
     )
 
 
-def analyze(latex, context='', siblings=None):
-    """LaTeX + đoạn ngữ cảnh -> gợi ý {title, expression, unit, variables, missing, notes}."""
+@lru_cache(maxsize=32)
+def _document_defs(document):
+    """Định nghĩa ký hiệu thu thập từ toàn văn tài liệu (dòng "trong đó", văn xuôi, bảng, công thức)."""
+    merged = {}
+    sources = (
+        _structured_definitions(document),
+        _prose_definitions(document),
+        _table_definitions(document),
+        _formula_definitions(document),
+    )
+    for found in sources:
+        for key, value in found.items():
+            old = merged.get(key)
+            if old is None:
+                merged[key] = value
+            elif not old[2] and value[2]:
+                merged[key] = (old[0] or value[0], value[1], value[2])
+    return _enrich_units(merged, document)
+
+
+def _merge_defs(base, extra):
+    for key, value in extra.items():
+        old = base.get(key)
+        if old is None:
+            base[key] = value
+        elif not old[2] and value[2]:
+            base[key] = (old[0] or value[0], value[1], value[2])
+
+
+def _infer_result_unit(expression, variables, label):
+    """Suy ra đơn vị kết quả từ thứ nguyên biểu thức khi mọi biến đã có đơn vị trong bảng."""
+    units = {v['key']: v['unit'] for v in variables if v.get('unit') in UNITS}
+    if len(units) != len(variables) or not units:
+        return ''
+    try:
+        from .dimension import Mismatch, quantity_of, unit_quantity
+
+        dim, factor = quantity_of(expression, units)
+    except (Mismatch, ValueError, KeyError):
+        return ''
+    matches = []
+    for unit in list(units.values()) + list(UNITS):
+        if unit in matches or unit not in UNITS:
+            continue
+        u_dim, u_factor = unit_quantity(unit)
+        if u_dim == dim and abs(float(u_factor - factor)) <= 1e-9 * max(abs(float(factor)), 1e-300):
+            matches.append(unit)
+    preferred = [u for u in units.values() if u in matches]
+    if preferred:
+        return preferred[0]
+    if len(matches) == 1:
+        return matches[0]
+    if '%' in matches and re.search(r'tương đối|phần trăm|tỷ lệ|tỷ số|%', label or '', re.I):
+        return '%'
+    return ''
+
+
+def analyze(latex, context='', siblings=None, document=None):
+    """LaTeX + đoạn ngữ cảnh (+ toàn văn tài liệu) -> gợi ý {title, expression, unit, variables, missing, notes}.
+
+    Định nghĩa ký hiệu ưu tiên đoạn ngay quanh công thức, rồi mới lùi về định nghĩa thu thập từ văn xuôi,
+    bảng ký hiệu và các công thức khác trong ``document``. Chỉ gợi ý, không tự duyệt.
+    """
     result = dict(title='', expression='', unit='', variables=[], missing=[], notes=[])
     latex = (latex or '').strip()
     if not latex or len(latex) > 2000:
@@ -733,7 +1380,7 @@ def analyze(latex, context='', siblings=None):
     lhs, rhs = _split_equation(_EQUATION_NUMBER.sub('', latex))
     trailing = ''
     if lhs is not None:
-        written = re.search(r'\s*,\s*([^\s,;()$]{1,8})\s*$', rhs)
+        written = re.search(r'\s*,\s*([^\s,;()$]{1,16})\s*$', rhs)
         if written and unit_key(written[1]):
             trailing, rhs = unit_key(written[1]), rhs[: written.start()]
     percent = False
@@ -748,13 +1395,17 @@ def analyze(latex, context='', siblings=None):
         return result
     at = _around(context, latex)
     after, before = (context[at:], context[:at]) if at >= 0 else (context or '', '')
-    defs = definitions(after, siblings)
-    for key, value in definitions(before, siblings).items():
-        defs.setdefault(key, value)
+    defs = _structured_definitions(after, siblings)
+    _merge_defs(defs, _structured_definitions(before, siblings))
+    document = document or ''
+    if document:
+        _merge_defs(defs, _document_defs(document))
+    # Lan truyền đơn vị từ các công thức cùng tài liệu/ngữ cảnh (nếu có).
+    _enrich_units(defs, document or context, siblings)
 
     lhs_match = _symbol_match(lhs) if lhs else None
     if lhs_match:
-        barred = bool(re.search(r'\\(?:overline|bar)\b', lhs))
+        barred = bool(re.search(r'\\(?:overline|bar)\\b', lhs))
         meaning, _raw, unit = _lookup(defs, lhs_match, allow_index=barred)
         if meaning or unit:
             result['title'] = meaning
@@ -798,14 +1449,14 @@ def analyze(latex, context='', siblings=None):
         meaning, _raw, unit = ('', '', '')
         if sym is not None:
             meaning, _raw, unit = _defined(defs, sym)
+        else:
+            meaning, _raw, unit = _lookup(defs, key)
         variable = dict(key=key, label=meaning, unit=unit)
         if kind == 'series':
             variable.update(kind='series', min_items=parser.series_n.get(key, 1), max_items=100)
         result['variables'].append(variable)
-    # Cộng trừ / trung bình: biến và kết quả cùng một đơn vị, bên này biết thì suy ra bên kia.
-    linear = 'sqrt' not in expression and re.fullmatch(
-        r'[a-z0-9_+\-().]*|mean\([a-z0-9_]+\)', expression
-    )
+    # Cộng trừ / nhân chia hằng số / trung bình: biến và kết quả cùng một đơn vị, bên này biết thì suy ra bên kia.
+    linear = _same_unit_linear(expression)
     if (
         linear
         and result['unit']
@@ -817,6 +1468,15 @@ def analyze(latex, context='', siblings=None):
     if not result['unit'] and len(units) == 1 and '' not in units and linear:
         result['unit'] = units.pop()
         result['notes'].append('Đơn vị kết quả lấy theo đơn vị chung của các biến.')
+    if not result['unit']:
+        inferred = _infer_result_unit(expression, result['variables'], result['title'])
+        if inferred:
+            result['unit'] = inferred
+            result['notes'].append(f'Đơn vị kết quả suy ra từ thứ nguyên biểu thức: {inferred}.')
+    if linear and result['unit']:
+        for v in result['variables']:
+            if not v['unit'] and result['unit'] in UNITS:
+                v['unit'] = result['unit']
     if not result['unit']:
         result['missing'].append('Đơn vị kết quả')
     for v in result['variables']:
