@@ -43,7 +43,7 @@ Tạo bảng CSDL (compose không tự chạy migration) rồi nạp dữ liệu
 make db-upgrade
 ```
 
-Mở http://localhost:3000. Nếu cổng bị chiếm hoặc muốn chạy cạnh bản khác, bỏ comment `QTKD_PREFIX`, `FRONTEND_PORT`, `API_PORT`... trong `.env` và dùng `docker compose -p <tên project>`.
+Mở http://localhost:3000 (cổng frontend; smoke test đọc `FRONTEND_PORT`). Nếu cổng bị chiếm hoặc muốn chạy cạnh bản khác, bỏ comment `QTKD_PREFIX`, `FRONTEND_PORT`, `API_PORT`... trong `.env` và dùng `docker compose -p <tên project>`.
 
 ## 3. Tài khoản quản trị
 

@@ -48,7 +48,7 @@ hits = retrieve('phạm vi áp dụng van an toàn')
 print('hits=%d' % len(hits))
 for h in hits[:3]: print(h.get('file_stem'), '|', h.get('section_path'))
 " 2>&1 | tail -n 6)
-echo "$OUT" | grep -qE "^hits=[1-9]" && ok "truy hồi: $(echo "$OUT" | head -n1)" || { bad "truy hồi không ra kết quả"; echo "$OUT"; }
+echo "$OUT" | grep -qE "^hits=[1-9]" && ok "truy hồi: $(echo "$OUT" | grep -E '^hits=') ; đầu: $(echo "$OUT" | grep -E '\|' | head -n1)" || { bad "truy hồi không ra kết quả"; echo "$OUT"; }
 
 info "4. Đăng nhập"
 if [ -z "$USER_NAME" ]; then FAIL=$FAIL; echo "  bỏ qua mức 4-5 (thêm --user)"; [ $FAIL = 0 ] && exit 0 || exit 1; fi
