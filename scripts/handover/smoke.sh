@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Kiểm tra bản cài chạy được. Mức 1-2 không cần đăng nhập; mức 3-5 cần tài khoản.
+# Kiểm tra bản cài chạy được. Mức 1-3 không cần đăng nhập; mức 4-6 cần tài khoản.
 #   scripts/handover/smoke.sh [--project-dir DIR] [--user U] [--chat]
-#   Mật khẩu: biến SMOKE_PASSWORD (không đặt thì hỏi). --chat: thêm một câu hỏi thật qua LLM (cần model Ollama).
+#   Mật khẩu: biến SMOKE_PASSWORD (không đặt thì hỏi). --chat: thêm một câu hỏi qua LLM (cần model Ollama).
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); . "$HERE/common.sh"
 PROJECT_DIR=.; USER_NAME=; CHAT=0
@@ -46,12 +46,12 @@ OUT=$(dc exec -T api python -c "
 from retrieval.retriever import retrieve
 hits = retrieve('phạm vi áp dụng van an toàn')
 print('hits=%d' % len(hits))
-for h in hits[:3]: print(h.get('file_stem'), '|', h.get('section_path'))
+for h in hits[:3]: print((h.get('payload') or {}).get('file_stem'), '|', (h.get('payload') or {}).get('section_path'))
 " 2>&1 | tail -n 6)
 echo "$OUT" | grep -qE "^hits=[1-9]" && ok "truy hồi: $(echo "$OUT" | grep -E '^hits=') ; đầu: $(echo "$OUT" | grep -E '\|' | head -n1)" || { bad "truy hồi không ra kết quả"; echo "$OUT"; }
 
 info "4. Đăng nhập"
-if [ -z "$USER_NAME" ]; then FAIL=$FAIL; echo "  bỏ qua mức 4-5 (thêm --user)"; [ $FAIL = 0 ] && exit 0 || exit 1; fi
+if [ -z "$USER_NAME" ]; then FAIL=$FAIL; echo "  bỏ qua mức 4-6 (thêm --user)"; [ $FAIL = 0 ] && exit 0 || exit 1; fi
 PW=${SMOKE_PASSWORD:-}; [ -n "$PW" ] || { read -rsp "Mật khẩu $USER_NAME: " PW; echo; }
 TOK=$(python3 - "$P_API" "$USER_NAME" "$PW" <<'PY' 2>/dev/null
 import json, sys, urllib.request
@@ -63,11 +63,10 @@ PY
 NDOC=$(get -H "Authorization: Bearer $TOK" "http://127.0.0.1:$P_API/api/documents" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d if isinstance(d,list) else d.get("items",d.get("documents",[]))))' 2>/dev/null)
 [ "${NDOC:-0}" -gt 0 ] && ok "/api/documents: $NDOC tài liệu" || bad "/api/documents trống"
 
-if [ "$CHAT" = 1 ]; then
-  info "5. Hỏi đáp qua LLM"
-  RES=$(python3 - "$P_API" "$TOK" <<'PY' 2>&1
+chat_check() { # chat_check "câu hỏi" -> in "sources=N answer_chars=M"
+  python3 - "$P_API" "$TOK" "$1" <<'PY' 2>&1
 import json, sys, urllib.request
-r = urllib.request.Request(f"http://127.0.0.1:{sys.argv[1]}/api/chat/stream", json.dumps({"message": "Phạm vi áp dụng của quy trình kiểm định van an toàn là gì?"}).encode(),
+r = urllib.request.Request(f"http://127.0.0.1:{sys.argv[1]}/api/chat/stream", json.dumps({"message": sys.argv[3]}).encode(),
     {"Content-Type": "application/json", "Authorization": "Bearer " + sys.argv[2]})
 done = None
 for raw in urllib.request.urlopen(r, timeout=300):
@@ -78,7 +77,13 @@ for raw in urllib.request.urlopen(r, timeout=300):
     elif ev.get("type") == "error": print("ERROR", line); sys.exit(1)
 print("sources=%d answer_chars=%d" % (len((done or {}).get("sources", [])), len((done or {}).get("answer", ""))))
 PY
-)
-  echo "$RES" | grep -qE "sources=[1-9]" && ok "chat: $RES" || bad "chat: $RES"
+}
+info "5. Hỏi đáp trích nguyên văn (không qua LLM)"
+RES=$(chat_check "Phương tiện kiểm định của QTKĐ 1.061 gồm những gì?")
+echo "$RES" | grep -qE "sources=[1-9]" && ok "chat: $RES" || bad "chat: $RES"
+if [ "$CHAT" = 1 ]; then
+  info "6. Hỏi đáp qua LLM"
+  RES=$(chat_check "Khi nào phải kiểm định lại van an toàn sau sửa chữa lớn?")
+  echo "$RES" | grep -qE "sources=[1-9]" && ok "chat LLM: $RES" || bad "chat LLM: $RES"
 fi
 [ $FAIL = 0 ] && echo "TẤT CẢ OK" || { echo "CÓ LỖI"; exit 1; }

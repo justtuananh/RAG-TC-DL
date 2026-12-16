@@ -98,7 +98,7 @@ Nếu mã nguồn đổi bộ cắt đoạn (`ingestion/chunker.py`) so với l�
 scripts/handover/smoke.sh --user <quản trị> [--chat]    # mật khẩu: biến SMOKE_PASSWORD hoặc được hỏi
 ```
 
-Nó kiểm: (1) 6 dịch vụ sống, (2) Qdrant có điểm, CSDL có tài liệu, sổ công thức có bản ghi, (3) truy hồi hybrid + rerank trả kết quả, (4) đăng nhập và `/api/documents`, (5) với `--chat`: một câu hỏi thật qua LLM trả về nguồn trích dẫn. Không có `--user` thì chỉ chạy mức 1-3. Cần thêm: `docker compose exec ollama ollama ps` báo `100% GPU`.
+Nó kiểm: (1) 6 dịch vụ sống, (2) Qdrant có điểm, CSDL có tài liệu, sổ công thức có bản ghi, (3) truy hồi hybrid + rerank trả kết quả, (4) đăng nhập và `/api/documents`, (5) một câu hỏi trích nguyên văn một mục của QTKĐ 1.061 (đi hết truy hồi, không cần LLM), (6) với `--chat`: một câu hỏi qua LLM trả về nguồn trích dẫn. Không có `--user` thì chỉ chạy mức 1-3. Cần thêm: `docker compose exec ollama ollama ps` báo `100% GPU`.
 Bộ kiểm hồi quy không cần dịch vụ: `make check` (cần `.venv-dev`, xem README mục Phát triển).
 
 ## 7. Cờ tính năng (đều đặt trong `.env`, rồi `docker compose up -d api`)
@@ -122,7 +122,7 @@ Cần sao lưu đầy đủ kể cả tài khoản: dùng `scripts/backup_system
 Thứ cần giữ: CSDL, `.formula-registry/`, `TC_DL/`, `build/spike_a/`, `approval_copies/`, `registry_sources/`, `.env` (cất riêng, có mật khẩu), `models/quyet-qtkd/`.
 
 Khôi phục lên máy mới: làm lại mục 2, rồi `import.sh` với gói mới nhất (mục 5). Trước khi mở lại cho người dùng, chạy `smoke.sh`.
-Nâng cấp mã: `git pull` rồi `docker compose up -d --build` và `make db-upgrade`; dữ liệu nằm trong volume/bind mount nên được giữ.
+Nâng cấp mã: `git pull --rebase --autostash` (sau khi nạp gói, `git status` báo vài tệp dữ liệu trong `TC_DL/` và `build/spike_a/` khác bản trong git: đó là dữ liệu của bên giao, đừng `git checkout` chúng), rồi `docker compose up -d --build` và `make db-upgrade`; dữ liệu nằm trong volume/bind mount nên được giữ.
 
 ## 9. Giới hạn đã biết và số đo chất lượng
 
