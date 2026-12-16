@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -12,6 +12,9 @@ class Var:
     unit: str | None = None  # "%": phải ghi %; None: đại lượng bất kỳ
     series: bool = False
     tolerance: bool = False  # được viết "±1,6 %"
+    declared: str = (
+        ""  # công thức tài liệu: đơn vị khai của biến (số người hỏi được quy đổi về đơn vị này)
+    )
 
 
 @dataclass(frozen=True)
@@ -24,6 +27,9 @@ class Op:
     answers: tuple[
         str, ...
     ] = ()  # tên "độ ..." phép này tính ra (regex, chữ thường); "sai số", "trung bình" không cần khai
+    # Công thức của tài liệu (kind == "formula"): bản ghi công thức dạng public, và có phải bản chưa duyệt không.
+    formula: dict | None = field(default=None, compare=False, hash=False, repr=False)
+    unreviewed: bool = False
 
 
 BASIC: tuple[Op, ...] = (

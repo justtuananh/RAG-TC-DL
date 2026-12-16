@@ -54,11 +54,15 @@ def gate_open(question: str, *, calc_mode: bool = False) -> bool:
 
 
 def _flags(verdict: check.Verdict, *, model_ms: int, rounds: int) -> dict:
+    op = verdict.op
+    formula = op is not None and op.formula is not None
     return {
         "ly_do": verdict.reason,
-        "phep": verdict.op.id if verdict.op else "",
+        "phep": op.id if op else "",
         "thieu": [v.key for v in verdict.missing],
-        "unreviewed": False,
+        "formula_id": op.formula["id"] if formula else "",
+        "document": op.formula["source"]["document_id"] if formula else "",
+        "unreviewed": bool(formula and op.unreviewed),
         "model_ms": model_ms,
         "vong": rounds,
     }
@@ -78,7 +82,7 @@ def _outcome(
     if verdict.status == "compute" and verdict.op.kind == "verdict":
         text, hits = verdict_text.render(verdict, retrieve or (lambda _q: []))
         return Outcome("answer", text, "", flags, hits=hits)
-    text = answer.render(verdict, unreviewed=False)
+    text = answer.render(verdict)
     if verdict.status == "ask":
         return Outcome("ask", text, verdict.reason, flags, pending)
     kind = "answer" if verdict.status == "compute" else "refuse"
@@ -92,14 +96,18 @@ def first(
     calc_mode: bool = False,
     extractor: Extractor | None = None,
     retrieve: Retrieve | None = None,
+    formula_ops: tuple[Op, ...] = (),
 ) -> Outcome:
-    """Lượt đầu của một phép tính. ``turn``: số thứ tự của câu này trong các lượt người dùng."""
+    """Lượt đầu của một phép tính. ``turn``: số thứ tự của câu này trong các lượt người dùng.
+
+    ``formula_ops``: công thức của tài liệu khớp câu (``formulas.select``), thêm vào danh mục phép cơ bản."""
     if not gate_open(question, calc_mode=calc_mode):
         return Outcome("passthrough", reason="cong_dong")
     started = time.monotonic()
-    slip = (extractor or extract.extract)(question, OPS)
+    ops = OPS + formula_ops
+    slip = (extractor or extract.extract)(question, ops)
     model_ms = int((time.monotonic() - started) * 1000)
-    verdict = check.check(question, slip, OPS)
+    verdict = check.check(question, slip, ops)
     pending = None
     if verdict.status == "ask" and verdict.reason == "thieu_bien" and verdict.op:
         pending = {
@@ -109,17 +117,27 @@ def first(
             "da_co": [{"ten": v.key, "so": v.raw, "luot": turn} for v in verdict.values],
             "thieu": [v.key for v in verdict.missing],
         }
+        if verdict.op.formula is not None:
+            pending["revision"] = verdict.op.formula["revision"]
     return _outcome(verdict, model_ms=model_ms, rounds=1, pending=pending, retrieve=retrieve)
 
 
 # ── Hỏi lại ──────────────────────────────────────────────────────────────────
 
 
-def _valid(pending: object, user_texts: list[str]) -> tuple[Op, list[dict]] | None:
+def _valid(
+    pending: object, user_texts: list[str], ops: tuple[Op, ...] = OPS
+) -> tuple[Op, list[dict]] | None:
     """Phiếu chờ đã khai đúng: phép trong danh mục, mỗi số nằm trong đúng lượt nó khai."""
     if not isinstance(pending, dict):
         return None
-    op = next((o for o in OPS if o.id == pending.get("phep")), None)
+    op = next((o for o in ops if o.id == pending.get("phep")), None)
+    if (
+        op is not None
+        and op.formula is not None
+        and pending.get("revision") != op.formula["revision"]
+    ):
+        return None  # công thức đã đổi hoặc không còn đủ điều kiện từ lúc hỏi
     rounds, items, missing = pending.get("vong"), pending.get("da_co"), pending.get("thieu")
     if op is None or rounds not in range(1, MAX_ROUNDS + 1):
         return None
@@ -154,9 +172,13 @@ def follow(
     user_texts: list[str],
     extractor: Extractor | None = None,
     retrieve: Retrieve | None = None,
+    formula_ops: tuple[Op, ...] = (),
 ) -> Outcome | None:
-    """Trả lời của người dùng cho câu hỏi lại. ``None``: bỏ phiếu chờ, câu đi đường bình thường."""
-    parsed = _valid(pending, user_texts)
+    """Trả lời của người dùng cho câu hỏi lại. ``None``: bỏ phiếu chờ, câu đi đường bình thường.
+
+    ``formula_ops``: mọi công thức còn dùng được (không lọc theo câu: phiếu chờ đã chỉ rõ công thức)."""
+    ops = OPS + formula_ops
+    parsed = _valid(pending, user_texts, ops)
     reply = _numbers(message)
     if parsed is None or not reply:  # phiếu giả, hoặc đổi chủ đề (không có số nào để điền)
         return None
@@ -175,7 +197,9 @@ def follow(
         known = [f"{i['ten']}={i['so']}" for i in items]
         started = time.monotonic()
         model = (extractor or extract.extract)(
-            message, OPS, pending={"phep": op.id, "da_co": known, "thieu": missing}
+            message,
+            OPS if op.formula is None else (op,),
+            pending={"phep": op.id, "da_co": known, "thieu": missing},
         )
         model_ms = int((time.monotonic() - started) * 1000)
         if not isinstance(model, dict) or model.get("phep") != op.id:
@@ -200,10 +224,12 @@ def follow(
         }
     order = sorted(texts)
     combined = " ".join([texts[t] for t in order] + [message])
-    verdict = check.check(combined, slip, OPS)
+    verdict = check.check(combined, slip, ops)
     if verdict.status == "passthrough":
         return None
     resumed = {"phep": op.id, "luot": turn, "vong": rounds + 1}
+    if op.formula is not None:
+        resumed["revision"] = op.formula["revision"]
     if verdict.status == "ask" and rounds < MAX_ROUNDS:
         if verdict.reason == "thieu_bien":
             offsets, at = {}, 0

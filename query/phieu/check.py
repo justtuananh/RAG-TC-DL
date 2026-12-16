@@ -14,7 +14,7 @@ from formula_lab.engine import Invalid
 from query import basic_calc, units
 from query.chat_calc import _DOC_CODE, _NUMBER_TOKEN, _UNCLEAR_SIGN, _written_unit
 from query.numbers import dot_style, is_ambiguous_dot, normalize_dotted, normalize_minus
-from query.phieu import answer, quantity
+from query.phieu import answer, formulas, quantity
 from query.phieu.catalog import Op, Var
 from query.phieu.extract import LOAI
 
@@ -315,6 +315,14 @@ def check(question: str, phieu: dict | None, ops: tuple[Op, ...]) -> Verdict:
                 following[v.key] = v.unit
             else:
                 values[i] = Value(v.key, v.raw, v.value, following.get(v.key, ""), v.span)
+    if op.formula is not None:
+        # Đơn vị khai của công thức có thể ngoài bảng query.units (kg/m3, m/s2, mm/min): viết đúng như khai thì nhận.
+        values = [
+            Value(v.key, v.raw, v.value, v.unit[1:], v.span)
+            if v.unit.startswith("?") and v.unit[1:] == by_key[v.key].declared
+            else v
+            for v in values
+        ]
     for v in values:
         if v.unit.startswith("?"):
             return stop("ask", "don_vi_la", v.unit[1:])
@@ -322,12 +330,23 @@ def check(question: str, phieu: dict | None, ops: tuple[Op, ...]) -> Verdict:
         if by_key[v.key].unit == "%" and v.unit != "%":
             return stop("ask", "don_vi_thieu", v.raw)
     quantities = [v for v in values if by_key[v.key].unit != "%"]
-    if any(v.unit for v in quantities) or op.id == "doi_don_vi":
-        bare = [v for v in quantities if not v.unit]
-        if bare:
-            return stop("ask", "don_vi_thieu", bare[0].raw)
-    if len({_dimension(v.unit) if v.unit else "" for v in quantities}) > 1:
-        return stop("ask", "don_vi_khac_loai", ", ".join(v.unit for v in quantities))
+    if op.formula is not None:
+        # Mỗi biến của công thức có đơn vị khai riêng (ρ·g·h): số phải quy đổi được về đơn vị đó.
+        for v in values:
+            declared = by_key[v.key].declared
+            if declared in ("1", ""):
+                continue
+            if not v.unit:
+                return stop("ask", "don_vi_thieu", v.raw)
+            if not formulas.convertible(v.unit, declared):
+                return stop("ask", "don_vi_khac_loai", f"{v.unit}, {declared}")
+    else:
+        if any(v.unit for v in quantities) or op.id == "doi_don_vi":
+            bare = [v for v in quantities if not v.unit]
+            if bare:
+                return stop("ask", "don_vi_thieu", bare[0].raw)
+        if len({_dimension(v.unit) if v.unit else "" for v in quantities}) > 1:
+            return stop("ask", "don_vi_khac_loai", ", ".join(v.unit for v in quantities))
 
     if not _roles_ok(text, op, values, tokens):  # luật 5
         return stop("ask", "vai_tro_mo_ho")
@@ -337,16 +356,20 @@ def check(question: str, phieu: dict | None, ops: tuple[Op, ...]) -> Verdict:
     if missing:  # luật 6
         return stop("ask", "thieu_bien", missing=missing)
 
-    target = _target(text, phieu, values, op)
+    target = (
+        op.formula["proposal"]["unit"]
+        if op.formula is not None
+        else _target(text, phieu, values, op)
+    )
     if op.id == "doi_don_vi" and not target:
         return stop("ask", "don_vi_thieu", "đơn vị cần đổi sang")
     unit = quantities[0].unit if quantities else ""
-    if target and unit and _dimension(target) != _dimension(unit):
+    if op.formula is None and target and unit and _dimension(target) != _dimension(unit):
         return stop("refuse", "don_vi_khac_loai", f"{unit}, {target}")
     verdict = Verdict(
         "compute", op, tuple(values), target=target, asks_verdict=bool(_ASKS_VERDICT.search(text))
     )
-    if op.kind == "basic":
+    if op.kind in ("basic", "formula"):
         try:
             answer.compute(verdict)  # luật 7
         except Invalid as exc:

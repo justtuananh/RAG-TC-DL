@@ -60,6 +60,8 @@ def _number(d: Decimal) -> str:
 def compute(verdict: Verdict) -> list[Line]:
     """Kết quả của phép cơ bản; ``Invalid`` khi ngoài miền (chia cho 0)."""
     op, target = verdict.op.id, verdict.target
+    if verdict.op.formula is not None:
+        return _formula_lines(verdict)
     if op == "phan_tram":
         rate = next(v for v in verdict.values if v.key == "ti_le")
         base = next(v for v in verdict.values if v.key == "gia_tri")
@@ -103,6 +105,22 @@ def compute(verdict: Verdict) -> list[Line]:
     return [Line("Kết quả", f"{_number(value.value)} {value.unit}", _in(value, target), target)]
 
 
+def _formula_lines(verdict: Verdict) -> list[Line]:
+    from query import chat_calc
+    from query.phieu import formulas
+
+    op = verdict.op
+    grouped: dict[str, list[tuple[Decimal, str]]] = {}
+    for v in verdict.values:
+        grouped.setdefault(v.key, []).append((v.value, v.unit))
+    done = formulas.compute(op, grouped)
+    proposal = op.formula["proposal"]
+    shown = chat_calc._substituted(proposal["expression"], done.get("normalized") or {})
+    return [
+        Line(proposal["title"].split(" — ", 1)[-1], shown, Decimal(done["value"]), done["unit"])
+    ]
+
+
 def _shown(verdict: Verdict, value: Value) -> str:
     label = next(v.label for v in verdict.op.variables if v.key == value.key)
     return f"{label} = {format_plain(value.value)} {value.unit}".rstrip()
@@ -133,6 +151,15 @@ def _ask(verdict: Verdict) -> str:
     return _ASK[verdict.reason].format(detail=verdict.detail, labels=labels)
 
 
+def _formula_source(op) -> dict:
+    record = op.formula
+    return {
+        "latex": record["proposal"].get("latex") or record["source"]["latex"],
+        "document": record["source"]["file"],
+        "section": record["source"].get("section") or "",
+    }
+
+
 def render(verdict: Verdict, *, unreviewed: bool = False, source: dict | None = None) -> str:
     """Câu trả lời của một kết luận; ``passthrough`` trả chuỗi rỗng (chat đi đường cũ)."""
     if verdict.status == "passthrough":
@@ -141,6 +168,10 @@ def render(verdict: Verdict, *, unreviewed: bool = False, source: dict | None = 
         return _ask(verdict)
     if verdict.status == "refuse":
         return _REFUSE[verdict.reason].format(detail=verdict.detail)
+    op = verdict.op
+    if op.formula is not None:
+        unreviewed = op.unreviewed
+        source = _formula_source(op)
     parts = [_WARNING] if unreviewed else []
     parts.append(f"Hiểu đề: {_restated(verdict)}.")
     for line in compute(verdict):
@@ -151,8 +182,16 @@ def render(verdict: Verdict, *, unreviewed: bool = False, source: dict | None = 
         parts.append("(hiểu kg/cm² là kgf/cm²)")
     if verdict.asks_verdict:
         parts.append(_NO_LIMIT)
+    if op.formula is not None:
+        conditions = [
+            c["label"] for c in op.formula["proposal"].get("conditions", []) if c.get("label")
+        ]
+        if conditions:
+            parts.append("Điều kiện áp dụng: " + "; ".join(conditions))
     if source:
         parts.append(
-            f"Công thức trong tài liệu: ${source['latex']}$ ({source['document']}, mục {source['section']}) [1]"
+            f"Công thức trong tài liệu: ${source['latex']}$ ({source['document']}"
+            + (f", mục {source['section']}" if source["section"] else "")
+            + ") [1]"
         )
     return "\n\n".join(parts)
