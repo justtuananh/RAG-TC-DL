@@ -50,6 +50,17 @@ export interface FormulaDraft {
   validation_errors: string[];
   review: { reviewer: string; note: string; at: string; decision: string } | null;
   history: { action: string; revision: number; at: string; reviewer?: string; note?: string }[];
+  /** Kiểm máy M1–M6; `ok: null` = không áp dụng (không trượt). Thiếu ở bản ghi chưa kiểm. */
+  machine_check?: MachineCheck | null;
+  /** Kết quả kiểm máy còn hiệu lực với bản nháp hiện tại. */
+  machine_check_valid?: boolean;
+}
+
+export interface MachineCheck {
+  passed: boolean;
+  at: string;
+  checker_version: string;
+  results: { check: string; ok: boolean | null; note: string }[];
 }
 
 type JsonRecord = Record<string, unknown>;
@@ -177,3 +188,8 @@ export const analyzeFormula = async (draft: FormulaDraft, latex: string) =>
   );
 export const dismissFormulaDraft = async (draft: FormulaDraft, note = "") =>
   checked<FormulaDraft>(await request<unknown>(`/api/formula-drafts/${draft.id}/dismiss`, "POST", { revision: draft.revision, note }), draftShape);
+export const machineCheckDocument = async (documentId: string) =>
+  checked<{ passed: number; total: number }>(
+    await request<unknown>(`/api/documents/${encodeURIComponent(documentId)}/formula-drafts/machine-check`, "POST"),
+    (data) => record(data) && Number.isInteger(data.passed) && Number.isInteger(data.total),
+  );

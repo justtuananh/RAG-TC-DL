@@ -1,3 +1,4 @@
+import FormulaMachineCheck from "./FormulaMachineCheck";
 import { useState } from "react";
 import { dismissFormulaDraft, saveFormulaDraft } from "../../../services/formulaApi";
 import type { FormulaDraft } from "../../../services/formulaApi";
@@ -187,6 +188,7 @@ export default function FormulaView({
           Đã từ chối bởi {draft.review.reviewer}: {draft.review.note}
         </p>
       )}
+      {mode !== "edit" && pending && (can.edit || can.approve) && <FormulaMachineCheck draft={draft} />}
       {/* Đang sửa: form tự liệt kê phần còn thiếu theo bản đang sửa, không hiện lỗi của bản đã lưu. */}
       {mode !== "edit" && pending && (can.edit || can.approve) && draft.validation_errors.length > 0 && (
         <div className={notice} style={tone.pending_review} role="status">

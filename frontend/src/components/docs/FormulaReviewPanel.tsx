@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { dismissFormulaDraft, generateFormulaDrafts, listFormulaDrafts } from "../../services/formulaApi";
+import { dismissFormulaDraft, generateFormulaDrafts, listFormulaDrafts, machineCheckDocument } from "../../services/formulaApi";
 import type { FormulaDraft } from "../../services/formulaApi";
 import { getToken, userFromToken } from "../../services/auth";
 import type { UserRole } from "../../types";
@@ -111,12 +111,16 @@ export default function FormulaReviewPanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [documentId]);
 
-  async function reload(generate: boolean) {
+  async function reload(generate: boolean, check = false) {
     if (editorBusy || !mayDiscard()) return;
     setBusy(true);
     setError("");
     setMessage("");
     try {
+      if (check) {
+        const result = await machineCheckDocument(documentId);
+        setMessage(`Kiểm máy: ${result.passed}/${result.total} bản nháp đạt. Đạt kiểm máy chưa phải là được duyệt.`);
+      }
       if (generate) {
         const result = await generateFormulaDrafts(documentId);
         setMessage(`Đã tạo ${result.created} bản nháp mới từ ${result.candidates} công thức. Bản nháp và quyết định đã có được giữ nguyên.`);
@@ -233,6 +237,11 @@ export default function FormulaReviewPanel({
             {can.edit && (
               <button className={`${button} justify-start border-transparent`} disabled={busy || editorBusy || loading || !isDocx} onClick={() => reload(true)}>
                 {busy ? "Đang xử lý…" : "Tạo bản nháp từ DOCX"}
+              </button>
+            )}
+            {can.edit && (
+              <button className={`${button} justify-start border-transparent`} disabled={busy || editorBusy || loading} onClick={() => reload(false, true)}>
+                Kiểm máy các bản nháp
               </button>
             )}
             <button className={`${button} justify-start border-transparent`} disabled={busy || editorBusy || loading} onClick={() => reload(false)}>
