@@ -64,7 +64,7 @@ Sau đó quản trị tạo tiếp tài khoản `viewer`/`admin` trong tab "Qu�
 | Chỉ mục Qdrant `qdrant_storage/` | bind mount | **Có** | `make reindex` (≈ 3 phút trên GPU, cần embedding chạy), hoặc nạp snapshot trong gói |
 | CSDL PostgreSQL (volume `postgres_storage`): sổ tài liệu, số QTKĐ, bảng tri thức đã duyệt (30 dòng duyệt, 3 nháp), tóm tắt đã duyệt, danh mục | volume Docker | **Một phần**: `make db-upgrade` tạo bảng rỗng; `make migrate-documents`, `make seed-knowledge`, `python scripts/kb_import.py config/kb/*.json` nạp lại bản **nháp**; **trạng thái đã duyệt phải lấy từ gói** | Gói `postgres.dump` (đã bỏ tài khoản và nhật ký) |
 | Sổ công thức `.formula-registry/registry.sqlite3` (195 bản ghi; công thức đã duyệt) | bind mount | **Không** (duyệt là việc của người) | Gói. Phải nạp cùng lúc với CSDL (cùng id tài liệu) |
-| Mô hình phân loại `models/quyet-qtkd/` (~1,3 GB) | bind mount, `.gitignore` | Huấn luyện lại được | **Gói không có** và bước phân loại **tắt mặc định** (`QUYET_ENABLED=false`); không cần mô hình. Muốn bật thì xem README, mục "Phân loại câu hỏi" |
+| Mô hình phân loại `models/quyet-qtkd/` (~1,3 GB) | bind mount, `.gitignore` | Huấn luyện lại được | **Gói không có**; bước phân loại **bật mặc định** (`QUYET_ENABLED=true`) và tự tắt khi thiếu mô hình. Nên chép mô hình vào: thiếu nó, danh mục 877 trả lời thay câu hỏi nội dung (xem README, mục "Phân loại câu hỏi") |
 | Model chat Ollama `qwen3.5:9b-iq4xs-text` (~6 GB) | volume `ollama_data` | Có | lệnh ở mục 2 (cần mạng) |
 | Trọng số bge-m3, bge-reranker | nằm trong image | Có | `docker compose build` (cần mạng lần đầu) |
 | `approval_copies/` (bản cứng phê duyệt), `registry_sources/` (file danh mục 877) | bind mount | Không | Gói, nếu bên giao có dùng (hiện rỗng) |
@@ -111,7 +111,7 @@ Bộ kiểm hồi quy không cần dịch vụ: `make check` (cần `.venv-dev`,
 | `CALC_PHIEU_ENABLED` | `true` | **Phiếu tính BẬT mặc định** (quyết định owner 2026-12-16). Tắt `false` để quay lại đường cũ; số đo và rủi ro xem README mục "Cờ tính năng" |
 | `CALC_EXTENDED_UNITS` | `true` | **Quy đổi đơn vị mở rộng BẬT mặc định** (psi, mbar, kg/cm², °F, r/min...); tắt `false` để dùng bảng cơ bản cũ |
 | `CALC_UNREVIEWED_FORMULAS` | `false` | **Công thức chưa duyệt tay trong phiếu tính TẮT.** Chỉ bật sau khi duyệt tay; có rủi ro chọn nhầm công thức cùng họ |
-| `QUYET_ENABLED` | `false` | **Bước phân loại câu hỏi TẮT.** Không kèm `models/quyet-qtkd/`; chỉ bật `true` khi có mô hình |
+| `QUYET_ENABLED` | `true` | **Bước phân loại câu hỏi BẬT mặc định**, chặn danh mục 877 với câu hỏi nội dung. Không kèm `models/quyet-qtkd/`; thiếu mô hình thì tự tắt |
 | `ROUTING_LOG_ENABLED` | `true` | Ghi nhật ký định tuyến vào `chat_route_log`; `ROUTING_LOG_STORE_QUESTION=false` để không lưu câu hỏi |
 | `NUMBER_CHECK_PAIR_MODE` | `warn` | Kiểm số-đơn vị trong câu trả lời: chỉ ghi log |
 | `APP_ENV` | `production` (do `init_env.sh` đặt) | Production bắt buộc `JWT_SECRET_KEY` ≥ 32 byte và mật khẩu CSDL khác mặc định |

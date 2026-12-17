@@ -14,7 +14,7 @@ def test_defaults_eval_depends_on():
     assert s.retrieval.rerank_pool == 60
     assert s.llm.chat.history_turns == 3
     assert s.llm.chat.num_ctx == 8192
-    assert s.intent_model.enabled is False  # bộ phân loại Quyet mặc định tắt
+    assert s.intent_model.enabled is True  # Quyet mặc định bật
     assert s.calc.extended_units is True  # quy đổi đơn vị mở rộng mặc định bật
     assert s.calc.phieu.enabled is True  # phiếu tính mặc định bật
     assert s.calc.phieu.unreviewed_formulas is False  # chưa duyệt tay: mặc định tắt

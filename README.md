@@ -5,7 +5,7 @@ Trợ lý tra cứu quy trình kiểm định (QTKĐ) bằng tiếng Việt, ch�
 - **Hỏi đáp:** trả lời kèm trích dẫn nguồn, công thức hiển thị đúng như tài liệu gốc.
 - **Tính toán:** phiếu tính để model lập phiếu còn mã tất định kiểm số và tính; công thức tài liệu chỉ dùng bản đã được quản trị phê duyệt. LLM không tự tạo phép tính.
 - **Tài liệu:** tải lên `.docx`, `.doc`, `.pdf`; công thức MathType / Equation Editor được bóc thành LaTeX.
-- **Phân loại câu hỏi (tuỳ chọn):** mô hình Quyet-Small đã fine-tune xếp câu hỏi vào nhóm dữ liệu cần tra (văn bản, danh mục, tài liệu thiết bị, tính toán) trước khi tìm kiếm; **tắt mặc định** (`QUYET_ENABLED=false`).
+- **Phân loại câu hỏi (tuỳ chọn):** mô hình Quyet-Small đã fine-tune xếp câu hỏi vào nhóm dữ liệu cần tra (văn bản, danh mục, tài liệu thiết bị, tính toán) trước khi tìm kiếm; **bật mặc định** (`QUYET_ENABLED=true`), thiếu mô hình thì tự tắt.
 
 Lần cài đầu cần mạng để tải thư viện và model; sau đó vận hành offline.
 Windows không dùng Docker: xem [`windows/HUONG-DAN-CAI-DAT.md`](windows/HUONG-DAN-CAI-DAT.md).
@@ -20,7 +20,7 @@ Windows không dùng Docker: xem [`windows/HUONG-DAN-CAI-DAT.md`](windows/HUONG-
 | Embedding (`bge-m3`, GPU) / Reranker (`bge-reranker-v2-m3`, GPU) | 8010 / 8011 | Truy hồi |
 | Qdrant | 6333 (chỉ local) | Vector store |
 | PostgreSQL | 5432 | Tài khoản, tài liệu, số QTKĐ |
-| Quyet-Small (trong API, CPU, tuỳ chọn) | - | Phân loại câu hỏi; **tắt mặc định**, trọng số ở `models/quyet-qtkd/` |
+| Quyet-Small (trong API, CPU, tuỳ chọn) | - | Phân loại câu hỏi; **bật mặc định**, trọng số ở `models/quyet-qtkd/` |
 
 Mọi tham số nằm trong `config/settings.yaml`; biến trong `.env` ghi đè theo mẫu `${TÊN:-mặc_định}`.
 
@@ -44,8 +44,9 @@ docker compose exec api python scripts/create_admin.py      # tài khoản quả
 tải `hf.co/unsloth/Qwen3.5-9B-GGUF:IQ4_XS`, chỉ giữ trọng số (bỏ projector đọc ảnh, bớt ~1,1 GB VRAM) và tạo `qwen3.5:9b-iq4xs-text`.
 Bỏ bước này cũng được: healthcheck của service `ollama` tự chạy script đó ở lần khởi động đầu (cần mạng; tối đa vài phút tới 10 phút).
 
-Bộ phân loại câu hỏi **tắt mặc định** (`QUYET_ENABLED=false`) và không kèm mô hình; chat chạy bình thường.
-Muốn bật: có thư mục `models/quyet-qtkd/` (~1,3 GB, không có trong git, mount vào API), chép từ máy đã huấn luyện hoặc tự huấn luyện (mục "Phân loại câu hỏi" bên dưới), đặt `QUYET_ENABLED=true` trong `.env`, rồi `docker compose restart api`.
+Bộ phân loại câu hỏi **bật mặc định** (`QUYET_ENABLED=true`) nhưng không kèm mô hình.
+Để nó chạy: có thư mục `models/quyet-qtkd/` (~1,3 GB, không có trong git, mount vào API), chép từ máy đã huấn luyện hoặc tự huấn luyện (mục "Phân loại câu hỏi" bên dưới), rồi `docker compose restart api`.
+Không có nó, nhánh danh mục 877 trả lời thay cả câu hỏi nội dung ("chu kỳ bao lâu", "độ ẩm bao nhiêu"): bộ 116 câu kiểm định viên 2026-12-17 đúng 66/116 khi tắt, 95/116 khi bật.
 Thiếu thư mục hoặc gói `quyet` thì bước phân loại tự tắt, chat vẫn chạy như cũ.
 
 Mở http://localhost:3000 và đăng nhập.
@@ -70,7 +71,7 @@ Cờ tính năng đọc từ biến môi trường trong `.env` (hoặc môi tr�
 | `CALC_UNREVIEWED_FORMULAS` | `false` (**tắt**) | Khi bật, thêm công thức chưa được người duyệt nhưng đã qua kiểm máy M1–M6 vào danh mục của phiếu tính; câu trả lời luôn mở đầu bằng dòng ⚠ «CHƯA được người duyệt» và `done.unreviewed`. | Giữ `false`; **chỉ bật sau khi duyệt tay công thức** (và chấp nhận nhãn cảnh báo). | Rủi ro chọn nhầm công thức cùng họ (`E`/`EFD`, `Δ`/`δ`…) hoặc công thức có hằng số/đơn vị chưa chắc; bản thân kiểm máy không thay thế phê duyệt chuyên môn. |
 | `KB_ENABLED` | `false` (**tắt**) | Bảng tri thức đã duyệt (`kb_*`) trả lời trước RAG bằng câu mẫu, không qua LLM. | Chỉ bật khi dữ liệu bảng đã được duyệt trên trang «Bảng tri thức» và `make kb-eval` đạt 0 khớp nhầm; chưa đủ dữ liệu/duyệt thì để tắt. | Cần migration 019; dòng nháp không được dùng (trừ `KB_ALLOW_DRAFT`). Cổng nghiệm thu đạt trên 30 dòng mẫu nhưng chưa bật cho người dùng. |
 | `KB_ALLOW_DRAFT` | `false` (**tắt**) | Cho bảng tri thức dùng cả dòng nháp/chờ duyệt; `make kb-eval` cũng đặt biến này khi chấm. | Chỉ bật trong môi trường thử/eval; production để `false`. | Rủi ro: trả câu chưa được duyệt cho người dùng. |
-| `QUYET_ENABLED` | `false` (**tắt**) | Bộ phân loại câu hỏi Quyet-Small chạy CPU (~1,3 GB RAM); cần `models/quyet-qtkd/` (không có trong git) và gói `quyet`. | Giữ `false`: đã bỏ bước phân loại khỏi luồng chat chính; hiện chỉ còn dùng làm cổng chặn nhánh danh mục 877 cho nhóm `van_ban`/`tinh_toan`. Chỉ bật khi có đủ mô hình và gói. | Thiếu mô hình/gói `quyet` thì tự tắt và ghi cảnh báo, chat chạy như cũ; bật cần tải thêm mô hình và thời gian khởi động. |
+| `QUYET_ENABLED` | `true` (**bật**) | Bộ phân loại câu hỏi Quyet-Small chạy CPU (~1,3 GB RAM); cần `models/quyet-qtkd/` (không có trong git) và gói `quyet`. | Giữ `true`: đã bỏ bước phân loại khỏi luồng chat chính nhưng vẫn là cổng chặn nhánh danh mục 877 cho nhóm `van_ban`/`tinh_toan`; tắt nó thì danh mục 877 trả lời thay câu hỏi nội dung. | Thiếu mô hình/gói `quyet` thì tự tắt và ghi cảnh báo, chat chạy như cũ; bật cần tải thêm mô hình và thời gian khởi động. |
 | `AUTH_ENABLED` | `true` (**bật**) | Bắt buộc đăng nhập mọi route API trừ `/api/health` và `/api/auth/login`; phân vai trò `viewer`/`admin`. | Để `true` khi mở mạng/production; chỉ tắt cho thử nghiệm cục bộ. | Tắt = mọi người dùng là quản trị viên cục bộ, không cần đăng nhập — rủi ro toàn quyền. |
 | `ROUTING_LOG_ENABLED` | `true` (**bật**) | Ghi mỗi câu hỏi qua API một dòng vào `chat_route_log` (nhánh, handler đã xét, tài liệu, cờ kiểm tra, thời gian) và dọn dòng cũ hơn 180 ngày. | Tắt nếu không muốn lưu nhật ký định tuyến. | Cần migration 020; lỗi ghi log không làm hỏng câu trả lời. |
 | `ROUTING_LOG_STORE_QUESTION` | `true` (**bật**) | Lưu nguyên văn câu hỏi trong `chat_route_log`. | Đặt `false` nếu câu hỏi có thể chứa nội dung nhạy cảm; khi đó chỉ lưu metadata. | Chỉ có tác dụng khi `ROUTING_LOG_ENABLED=true`. |
@@ -133,9 +134,9 @@ Tài liệu → chọn DOCX → **Công thức và phê duyệt**.
 Sửa định nghĩa thu hồi phê duyệt; đổi hoặc xoá tài liệu nguồn làm công thức hết hiệu lực.
 Nhật ký duyệt không thay thế phê duyệt chuyên môn.
 
-## Phân loại câu hỏi (Quyet-Small, tuỳ chọn — tắt mặc định)
+## Phân loại câu hỏi (Quyet-Small, bật mặc định)
 
-Mặc định `QUYET_ENABLED=false` và không kèm mô hình; bật bằng `QUYET_ENABLED=true` khi đã có `models/quyet-qtkd/`.
+Mặc định `QUYET_ENABLED=true` nhưng không kèm mô hình; chỉ chạy khi đã có `models/quyet-qtkd/`.
 Khi bật, trước khi tìm kiếm, API cho mô hình Quyet-Small (328M tham số, chạy CPU, khoảng 1 giây/câu) phân loại câu hỏi theo hai tầng.
 Mô hình chỉ chọn nhãn trong danh sách cố định, không sinh văn bản và không đưa ra kết luận đạt/không đạt.
 
@@ -148,7 +149,7 @@ Mô hình chỉ chọn nhãn trong danh sách cố định, không sinh văn b�
 | `khac` | Ngoài lĩnh vực | - |
 
 Hiện kết quả phân loại dùng để chặn một lỗi: câu hỏi `van_ban` hoặc `tinh_toan` có độ tin cậy từ `intent_model.min_confidence` (0,6) không bị danh mục 877 trả lời thay.
-Nhãn, mô tả và ngưỡng nằm trong `intent_model:` của `config/settings.yaml`; bật bằng `QUYET_ENABLED=true` (mặc định tắt).
+Nhãn, mô tả và ngưỡng nằm trong `intent_model:` của `config/settings.yaml`; tắt bằng `QUYET_ENABLED=false` (mặc định bật).
 Đổi nhãn hoặc mô tả thì phải huấn luyện lại.
 
 Kết quả hiện tại trên bộ chấm giữ riêng 173 câu (68 câu kiểm định viên + câu tự soạn, không dùng để huấn luyện):
@@ -193,7 +194,7 @@ Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công t
 | Log `embedding chạy CPU` / `reranker chạy CPU` | Không đủ VRAM trống lúc nạp (ngưỡng 1536 MiB): đóng tiến trình khác dùng GPU rồi khởi động lại service, hoặc chọn phương án nhỏ hơn trong `docs/GPU_8GB.md` |
 | `.env` cũ còn `OLLAMA_MODEL=qwen2.5:7b-instruct` | Giá trị trong `.env` thắng mặc định: xoá dòng đó rồi `make pull-model` |
 | Câu trả lời cụt hoặc mất nguồn khi hội thoại dài | Prompt vượt `num_ctx` 8192 thì Ollama cắt; mở hội thoại mới |
-| Log `Không nạp được mô hình phân loại câu hỏi Quyet` (chỉ khi bật `QUYET_ENABLED=true`) | Thiếu `models/quyet-qtkd/` hoặc gói `quyet`; chat vẫn chạy, chép mô hình vào rồi khởi động lại API (hoặc để `QUYET_ENABLED=false`) |
+| Log `Không nạp được mô hình phân loại câu hỏi Quyet` (khi `QUYET_ENABLED=true`, mặc định) | Thiếu `models/quyet-qtkd/` hoặc gói `quyet`; chat vẫn chạy, chép mô hình vào rồi khởi động lại API (hoặc để `QUYET_ENABLED=false`) |
 | Huấn luyện chạy rất chậm, GPU 0% | Đang dùng torch CPU: chạy bằng `.venv-train`, kiểm tra `torch.cuda.is_available()` |
 
 ## Phát triển
@@ -202,7 +203,7 @@ Cần sao lưu: `TC_DL/` (tài liệu gốc), `.formula-registry/` (sổ công t
 python3.12 -m venv .venv-dev
 .venv-dev/bin/python -m pip install -r requirements-app.txt -r requirements-dev.txt
 .venv-dev/bin/python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-.venv-dev/bin/python -m pip install -r requirements-quyet.txt   # bộ phân loại câu hỏi (tùy chọn, mặc định tắt)
+.venv-dev/bin/python -m pip install -r requirements-quyet.txt   # bộ phân loại câu hỏi (mặc định bật)
 (cd frontend && npm ci)
 ./run.sh --no-docker            # api :8080 + Vite :5173 (các dịch vụ model vẫn chạy bằng Docker)
 ```

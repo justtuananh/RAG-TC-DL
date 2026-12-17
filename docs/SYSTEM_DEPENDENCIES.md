@@ -15,8 +15,8 @@ SQLite, Decimal và AST dùng thư viện chuẩn, không thêm database server 
 
 ## Bộ phân loại câu hỏi Quyet-Small
 
-Bộ phân loại **tắt mặc định** (`intent_model.enabled: ${QUYET_ENABLED:-false}`); không cần mô hình hay gói `quyet` cho cấu hình chuẩn.
-Khi bật `QUYET_ENABLED=true`, runtime chạy Quyet trên CPU: torch bản CPU (`2.15.0`, index `download.pytorch.org/whl/cpu`) rồi `requirements-quyet.txt` (`quyet==1.2.0`, kéo theo `transformers`, `safetensors`).
+Bộ phân loại **bật mặc định** (`intent_model.enabled: ${QUYET_ENABLED:-true}`); thiếu mô hình hoặc gói `quyet` thì tự tắt.
+Khi bật, runtime chạy Quyet trên CPU: torch bản CPU (`2.15.0`, index `download.pytorch.org/whl/cpu`) rồi `requirements-quyet.txt` (`quyet==1.2.0`, kéo theo `transformers`, `safetensors`).
 Image API cài đúng hai bước này; trọng số đã fine-tune không nằm trong image mà mount từ `./models` (`paths.intent_model_dir`, `QUYET_MODEL_DIR`).
 Thiếu gói hoặc thiếu thư mục mô hình thì `query/intent_model.py` tự tắt và ghi một cảnh báo; chat chạy như cũ.
 

@@ -16,7 +16,7 @@ paths:
   frontend_dist: ${QTKD_FRONTEND_DIST:-frontend/dist}         # bản build React do API phục vụ (bản native, không nginx)
   approval_copies_dir: ${QTKD_APPROVAL_DIR:-approval_copies}  # bản cứng đã phê duyệt (PDF/ảnh) chỉ để xem, KHÔNG vào chatbot
   registry_dir: ${QTKD_REGISTRY_DIR:-registry_sources}        # file danh mục 877 đã nạp vào sổ đăng ký, KHÔNG vào Qdrant
-  intent_model_dir: ${QUYET_MODEL_DIR:-models/quyet-qtkd}     # Quyet-Small đã fine-tune (tuỳ chọn; mặc định tắt bộ phân loại)
+  intent_model_dir: ${QUYET_MODEL_DIR:-models/quyet-qtkd}     # Quyet-Small đã fine-tune (mặc định bật bộ phân loại; thiếu mô hình thì tự tắt)
 
 services:
   embedding_url: ${EMBED_URL:-http://localhost:8010/v1/embeddings}
@@ -419,11 +419,12 @@ api:
 # câu hỏi chung trả lời tất định từ 4 file danh mục, câu hỏi sâu chỉ tìm trong tài liệu sổ đăng ký chỉ ra.
 # Mẫu *_pattern so trên chữ đã bỏ dấu, chữ thường; followup_pattern so trên chữ CÓ dấu ("đó" ≠ "đo" ≠ "độ").
 # Bộ phân loại câu hỏi Quyet-Small đã fine-tune (paths.intent_model_dir), CPU ~1,3 GB RAM, không sinh văn bản.
-# MẶC ĐỊNH TẮT: không kèm mô hình; thiếu mô hình thì chat chạy như cũ. Bật bằng QUYET_ENABLED=true khi có mô hình.
+# MẶC ĐỊNH BẬT: chặn nhánh danh mục 877 với câu hỏi nội dung (100 câu kiểm định viên 2026-12-17: tắt 66/116 đúng, bật 95/116).
+# Mô hình không kèm trong git; thiếu mô hình hoặc gói quyet thì tự tắt, chat chạy như cũ. Tắt bằng QUYET_ENABLED=false.
 # Hai tầng: group = nhóm dữ liệu câu hỏi cần tra; types = dạng câu hỏi trong nhóm. Nhãn và mô tả là đầu vào
 # của mô hình: đổi chúng thì huấn luyện lại (python -m intent_training.train) và chấm lại (python -m intent_training.evaluate).
 intent_model:
-  enabled: ${QUYET_ENABLED:-false}
+  enabled: ${QUYET_ENABLED:-true}
   base_model: ${QUYET_BASE_MODEL:-chinhnc/Quyet-1.0-Small}   # mô hình gốc để fine-tune
   min_confidence: 0.6             # dưới mức này không chặn gì: sổ đăng ký chạy như khi chưa có mô hình
   bypass_registry: [van_ban, tinh_toan]   # nhóm câu hỏi không bao giờ là tra danh mục 877

@@ -254,7 +254,7 @@ A lower layer never imports a higher one;
   Settings: `paths.frontend_dist`, `ingestion.ruby_bin` (portable Ruby); `QTKD_SOURCE_DIR` /
   `QTKD_MARKDOWN_DIR` point data outside the install tree.
   `windows/README.md` is the operator guide.
-- `query/intent_model.py` + `intent_training/` - Quyet-Small fine-tuned to classify a question in two tiers before retrieval (CPU, ~0.1-1 s, no text generation); **off by default** (`QUYET_ENABLED=false`), the model is optional and not shipped.
+- `query/intent_model.py` + `intent_training/` - Quyet-Small fine-tuned to classify a question in two tiers before retrieval (CPU, ~0.1-1 s, no text generation); **on by default** (`QUYET_ENABLED=true`), the model is not shipped and the step turns itself off without it.
   Tier 1 `group`: `van_ban` (TCVN/QTKĐ/QTHC/ĐLVN content), `danh_muc` (877 registry listings), `thiet_bi` (device guides, A_*), `tinh_toan`, `khac`; tier 2 `types` is the question form inside the group (`intent_model:` in settings).
   The model lives in `paths.intent_model_dir` (`models/quyet-qtkd`, gitignored, ~1.3 GB); with the feature off or without it/the `quyet` package the chat runs as before.
   Today it is used only as a gate: a confident `van_ban`/`tinh_toan` question skips the 877 registry listing.
